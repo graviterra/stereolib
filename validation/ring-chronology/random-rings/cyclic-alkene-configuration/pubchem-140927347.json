@@ -1,0 +1,70 @@
+{
+  "Record": {
+    "RecordType": "CID",
+    "RecordNumber": 140927347,
+    "RecordTitle": "Schembl17768658",
+    "Section": [
+      {
+        "TOCHeading": "IUPAC Name",
+        "Information": [
+          {
+            "ReferenceNumber": 1,
+            "Reference": [
+              "Computed by Lexichem TK 2.7.0 (PubChem release 2024.11.20)"
+            ],
+            "Value": {
+              "StringWithMarkup": [
+                {
+                  "String": "(1Z)-1-octylcyclooctene",
+                  "Markup": [
+                    {
+                      "Start": 2,
+                      "Length": 1,
+                      "Type": "Italics"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "TOCHeading": "InChIKey",
+        "Information": [
+          {
+            "ReferenceNumber": 1,
+            "Reference": [
+              "Computed by InChI 1.07.0 (PubChem release 2024.11.20)"
+            ],
+            "Value": {
+              "StringWithMarkup": [
+                {
+                  "String": "APMBXRQHSVYICS-PEZBUJJGSA-N"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "TOCHeading": "SMILES",
+        "Information": [
+          {
+            "ReferenceNumber": 1,
+            "Reference": [
+              "Computed by OEChem 2.3.0 (PubChem release 2024.12.12)"
+            ],
+            "Value": {
+              "StringWithMarkup": [
+                {
+                  "String": "CCCCCCCC/C/1=C/CCCCCC1"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

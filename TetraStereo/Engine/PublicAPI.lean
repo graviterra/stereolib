@@ -21,7 +21,7 @@ import TetraStereo.Engine.RingFrameCoverage
 import TetraStereo.Engine.RingRecursiveSignedReport
 import TetraStereo.Engine.RingPopulationReport
 import TetraStereo.Engine.RingHydrogenReport
-import TetraStereo.Engine.RingMonoalkeneReport
+import TetraStereo.Engine.RingAlkeneLocality
 import TetraStereo.Engine.RingHistoryConstitutionalHand
 import TetraStereo.Engine.RingHydrogenReportDomain
 import TetraStereo.Engine.RingWrittenHydrogenReadings
@@ -146,6 +146,28 @@ abbrev ringMolecularReportWithMonoalkenesFromRaw? := RingMonoalkeneReport.combin
 /-- Bond descriptor of a supported exocyclic monoalkene with constitutional or resolved
 stereochemical priorities. A witnessed ligand interchange yields a completed refusal. -/
 abbrev ringExocyclicBondFromRaw? := RingMonoalkeneReport.Exocyclic.bond?
+
+/-- Endocyclic monoalkene reading. An E/Z assignment, a small-ring omission,
+and an undetermined request are distinct outcomes. -/
+abbrev ringEndocyclicBondFromRaw? := RingEndocyclicClosure.stableFromRaw?
+/-- Compare both alkene-end root histories through closure. The report records
+strict agreement or all four alternatives, with conditional graph-exchange certificates. -/
+abbrev ringEndocyclicAnalysisFromRaw? := RingEndocyclicClosure.fromRaw?
+/-- Ring-relative geometry, root comparisons, a root-duplicate control and the naming policy of a cyclic C=C. -/
+abbrev ringAlkeneConfigurationFromRaw? := RingAlkeneConfiguration.fromRaw?
+
+/-- Full Rule 1a sphere agreement for both detached exterior ligand fragments. -/
+abbrev ringAlkeneDetachedLigands? := RingAlkeneLocality.checkedDetachment?
+
+/-- Conditional E/Z under whole-bond detachment at each alkene endpoint. -/
+abbrev ringAlkeneDetachedBondFromRaw? := RingAlkeneLocality.detachedBond?
+
+/-- Structural invariance of both complete fragment keys under remote changes. -/
+abbrev ringAlkeneDetachedKeysPreserved := @RingAlkeneLocality.detached_preserved
+
+/-- The entered and fresh occurrence trees disagree precisely when the
+exterior ligand exposes a nonterminal return to the other alkene carbon. -/
+abbrev ringAlkeneExteriorAgreementIff := RingEndocyclicCoreCut.exterior_agreement_iff
 
 /-- Fully separated constitutional ligands in physical atom IDs at a newest-first
 history of an admitted single-bond digraph. -/

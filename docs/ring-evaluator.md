@@ -24,6 +24,52 @@ at rerooted auxiliaries described below.
 The accumulated-reference regenerated profile and pinned Centres 1.0 adapter remain separately
 named procedures. Agreement with any one procedure does not establish agreement with another.
 
+## Cyclic-alkene geometry and priority conventions
+
+For a supported endocyclic monoalkene, `Engine.ringEndocyclicBondFromRaw?` returns E/Z
+when both ligand orders resolve before the comparison reaches ring closure and geometry decides.
+If an order remains unresolved, the evaluator checks four ways to start the two ligand comparisons
+and returns E/Z only when they agree. Small rings can give a preferred-name omission.
+`ringEndocyclicAnalysisFromRaw?` exposes the four readings and any conditional graph-exchange prediction.
+[Endocyclic analysis and certificates](../TetraStereo/Engine/RingEndocyclicClosure.lean)
+
+For a selected C=C, `Engine.ringAlkeneConfigurationFromRaw?` reports ring-relative cis/trans,
+four root-history readings, a root multiple-bond-copy control and the naming policy. Its preferred
+E/Z projection requires all five priority readings to agree when E/Z is required.
+`ringAlkeneDetachedBondFromRaw?` separately returns conditional E/Z under whole-bond detachment.
+The general remote-stability theorem derives unchanged detached ligand tables from unchanged
+exterior graph components. Selecting that convention on this basis still assumes remote stability
+is the appropriate chemical requirement; normative source interpretation remains open.
+[Configuration report](../TetraStereo/Engine/RingAlkeneConfiguration.lean) ·
+[Detachment and locality](../TetraStereo/Engine/RingAlkeneLocality.lean)
+
+The difference is observable: the saved cis 1-decylcyclodec-1-ene gives E with the whole C=C as
+core and Z with independent starts. The occurrence-tree theorem identifies exactly when a
+nonterminal return to the other alkene carbon separates entered and fresh exploration. Published
+geometries, controlled remote substitutions and finite software comparisons test these definitions;
+they do not establish universal chemical correctness or make the alternatives interchangeable.
+[Core-cut theorem](../TetraStereo/Engine/RingEndocyclicCoreCut.lean) ·
+[Cyclic-alkene evidence and source adjudication](../validation/ring-chronology/random-rings/cyclic-alkene-configuration/README.md)
+
+The ordinary endocyclic call takes a fully written neutral monocyclic C/H monoalkene and its
+coordinates. Outer `none` means undetermined. A successful call returns either a naming-policy omission
+(`some .omitted`) or an E/Z assignment (`some (.assigned d)`). The diagnostic call retains disagreements and
+conditional exchange predictions without promoting them to ordinary E/Z.
+
+The selected-bond call has the form
+`Engine.ringAlkeneConfigurationFromRaw? molecule coordinates i j`, using zero-based atom IDs.
+It admits its broader monocyclic noncumulated domain with supported exterior O/halogen atoms.
+The report's `ringGeometry?` and `preferred?` answer different questions. A preferred-name omission
+can coexist with measured geometry; disagreement among conventions can leave `preferred?` empty.
+The detached bond call also takes `i j` and computes one explicitly named priority convention.
+
+Replay instructions, exact fixtures and source limits are in the
+[cyclic configuration guide](../validation/ring-chronology/random-rings/cyclic-alkene-configuration/README.md)
+and [closure-history guide](../validation/ring-chronology/random-rings/endocyclic-closure/README.md).
+Their Lean drivers require selected dependencies prepared with the bounded build helper and
+execution under the enforced aggregate-memory scope. Python fixture checks and finite external
+program comparisons remain separate evidence from the kernel theorems.
+
 ## Selected monoalkenes and exocyclic bonds
 
 A separate live endpoint now extends selected tetrahedral requests to fully written neutral
@@ -47,7 +93,7 @@ A single ring end instead gives seqCis,R or seqTrans,S, exchanged by reflection.
 The new axis-cut theorem proves locality of exterior ligands at a checked separating bond,
 including ring duplicates at arbitrary depth. Recognized paired attachments have their own
 occurrence-specific Rule 4b/5 certificates. These results do not cover all stereochemical ties,
-endocyclic double bonds or general multiple-bond chemistry. Finite differential replays and
+general endocyclic stereochemical ties or general multiple-bond chemistry. The cyclic interfaces above have separate scopes. Finite differential replays and
 constitutional sweeps are separate evidence from these kernel theorems.
 [Axis locality](../TetraStereo/Engine/RingAxisCut.lean) ·
 [Paired auxiliary readings](../TetraStereo/Engine/RingPairedAxis.lean) ·
@@ -85,6 +131,9 @@ Import the selected module rather than building the whole library.
 
 | Task | Entry point | Source |
 | --- | --- | --- |
+| Read a history-invariant endocyclic bond / its alternatives | `Engine.ringEndocyclicBondFromRaw?`, `ringEndocyclicAnalysisFromRaw?` | [Closure report](../TetraStereo/Engine/RingEndocyclicClosure.lean) |
+| Inspect selected cyclic C=C geometry and naming | `Engine.ringAlkeneConfigurationFromRaw?` | [Configuration report](../TetraStereo/Engine/RingAlkeneConfiguration.lean) |
+| Read conditional whole-bond detached E/Z | `Engine.ringAlkeneDetachedBondFromRaw?` | [Detachment](../TetraStereo/Engine/RingAlkeneLocality.lean) |
 | Extend atom requests to supported monoalkenes | `Engine.ringMolecularReportWithMonoalkenesFromRaw?` | [Monoalkene route](../TetraStereo/Engine/RingMonoalkeneReport.lean) |
 | Read a supported exocyclic bond | `Engine.ringExocyclicBondFromRaw?` | [Bond route](../TetraStereo/Engine/RingMonoalkeneReport.lean) |
 | Admit and evaluate requested zero-based raw atom IDs | `Engine.ringMolecularReportFromRaw?` | [Hydrogen-consensus raw API](../TetraStereo/Engine/RingHydrogenReport.lean) |

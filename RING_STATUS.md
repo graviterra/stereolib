@@ -1,8 +1,51 @@
-# Ring source status — 29 November 2026
+# Ring source status — 30 November 2026
 
 The ring programme now has an explicit executable development profile and an independent
 source-model connection to its detected-centre report. This is a scoped source update, not a
 claim of full CIP correctness, chemical completion or release readiness.
+
+## November 30 cyclic-alkene results
+
+For a supported endocyclic monoalkene, `Engine.ringEndocyclicBondFromRaw?` returns E/Z
+when both ligand orders resolve before the comparison reaches ring closure and geometry decides.
+If an order remains unresolved, the evaluator checks four ways to start the two ligand comparisons
+and returns E/Z only when they agree. Small rings can give a preferred-name omission.
+`ringEndocyclicAnalysisFromRaw?` exposes the four readings and any conditional graph-exchange prediction.
+[Endocyclic analysis and certificates](TetraStereo/Engine/RingEndocyclicClosure.lean)
+
+For a selected C=C, `Engine.ringAlkeneConfigurationFromRaw?` reports ring-relative cis/trans,
+four root-history readings, a root multiple-bond-copy control and the naming policy. Its preferred
+E/Z projection requires all five priority readings to agree when E/Z is required.
+`ringAlkeneDetachedBondFromRaw?` separately returns conditional E/Z under whole-bond detachment.
+The general remote-stability theorem derives unchanged detached ligand tables from unchanged
+exterior graph components. Selecting that convention on this basis still assumes remote stability
+is the appropriate chemical requirement; normative source interpretation remains open.
+[Configuration report](TetraStereo/Engine/RingAlkeneConfiguration.lean) ·
+[Detachment and locality](TetraStereo/Engine/RingAlkeneLocality.lean)
+
+The difference is observable: the saved cis 1-decylcyclodec-1-ene gives E with the whole C=C as
+core and Z with independent starts. The occurrence-tree theorem identifies exactly when a
+nonterminal return to the other alkene carbon separates entered and fresh exploration. Published
+geometries, controlled remote substitutions and finite software comparisons test these definitions;
+they do not establish universal chemical correctness or make the alternatives interchangeable.
+[Core-cut theorem](TetraStereo/Engine/RingEndocyclicCoreCut.lean) ·
+[Cyclic-alkene evidence and source adjudication](validation/ring-chronology/random-rings/cyclic-alkene-configuration/README.md)
+
+The selected-bond configuration route accepts fully written neutral monocyclic carbon rings
+with noncumulated double bonds, with saturated oxygen and monovalent halogens allowed outside
+the ring. It checks the selected edge, cycle and valences. Its ring-relative geometry survives a
+priority disagreement or naming omission; unusable geometry leaves the observations empty.
+This route is distinct from the monoalkene atom report and the separating exocyclic bond reader.
+The ordinary endocyclic endpoint retains its narrower monocyclic monoalkene domain.
+[Live aliases](TetraStereo/Engine/PublicAPI.lean)
+
+The saved source panel includes nine alkene descriptors in three published drawings. The
+same-coordinate interventions distinguish five explicit exploration conventions. A general
+implementation-equivalence theorem for the independent detached construction and the separate
+production calculation on all supported polyenes remains open. Earlier fixture counts and
+software agreements below retain their dated scope.
+[Source drawings and intervention controls](validation/ring-chronology/random-rings/cyclic-alkene-configuration/source-adjudication.md) ·
+[Closure-history replay](validation/ring-chronology/random-rings/endocyclic-closure/README.md)
 
 ## November 29 monoalkene and axis results
 
@@ -388,6 +431,28 @@ Jmol correspondence nor justify retrying every baseline refusal in full mode.
 
 ## Verification boundary
 
+On November 30 the focused Lean plan passed for the public API and the two earlier
+monoalkene example modules. The four new exported molecular proof files passed all 28
+kernel-only assertions. A joint import also passed the ten November 29 assertions.
+The checks used the development dependency cache under a 6 GiB process-tree limit with
+swap disabled. The five new engine modules and both modified engine modules matched the
+development source byte for byte.
+
+The 55-molecule endocyclic panel contains 55 bond and 153 atom requests. Pinned Jmol
+and RDKit each reproduced the stored original/mirror table. On 32 generated polyenes,
+RDKit reproduced all 95 ring geometries and fresh-start CIP labels. On a separate
+56-record closure panel, reversing only the written C=C endpoints changed 26 RDKit
+readings and zero Jmol readings. The four-history diagnostic classified 18 records as
+invariant, 12 with a conditional exchange prediction, and 26 as sensitive without
+an exchange certificate. The [replay guide](validation/ring-chronology/random-rings/README.md)
+gives the inputs, versions and comparison commands.
+
+The pinned 300-record source screen found 16 explicitly labelled individual endocyclic
+double bonds across ten records. Each priority decision occurs before a ligand returns
+to the opposite alkene carbon. The octylcyclooctene name collision was independently
+replayed against the full PubChem record and OPSIN 2.10.0.
+[Source evidence and interpretation](validation/ring-chronology/random-rings/cyclic-alkene-configuration/source-adjudication.md)
+
 On November 29 the focused development build recompiled the bicyclohexene proof against the
 current atom-row evaluator. A joint import checked ten kernel-only assertions covering axis
 locality, Rule 5, bond reflection, strict references, the single-bond route, a constitutional
@@ -442,8 +507,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,753 maintained Lean modules.
-The original umbrella brings the package total to 4,754 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,758 maintained Lean modules.
+The original umbrella brings the package total to 4,759 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

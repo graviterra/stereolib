@@ -14,7 +14,7 @@ when auxiliary Rule 1b distances are measured from the active focus instead of t
 [Ring proof status](RING_STATUS.md) · [Run or replay the ring evaluator](docs/ring-evaluator.md) ·
 [Proved acyclic results](#what-is-proved) · [Collaborate](#collaborate)
 
-## Ring results as of 29 November 2026
+## Ring results as of 30 November 2026
 
 | Result | What the evidence establishes |
 | --- | --- |
@@ -28,6 +28,32 @@ when auxiliary Rule 1b distances are measured from the active focus instead of t
 | A 31-atom ring with frozen auxiliary labels | The grouped comparison returns the expected scores for Rules 4a, 4b, 4c and 5, and for a complete tie. A variant with constitutionally matched sibling branches checks both a Rule 4b decision and a tie. [Fixture and assertions](TetraStereo/Examples/RingRetainedUnitControl.lean) |
 | Exact reports for the regenerated profile | Under the stated admission and calibration hypotheses, independently specified priorities determine the letter, casing or refusal at every detected centre for this reference policy. [Exact report certificate](TetraStereo/Engine/LocalizedChemicalRingExactCertificate.lean) |
 | A limit of the pinned Centres 1.0 procedure | Renumbering two carbons changes its fluorospiro descriptor from `S` to `s`. The independent ring-pair calculation gives `S` under both numberings and `R` on reflection. [Renumbering witness](TetraStereo/Examples/CentresRingSpiroCasing.lean) · [Molecular calculation](TetraStereo/Examples/RingTwoPairFluorospiro.lean) |
+
+For a supported endocyclic monoalkene, `Engine.ringEndocyclicBondFromRaw?` returns E/Z
+when both ligand orders resolve before the comparison reaches ring closure and geometry decides.
+If an order remains unresolved, the evaluator checks four ways to start the two ligand comparisons
+and returns E/Z only when they agree. Small rings can give a preferred-name omission.
+`ringEndocyclicAnalysisFromRaw?` exposes the four readings and any conditional graph-exchange prediction.
+[Endocyclic analysis and certificates](TetraStereo/Engine/RingEndocyclicClosure.lean)
+
+For a selected C=C, `Engine.ringAlkeneConfigurationFromRaw?` reports ring-relative cis/trans,
+four root-history readings, a root multiple-bond-copy control and the naming policy. Its preferred
+E/Z projection requires all five priority readings to agree when E/Z is required.
+`ringAlkeneDetachedBondFromRaw?` separately returns conditional E/Z under whole-bond detachment.
+The general remote-stability theorem derives unchanged detached ligand tables from unchanged
+exterior graph components. Selecting that convention on this basis still assumes remote stability
+is the appropriate chemical requirement; normative source interpretation remains open.
+[Configuration report](TetraStereo/Engine/RingAlkeneConfiguration.lean) ·
+[Detachment and locality](TetraStereo/Engine/RingAlkeneLocality.lean)
+
+The same alkene name can lead to opposite structures. PubChem records
+`(1Z)-1-octylcyclooctene` with cis ring geometry. OPSIN 2.10.0 parses that name as trans.
+Lean reproduces the competing priority readings on the cis coordinates. In the pinned
+300-record validation suite, all 16 explicitly labelled individual endocyclic double bonds
+resolve before either ligand path returns to the opposite alkene carbon. The chemical rule
+for a return that decides the descriptor remains open.
+[Name and structure comparison](validation/ring-chronology/random-rings/cyclic-alkene-configuration/source-adjudication.md) ·
+[Core-cut theorem](TetraStereo/Engine/RingEndocyclicCoreCut.lean)
 
 A separate live endpoint now extends selected tetrahedral requests to fully written neutral
 C/H monoalkenes: `Engine.ringMolecularReportWithMonoalkenesFromRaw?`. The existing
@@ -50,7 +76,7 @@ A single ring end instead gives seqCis,R or seqTrans,S, exchanged by reflection.
 The new axis-cut theorem proves locality of exterior ligands at a checked separating bond,
 including ring duplicates at arbitrary depth. Recognized paired attachments have their own
 occurrence-specific Rule 4b/5 certificates. These results do not cover all stereochemical ties,
-endocyclic double bonds or general multiple-bond chemistry. Finite differential replays and
+general endocyclic stereochemical ties or general multiple-bond chemistry. The newer endocyclic interfaces described here have their own domains and policies. Finite differential replays and
 constitutional sweeps are separate evidence from these kernel theorems.
 [Axis locality](TetraStereo/Engine/RingAxisCut.lean) ·
 [Paired auxiliary readings](TetraStereo/Engine/RingPairedAxis.lean) ·
@@ -278,7 +304,7 @@ in the result field. Counterexamples are useful without a repair. See
 Sources live in [OneCenter](TetraStereo/OneCenter) (models, algorithms, proofs),
 [Engine](TetraStereo/Engine), [Certificate](TetraStereo/Certificate),
 [Examples](TetraStereo/Examples) and [UniversalProof](TetraStereo/UniversalProof). The
-[module inventory](source-modules.json) records 4,753 maintained Lean modules, or 4,754 source
+[module inventory](source-modules.json) records 4,758 maintained Lean modules, or 4,759 source
 files with the umbrella. A module count is
 not a theorem count, and the words "complete" or
 "universal" in a name do not override the hypotheses of its declarations.
@@ -291,9 +317,9 @@ python3 -B tools/check_source_tree.py
 ```
 
 Build selected modules under an enforced memory limit. GitHub runs static source checks.
-The November 29 verification rebuilt the bicyclohexene proof and checked ten proof endpoints
-together. Lean and pinned Jmol independently reproduced the 537 stored original/mirror
-result pairs in the exocyclic axis study. A clean build of the full distribution remains unverified.
+On November 30, four exported cyclic-alkene proof files passed 28 kernel-only assertions,
+and ten earlier proof endpoints passed together. These checks used the development dependency
+cache under a 6 GiB process-tree limit. A clean build of the full distribution remains unverified.
 [Build instructions](BUILDING.md) · [Verification record](RING_STATUS.md#verification-boundary)
 
 ## Citation and license

@@ -630,11 +630,11 @@ private theorem side_mirror (g : Geometry) (p q a s : Nat) :
     rcases points with _ | ⟨pp, _ | ⟨qq, _ | ⟨xx, _ | ⟨yy, _ | rest⟩⟩⟩⟩ <;>
       simp [side_reflect]
 
-private theorem cis_mirror (g : Geometry) (p q a b s t : Nat) :
+theorem cis_mirror (g : Geometry) (p q a b s t : Nat) :
     cisArm? (mirror g) p q a b s t = cisArm? g p q a b s t := by
   simp only [cisArm?,side_mirror]
 
-private theorem cis_exchange (g : Geometry) (p q a b s t : Nat) :
+theorem cis_exchange (g : Geometry) (p q a b s t : Nat) :
     cisArm? g p q a b t s = (cisArm? g p q a b s t).map Bool.not := by
   dsimp only [cisArm?]
   cases side? g p q a s <;> cases side? g p q a t <;>
@@ -720,7 +720,7 @@ private theorem pairing_rows (x y z w : ℚ) :
   rw [←pairing_exchange]
   simp [pairing?,aligned,Bool.and_comm,Bool.and_left_comm,Bool.and_assoc]
 
-private theorem cis_rows (g : Geometry) (p q a b s t : Nat) :
+theorem cis_rows (g : Geometry) (p q a b s t : Nat) :
     cisArm? g p q b a s t = (cisArm? g p q a b s t).map Bool.not := by
   dsimp only [cisArm?]
   cases side? g p q a s <;> cases side? g p q a t <;>
@@ -797,7 +797,7 @@ private theorem pairing_transpose (x y z w : ℚ) :
     pairing? x z y w = pairing? x y z w := by
   simp [pairing?,aligned,Bool.and_comm,Bool.and_left_comm,Bool.and_assoc]
 
-private theorem cis_transpose (g : Geometry) (p q a b s t : Nat) :
+theorem cis_transpose (g : Geometry) (p q a b s t : Nat) :
     cisArm? g q p s t a b = cisArm? g p q a b s t := by
   dsimp only [cisArm?]
   rw [side_swap g p q a s,side_swap g p q b s,side_swap g p q a t,side_swap g p q b t]

@@ -1,0 +1,17 @@
+record	bond	first_sphere_left	first_sphere_right	shortest_exterior_return	published_label
+VS018	12=13	1	1	13	E
+VS019	7=8	1	1	8	E
+VS026	5=6	1	1	9	Z
+VS026	10=11	1	1	9	E
+VS062	11=12	1	1	7	Z
+VS093	6=7	1	1	9	Z
+VS093	8=9	1	1	9	E
+VS121	2=3	1	1	11	E
+VS140	2=3	1	1	7	E
+VS155	9=10	1	1	11	Z
+VS155	15=16	1	1	11	Z
+VS240	4=5	1	1	11	E
+VS240	11=12	1	1	11	E
+VS293	3=4	3	1	7	Z
+VS293	7=8	3	1	7	Z
+VS293	11=12	3	1	7	Z

@@ -1,0 +1,242 @@
+import TetraStereo.Engine.RingAlkeneConfiguration
+
+/-! Detachment locality for the two exterior ligands at one end of a
+cyclic alkene. This is an explicit hypothesis about the stereogenic core. -/
+set_option autoImplicit false
+namespace TetraStereo.Engine.RingAlkeneLocality
+open OneCenter RingAlkeneConfiguration
+
+inductive Convention where
+  | independent
+  | wholeBond
+  | firstRoot
+  | secondRoot
+  | suppressPi
+  deriving Repr, DecidableEq
+
+structure Site where
+  mol : RawMolecule
+  near : Nat
+  far : Nat
+  ring : Nat
+  pendant : Nat
+
+def Site.Admitted (s : Site) : Prop :=
+  supported s.mol = true ∧ ∃ f, (frame? s.mol s.near s.far).map Subtype.val = some f ∧
+    f.leftRing = s.ring ∧ f.leftOther = s.pendant
+
+abbrev Layers := List (List RawMolecule.CanonicalAtomicEntry)
+
+private def leaf (z : Nat) : Layers := [[([],⟨z,1⟩)]]
+
+private def assemble (z : Nat) (children : List Layers) : Layers :=
+  let sorted := children.mergeSort fun a b =>
+    RawMolecule.compareSparseCanonicalLayers RawMolecule.compareCIPAtomicLabel a b != .lt
+  let height := sorted.foldl (fun depth k => max depth k.length) 0
+  leaf z ++ (List.range height).map fun d => sorted.zipIdx.flatMap fun (k,slot) =>
+    RawMolecule.prefixCanonicalAtomicLayer slot (k.getD d [])
+
+/-- Grow from one attachment in the component outside the two core atoms.
+Each other attachment to the core becomes a terminal copy. An exterior C=C
+adds a terminal copy in each direction, including when the real parent
+is omitted. This construction uses written neighbours and atomic numbers
+directly. No production digraph, root history, or downstream CIP rule is read. -/
+def detachedArm? (s : Site) : Nat → Nat → Nat → Option Layers
+  | 0, _, _ => none
+  | fuel+1, prev, v => do
+    let z := s.mol.atomZAt v
+    if v == s.near || v == s.far then return leaf z
+    let children ← (s.mol.writtenNeighbors v).mapM fun w => do
+      let extra := if s.mol.bondOrder v w == 2 then [leaf (s.mol.atomZAt w)] else []
+      if w == prev then return extra
+      return (← detachedArm? s fuel v w) :: extra
+    return assemble z children.flatten
+
+def detached? (s : Site) : Option (Layers × Layers) := do
+  let arm := detachedArm? s (s.mol.atomCount+1) s.near
+  return (← arm s.ring, ← arm s.pendant)
+
+/-- Identical written chemistry in a region extending from a physical ligand
+up to its terminal core copies. The exterior vertices retain their neighbor
+lists and bond orders. At a core atom only its atomic number is observed. -/
+structure FragmentAgreement (s t : Site) (region : Nat → Prop) : Prop where
+  near : s.near = t.near
+  far : s.far = t.far
+  label : ∀ v, region v → s.mol.atomZAt v = t.mol.atomZAt v
+  exterior : ∀ v, region v → v ≠ s.near → v ≠ s.far →
+    s.mol.writtenNeighbors v = t.mol.writtenNeighbors v ∧
+    ∀ w ∈ s.mol.writtenNeighbors v, region w ∧ s.mol.bondOrder v w = t.mol.bondOrder v w
+
+private theorem preserve_children {α β : Type} (xs : List α) (f g : α → Option β)
+    (h : ∀ x ∈ xs, ∀ z, f x = some z → g x = some z) :
+    ∀ zs, xs.mapM f = some zs → xs.mapM g = some zs := by
+  induction xs with
+  | nil => intro zs got; exact got
+  | cons x xs ih =>
+    intro zs got
+    simp only [List.mapM_cons,Option.bind_eq_bind,Option.bind_eq_some_iff,Option.pure_def,
+      Option.some.injEq] at got ⊢
+    obtain ⟨a,ha,as,hs,eq⟩ := got
+    exact ⟨a,h x (by simp) a ha,as,ih (fun w hw => h w (by simp [hw])) as hs,eq⟩
+
+/-- Finite propagation theorem for arbitrarily many remote changes. A
+successful fragment is reproduced at any greater traversal depth if the
+atomic numbers and exterior adjacency agree up to the core. -/
+theorem fragment_preserved {s t : Site} {region : Nat → Prop} (agree : FragmentAgreement s t region)
+    (fuel extra prev v : Nat) (inside : region v) (layers : Layers)
+    (got : detachedArm? s fuel prev v = some layers) :
+    detachedArm? t (fuel+extra) prev v = some layers := by
+  induction fuel generalizing prev v layers with
+  | zero => simp [detachedArm?] at got
+  | succ n ih =>
+    rw [Nat.succ_add]
+    simp only [detachedArm?, ← agree.near, ← agree.far, ← agree.label v inside] at got ⊢
+    by_cases hn : v = s.near
+    · simpa [hn] using got
+    by_cases hf : v = s.far
+    · simpa [hf] using got
+    simp [hn, hf, Option.bind_eq_some_iff] at got ⊢
+    have adj := agree.exterior v inside hn hf
+    rw [← adj.1]
+    obtain ⟨cs,hcs,result⟩ := got
+    refine ⟨cs,preserve_children _ _ _ ?_ cs hcs,result⟩
+    intro w hw zs old
+    obtain ⟨mem,order⟩ := adj.2 w hw
+    rw [← order, ← agree.label w mem]
+    by_cases parent : w = prev
+    · simpa [parent] using old
+    simp [parent, Option.bind_eq_some_iff] at old ⊢
+    obtain ⟨sub,ok,endEq⟩ := old
+    exact ⟨sub,ih _ _ mem _ ok,endEq⟩
+
+/-- An arbitrary extension of the molecule can alter anything beyond the
+two core atoms. If it preserves both near-end exterior components, their
+*entire* computed keys are preserved, including when new atoms are added. -/
+theorem detached_preserved {s t : Site} {region : Nat → Prop} (agree : FragmentAgreement s t region)
+    (ring : s.ring = t.ring) (pendant : s.pendant = t.pendant)
+    (hr : region s.ring) (hp : region s.pendant) (size : s.mol.atomCount ≤ t.mol.atomCount)
+    (pair : Layers × Layers) (got : detached? s = some pair) : detached? t = some pair := by
+  simp only [detached?,Option.bind_eq_bind,Option.bind_eq_some_iff] at got ⊢
+  obtain ⟨a,ha,b,hb,eq⟩ := got
+  obtain ⟨d,hd⟩ := Nat.exists_eq_add_of_le size
+  rw [hd,show s.mol.atomCount + d + 1 = (s.mol.atomCount+1) + d by omega,
+    ← agree.near, ← ring, ← pendant]
+  exact ⟨a,fragment_preserved agree _ _ _ _ hr _ ha,b,fragment_preserved agree _ _ _ _ hp _ hb,eq⟩
+
+/-- Complete sphere-major constitutional observations of the ring arm and
+pendant arm in fixed physical order. Atom labels and sibling slots survive
+projection. Atom numbering and duplicate provenance do not enter Rule 1a. -/
+def observations? (s : Site) (whole suppress : Bool) : Option (Layers × Layers) := do
+  let m := if suppress then withoutAxisPi s.mol s.near s.far else s.mol
+  let h := if whole then [s.far,s.near] else [s.near]
+  let ring ← RingEndocyclicClosure.armKey? m h s.ring
+  let pendant ← RingEndocyclicClosure.armKey? m h s.pendant
+  return (ring.rule1a,pendant.rule1a)
+
+def order? (c : Convention) (atFirst : Bool) (s : Site) : Option Ordering :=
+  let pair := match c with
+    | .wholeBond => detached? s
+    | .firstRoot => observations? s (!atFirst) false
+    | .secondRoot => observations? s atFirst false
+    | .suppressPi => observations? s false true
+    | .independent => observations? s false false
+  pair.map fun (x,y) => RawMolecule.compareSparseCanonicalLayers RawMolecule.compareCIPAtomicLabel x y
+
+/-- Compare all sphere positions on each physical arm of the independently
+detached fragment with the two production histories entered from the partner. -/
+def sameObservations (x y : Layers) : Bool :=
+  RawMolecule.compareSparseCanonicalLayers RawMolecule.compareCIPAtomicLabel x y == .eq
+
+/-- Mancude hydrocarbon labels may store 12/2 where the explicit fragment
+stores 6/1. The certificate compares exact rational observations and every
+sibling position at every sphere in each of the two arms. -/
+def checkedDetachment? (s : Site) : Option {pair : Layers × Layers //
+    detached? s = some pair ∧ ∃ raw, observations? s true false = some raw ∧
+      sameObservations pair.1 raw.1 = true ∧ sameObservations pair.2 raw.2 = true} := do
+  let ⟨pair,hd⟩ ← (detached? s).attach
+  let ⟨raw,hr⟩ ← (observations? s true false).attach
+  if h : sameObservations pair.1 raw.1 = true ∧ sameObservations pair.2 raw.2 = true then
+    return ⟨pair,hd,raw,hr,h⟩
+  none
+
+private def ringSenior? (s : Site) : Option Bool := do
+  let pair := (← checkedDetachment? s).val
+  match RawMolecule.compareSparseCanonicalLayers RawMolecule.compareCIPAtomicLabel pair.1 pair.2 with
+  | .gt => return true
+  | .lt => return false
+  | .eq => none
+
+/-- Conditional whole-bond E/Z from two complete, independently constructed and
+cross-checked fragment pairs. Return the geometric descriptor even when the
+preferred name omits it. A Rule 1a tie or unusable geometry is unresolved. -/
+def detachedBond? (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat) : Option AlkeneEZ := do
+  guard (supported m && g.positions.length == m.atomCount)
+  let p := min i j
+  let q := max i j
+  let f := (← frame? m p q).val
+  let cis ← f.cis? (fun v => g.positions[v]?) p q
+  let l ← ringSenior? ⟨m,p,q,f.leftRing,f.leftOther⟩
+  let r ← ringSenior? ⟨m,q,p,f.rightRing,f.rightOther⟩
+  return RingEndocyclicClosure.descriptor cis l r
+
+theorem detachedBond_swap (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat) :
+    detachedBond? m g i j = detachedBond? m g j i := by
+  unfold detachedBond?
+  rw [Nat.min_comm i j, Nat.max_comm i j]
+
+/-- If severing the other attachment to the C=C leaves both complete ligand
+observations intact, changing remote chemistry must leave their order intact.
+Quantifying over both possible focus orders excludes a serialization choice. -/
+def DetachmentLocal (c : Convention) : Prop :=
+  ∀ (s t : Site), s.Admitted → t.Admitted → (detached? s).isSome = true →
+    detached? s = detached? t →
+    ∀ first : Bool, order? c first s = order? c first t
+
+theorem whole_local : DetachmentLocal .wholeBond := by
+  intro s t _ _ _ same first
+  simp only [order?,same]
+
+/-- A graph-level locality condition. The antecedent inspects only the
+unchanged exterior atoms and bonds and feasibility of the original traversal.
+It does not compare either resulting ligand key. -/
+def RemoteStable (c : Convention) : Prop :=
+  ∀ (s t : Site) (region : Nat → Prop), s.Admitted → t.Admitted →
+    FragmentAgreement s t region → s.ring = t.ring → s.pendant = t.pendant →
+    region s.ring → region s.pendant → s.mol.atomCount ≤ t.mol.atomCount →
+    (detached? s).isSome = true → ∀ first : Bool, order? c first s = order? c first t
+
+theorem remoteStable_of_local {c : Convention} (localRule : DetachmentLocal c) : RemoteStable c := by
+  intro s t region hs ht agree r p hr hp size formed first
+  apply localRule s t hs ht formed _ first
+  cases got : detached? s with
+  | none => simp [got] at formed
+  | some pair => exact (detached_preserved agree r p hr hp size pair got).symm
+
+/-- Two real interventions suffice. One distinguishes independent starts
+from cutting both attachments. The other distinguishes retaining the opposite
+carbon while suppressing the double-bond copy from cutting both attachments. -/
+theorem unique_of_interventions (s t u v : Site)
+    (hs : s.Admitted) (ht : t.Admitted) (hu : u.Admitted) (hv : v.Admitted)
+    (os : (detached? s).isSome = true)
+    (ou : (detached? u).isSome = true)
+    (same₁ : detached? s = detached? t)
+    (same₂ : detached? u = detached? v)
+    (fresh : order? .independent true s ≠ order? .independent true t)
+    (pi : order? .suppressPi true u ≠ order? .suppressPi true v) (c : Convention) :
+    DetachmentLocal c ↔ c = .wholeBond := by
+  constructor
+  · intro localRule
+    cases c with
+    | independent => exact (fresh (localRule s t hs ht os same₁ true)).elim
+    | firstRoot => exact (fresh (localRule s t hs ht os same₁ true)).elim
+    | secondRoot => exact (fresh (localRule s t hs ht os same₁ false)).elim
+    | suppressPi => exact (pi (localRule u v hu hv ou same₂ true)).elim
+    | wholeBond => rfl
+  · rintro rfl
+    exact whole_local
+
+end TetraStereo.Engine.RingAlkeneLocality
+assert_kernel_only TetraStereo.Engine.RingAlkeneLocality.unique_of_interventions
+assert_kernel_only TetraStereo.Engine.RingAlkeneLocality.detachedBond_swap
+assert_kernel_only TetraStereo.Engine.RingAlkeneLocality.detached_preserved
+assert_kernel_only TetraStereo.Engine.RingAlkeneLocality.remoteStable_of_local

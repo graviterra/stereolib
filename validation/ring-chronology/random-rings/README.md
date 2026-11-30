@@ -43,3 +43,83 @@ The other subdirectories retain smaller generated regression inputs and their
 reference readings. Metadata records seeds, generator options and RDKit versions;
 SMILES lists preserve selected structures. Historical before/after reports, scratch
 logs and review narratives are omitted from this source package.
+
+## Endocyclic and polyene replays
+
+The new panels preserve exact generated graphs and rounded coordinates:
+`endocyclic/` (55 monoalkenes and ten scope controls), `endocyclic-closure/`
+(56 records, including deliberate re-encodings), and
+`cyclic-alkene-configuration/` (published molecular transcriptions, substitutions,
+and 32 generated polyene holdouts). Their linked READMEs state the distinct
+endpoint policies and unresolved source interpretation. Convention-dependent
+configuration results do not establish unconditional IUPAC coverage.
+
+After building the required imports with the bounded helper, run the following
+commands **inside an already verified aggregate memory scope** as specified in
+[BUILDING.md](../../../BUILDING.md). These commands execute validation drivers;
+they are not instructions to start an umbrella build. Use fresh output names.
+
+```sh
+mkdir -p output
+lake env lean --run validation/ring-chronology/RandomRingReplay.lean --endocyclic \
+  validation/ring-chronology/random-rings/endocyclic/cases.jsonl > output/endocyclic.tsv
+cmp output/endocyclic.tsv validation/ring-chronology/random-rings/endocyclic/reference.tsv
+lake env lean --run validation/ring-chronology/RandomRingReplay.lean --endocyclic \
+  validation/ring-chronology/random-rings/endocyclic/controls.jsonl > output/endocyclic-controls.tsv
+cmp output/endocyclic-controls.tsv validation/ring-chronology/random-rings/endocyclic/controls.expected.tsv
+lake env lean --run validation/ring-chronology/RandomRingReplay.lean --endocyclic-closure \
+  validation/ring-chronology/random-rings/endocyclic-closure/cases.jsonl > output/closure-diagnostic.tsv
+cmp output/closure-diagnostic.tsv validation/ring-chronology/random-rings/endocyclic-closure/expected.tsv
+lake env lean --run validation/ring-chronology/RandomRingReplay.lean --endocyclic \
+  validation/ring-chronology/random-rings/endocyclic-closure/cases.jsonl > output/closure-ordinary.tsv
+lake env lean --run validation/ring-chronology/RandomRingReplay.lean --ring-configuration \
+  validation/ring-chronology/random-rings/cyclic-alkene-configuration/cases.jsonl > output/configuration-cases.tsv
+cmp output/configuration-cases.tsv validation/ring-chronology/random-rings/cyclic-alkene-configuration/cases.expected.tsv
+lake env lean --run validation/ring-chronology/RandomRingReplay.lean --ring-configuration \
+  validation/ring-chronology/random-rings/cyclic-alkene-configuration/holdouts.jsonl > output/configuration-holdouts.tsv
+cmp output/configuration-holdouts.tsv validation/ring-chronology/random-rings/cyclic-alkene-configuration/holdouts.expected.tsv
+lake env lean --run validation/ring-chronology/RandomRingReplay.lean --ring-configuration \
+  validation/ring-chronology/random-rings/endocyclic-closure/cases.jsonl > output/configuration-closure.tsv
+```
+
+Independent scripts require RDKit **2025.09.6**, Python 3.10+ and Java. OPSIN is
+external; download its [2.10.0 CLI release](https://github.com/dan2097/opsin/releases/tag/opsin-2.10.0).
+The published release SHA-256 matches the checkers. The Hanson–Mayfield suite
+is also external: its upstream repository supplies no explicit data licence,
+so this package does not redistribute `compounds.smi` or `compounds_3d.sdf`.
+The following downloads and hash checks prepare the source-case replay:
+
+```sh
+mkdir -p .cache
+curl -fL https://github.com/dan2097/opsin/releases/download/opsin-2.10.0/opsin-cli-2.10.0-jar-with-dependencies.jar \
+  -o .cache/opsin-cli-2.10.0.jar
+printf '%s  %s\n' 300f6635384eb0971c5c9814cadd8de7f68c12d8e646650e1253a4056d8caf45 .cache/opsin-cli-2.10.0.jar | sha256sum -c -
+curl -fL https://raw.githubusercontent.com/CIPValidationSuite/ValidationSuite/6b9f9db46dadc6749da8234b05164e1e0fb413b9/compounds.smi \
+  -o .cache/compounds.smi
+printf '%s  %s\n' df178635c00b6c41fad820d2609fc4ff18403c63dec4e5c3e1756a6db5858059 .cache/compounds.smi | sha256sum -c -
+python3 validation/ring-chronology/check_alkene_source_cases.py \
+  --opsin-jar .cache/opsin-cli-2.10.0.jar --suite .cache/compounds.smi
+python3 validation/ring-chronology/check_cyclic_alkene.py \
+  --opsin-jar .cache/opsin-cli-2.10.0.jar --lean-cases output/configuration-cases.tsv \
+  --lean-holdouts output/configuration-holdouts.tsv --lean-closure output/configuration-closure.tsv
+python3 validation/ring-chronology/check_endocyclic_closure.py \
+  --lean-replay output/closure-diagnostic.tsv --ordinary-replay output/closure-ordinary.tsv
+```
+
+The last checker also needs the hash-pinned Jmol binary and source jars documented
+in [ring-evaluator.md](../../../docs/ring-evaluator.md); `JMOL_JAR` and
+`JMOL_SOURCES` override their cache locations. It requires no Hanson corpus.
+The polyene checker reads its saved fixtures directly; the monoalkene Jmol
+`reference` subcommand intentionally rejects multiple double bonds and remains
+restricted to explicit C/H inputs.
+
+The small `pubchem-140927347.json` is a selected factual-field extract, attributed
+to [PubChem CID 140927347](https://pubchem.ncbi.nlm.nih.gov/compound/140927347)
+and its recorded naming software. It preserves the exact name, structure and
+identifier used for the round-trip test, not a complete database record.
+`--pubchem-json PATH` also accepts a freshly obtained full PUG-View JSON record.
+No OPSIN or Jmol source/binaries, source-document images, private checkpoints or
+review logs are included. The OPSIN implementation is available under its
+[upstream MIT licence](https://github.com/dan2097/opsin/blob/opsin-2.10.0/LICENSE.txt).
+The recorded program disagreement and molecular transcriptions retain their
+explicit convention and source-review limits.

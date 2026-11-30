@@ -1,0 +1,27 @@
+bluebook-diene 0-1 10 2 cis Z/Z/Z/Z Z Z
+bluebook-diene 2-3 10 2 trans E/E/E/E E E
+bluebook-pentaene 0-1 10 5 cis Z/Z/Z/Z Z Z
+bluebook-pentaene 2-3 10 5 cis Z/Z/Z/Z Z Z
+bluebook-pentaene 4-5 10 5 cis Z/Z/Z/Z Z Z
+bluebook-pentaene 6-7 10 5 cis Z/Z/Z/Z Z Z
+bluebook-pentaene 8-9 10 5 cis Z/Z/Z/Z Z Z
+bluebook-dienol 1-2 10 2 trans E/E/E/E E E
+bluebook-dienol 6-7 10 2 cis Z/Z/Z/Z Z Z
+tert-butylcyclohexene 19-23 6 1 cis E/E/E/E E omit
+methylcyclohexene 7-12 6 1 cis Z/Z/Z/Z Z omit
+cyclooctadiene 10-8 8 2 cis Z/Z/Z/Z Z omit
+cyclooctadiene 14-3 8 2 cis Z/Z/Z/Z Z omit
+vinylcyclooctene 12-10 outside
+vinylcyclooctene 11-0 8 1 cis E/E/E/E E E
+cycloheptatriene 13-12 7 3 cis Z/Z/Z/Z Z omit
+cycloheptatriene 1-6 7 3 cis Z/Z/Z/Z Z omit
+cycloheptatriene 9-3 7 3 cis Z/Z/Z/Z Z omit
+cyclooctene 2-9 8 1 cis Z/Z/Z/Z Z Z
+oxacyclodecene 2-24 outside
+cumulene 9-12 outside
+cumulene 12-1 outside
+fused 11-6 outside
+distal-H 48-36 8 1 cis E/E/E/E E E
+distal-methyl 48-36 8 1 cis Z/E/E/Z E ?
+decyl-H 35-16 10 1 cis Z/E/E/Z E ?
+decyl-methyl 35-16 10 1 cis Z/E/E/Z Z ?
