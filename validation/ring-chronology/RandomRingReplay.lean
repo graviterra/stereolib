@@ -107,6 +107,8 @@ def replay (s : Sample) (endocyclic closure configuration : Bool := false) : IO 
           unless (RingAlkeneLocality.checkedDetachment? site).isSome do
             throw (IO.userError s!"{s.name}: detached fragment differs at {site.near}")
         if let some a := result.cip? then
+          unless RingAlkeneConfiguration.endpointRootedBond? m g p q == some a.independent do
+            throw (IO.userError s!"{s.name}: endpoint-rooted descriptor differs for {p}-{q}")
           unless RingAlkeneLocality.detachedBond? m g p q == some a.bothEntered do
             throw (IO.userError s!"{s.name}: independent fragment descriptor differs for {p}-{q}")
       let row := readRow m g

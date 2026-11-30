@@ -62,6 +62,7 @@ AUXILIARY_FILES = {
     'validation/ring-chronology/EmitReport.lean',
     'validation/ring-chronology/EndocyclicAlkene.lean',
     'validation/ring-chronology/EndocyclicClosure.lean',
+    'validation/ring-chronology/EndpointRootedAlkylSeries.lean',
     'validation/ring-chronology/EqualDistanceSource.lean',
     'validation/ring-chronology/ExportInputs.lean',
     'validation/ring-chronology/Figure14AllOut.mol',

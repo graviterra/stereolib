@@ -169,6 +169,16 @@ abbrev ringAlkeneDetachedKeysPreserved := @RingAlkeneLocality.detached_preserved
 exterior ligand exposes a nonterminal return to the other alkene carbon. -/
 abbrev ringAlkeneExteriorAgreementIff := RingEndocyclicCoreCut.exterior_agreement_iff
 
+/-- An exterior return to a real partner produces distinct terminal ring
+and multiple-bond copies of the previously visited alkene carbon. -/
+abbrev ringAlkeneRealPartnerReturn := RingEndocyclicCoreCut.real_partner_return
+
+/-- Real arrival and both returned copies along an arbitrary simple exterior path. -/
+abbrev ringAlkeneSimpleExteriorReturn := RingEndocyclicCoreCut.simple_exterior_return
+
+/-- Rule 1a E/Z when each pair is ranked from its own alkene endpoint. -/
+abbrev ringAlkeneEndpointRootedBond? := RingAlkeneConfiguration.endpointRootedBond?
+
 /-- Fully separated constitutional ligands in physical atom IDs at a newest-first
 history of an admitted single-bond digraph. -/
 abbrev ringConstitutionalHistoryOrder? := RingHistoryConstitutionalHand.order?

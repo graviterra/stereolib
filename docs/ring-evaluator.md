@@ -26,6 +26,25 @@ named procedures. Agreement with any one procedure does not establish agreement 
 
 ## Cyclic-alkene geometry and priority conventions
 
+The opt-in `Engine.ringAlkeneEndpointRootedBond?` now ranks each exterior ligand pair from
+its own physical alkene endpoint, retaining ordinary multiple-bond expansion. It requires strict
+Rule 1a ranks at both ends and returns geometric E/Z independently of preferred-name omission.
+It gives Z on the saved cis geometries of both 1-octylcyclooctene and 1-decylcyclodecene. The
+conservative endocyclic endpoint, diagnostic alternatives and five-reading naming projection
+retain their separate behavior.
+[Endpoint evaluator](../TetraStereo/Engine/RingAlkeneConfiguration.lean) ·
+[Source interpretation and molecular evidence](../validation/ring-chronology/random-rings/cyclic-alkene-configuration/source-adjudication.md)
+
+Custer's designated-endpoint construction supports this reading, but applying it independently to
+both ends remains an explicit interpretation. The Blue Book alkene drawing and the 16 labelled
+endocyclic bonds in the pinned reference suite do not settle the disputed exterior return.
+Lean proves that a real return to the opposite carbon supplies distinct terminal ring-closure
+and multiple-bond copies of the starting atom. For the straight-chain profiles, the ring wins at sphere `min(r, L + 1)`, where `r`
+is the ring size and `L` is the number of carbons in the alkyl chain. This formula holds for
+arbitrary profile lengths. Its molecular replay covers 252 fully hydrogenated graphs.
+[Return theorem](../TetraStereo/Engine/RingEndocyclicCoreCut.lean) ·
+[Profiles and endpoint](../TetraStereo/Engine/RingAlkeneConfiguration.lean)
+
 For a supported endocyclic monoalkene, `Engine.ringEndocyclicBondFromRaw?` returns E/Z
 when both ligand orders resolve before the comparison reaches ring closure and geometry decides.
 If an order remains unresolved, the evaluator checks four ways to start the two ligand comparisons
@@ -62,6 +81,16 @@ It admits its broader monocyclic noncumulated domain with supported exterior O/h
 The report's `ringGeometry?` and `preferred?` answer different questions. A preferred-name omission
 can coexist with measured geometry; disagreement among conventions can leave `preferred?` empty.
 The detached bond call also takes `i j` and computes one explicitly named priority convention.
+
+The endpoint-rooted call takes `molecule coordinates i j`, with zero-based selected-bond IDs.
+It shares the selected-bond structural domain, requires complete coordinates and strict Rule 1a
+orders, and returns outer `none` when the calculation is unresolved. It can return E/Z where
+`preferred?` omits the descriptor or rejects disagreement among the five conventions. Its endpoint
+swap law is proved; this does not assert that all alternative policies agree.
+The [generated series](../validation/ring-chronology/EndpointRootedAlkylSeries.lean) checks 252
+written molecular comparisons. Run it only after focused dependency preparation and inside the
+required aggregate-memory scope. The [source guide](../validation/ring-chronology/random-rings/cyclic-alkene-configuration/source-adjudication.md)
+records successful finite replays and the kernel reduction that exceeded its 8 GiB scope.
 
 Replay instructions, exact fixtures and source limits are in the
 [cyclic configuration guide](../validation/ring-chronology/random-rings/cyclic-alkene-configuration/README.md)
@@ -131,7 +160,8 @@ Import the selected module rather than building the whole library.
 
 | Task | Entry point | Source |
 | --- | --- | --- |
-| Read a history-invariant endocyclic bond / its alternatives | `Engine.ringEndocyclicBondFromRaw?`, `ringEndocyclicAnalysisFromRaw?` | [Closure report](../TetraStereo/Engine/RingEndocyclicClosure.lean) |
+| Rank each cyclic alkene end from its own root | `Engine.ringAlkeneEndpointRootedBond?` | [Endpoint-rooted geometric E/Z](../TetraStereo/Engine/RingAlkeneConfiguration.lean) |
+| Read an endocyclic bond or inspect the four priority readings | `Engine.ringEndocyclicBondFromRaw?`, `ringEndocyclicAnalysisFromRaw?` | [Closure report](../TetraStereo/Engine/RingEndocyclicClosure.lean) |
 | Inspect selected cyclic C=C geometry and naming | `Engine.ringAlkeneConfigurationFromRaw?` | [Configuration report](../TetraStereo/Engine/RingAlkeneConfiguration.lean) |
 | Read conditional whole-bond detached E/Z | `Engine.ringAlkeneDetachedBondFromRaw?` | [Detachment](../TetraStereo/Engine/RingAlkeneLocality.lean) |
 | Extend atom requests to supported monoalkenes | `Engine.ringMolecularReportWithMonoalkenesFromRaw?` | [Monoalkene route](../TetraStereo/Engine/RingMonoalkeneReport.lean) |

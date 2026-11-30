@@ -29,6 +29,25 @@ when auxiliary Rule 1b distances are measured from the active focus instead of t
 | Exact reports for the regenerated profile | Under the stated admission and calibration hypotheses, independently specified priorities determine the letter, casing or refusal at every detected centre for this reference policy. [Exact report certificate](TetraStereo/Engine/LocalizedChemicalRingExactCertificate.lean) |
 | A limit of the pinned Centres 1.0 procedure | Renumbering two carbons changes its fluorospiro descriptor from `S` to `s`. The independent ring-pair calculation gives `S` under both numberings and `R` on reflection. [Renumbering witness](TetraStereo/Examples/CentresRingSpiroCasing.lean) · [Molecular calculation](TetraStereo/Examples/RingTwoPairFluorospiro.lean) |
 
+The opt-in `Engine.ringAlkeneEndpointRootedBond?` now ranks each exterior ligand pair from
+its own physical alkene endpoint, retaining ordinary multiple-bond expansion. It requires strict
+Rule 1a ranks at both ends and returns geometric E/Z independently of preferred-name omission.
+It gives Z on the saved cis geometries of both 1-octylcyclooctene and 1-decylcyclodecene. The
+conservative endocyclic endpoint, diagnostic alternatives and five-reading naming projection
+retain their separate behavior.
+[Endpoint evaluator](TetraStereo/Engine/RingAlkeneConfiguration.lean) ·
+[Source interpretation and molecular evidence](validation/ring-chronology/random-rings/cyclic-alkene-configuration/source-adjudication.md)
+
+Custer's designated-endpoint construction supports this reading, but applying it independently to
+both ends remains an explicit interpretation. The Blue Book alkene drawing and the 16 labelled
+endocyclic bonds in the pinned reference suite do not settle the disputed exterior return.
+Lean proves that a real return to the opposite carbon supplies distinct terminal ring-closure
+and multiple-bond copies of the starting atom. For the straight-chain profiles, the ring wins at sphere `min(r, L + 1)`, where `r`
+is the ring size and `L` is the number of carbons in the alkyl chain. This formula holds for
+arbitrary profile lengths. Its molecular replay covers 252 fully hydrogenated graphs.
+[Return theorem](TetraStereo/Engine/RingEndocyclicCoreCut.lean) ·
+[Profiles and endpoint](TetraStereo/Engine/RingAlkeneConfiguration.lean)
+
 For a supported endocyclic monoalkene, `Engine.ringEndocyclicBondFromRaw?` returns E/Z
 when both ligand orders resolve before the comparison reaches ring closure and geometry decides.
 If an order remains unresolved, the evaluator checks four ways to start the two ligand comparisons
@@ -50,8 +69,8 @@ The same alkene name can lead to opposite structures. PubChem records
 `(1Z)-1-octylcyclooctene` with cis ring geometry. OPSIN 2.10.0 parses that name as trans.
 Lean reproduces the competing priority readings on the cis coordinates. In the pinned
 300-record validation suite, all 16 explicitly labelled individual endocyclic double bonds
-resolve before either ligand path returns to the opposite alkene carbon. The chemical rule
-for a return that decides the descriptor remains open.
+resolve before either ligand path returns to the opposite alkene carbon. The new endpoint-rooted working interpretation addresses the deciding return; its normative
+adoption remains open.
 [Name and structure comparison](validation/ring-chronology/random-rings/cyclic-alkene-configuration/source-adjudication.md) ·
 [Core-cut theorem](TetraStereo/Engine/RingEndocyclicCoreCut.lean)
 
@@ -317,9 +336,9 @@ python3 -B tools/check_source_tree.py
 ```
 
 Build selected modules under an enforced memory limit. GitHub runs static source checks.
-On November 30, four exported cyclic-alkene proof files passed 28 kernel-only assertions,
-and ten earlier proof endpoints passed together. These checks used the development dependency
-cache under a 6 GiB process-tree limit. A clean build of the full distribution remains unverified.
+The latest focused verification checked the endpoint-rooted public API, the 15 kernel assertions
+in the closure witness file, and the 252-molecule series. These checks used the development
+dependency cache under a 6 GiB process-tree limit. A clean build of the full distribution remains unverified.
 [Build instructions](BUILDING.md) · [Verification record](RING_STATUS.md#verification-boundary)
 
 ## Citation and license

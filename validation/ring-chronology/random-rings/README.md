@@ -123,3 +123,26 @@ review logs are included. The OPSIN implementation is available under its
 [upstream MIT licence](https://github.com/dan2097/opsin/blob/opsin-2.10.0/LICENSE.txt).
 The recorded program disagreement and molecular transcriptions retain their
 explicit convention and source-review limits.
+
+## Endpoint-rooted cross-checks
+
+The `--ring-configuration` driver now also checks that the endpoint-rooted
+public reading equals the independent-end diagnostic for every emitted CIP
+assignment. Its existing reflection, axis-reversal, detached-fragment and
+fixture-output checks remain active. Expected TSV files are unchanged.
+
+`EndpointRootedAlkylSeries.lean` constructs 252 explicit-H molecules: ring sizes
+3–16 crossed with straight alkyl lengths 1–18. It checks the production Rule 1a
+keys tie before sphere `min(ring size, alkyl length + 1)` and favor the ring
+at that sphere. Inside the verified memory scope described above, run:
+
+```sh
+lake env lean --run validation/ring-chronology/EndpointRootedAlkylSeries.lean
+```
+
+Expected stdout is `252 molecular comparisons verified`. The expanded
+`EndocyclicClosure.lean` witnesses check the decisive eighth sphere of the
+octyl example, duplicate origins and retention, saturated controls, carbon-cap
+transfer, and the endpoint-rooted octyl/decyl readings. These are kernel
+checks, not external source approval. See the
+[source analysis](cyclic-alkene-configuration/source-adjudication.md).

@@ -1,4 +1,4 @@
-import TetraStereo.Engine.RingEndocyclicClosure
+import TetraStereo.Engine.RingAlkeneConfiguration
 
 /-! Exact molecular witnesses for the first decision at the far alkene carbon. -/
 namespace EndocyclicClosureWitness
@@ -137,6 +137,138 @@ theorem branched_through_closure :
     compareAt? fork 37 19 [36,48] 7 = some .eq ∧
     compareAt? fork 37 19 [36,48] 8 = some .gt := by decide +kernel
 
+namespace OctylReturn
+
+private abbrev Layer := List RawMolecule.CanonicalAtomicEntry
+private abbrev compareLayers := RawMolecule.compareSparseCanonicalLayers RawMolecule.compareCIPAtomicLabel
+
+/-- Children of one physical parent in seniority order. The first child
+occupies the first slot; unused phantom slots are implicit in the sparse key. -/
+def atomicRow (parent : List Nat) (slot : Nat) : List Nat → Layer
+  | [] => []
+  | z :: rest => (parent ++ [slot],⟨z,1⟩) :: atomicRow parent (slot+1) rest
+
+private theorem compare_atomic_rows (p : List Nat) (i : Nat) (xs ys : List Nat) :
+    RawMolecule.compareSparseCanonicalLayer RawMolecule.compareCIPAtomicLabel
+      (atomicRow p i xs) (atomicRow p i ys) = List.compareLex compare xs ys := by
+  induction xs generalizing ys i with
+  | nil => cases ys <;> rfl
+  | cons x xs ih =>
+    cases ys with
+    | nil => rfl
+    | cons y ys =>
+      simp only [atomicRow,RawMolecule.compareSparseCanonicalLayer,List.compareLex,
+        RawMolecule.compareSparseCanonicalEntry_samePath]
+      have labels : RawMolecule.compareCIPAtomicLabel ⟨x,1⟩ ⟨y,1⟩ = compare x y := by
+        simp [RawMolecule.compareCIPAtomicLabel,RawMolecule.CIPAtomicLabel.effectiveDenominator]
+      rw [labels]
+      cases compare x y <;> first | rfl | exact ih _ _
+
+/-- Every subset of the two physical C1 occurrences and the H attached to
+C2. Distinguishing the two copies makes the hypothesis on each explicit. -/
+def returnedLabels (closureCopy piCopy hydrogen : Bool) : List Nat :=
+  (if closureCopy then [6] else []) ++ (if piCopy then [6] else []) ++
+  (if hydrogen then [1] else [])
+
+/-- After matching earlier spheres, *any* retention policy with this child
+inventory gives the ring priority exactly if both C1 occurrences survive.
+The parent position, earlier tied layers and all later layers are arbitrary. -/
+theorem two_copies_decide (p : List Nat) (earlyRing earlyAlkyl lateRing lateAlkyl : List Layer)
+    (sameDepth : earlyRing.length = earlyAlkyl.length)
+    (tie : compareLayers earlyRing earlyAlkyl = .eq)
+    (closureCopy piCopy hydrogen : Bool) :
+    compareLayers (earlyRing ++ atomicRow p 0 (returnedLabels closureCopy piCopy hydrogen) :: lateRing)
+      (earlyAlkyl ++ atomicRow p 0 [6,1,1] :: lateAlkyl) =
+      (if closureCopy && piCopy then .gt else .lt) := by
+  unfold compareLayers RawMolecule.compareSparseCanonicalLayers at tie ⊢
+  rw [RawMolecule.compareLex_append_of_length_eq _ _ _ _ _ sameDepth, tie]
+  simp only [Ordering.eq_then,List.compareLex,compare_atomic_rows]
+  cases closureCopy <;> cases piCopy <;> cases hydrogen <;> rfl
+
+private def octyl := mol (closureEntry% "exocyclic-003")
+private def singleAxis := RingAlkeneConfiguration.withoutAxisPi octyl 13 7
+private def stem := List.replicate 6 0
+
+/-- Cross-check the first seven production layers, the entire decisive
+eighth layer of each arm, and the full production comparison. A terminal
+branch with only seven layers has no entries at sphere eight. -/
+private def measured? (g : RawMolecule) (h : List Nat) := do
+  let ring ← armKey? g h 24
+  let chain ← armKey? g h 34
+  let r := ring.rule1a
+  let c := chain.rule1a
+  return (compareLayers (r.take 7) (c.take 7),
+    (r.getD 7 [], c.getD 7 []), rule1a ring chain)
+
+private def matchesRows (g : RawMolecule) (h : List Nat) (zs : List Nat) (rank : Ordering) : Bool :=
+  (measured? g h).any fun (tie,(r,c),full) =>
+    tie == .eq && r == atomicRow stem 0 zs && c == atomicRow stem 0 [6,1,1] && full == rank
+
+theorem octyl_eighth_sphere :
+    matchesRows octyl [13] [6,6,1] .gt = true ∧
+    matchesRows octyl [7,13] [] .lt = true ∧
+    matchesRows singleAxis [13] [6,1] .lt = true := by decide +kernel
+
+private def returnNode? (g : RawMolecule) (start : List Nat) :
+    Option (RawMolecule.CanonicalNodeProvenance × List (Nat × RawMolecule.CanonicalNodeProvenance)) := do
+  let old ← RingChemicalPriority.occurrence? g (start ++ [13,24,28,23,31,0,17])
+  let far ← (g.canonicalChildren old).find? (fun (c : RawMolecule.CanonicalBranchNode) => c.atom == 7)
+  return (far.provenance,(g.canonicalChildren far).map (fun (c : RawMolecule.CanonicalBranchNode) => (c.atom,c.provenance)))
+
+theorem octyl_copy_origins :
+    returnNode? octyl [] = some (.realAtom,[(13,.ringDuplicate 0),(13,.multipleBondDuplicate 7),(42,.realAtom)]) ∧
+    returnNode? octyl [7] = some (.ringDuplicate 0,[]) ∧
+    returnNode? singleAxis [] = some (.realAtom,[(13,.ringDuplicate 0),(42,.realAtom)]) := by
+  decide +kernel
+
+/-- Neutral saturated controls with all hydrogens written. Add a methyl
+to the starting carbon in both. At the opposite end cap the free valence
+with methyl or H. Only ligand ordering is measured in these molecules. -/
+private def appendMethyl (g : RawMolecule) (v : Nat) : RawMolecule :=
+  let i := g.atomCount
+  { g with
+    atoms := g.atoms ++ [.aliphatic .C,.aliphatic .H,.aliphatic .H,.aliphatic .H],
+    bonds := g.bonds ++ [⟨v,i,.single⟩,⟨i,i+1,.single⟩,⟨i,i+2,.single⟩,⟨i,i+3,.single⟩]}
+
+private def nearCapped := appendMethyl singleAxis 13
+private def carbonCapped := appendMethyl nearCapped 7
+private def hydrogenCapped : RawMolecule :=
+  { nearCapped with
+    atoms := nearCapped.atoms ++ [.aliphatic .H],
+    bonds := nearCapped.bonds ++ [⟨7,nearCapped.atomCount,.single⟩]}
+
+theorem controls_admitted : RingAlkeneConfiguration.supported carbonCapped = true ∧
+    RingAlkeneConfiguration.supported hydrogenCapped = true ∧
+    carbonCapped.bonds.all (fun b => b.kind == .single) = true ∧
+    hydrogenCapped.bonds.all (fun b => b.kind == .single) = true := by decide +kernel
+
+/-- Replacing both pi copies by methyl carbons preserves each individual
+arm's Rule 1a observations through sphere VIII. Changing the far-end cap
+to H ties sphere VIII and makes the octyl arm win at sphere IX. -/
+theorem saturated_controls :
+    matchesRows carbonCapped [13] [6,6,1] .gt = true ∧
+    matchesRows hydrogenCapped [13] [6,1,1] .lt = true ∧
+    compareAt? hydrogenCapped 24 34 [13] 8 = some .eq ∧
+    compareAt? hydrogenCapped 24 34 [13] 9 = some .lt := by decide +kernel
+
+private def sameArmPrefix (a : Nat) : Bool := (do
+  let alkene ← armKey? octyl [13] a
+  let saturated ← armKey? carbonCapped [13] a
+  return (alkene.rule1a.take 8 == saturated.rule1a.take 8) : Option Bool).getD false
+
+theorem carbon_cap_transfer : sameArmPrefix 24 = true ∧ sameArmPrefix 34 = true := by decide +kernel
+
+end OctylReturn
+
+private def fromOwnEnds (f : Entry) (p q : Nat) :=
+  RingAlkeneConfiguration.endpointRootedBond? (mol f) (coords f) p q
+
+theorem own_end_octyl : fromOwnEnds (closureEntry% "exocyclic-003") 13 7 = some .Z := by
+  decide +kernel
+
+theorem own_end_decyl : fromOwnEnds (closureEntry% "decyl-0") 35 16 = some .Z := by
+  decide +kernel
+
 end EndocyclicClosureWitness
 assert_kernel_only EndocyclicClosureWitness.decisive_sphere
 assert_kernel_only EndocyclicClosureWitness.opposite_endpoint
@@ -145,3 +277,11 @@ assert_kernel_only EndocyclicClosureWitness.reversed_frame
 assert_kernel_only EndocyclicClosureWitness.balanced_reading
 assert_kernel_only EndocyclicClosureWitness.balanced_trans
 assert_kernel_only EndocyclicClosureWitness.branched_through_closure
+assert_kernel_only EndocyclicClosureWitness.OctylReturn.two_copies_decide
+assert_kernel_only EndocyclicClosureWitness.OctylReturn.octyl_eighth_sphere
+assert_kernel_only EndocyclicClosureWitness.OctylReturn.octyl_copy_origins
+assert_kernel_only EndocyclicClosureWitness.OctylReturn.controls_admitted
+assert_kernel_only EndocyclicClosureWitness.OctylReturn.saturated_controls
+assert_kernel_only EndocyclicClosureWitness.OctylReturn.carbon_cap_transfer
+assert_kernel_only EndocyclicClosureWitness.own_end_octyl
+assert_kernel_only EndocyclicClosureWitness.own_end_decyl

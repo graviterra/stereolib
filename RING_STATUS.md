@@ -4,6 +4,36 @@ The ring programme now has an explicit executable development profile and an ind
 source-model connection to its detected-centre report. This is a scoped source update, not a
 claim of full CIP correctness, chemical completion or release readiness.
 
+## Endpoint-rooted update after the November 30 checkpoint
+
+The opt-in `Engine.ringAlkeneEndpointRootedBond?` now ranks each exterior ligand pair from
+its own physical alkene endpoint, retaining ordinary multiple-bond expansion. It requires strict
+Rule 1a ranks at both ends and returns geometric E/Z independently of preferred-name omission.
+It gives Z on the saved cis geometries of both 1-octylcyclooctene and 1-decylcyclodecene. The
+conservative endocyclic endpoint, diagnostic alternatives and five-reading naming projection
+retain their separate behavior.
+[Endpoint evaluator](TetraStereo/Engine/RingAlkeneConfiguration.lean) ·
+[Source interpretation and molecular evidence](validation/ring-chronology/random-rings/cyclic-alkene-configuration/source-adjudication.md)
+
+Custer's designated-endpoint construction supports this reading, but applying it independently to
+both ends remains an explicit interpretation. The Blue Book alkene drawing and the 16 labelled
+endocyclic bonds in the pinned reference suite do not settle the disputed exterior return.
+Lean proves that a real return to the opposite carbon supplies distinct terminal ring-closure
+and multiple-bond copies of the starting atom. For the straight-chain profiles, the ring wins at sphere `min(r, L + 1)`, where `r`
+is the ring size and `L` is the number of carbons in the alkyl chain. This formula holds for
+arbitrary profile lengths. Its molecular replay covers 252 fully hydrogenated graphs.
+[Return theorem](TetraStereo/Engine/RingEndocyclicCoreCut.lean) ·
+[Profiles and endpoint](TetraStereo/Engine/RingAlkeneConfiguration.lean)
+
+The molecular series covers ring sizes 3–16 and chain lengths 1–18. Of the 27 saved panel
+rows, 22 supplied a descriptor and five fell outside the configuration evaluator’s domain.
+The new endpoint agreed with the independently rooted field on all 22, on all 95 held-out
+polyene bonds, and on all 56 closure cases. Separate kernel witnesses establish the new endpoint on both disputed
+cis hydrocarbons. Direct kernel reduction on the largest symmetric control exceeded its 8 GiB
+scope; the earlier geometry/exchange proofs and executable checks remain separate evidence.
+[Generated comparisons](validation/ring-chronology/EndpointRootedAlkylSeries.lean) ·
+[Molecular witnesses](validation/ring-chronology/EndocyclicClosure.lean)
+
 ## November 30 cyclic-alkene results
 
 For a supported endocyclic monoalkene, `Engine.ringEndocyclicBondFromRaw?` returns E/Z
@@ -430,6 +460,14 @@ auxiliary assignment from optional reassignment. These measurements neither prov
 Jmol correspondence nor justify retrying every baseline refusal in full mode.
 
 ## Verification boundary
+
+For the endpoint-rooted update, a focused check imported the public API and passed four
+kernel-only assertions covering the return along a simple path, the two terminal copies,
+endpoint exchange and the first differing sphere. Lean also checked the complete exported
+closure witness file, including its 15 kernel-only assertions and the direct octyl and decyl
+E/Z readings. The generated series and the three saved panels replayed under the same
+6 GiB process-tree limit with swap disabled. The three changed engine files match the
+development sources byte for byte. [Proofs and replay inputs](validation/ring-chronology/random-rings/README.md#endpoint-rooted-cross-checks)
 
 On November 30 the focused Lean plan passed for the public API and the two earlier
 monoalkene example modules. The four new exported molecular proof files passed all 28

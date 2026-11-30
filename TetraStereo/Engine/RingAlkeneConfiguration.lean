@@ -112,11 +112,49 @@ private def firstSenior? (m : RawMolecule) (p a b : Nat) : Option Bool := do
   | .lt => return false
   | .eq => none
 
-def noAxisDuplicate? (m : RawMolecule) (p q : Nat) (f : Frame) (cis : Bool) : Option AlkeneEZ := do
-  let graph := withoutAxisPi m p q
+private def rootedReading? (graph : RawMolecule) (p q : Nat) (f : Frame) (cis : Bool) : Option AlkeneEZ := do
   let l ← firstSenior? graph p f.leftRing f.leftOther
   let r ← firstSenior? graph q f.rightRing f.rightOther
   return descriptor cis l r
+
+def noAxisDuplicate? (m : RawMolecule) (p q : Nat) (f : Frame) (cis : Bool) : Option AlkeneEZ :=
+  rootedReading? (withoutAxisPi m p q) p q f cis
+
+/-- Rank each pair at its own endpoint, using the endpoint-rooted construction
+of Custer §2.2 and the full written bond orders. Reports a geometric E/Z even
+when the naming policy omits it. Both ends must separate under Rule 1a. -/
+def endpointRootedBond? (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat) : Option AlkeneEZ := do
+  guard (supported m && g.positions.length == m.atomCount)
+  let p := min i j
+  let q := max i j
+  let f := (← frame? m p q).val
+  let cis ← f.cis? (fun a => g.positions[a]?) p q
+  rootedReading? m p q f cis
+
+theorem endpointRootedBond_swap (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat) :
+    endpointRootedBond? m g i j = endpointRootedBond? m g j i := by
+  unfold endpointRootedBond?
+  rw [Nat.min_comm i j, Nat.max_comm i j]
+
+/-- For straight alkyl and ring methylene sequences, the first unequal row
+is exactly the earlier of the terminal methyl and the opposite alkene carbon.
+Row zero is sphere II. Each arm's carbon at sphere I was already tied. -/
+theorem first_rooted_difference (t k : Nat) :
+    let alkyl := RingMonoalkeneReport.Exocyclic.chainProfile t [1,1,1]
+    let ring := RingMonoalkeneReport.Exocyclic.chainProfile k [6,6,1]
+    alkyl.take (min t k) = ring.take (min t k) ∧
+      compare (alkyl.take (min t k + 1)) (ring.take (min t k + 1)) = .lt := by
+  induction t generalizing k with
+  | zero => cases k <;> exact ⟨rfl,rfl⟩
+  | succ t ih =>
+    cases k with
+    | zero => exact ⟨rfl,rfl⟩
+    | succ k =>
+      obtain ⟨tied,lt⟩ := ih k
+      have step : min (t+1) (k+1) = min t k + 1 := by omega
+      simp only [step, RingMonoalkeneReport.Exocyclic.chainProfile,
+        List.replicate_succ, List.cons_append, List.take_succ_cons] at *
+      exact ⟨congrArg _ tied,lt⟩
 
 /-- At an H-bearing opposite endpoint the remaining ring-closure duplicate
 and H give [6,1,0]. For k ring methylenes and L=t+1 carbons in a straight
@@ -200,3 +238,5 @@ assert_kernel_only TetraStereo.Engine.RingAlkeneConfiguration.swap
 assert_kernel_only TetraStereo.Engine.RingAlkeneConfiguration.reflection
 assert_kernel_only TetraStereo.Engine.RingAlkeneConfiguration.cis_gives_E_iff
 assert_kernel_only TetraStereo.Engine.RingAlkeneConfiguration.no_axis_duplicate_threshold
+assert_kernel_only TetraStereo.Engine.RingAlkeneConfiguration.endpointRootedBond_swap
+assert_kernel_only TetraStereo.Engine.RingAlkeneConfiguration.first_rooted_difference
