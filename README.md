@@ -14,10 +14,11 @@ when auxiliary Rule 1b distances are measured from the active focus instead of t
 [Ring proof status](RING_STATUS.md) · [Run or replay the ring evaluator](docs/ring-evaluator.md) ·
 [Proved acyclic results](#what-is-proved) · [Collaborate](#collaborate)
 
-## Ring results as of 27 November 2026
+## Ring results as of 29 November 2026
 
 | Result | What the evidence establishes |
 | --- | --- |
+| Selected monoalkene and exocyclic reports | A separate live endpoint extends the single-bond route; molecular theorems cover specified bicyclohexene and exocyclic graphs. [Scope](TetraStereo/Engine/RingMonoalkeneReport.lean) · [Molecular reports](TetraStereo/Examples/ExocyclicRingReports.lean) |
 | Whole-report cyclic family | On the 25-atom paired-cyclopropyl graph, seven oriented volumes determine every requested row. Of 64 donor-triple pairs, Rule 4b decides 48, Rule 5 decides eight complementary pairs, and eight identical pairs refuse. [Report](TetraStereo/Examples/PairedCyclopropylPublic.lean) · [Classification](TetraStereo/Examples/PairedCyclopropylComparison.lean) |
 | Recursive full-path source report | On one admitted, prepared geometry, each requested atom has a unique source-derived result, including refusals and repeated requests. [Report theorem](TetraStereo/Engine/RingFullPathReport.lean) |
 | Reachable Rule 4b discrepancy | The grouped root assigns R/S on a 41-atom ring while whole-sphere full-path ordering leaves it unassigned. The eight frozen auxiliary hands agree. [Molecular control](validation/ring-chronology/Rule4bCrossParent.lean) |
@@ -27,6 +28,33 @@ when auxiliary Rule 1b distances are measured from the active focus instead of t
 | A 31-atom ring with frozen auxiliary labels | The grouped comparison returns the expected scores for Rules 4a, 4b, 4c and 5, and for a complete tie. A variant with constitutionally matched sibling branches checks both a Rule 4b decision and a tie. [Fixture and assertions](TetraStereo/Examples/RingRetainedUnitControl.lean) |
 | Exact reports for the regenerated profile | Under the stated admission and calibration hypotheses, independently specified priorities determine the letter, casing or refusal at every detected centre for this reference policy. [Exact report certificate](TetraStereo/Engine/LocalizedChemicalRingExactCertificate.lean) |
 | A limit of the pinned Centres 1.0 procedure | Renumbering two carbons changes its fluorospiro descriptor from `S` to `s`. The independent ring-pair calculation gives `S` under both numberings and `R` on reflection. [Renumbering witness](TetraStereo/Examples/CentresRingSpiroCasing.lean) · [Molecular calculation](TetraStereo/Examples/RingTwoPairFluorospiro.lean) |
+
+A separate live endpoint now extends selected tetrahedral requests to fully written neutral
+C/H monoalkenes: `Engine.ringMolecularReportWithMonoalkenesFromRaw?`. The existing
+`ringMolecularReportFromRaw?` retains its single-bond hydrogen-consensus route. The extended
+endpoint uses that same route on all-single-bond inputs; a written double bond selects its
+restricted monoalkene calculation. `Engine.ringExocyclicBondFromRaw?` separately reads the
+supported exocyclic bond itself, including E/Z or seqCis/seqTrans outcomes and witnessed refusals.
+[Live APIs and scope](TetraStereo/Engine/PublicAPI.lean) ·
+[Evaluator and route theorem](TetraStereo/Engine/RingMonoalkeneReport.lean)
+
+On the specified bicyclo[3.1.0]hex-2-ene graph, Lean proves the atom report for every coordinate
+table and request list. The drawing gives the Blue Book’s 1S,5R and its reflection gives 1R,5S.
+For every coordinate table, separate theorems cover the exocyclic bond on VS214 and VS246
+and the requested atoms on each graph (zero-based IDs 5 and 11 on VS214, and 5 on VS246).
+For a recognized two-ring family, bond and atom readings share configuration: Z,r,r or E,s,s.
+A single ring end instead gives seqCis,R or seqTrans,S, exchanged by reflection.
+[Molecular Rule 1b example](TetraStereo/Examples/BlueBookBicyclohexene.lean) ·
+[Exocyclic molecular reports](TetraStereo/Examples/ExocyclicRingReports.lean)
+
+The new axis-cut theorem proves locality of exterior ligands at a checked separating bond,
+including ring duplicates at arbitrary depth. Recognized paired attachments have their own
+occurrence-specific Rule 4b/5 certificates. These results do not cover all stereochemical ties,
+endocyclic double bonds or general multiple-bond chemistry. Finite differential replays and
+constitutional sweeps are separate evidence from these kernel theorems.
+[Axis locality](TetraStereo/Engine/RingAxisCut.lean) ·
+[Paired auxiliary readings](TetraStereo/Engine/RingPairedAxis.lean) ·
+[Replay cases and limits](validation/ring-chronology/random-rings/README.md)
 
 The latest ring proofs connect more of the public report directly to graph paths and geometry.
 On arbitrary admitted single-bond graphs, molecular histories reconstruct constitutional priorities,
@@ -250,7 +278,7 @@ in the result field. Counterexamples are useful without a repair. See
 Sources live in [OneCenter](TetraStereo/OneCenter) (models, algorithms, proofs),
 [Engine](TetraStereo/Engine), [Certificate](TetraStereo/Certificate),
 [Examples](TetraStereo/Examples) and [UniversalProof](TetraStereo/UniversalProof). The
-[module inventory](source-modules.json) records 4,745 maintained Lean modules, or 4,746 source
+[module inventory](source-modules.json) records 4,753 maintained Lean modules, or 4,754 source
 files with the umbrella. A module count is
 not a theorem count, and the words "complete" or
 "universal" in a name do not override the hypotheses of its declarations.
@@ -263,9 +291,9 @@ python3 -B tools/check_source_tree.py
 ```
 
 Build selected modules under an enforced memory limit. GitHub runs static source checks.
-The November 27 verification checked eleven proof endpoints against the existing development
-compilation and replayed the decalin and paired-cyclopropyl controls. A clean build of the
-full public distribution remains unverified.
+The November 29 verification rebuilt the bicyclohexene proof and checked ten proof endpoints
+together. Lean and pinned Jmol independently reproduced the 537 stored original/mirror
+result pairs in the exocyclic axis study. A clean build of the full distribution remains unverified.
 [Build instructions](BUILDING.md) · [Verification record](RING_STATUS.md#verification-boundary)
 
 ## Citation and license

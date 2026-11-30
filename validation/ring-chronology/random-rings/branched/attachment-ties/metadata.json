@@ -1,0 +1,31 @@
+{
+  "seed": 68562,
+  "per_family": 12,
+  "rdkit": "2025.09.6",
+  "skipped": [],
+  "families": [
+    "exocyclic"
+  ],
+  "wide": false,
+  "branched": false,
+  "stereogenic": false,
+  "nested_marks": false,
+  "twin_marks": false,
+  "case_seed": false,
+  "relax": false,
+  "supplied_smiles": [
+    "CC=C1CC(C(C2CC(C)C2)C2CC(C)C2)C1",
+    "CC=C1CC(C(C2CCC(C)CC2)C2CCC(C)CC2)C1",
+    "CC=C1CC(C(C2CC(C)C2)C2CC(C)C2)C1",
+    "CC=C1CC(C(C2CCC(C)CC2)C2CCC(C)CC2)C1",
+    "CC=C1CC(C(C2CC(C)C2)C2CC(C)C2)C1",
+    "CC=C1CC(C(C2CCC(C)CC2)C2CCC(C)CC2)C1",
+    "CC=C1CC(C(C2CC(C)C2)C2CC(C)C2)C1",
+    "CC=C1CC(C(C2CCC(C)CC2)C2CCC(C)CC2)C1",
+    "CC=C1CC(C(C2CC(C)C2)C2CC(C)C2)C1",
+    "CC=C1CC(C(C2CCC(C)CC2)C2CCC(C)CC2)C1",
+    "CC=C1CC(C(C2CC(C)C2)C2CC(C)C2)C1",
+    "CC=C1CC(C(C2CCC(C)CC2)C2CCC(C)CC2)C1"
+  ],
+  "cases_sha256": "a60c84c20d14e3972255a0c113634e9f5019998fa3f66c6f68239b55d7d1fe82"
+}

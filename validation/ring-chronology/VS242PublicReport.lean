@@ -1,3 +1,4 @@
+import TetraStereo.Engine.RingMonoalkeneReport
 import TetraStereo.Engine.RingRootIndexedEarly
 import TetraStereo.Engine.RingSparseFoldedReport
 
@@ -11,6 +12,7 @@ Pass --paired-family with the SDF exported by check_paired_cyclopropyl_donors.py
 to test all 64 ordered hand triples and their mirror outputs. The --paired-store
 mode reads the sparse folded store on each model and its explicit reflection.
 Use --paired-report for every atom on every model and its explicit reflection.
+Pass --monoalkenes and the pinned SDF path for VS069, VS172, VS174 and the VS214 and VS246 stereo controls.
 The default corpus and its hash are shared with check_figure14_regeneration.py.
 
 In both geometries the best Rule 4b words at N17 and N39 are 11001010.
@@ -44,12 +46,15 @@ private def atom (line : String) : Except String (AtomSpec × CartesianPoint3) :
   return (AtomSpec.aliphatic element,
     ⟨← coordinate (field line 0 10), ← coordinate (field line 10 10), ← coordinate (field line 20 10)⟩)
 
-private def bond (atomCount : Nat) (line : String) : Except String RawBond := do
+private def bond (atomCount : Nat) (allowDouble : Bool) (line : String) : Except String RawBond := do
   let some a := (field line 0 3).toNat? | throw "invalid first bond endpoint"
   let some b := (field line 3 3).toNat? | throw "invalid second bond endpoint"
-  unless field line 6 3 == "1" && 0 < a && a ≤ atomCount && 0 < b && b ≤ atomCount do
-    throw "expected a single bond with valid endpoints"
-  return ⟨a-1,b-1,.single⟩
+  unless 0 < a && a ≤ atomCount && 0 < b && b ≤ atomCount do
+    throw "out-of-range bond endpoint"
+  match field line 6 3 with
+  | "1" => return ⟨a-1,b-1,.single⟩
+  | "2" => if allowDouble then return ⟨a-1,b-1,.double⟩ else throw "unexpected double bond"
+  | _ => throw "unexpected bond type"
 
 structure Example where
   name : String
@@ -69,16 +74,16 @@ def vs265Cycle : Example := ⟨"VS265-synthetic-cyclopentane",135,135,121,.S,
 def cyclopropyl : Example := ⟨"paired cyclopropyl donors",25,26,0,.R,
   some "630c05ba50ea667ef31886264ad55c4ef30876f1cbcccde6e34a0c8f68aa9356"⟩
 
-private def parse (e : Example) (corpus : String) : Except String (RawMolecule × SpatialConfiguration) := do
-  let [record] := (corpus.splitOn "$$$$\n").filter (·.startsWith (e.name ++ "\n")) |
-    throw s!"expected exactly one {e.name} record"
+private def parseRecord (name : String) (atomCount bondCount : Nat) (corpus : String) (allowDouble := false) : Except String (RawMolecule × SpatialConfiguration) := do
+  let [record] := (corpus.splitOn "$$$$\n").filter (·.startsWith (name ++ "\n")) |
+    throw s!"expected exactly one {name} record"
   let lines := record.splitOn "\n"
   let some counts := lines[3]? | throw "missing V2000 counts"
-  unless field counts 0 3 == toString e.atoms && field counts 3 3 == toString e.bonds &&
-      counts.endsWith "V2000" && lines[4+e.atoms+e.bonds]? == some "M  END" do
-    throw s!"unexpected {e.name} counts or property block"
-  let atoms ← ((lines.drop 4).take e.atoms).mapM atom
-  let bonds ← ((lines.drop (4+e.atoms)).take e.bonds).mapM (bond e.atoms)
+  unless field counts 0 3 == toString atomCount && field counts 3 3 == toString bondCount &&
+      counts.endsWith "V2000" && lines[4+atomCount+bondCount]? == some "M  END" do
+    throw s!"unexpected {name} counts or property block"
+  let atoms ← ((lines.drop 4).take atomCount).mapM atom
+  let bonds ← ((lines.drop (4+atomCount)).take bondCount).mapM (bond atomCount allowDouble)
   return (⟨atoms.map Prod.fst,bonds,[],[]⟩, ⟨atoms.map Prod.snd⟩)
 
 private def checkedFile (file expectedHash : String) : IO String := do
@@ -89,7 +94,7 @@ private def checkedFile (file expectedHash : String) : IO String := do
 
 def load (file : String) (e : Example := vs242) : IO (RawMolecule × SpatialConfiguration) := do
   let hash := e.fixtureHash.getD "28a000b36506dabe5a45f6d7672451c61c6e34f3e0f027f2599000d850273325"
-  IO.ofExcept (parse e (← checkedFile file hash))
+  IO.ofExcept (parseRecord e.name e.atoms e.bonds (← checkedFile file hash))
 
 abbrev Evaluator := RawMolecule → SpatialConfiguration → List Nat → Option RingGroupedReport.Report
 
@@ -169,7 +174,7 @@ def checkFamily (evaluate : Evaluator) (path : String) (store := false) (allAtom
   for a in triples do
     for b in triples do
       let caseName := name a ++ "-" ++ name b
-      let (m,g) ← IO.ofExcept (parse {cyclopropyl with name := caseName} sdf)
+      let (m,g) ← IO.ofExcept (parseRecord caseName cyclopropyl.atoms cyclopropyl.bonds sdf)
       if allAtoms then checkAllAtoms evaluate caseName m g a b
       else if store then
         let donors := donorPaths 4 a ++ donorPaths 15 b
@@ -190,9 +195,76 @@ def checkFamily (evaluate : Evaluator) (path : String) (store := false) (allAtom
   else
     IO.println "64 cyclic ligand pairs verified on input and reflected coordinates"
 
+/-- Use the authors' atom numbering and exact decimal coordinates. Each request
+contains all annotated tetrahedral centres of the record, in annotation order. -/
+def checkMonoalkenes (file : String) : IO Unit := do
+  let corpus ← checkedFile file "28a000b36506dabe5a45f6d7672451c61c6e34f3e0f027f2599000d850273325"
+  for (name,n,b,sites) in ([
+      ("VS069",17,18,[(1,.S),(4,.R)]),
+      ("VS172",14,15,[(2,.R),(3,.S)]),
+      ("VS174",26,27,[(5,.R),(7,.R)])] :
+      List (String × Nat × Nat × List (Nat × RS))) do
+    let (m,g) ← IO.ofExcept (parseRecord name n b corpus true)
+    for reflected in [false,true] do
+      let xyz := if reflected then ⟨g.positions.map CartesianPoint3.reflectX⟩ else g
+      let ids := sites.map fun (id,_) => id-1
+      let expected : RingGroupedReport.Report := sites.map fun (id,hand) =>
+        let h := if reflected then hand.swap else hand
+        (id-1,some (.chiral h,.chiral h.swap))
+      let actual := RingMonoalkeneReport.combined? m xyz ids
+      unless actual == some expected do
+        throw (IO.userError s!"{name} reflected={reflected} expected {repr expected}, got {repr actual}")
+    IO.println s!"{name}: {sites.length} tetrahedral centres on the published and reflected coordinates"
+
+  for (name,n,b,sites) in [("VS214",44,45,[6,12]),("VS246",25,25,[6])] do
+    let (m,g) ← IO.ofExcept (parseRecord name n b corpus true)
+    unless RingMonoalkeneReport.supported m do
+      throw (IO.userError s!"{name} should pass structural admission")
+    for id in sites do
+      unless (RingMonoalkeneReport.priority? m (id-1)).isNone do
+        throw (IO.userError s!"{name} atom {id} should tie through constitution")
+    -- Swapping the alkyl and hydrogen positions reverses one ring frame.
+    let (c,h) := if name == "VS214" then (12,24) else (7,6)
+    let some pc := g.positions[c]? | throw (IO.userError s!"{name} missing alkyl coordinate")
+    let some ph := g.positions[h]? | throw (IO.userError s!"{name} missing hydrogen coordinate")
+    let mut variants := 0
+    for inverted in [false,true] do
+      let positions := if inverted then (g.positions.set c ph).set h pc else g.positions
+      for reflected in [false,true] do
+        let xyz := if reflected then positions.map CartesianPoint3.reflectX else positions
+        let ids := sites.map (·-1)
+        let hand : RS := if inverted != reflected then .S else .R
+        let pseudo : PseudoRS := if inverted then .r else .s
+        let pair : RingNestedActivePair.Labels := if name == "VS214"
+          then (.pseudoasymmetric pseudo,.pseudoasymmetric pseudo) else (.chiral hand,.chiral hand.swap)
+        let bond : StereoOutcome := if name == "VS214" then .alkene (if inverted then .Z else .E)
+          else .enantiomorphicDoubleBond (if inverted != reflected then .seqTrans else .seqCis)
+        for renumbered in [false,true] do
+          let rev := fun (id : Nat) => n-1-id
+          let raw := if renumbered then
+            {m with
+              atoms := m.atoms.reverse
+              bonds := m.bonds.reverse.map fun edge => {edge with source := rev edge.target, target := rev edge.source}}
+            else m
+          let spatial : SpatialConfiguration := ⟨if renumbered then xyz.reverse else xyz⟩
+          let requests := if renumbered then ids.map rev else ids
+          let expected := requests.map (fun id => (id,some pair))
+          let actual := RingMonoalkeneReport.combined? raw spatial requests
+          let db := RingMonoalkeneReport.Exocyclic.bond? raw spatial
+          unless actual == some expected && db == some bond do
+            throw (IO.userError s!"{name} inverted={inverted} reflected={reflected} renumbered={renumbered}: expected {repr expected}, {repr bond}, got {repr actual}, {repr db}")
+          variants := variants+1
+    let flat : SpatialConfiguration := ⟨List.replicate n ⟨0,0,0⟩⟩
+    unless (RingMonoalkeneReport.combined? m flat (sites.map (·-1))).isNone &&
+        (RingMonoalkeneReport.Exocyclic.bond? m flat).isNone do
+      throw (IO.userError s!"{name} degenerate geometry should be undetermined")
+    IO.println s!"{name}: bond and tetrahedral sites {sites}, {variants} coordinate/numbering combinations and flat refusal"
+
 end VS242PublicReport
 
 def main (args : List String) : IO Unit := do
+  if let ["--monoalkenes",file] := args then
+    return ← VS242PublicReport.checkMonoalkenes file
   let (evaluate, settings) : VS242PublicReport.Evaluator × List String := match args with
     | "--folded" :: rest => (RingFoldedLigandReport.fromRaw?,rest)
     | "--sparse-folded" :: rest => (RingSparseFoldedReport.fromRaw?,rest)

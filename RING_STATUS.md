@@ -1,8 +1,59 @@
-# Ring source status — 27 November 2026
+# Ring source status — 29 November 2026
 
 The ring programme now has an explicit executable development profile and an independent
 source-model connection to its detected-centre report. This is a scoped source update, not a
 claim of full CIP correctness, chemical completion or release readiness.
+
+## November 29 monoalkene and axis results
+
+A separate live endpoint now extends selected tetrahedral requests to fully written neutral
+C/H monoalkenes: `Engine.ringMolecularReportWithMonoalkenesFromRaw?`. The existing
+`ringMolecularReportFromRaw?` retains its single-bond hydrogen-consensus route. The extended
+endpoint uses that same route on all-single-bond inputs; a written double bond selects its
+restricted monoalkene calculation. `Engine.ringExocyclicBondFromRaw?` separately reads the
+supported exocyclic bond itself, including E/Z or seqCis/seqTrans outcomes and witnessed refusals.
+[Live APIs and scope](TetraStereo/Engine/PublicAPI.lean) ·
+[Evaluator and route theorem](TetraStereo/Engine/RingMonoalkeneReport.lean)
+
+On the specified bicyclo[3.1.0]hex-2-ene graph, Lean proves the atom report for every coordinate
+table and request list. The drawing gives the Blue Book’s 1S,5R and its reflection gives 1R,5S.
+For every coordinate table, separate theorems cover the exocyclic bond on VS214 and VS246
+and the requested atoms on each graph (zero-based IDs 5 and 11 on VS214, and 5 on VS246).
+For a recognized two-ring family, bond and atom readings share configuration: Z,r,r or E,s,s.
+A single ring end instead gives seqCis,R or seqTrans,S, exchanged by reflection.
+[Molecular Rule 1b example](TetraStereo/Examples/BlueBookBicyclohexene.lean) ·
+[Exocyclic molecular reports](TetraStereo/Examples/ExocyclicRingReports.lean)
+
+The new axis-cut theorem proves locality of exterior ligands at a checked separating bond,
+including ring duplicates at arbitrary depth. Recognized paired attachments have their own
+occurrence-specific Rule 4b/5 certificates. These results do not cover all stereochemical ties,
+endocyclic double bonds or general multiple-bond chemistry. Finite differential replays and
+constitutional sweeps are separate evidence from these kernel theorems.
+[Axis locality](TetraStereo/Engine/RingAxisCut.lean) ·
+[Paired auxiliary readings](TetraStereo/Engine/RingPairedAxis.lean) ·
+[Replay cases and limits](validation/ring-chronology/random-rings/README.md)
+
+The monoalkene branch requires one double bond, single bonds elsewhere, fully written
+valence-satisfied neutral nonaromatic C/H atoms and no isotope masses. Complete constitutional
+keys certify strict tetrahedral orders. Recognized symmetric ring ends use their separate
+stereochemical calculation; unresolved requested atoms give outer `none`. Completed atom refusals
+remain rows inside a successful report. Bond refusal is `some (.refused .notStereogenic)`, while unsupported,
+missing or inconsistent geometric readings give outer `none`.
+
+The constitutional bond route checks that removing the C=C separates the graph and that at least
+one end lies on a ring. It compares the physical exterior ligands using complete keys and checks
+four projected side products. The axis-cut locality theorem has no size bound. For paired CHMe
+attachments, the recognized connecting chain is a nonempty palindrome of CH₂/CMe₂ groups.
+The certificates retain the actual near frames and far-occurrence checks. A physical atom's own
+letter need not be the auxiliary letter it supplies at this axis.
+[Paired attachment certificate](TetraStereo/Engine/RingPairedAxis.lean) ·
+[Occurrence witnesses](validation/ring-chronology/MatchedBranchWitness.lean)
+
+The stored 105-case axis replay and the 3,372-attachment constitutional sweep are finite executable
+checks. The latter separates 2,758 cases by Rule 1a and finds 614 constitutional ties with graph
+exchanges; it does not prove universal stereochemical equivalence. Endocyclic alkene and alcohol
+controls remain undetermined by the hydrocarbon exocyclic endpoint.
+[Fixtures, commands and coverage](validation/ring-chronology/random-rings/README.md)
 
 ## November 27 graph and family results
 
@@ -337,6 +388,20 @@ Jmol correspondence nor justify retrying every baseline refusal in full mode.
 
 ## Verification boundary
 
+On November 29 the focused development build recompiled the bicyclohexene proof against the
+current atom-row evaluator. A joint import checked ten kernel-only assertions covering axis
+locality, Rule 5, bond reflection, strict references, the single-bond route, a constitutional
+hand result and molecular reports. The source export contains 4,753 maintained modules and
+the umbrella. Lean checks ran serially under a 6 GiB process-tree limit with swap disabled.
+
+On 105 saved graphs, the public Lean driver and pinned Jmol each reproduced all 537 stored
+original/mirror result pairs (432 atom requests and 105 bond requests). Lean also reproduced
+25 domain and geometry controls, the 3,372 constitutional comparisons, and the five selected
+monoalkene SDF examples. The SDF replay checks VS214 and VS246 under eight combinations of
+coordinates and numbering, plus refusal on flat coordinates.
+[Reproducible fixtures](validation/ring-chronology/random-rings/README.md) ·
+[SDF replay driver](validation/ring-chronology/VS242PublicReport.lean)
+
 For the November 27 update, the source export reproduced 4,745 maintained Lean modules and
 the original umbrella. A focused audit against the cached development compilation passed
 eleven kernel-only assertions, including the graph donor inventory, full raw report
@@ -377,8 +442,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,745 maintained Lean modules.
-The original umbrella brings the package total to 4,746 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,753 maintained Lean modules.
+The original umbrella brings the package total to 4,754 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

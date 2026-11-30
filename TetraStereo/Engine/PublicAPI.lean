@@ -21,6 +21,8 @@ import TetraStereo.Engine.RingFrameCoverage
 import TetraStereo.Engine.RingRecursiveSignedReport
 import TetraStereo.Engine.RingPopulationReport
 import TetraStereo.Engine.RingHydrogenReport
+import TetraStereo.Engine.RingMonoalkeneReport
+import TetraStereo.Engine.RingHistoryConstitutionalHand
 import TetraStereo.Engine.RingHydrogenReportDomain
 import TetraStereo.Engine.RingWrittenHydrogenReadings
 import TetraStereo.Engine.RingHydrogenPlacementExact
@@ -136,6 +138,21 @@ abbrev ringGroupedStereoAtFrontier := @RingGroupedStereo.scheduled_frontier
 /-- Full-path report shared by all orientations of unplaced P–H bonds. An
 undetermined request returns outer none; a common refusal stays in its row. -/
 abbrev ringMolecularReportFromRaw? := RingHydrogenReport.fromRaw?
+
+/-- Tetrahedral atom report with a constitutional branch for fully written neutral
+monoalkene hydrocarbons. An unresolved requested centre gives outer none. -/
+abbrev ringMolecularReportWithMonoalkenesFromRaw? := RingMonoalkeneReport.combined?
+
+/-- Bond descriptor of a supported exocyclic monoalkene with constitutional or resolved
+stereochemical priorities. A witnessed ligand interchange yields a completed refusal. -/
+abbrev ringExocyclicBondFromRaw? := RingMonoalkeneReport.Exocyclic.bond?
+
+/-- Fully separated constitutional ligands in physical atom IDs at a newest-first
+history of an admitted single-bond digraph. -/
+abbrev ringConstitutionalHistoryOrder? := RingHistoryConstitutionalHand.order?
+abbrev ringConstitutionalHistoryHand := @RingHistoryConstitutionalHand.occurrence
+abbrev ringConstitutionalHistoryRaw := @RingHistoryConstitutionalHand.raw
+
 /-- Literal public report equality on hydrogen-complete presentations that
 agree on the atoms and coordinates and permute the bond records. -/
 abbrev ringMolecularReportBondOrder := @RingBondRecordOrder.closed_raw_public

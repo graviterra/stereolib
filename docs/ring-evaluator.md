@@ -24,12 +24,69 @@ at rerooted auxiliaries described below.
 The accumulated-reference regenerated profile and pinned Centres 1.0 adapter remain separately
 named procedures. Agreement with any one procedure does not establish agreement with another.
 
+## Selected monoalkenes and exocyclic bonds
+
+A separate live endpoint now extends selected tetrahedral requests to fully written neutral
+C/H monoalkenes: `Engine.ringMolecularReportWithMonoalkenesFromRaw?`. The existing
+`ringMolecularReportFromRaw?` retains its single-bond hydrogen-consensus route. The extended
+endpoint uses that same route on all-single-bond inputs; a written double bond selects its
+restricted monoalkene calculation. `Engine.ringExocyclicBondFromRaw?` separately reads the
+supported exocyclic bond itself, including E/Z or seqCis/seqTrans outcomes and witnessed refusals.
+[Live APIs and scope](../TetraStereo/Engine/PublicAPI.lean) ·
+[Evaluator and route theorem](../TetraStereo/Engine/RingMonoalkeneReport.lean)
+
+On the specified bicyclo[3.1.0]hex-2-ene graph, Lean proves the atom report for every coordinate
+table and request list. The drawing gives the Blue Book’s 1S,5R and its reflection gives 1R,5S.
+For every coordinate table, separate theorems cover the exocyclic bond on VS214 and VS246
+and the requested atoms on each graph (zero-based IDs 5 and 11 on VS214, and 5 on VS246).
+For a recognized two-ring family, bond and atom readings share configuration: Z,r,r or E,s,s.
+A single ring end instead gives seqCis,R or seqTrans,S, exchanged by reflection.
+[Molecular Rule 1b example](../TetraStereo/Examples/BlueBookBicyclohexene.lean) ·
+[Exocyclic molecular reports](../TetraStereo/Examples/ExocyclicRingReports.lean)
+
+The new axis-cut theorem proves locality of exterior ligands at a checked separating bond,
+including ring duplicates at arbitrary depth. Recognized paired attachments have their own
+occurrence-specific Rule 4b/5 certificates. These results do not cover all stereochemical ties,
+endocyclic double bonds or general multiple-bond chemistry. Finite differential replays and
+constitutional sweeps are separate evidence from these kernel theorems.
+[Axis locality](../TetraStereo/Engine/RingAxisCut.lean) ·
+[Paired auxiliary readings](../TetraStereo/Engine/RingPairedAxis.lean) ·
+[Replay cases and limits](../validation/ring-chronology/random-rings/README.md)
+
+The monoalkene branch requires exactly one C=C and otherwise single bonds, complete written
+hydrogens, neutral nonaromatic valence-satisfied C/H atoms, no isotope masses and a full coordinate
+table. Constitutional atom assignments need four strictly ordered complete keys and nonzero
+volume. Recognized stereochemical ring ties have separate handling; other unresolved atom requests
+fail as a whole. A successful atom row with no label is a completed refusal.
+
+For the constitutional bond route, the C=C must separate its ends and at least one end must be
+cyclic. Four exact side products perpendicular to the axis must consistently support the geometry.
+A bond call returns `some (.refused .notStereogenic)` for a witnessed ligand interchange; unsupported input or
+unresolved priorities/geometry give outer `none`. The public reflection law includes failures,
+fixes E/Z, and exchanges seqCis/seqTrans.
+
+After bounded preparation of the selected dependencies, the pinned source control is:
+
+```sh
+systemd-run --user --scope -p MemoryMax=6G -p MemorySwapMax=0 \
+  lake env lean --run validation/ring-chronology/VS242PublicReport.lean \
+    --monoalkenes .cache/compounds_3d.sdf
+```
+
+This checks VS069/172/174 constitutional atom assignments and VS214/246 stereo controls, with
+reflections and the documented numbering/geometry variations. It is a finite replay. The
+[axis replay guide](../validation/ring-chronology/random-rings/README.md) documents
+the separate 105-case spatial replay and 3,372-attachment constitutional sweep, dependencies,
+commands and remaining limits. Use the same bounded Lean policy for those drivers.
+
 ## Lean entry points
 
 Import the selected module rather than building the whole library.
 
 | Task | Entry point | Source |
 | --- | --- | --- |
+| Extend atom requests to supported monoalkenes | `Engine.ringMolecularReportWithMonoalkenesFromRaw?` | [Monoalkene route](../TetraStereo/Engine/RingMonoalkeneReport.lean) |
+| Read a supported exocyclic bond | `Engine.ringExocyclicBondFromRaw?` | [Bond route](../TetraStereo/Engine/RingMonoalkeneReport.lean) |
 | Admit and evaluate requested zero-based raw atom IDs | `Engine.ringMolecularReportFromRaw?` | [Hydrogen-consensus raw API](../TetraStereo/Engine/RingHydrogenReport.lean) |
 | Evaluate requested typed atoms | `Engine.ringMolecularReportForAtoms?` | [Public API](../TetraStereo/Engine/PublicAPI.lean) |
 | Evaluate every detected centre / every carbon | `Engine.ringMolecularReport?`, `ringMolecularCarbonReport?` | [Hydrogen-consensus report](../TetraStereo/Engine/RingHydrogenReport.lean) |

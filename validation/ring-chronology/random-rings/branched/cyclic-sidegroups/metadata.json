@@ -1,0 +1,21 @@
+{
+  "seed": 463681,
+  "per_family": 2,
+  "rdkit": "2025.09.6",
+  "skipped": [],
+  "families": [
+    "exocyclic"
+  ],
+  "wide": false,
+  "branched": false,
+  "stereogenic": false,
+  "nested_marks": false,
+  "twin_marks": false,
+  "case_seed": false,
+  "relax": false,
+  "supplied_smiles": [
+    "CC=C1CC(C(C2CC(C)C2)C2CC(C)C2)C1",
+    "CC=C1CC(C(C2CCC(C)CC2)C2CCC(C)CC2)C1"
+  ],
+  "cases_sha256": "e4ec193b303f751565e8fe157eab90799ea7976ff4f2c79c28d1590d46fa8b83"
+}

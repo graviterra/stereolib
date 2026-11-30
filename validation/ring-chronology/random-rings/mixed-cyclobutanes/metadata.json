@@ -1,0 +1,12 @@
+{
+  "seed": 1,
+  "per_family": 1,
+  "rdkit": "2025.09.6",
+  "skipped": [],
+  "families": [
+    "exocyclic"
+  ],
+  "wide": false,
+  "case_seed": true,
+  "cases_sha256": "1e76f2ea32dbe6c58c56d42b70b9ef150430ee13274b810ed37331b262e8fae5"
+}
