@@ -1,4 +1,6 @@
-import TetraStereo.Engine.RingAlkeneConfiguration
+import TetraStereo.Engine.RingAlkeneAuxiliary
+import TetraStereo.Engine.RingAlkeneFaceParity
+import TetraStereo.Engine.RingAlkeneLocality
 
 /-! Exact molecular witnesses for the first decision at the far alkene carbon. -/
 namespace EndocyclicClosureWitness
@@ -268,6 +270,106 @@ theorem own_end_octyl : fromOwnEnds (closureEntry% "exocyclic-003") 13 7 = some 
 
 theorem own_end_decyl : fromOwnEnds (closureEntry% "decyl-0") 35 16 = some .Z := by
   decide +kernel
+
+/-- Constitutionally strict examples take the earlier-rule path through the
+occurrence-relative Rule 3 API. The sphere field is empty at both ends. -/
+private def earlierRanks (e : Entry) (p q : Nat) (z : AlkeneEZ) :=
+  RingAlkeneAuxiliary.stereoFromRaw? (mol e) (coords e) p q == some (.alkene (if z == .Z then .Z else .E)) &&
+    (RingAlkeneAuxiliary.fromRaw? (mol e) (coords e) p q).any fun r =>
+      r.ez == z && r.left.rule3Sphere.isNone && r.right.rule3Sphere.isNone
+
+#guard earlierRanks (closureEntry% "exocyclic-003") 13 7 .Z
+#guard earlierRanks saved 35 16 .Z
+#guard earlierRanks (closureEntry% "exocyclic-040") 48 36 .E
+
+namespace CoverReplay
+open RingAlkeneLocality (Site Convention)
+
+/-- The two-sheeted cover crossed only at the selected double bond.
+Keep the near end and its exterior neighbours in the first sheet. -/
+private def liftSite (s : Site) : Site :=
+  let n := s.mol.atomCount
+  let bonds := [false,true].flatMap fun sheet => s.mol.bonds.map fun b =>
+    let lift := fun v =>
+      let crossed := b.connects s.near s.far && v == s.far
+      v + (if sheet != crossed then n else 0)
+    (⟨lift b.source,lift b.target,b.kind⟩ : RawBond)
+  ⟨{atoms := s.mol.atoms ++ s.mol.atoms, bonds},s.near,s.far+n,s.ring,s.pendant⟩
+
+/-- Check both fibers, including hydrogens, against the base atom and
+the multiset of projected neighbors with their written bond orders. -/
+private def isCover (base lifted : Site) : Bool :=
+  let n := base.mol.atomCount
+  lifted.mol.atomCount == 2*n && (List.range (2*n)).all fun v =>
+    let u := v%n
+    let adj := fun (m : RawMolecule) (i : Nat) => ((m.writtenNeighbors i).map
+      fun j => (j%n,m.bondOrder i j)).mergeSort (fun a b => a.1 ≤ b.1)
+    base.mol.atoms[u]? == lifted.mol.atoms[v]? && adj base.mol u == adj lifted.mol v
+
+private def models : List Convention := [.independent,.wholeBond,.firstRoot,.secondRoot,.suppressPi]
+
+private def checkLift (s : Site) (sphere : Nat) (baseOrder : Ordering) : Bool := Id.run do
+  let t := liftSite s
+  unless isCover s t && RingAlkeneConfiguration.supported t.mol do return false
+  let cmp := fun (u : Site) => compareAt? u.mol u.ring u.pendant [u.near]
+  return cmp s (sphere-1) == some .eq && cmp t (sphere-1) == some .eq &&
+    cmp s sphere == some baseOrder && cmp t sphere == some .gt &&
+    models.all fun c => [false,true].all fun first => RingAlkeneLocality.order? c first t == some .gt
+
+private def octylSite : Site := ⟨mol (closureEntry% "exocyclic-003"),13,7,24,34⟩
+private def decylSite : Site := ⟨m,35,16,30,38⟩
+private def branchedSite : Site := ⟨mol (closureEntry% "exocyclic-040"),48,36,19,37⟩
+
+private def faceReading (e : Entry) (p q : Nat) :=
+  RingAlkeneFaceParity.fromRaw? (mol e) (coords e) p q
+
+/-- Swapping the serialization cannot alter a consistency test. Require
+the ranking at the base site to survive the lift in both serializations. -/
+private def stableModels (s : Site) : List Convention :=
+  models.filter fun c => [false,true].all fun first =>
+    RingAlkeneLocality.order? c first s == RingAlkeneLocality.order? c first (liftSite s)
+
+-- On these actual graphs the first strict sphere is precisely on the
+-- first-return boundary. Beyond it, even the endpoint ranking can reverse.
+#guard checkLift octylSite 8 .gt
+#guard checkLift decylSite 10 .gt
+#guard checkLift branchedSite 9 .lt
+#guard stableModels octylSite == [.independent]
+#guard stableModels decylSite == [.independent]
+#guard RingAlkeneLocality.beforeReturnOrder? octylSite 7 == some .gt
+#guard RingAlkeneLocality.beforeReturnOrder? decylSite 9 == some .gt
+#guard (RingAlkeneLocality.beforeReturnOrder? branchedSite 8).isNone
+
+private def visibleClosure (s : Site) (sphere : Nat) :=
+  RingEndocyclicCoreCut.exposesReturn s.mol (sphere-1) (RawMolecule.canonicalRoot s.near s.ring)
+
+#guard !visibleClosure octylSite 8 && visibleClosure octylSite 9
+#guard !visibleClosure decylSite 10 && visibleClosure decylSite 11
+#guard !visibleClosure branchedSite 8 && visibleClosure branchedSite 9
+
+private def faceCheck (e : Entry) (p q : Nat) (expected : AlkeneEZ) : Bool := Id.run do
+  let some faces := faceReading e p q | return false
+  let some rev := faceReading e q p | return false
+  return faces == rev && faces.ez == expected && fromOwnEnds e p q == some expected
+
+#guard faceCheck (closureEntry% "exocyclic-003") 13 7 .Z
+#guard faceCheck saved 35 16 .Z
+#guard faceCheck (closureEntry% "exocyclic-040") 48 36 .E
+
+/-- Replace the far-end H at its saved position by Cl. This uses the
+same coordinates as a projection control. Cl > axis carbon > ring CH₂
+exercises the middle-rank correction at exactly one end. -/
+private def chlorinatedOctyl : Bool := Id.run do
+  let e := closureEntry% "exocyclic-003"
+  let base := mol e
+  let chlorinated := {base with atoms := base.atoms.set 42 (.aliphatic .Cl)}
+  let some faces := RingAlkeneFaceParity.fromRaw? chlorinated (coords e) 7 13 | return false
+  return faces.left.order.axis == .middle && faces.right.order.axis == .first &&
+    faces.ez == .E && RingAlkeneConfiguration.endpointRootedBond? chlorinated (coords e) 7 13 == some .E
+
+#guard chlorinatedOctyl
+
+end CoverReplay
 
 end EndocyclicClosureWitness
 assert_kernel_only EndocyclicClosureWitness.decisive_sphere

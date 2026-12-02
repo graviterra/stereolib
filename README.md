@@ -14,10 +14,11 @@ when auxiliary Rule 1b distances are measured from the active focus instead of t
 [Ring proof status](RING_STATUS.md) · [Run or replay the ring evaluator](docs/ring-evaluator.md) ·
 [Proved acyclic results](#what-is-proved) · [Collaborate](#collaborate)
 
-## Ring results as of 30 November 2026
+## Ring results as of 2 December 2026
 
 | Result | What the evidence establishes |
 | --- | --- |
+| One interior bond can decide a cumulene descriptor | Whenever the retained-interior convention assigns a descriptor and consensus over interior choices fails, the public audit identifies one bond and two replayable choices differing only there. On the saved cyclic ethyl triene, changing bond 2–3 takes E to Z. [Molecular theorem](TetraStereo/Engine/RingAlkeneAuxiliary.lean) · [Replay](validation/ring-chronology/CumuleneInterior.lean) |
 | Selected monoalkene and exocyclic reports | A separate live endpoint extends the single-bond route; molecular theorems cover specified bicyclohexene and exocyclic graphs. [Scope](TetraStereo/Engine/RingMonoalkeneReport.lean) · [Molecular reports](TetraStereo/Examples/ExocyclicRingReports.lean) |
 | Whole-report cyclic family | On the 25-atom paired-cyclopropyl graph, seven oriented volumes determine every requested row. Of 64 donor-triple pairs, Rule 4b decides 48, Rule 5 decides eight complementary pairs, and eight identical pairs refuse. [Report](TetraStereo/Examples/PairedCyclopropylPublic.lean) · [Classification](TetraStereo/Examples/PairedCyclopropylComparison.lean) |
 | Recursive full-path source report | On one admitted, prepared geometry, each requested atom has a unique source-derived result, including refusals and repeated requests. [Report theorem](TetraStereo/Engine/RingFullPathReport.lean) |
@@ -28,6 +29,27 @@ when auxiliary Rule 1b distances are measured from the active focus instead of t
 | A 31-atom ring with frozen auxiliary labels | The grouped comparison returns the expected scores for Rules 4a, 4b, 4c and 5, and for a complete tie. A variant with constitutionally matched sibling branches checks both a Rule 4b decision and a tie. [Fixture and assertions](TetraStereo/Examples/RingRetainedUnitControl.lean) |
 | Exact reports for the regenerated profile | Under the stated admission and calibration hypotheses, independently specified priorities determine the letter, casing or refusal at every detected centre for this reference policy. [Exact report certificate](TetraStereo/Engine/LocalizedChemicalRingExactCertificate.lean) |
 | A limit of the pinned Centres 1.0 procedure | Renumbering two carbons changes its fluorospiro descriptor from `S` to `s`. The independent ring-pair calculation gives `S` under both numberings and `R` on reflection. [Renumbering witness](TetraStereo/Examples/CentresRingSpiroCasing.lean) · [Molecular calculation](TetraStereo/Examples/RingTwoPairFluorospiro.lean) |
+
+The new `Engine.ringAlkeneAuxiliaryBond?` ranks alkene ends through occurrence-relative
+Rule 3, including reciprocal dependencies between remote double bonds. The separate
+`ringAlkeneStereoFromRaw?` also uses supported tetrahedral donors to return E/Z or
+seqCis/seqTrans. These extend the opt-in alkene routes; they do not replace the single-bond
+hydrogen-consensus report. Molecular proofs cover the written cyclobutane diene, a bridged diene
+and a fused triene. The target-bond noninterference theorem allows every change to that bond's
+own auxiliary observations without changing its end priorities.
+[Evaluator and theorems](TetraStereo/Engine/RingAlkeneAuxiliary.lean) ·
+[Molecular laws](validation/ring-chronology/AlkeneAuxiliary.lean)
+
+Cumulene APIs now distinguish a chosen descriptor from copy-policy consensus. The project's
+conditional reader counts each direct terminal C=C once and retains ordinary interior duplicates.
+`ringCumuleneInteriorConsensus?` varies only interior choices; the stricter
+`ringCumuleneInvariantDescriptor?` varies terminal choices too. A new localized-carbenium triene
+separates these conventions: retained interior copies give E where single interior edges give Z
+on its cyclic ethyl control. Centres and Jmol disagree on these saved structures. The kernel
+checks the relevant molecular comparisons; agreement with either implementation is not source approval.
+[Core-copy policies](TetraStereo/Engine/RingCoreCopies.lean) ·
+[Discriminating molecular controls](validation/ring-chronology/CumuleneInterior.lean) ·
+[Source interpretation and replay limits](validation/ring-chronology/random-rings/alkene-auxiliaries/README.md)
 
 The opt-in `Engine.ringAlkeneEndpointRootedBond?` now ranks each exterior ligand pair from
 its own physical alkene endpoint, retaining ordinary multiple-bond expansion. It requires strict
@@ -323,7 +345,7 @@ in the result field. Counterexamples are useful without a repair. See
 Sources live in [OneCenter](TetraStereo/OneCenter) (models, algorithms, proofs),
 [Engine](TetraStereo/Engine), [Certificate](TetraStereo/Certificate),
 [Examples](TetraStereo/Examples) and [UniversalProof](TetraStereo/UniversalProof). The
-[module inventory](source-modules.json) records 4,758 maintained Lean modules, or 4,759 source
+[module inventory](source-modules.json) records 4,764 maintained Lean modules, or 4,765 source
 files with the umbrella. A module count is
 not a theorem count, and the words "complete" or
 "universal" in a name do not override the hypotheses of its declarations.
@@ -336,9 +358,10 @@ python3 -B tools/check_source_tree.py
 ```
 
 Build selected modules under an enforced memory limit. GitHub runs static source checks.
-The latest focused verification checked the endpoint-rooted public API, the 15 kernel assertions
-in the closure witness file, and the 252-molecule series. These checks used the development
-dependency cache under a 6 GiB process-tree limit. A clean build of the full distribution remains unverified.
+The December 2 verification built the public API with the development dependency cache and
+checked ten kernel-only declarations through that import. The single-bond diagnostic and
+molecular controls have focused replays. The build ran under a 6 GiB process-tree limit with
+swap disabled. A clean build of the full distribution remains unverified.
 [Build instructions](BUILDING.md) · [Verification record](RING_STATUS.md#verification-boundary)
 
 ## Citation and license

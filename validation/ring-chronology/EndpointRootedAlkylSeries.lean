@@ -1,4 +1,4 @@
-import TetraStereo.Engine.RingAlkeneConfiguration
+import TetraStereo.Engine.RingAlkeneLocality
 
 /-! Compare the sphere formula against full Rule 1a keys on generated
 1-(straight alkyl)cycloalkenes. Ring atoms are 0 through r−1, the axis
@@ -24,7 +24,10 @@ private def confirmed (r length : Nat) : Bool := Id.run do
   let some alkyl := RingEndocyclicClosure.armKey? m [0] r | return false
   let depth := min r (length+1)
   let cmp := RawMolecule.compareSparseCanonicalLayers RawMolecule.compareCIPAtomicLabel
-  return depth ≤ ring.rule1a.length && depth ≤ alkyl.rule1a.length &&
+  let site : RingAlkeneLocality.Site := ⟨m,0,1,r-1,r⟩
+  return RingAlkeneLocality.beforeReturnComparison? site (depth-2) == some .eq &&
+    RingAlkeneLocality.beforeReturnOrder? site (depth-1) == some .gt &&
+    depth ≤ ring.rule1a.length && depth ≤ alkyl.rule1a.length &&
     cmp (ring.rule1a.take (depth-1)) (alkyl.rule1a.take (depth-1)) == .eq &&
     cmp (ring.rule1a.take depth) (alkyl.rule1a.take depth) == .gt
 

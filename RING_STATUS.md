@@ -1,8 +1,79 @@
-# Ring source status — 30 November 2026
+# Ring source status — 2 December 2026
 
 The ring programme now has an explicit executable development profile and an independent
 source-model connection to its detected-centre report. This is a scoped source update, not a
 claim of full CIP correctness, chemical completion or release readiness.
+
+## Which interior bond changes the final descriptor?
+
+For any raw cumulene request where the retained-interior convention assigns a descriptor,
+Lean proves an exact criterion. Consensus over interior choices fails if and only if the
+audit returns a bond and a background selection. Replaying that background gives the original
+descriptor. Counting one additional interior bond once gives a different descriptor or leaves
+the reading undetermined. The background matters when several changes interact. On the cyclic
+ethyl triene at seed 41984, the background is empty and changing only bond 2–3 takes E to Z
+on both the saved geometry and its mirror. Which treatment the chemical rules prescribe on
+this structure remains open.
+[Public theorem](TetraStereo/Engine/RingAlkeneAuxiliary.lean) ·
+[Search and correctness proof](TetraStereo/Engine/RingCorePolicyChange.lean) ·
+[Molecular replay and interacting-bond control](validation/ring-chronology/CumuleneInterior.lean)
+
+A separate theorem reduces the work needed for the planar reference comparison. Only core
+bonds that can remove a reachable multiple-bond duplicate can change the projected occurrence
+tree. Varying those bonds gives the same consensus as varying all core bonds. If the tree
+contains no such copy, a single reading suffices. The cyclopropane control checks this case.
+[Projection theorem](TetraStereo/Engine/RingCoreCopies.lean) ·
+[Molecular control](validation/ring-chronology/CoreCopies.lean)
+
+## December 2 occurrence-relative auxiliaries and core copies
+
+The new `Engine.ringAlkeneAuxiliaryBond?` ranks alkene ends through occurrence-relative
+Rule 3, including reciprocal dependencies between remote double bonds. The separate
+`ringAlkeneStereoFromRaw?` also uses supported tetrahedral donors to return E/Z or
+seqCis/seqTrans. These extend the opt-in alkene routes; they do not replace the single-bond
+hydrogen-consensus report. Molecular proofs cover the written cyclobutane diene, a bridged diene
+and a fused triene. The target-bond noninterference theorem allows every change to that bond's
+own auxiliary observations without changing its end priorities.
+[Evaluator and theorems](TetraStereo/Engine/RingAlkeneAuxiliary.lean) ·
+[Molecular laws](validation/ring-chronology/AlkeneAuxiliary.lean)
+
+Cumulene APIs now distinguish a chosen descriptor from copy-policy consensus. The project's
+conditional reader counts each direct terminal C=C once and retains ordinary interior duplicates.
+`ringCumuleneInteriorConsensus?` varies only interior choices; the stricter
+`ringCumuleneInvariantDescriptor?` varies terminal choices too. A new localized-carbenium triene
+separates these conventions: retained interior copies give E where single interior edges give Z
+on its cyclic ethyl control. Centres and Jmol disagree on these saved structures. The kernel
+checks the relevant molecular comparisons; agreement with either implementation is not source approval.
+[Core-copy policies](TetraStereo/Engine/RingCoreCopies.lean) ·
+[Discriminating molecular controls](validation/ring-chronology/CumuleneInterior.lean) ·
+[Source interpretation and replay limits](validation/ring-chronology/random-rings/alkene-auxiliaries/README.md)
+
+Rule 3 observations belong to actual directed real-to-real double-edge occurrences, not to
+atom-wide labels. Remote references are ranked in that occurrence tree; unresolved active
+bonds stop a dependency. The Rule 3-only route does not supply general Rules 4/5 at remote
+alkenes. Its raw geometry and target noninterference proofs characterize the named procedure.
+The donor-aware stereo route has its own domain and reflection law: ordinary E/Z is preserved,
+while seqCis and seqTrans exchange.
+[Donor construction](TetraStereo/Engine/RingAlkeneDonors.lean) ·
+[Occurrence reader](TetraStereo/Engine/RingAlkeneAuxiliary.lean)
+
+The earlier neutral-hydrocarbon cumulene panel did not distinguish the interior choices. A
+local frontier theorem explains a sufficient reason those comparisons decide before the copies
+enter; the trivalent +1 carbon removes that protection. The expanded donor reader allows a
+localized +1 carbon with three single C bonds outside the selected carbon axis. This scoped
+extension is not a general charged-molecule theorem. The pinned eight-geometry panel, its mirrors,
+Jmol and Centres outputs, and the capped-neighbor control are separate executable evidence.
+[Interior-copy criterion and comparisons](validation/ring-chronology/CumuleneInterior.lean) ·
+[Pinned external replay](validation/ring-chronology/check_cumulene_interior.py)
+
+The public planar endpoint requires a supplied plane, pilot, bridge and torsional restriction,
+plus copy-invariant in-plane reference priorities. The brominated paracyclophane control gives
+Sp/Rp on reflection in both Kekulé forms. Trigonal face ranks use one common molecular view.
+Helicity and octahedral controls retain identified physical references/trans pairs; automatic
+identification and arbitrary-coordinate polyhedral assignment remain open.
+[Planar reader](TetraStereo/Engine/RingAlkeneAuxiliary.lean) ·
+[Face parity](TetraStereo/Engine/RingAlkeneFaceParity.lean) ·
+[Molecular core controls](validation/ring-chronology/CoreCopies.lean)
 
 ## Endpoint-rooted update after the November 30 checkpoint
 
@@ -461,6 +532,20 @@ Jmol correspondence nor justify retrying every baseline refusal in full mode.
 
 ## Verification boundary
 
+On December 2 the bounded helper built the public API using its selected dependency closure
+and the existing development cache. The public API build, new molecular proof and core-copy controls
+ran under 6 GiB. Broader fixture replays ran serially with swap disabled and individual
+limits of 6 or 10 GiB. Ten kernel-only guards on a fresh public API import
+covered the molecular sensitivity criterion, its certificate, core-copy projection and the
+direction, face and reflection laws. The triene driver separately exercises the executable
+auditor on eight coordinate tables and their mirrors. Four readings exposed a decisive bond,
+six were invariant and six had no baseline descriptor. The policy interaction and strict-axis
+controls have kernel proofs. The pinned external replay returned all 32 expected Centres
+readings with empty diagnostic output and reproduced all 16 Jmol readings.
+[Triene driver](validation/ring-chronology/CumuleneInterior.lean) ·
+[Strict-axis control](validation/ring-chronology/CoreCopies.lean) ·
+[External replay](validation/ring-chronology/check_cumulene_interior.py)
+
 For the endpoint-rooted update, a focused check imported the public API and passed four
 kernel-only assertions covering the return along a simple path, the two terminal copies,
 endpoint exchange and the first differing sphere. Lean also checked the complete exported
@@ -545,8 +630,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,758 maintained Lean modules.
-The original umbrella brings the package total to 4,759 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,764 maintained Lean modules.
+The original umbrella brings the package total to 4,765 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

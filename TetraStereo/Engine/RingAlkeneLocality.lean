@@ -30,11 +30,47 @@ abbrev Layers := List (List RawMolecule.CanonicalAtomicEntry)
 private def leaf (z : Nat) : Layers := [[([],⟨z,1⟩)]]
 
 private def assemble (z : Nat) (children : List Layers) : Layers :=
-  let sorted := children.mergeSort fun a b =>
-    RawMolecule.compareSparseCanonicalLayers RawMolecule.compareCIPAtomicLabel a b != .lt
+  let sorted := sortDescBy (fun a b =>
+    RawMolecule.compareSparseCanonicalLayers RawMolecule.compareCIPAtomicLabel a b != .lt) children
   let height := sorted.foldl (fun depth k => max depth k.length) 0
   leaf z ++ (List.range height).map fun d => sorted.zipIdx.flatMap fun (k,slot) =>
     RawMolecule.prefixCanonicalAtomicLayer slot (k.getD d [])
+
+/-- Rank nuclear charges on a finite prefix, preserving sibling positions.
+Mancude fractional labels require a different observation. -/
+def atomicLayers (m : RawMolecule) : Nat → RingEndocyclicCoreCut.Tree → Layers
+  | 0,.node v _ => leaf (m.atomZAt v)
+  | d+1,.node v children => assemble (m.atomZAt v) (children.map (atomicLayers m d))
+
+/-- Compare edge walks from the two attachments. A closure on the final
+sphere contributes its atom label. An interior revisit makes this comparison
+unavailable. Depth zero observes the attachment atom alone (sphere I). -/
+def beforeReturnComparison? (s : Site) (d : Nat) : Option Ordering := do
+  let root := RawMolecule.canonicalRoot s.near
+  let r := root s.ring
+  let p := root s.pendant
+  guard (RingEndocyclicCoreCut.noInteriorReturn s.mol d r &&
+    RingEndocyclicCoreCut.noInteriorReturn s.mol d p)
+  let layers := fun n => atomicLayers s.mol d (RingEndocyclicCoreCut.walkTree s.mol d n)
+  return RawMolecule.compareSparseCanonicalLayers RawMolecule.compareCIPAtomicLabel (layers r) (layers p)
+
+/-- The independently unrolled comparison equals the same atomic-number
+observation on the production occurrence trees at this depth. -/
+theorem beforeReturnComparison_eq (s : Site) (d : Nat)
+    (r : RingEndocyclicCoreCut.noInteriorReturn s.mol d (RawMolecule.canonicalRoot s.near s.ring) = true)
+    (p : RingEndocyclicCoreCut.noInteriorReturn s.mol d (RawMolecule.canonicalRoot s.near s.pendant) = true) :
+    let layers := fun a => atomicLayers s.mol d (RingEndocyclicCoreCut.tree s.mol (fun _ => false)
+      d (RawMolecule.canonicalRoot s.near a))
+    beforeReturnComparison? s d = some (RawMolecule.compareSparseCanonicalLayers
+      RawMolecule.compareCIPAtomicLabel (layers s.ring) (layers s.pendant)) := by
+  simp [beforeReturnComparison?,r,p,RingEndocyclicCoreCut.before_interior_return _ _ _ r,
+    RingEndocyclicCoreCut.before_interior_return _ _ _ p]
+
+/-- Only a strict comparison decides a priority. -/
+def beforeReturnOrder? (s : Site) (d : Nat) : Option Ordering := do
+  let o ← beforeReturnComparison? s d
+  guard (o != .eq)
+  return o
 
 /-- Grow from one attachment in the component outside the two core atoms.
 Each other attachment to the core becomes a terminal copy. An exterior C=C
@@ -240,3 +276,4 @@ assert_kernel_only TetraStereo.Engine.RingAlkeneLocality.unique_of_interventions
 assert_kernel_only TetraStereo.Engine.RingAlkeneLocality.detachedBond_swap
 assert_kernel_only TetraStereo.Engine.RingAlkeneLocality.detached_preserved
 assert_kernel_only TetraStereo.Engine.RingAlkeneLocality.remoteStable_of_local
+assert_kernel_only TetraStereo.Engine.RingAlkeneLocality.beforeReturnComparison_eq

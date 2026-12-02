@@ -146,3 +146,53 @@ octyl example, duplicate origins and retention, saturated controls, carbon-cap
 transfer, and the endpoint-rooted octyl/decyl readings. These are kernel
 checks, not external source approval. See the
 [source analysis](cyclic-alkene-configuration/source-adjudication.md).
+
+## Alkene auxiliaries and cumulene controls
+
+The [new panel guide](alkene-auxiliaries/README.md) describes occurrence-relative
+Rule 3 observations, nested dependencies, tetrahedral donor controls and cumulene
+interior-copy tests. Saved input tables are synthetic Cartesian fixtures, not
+external source corpora. Their configuration readings do not establish molecular
+stability or resolve the stated source-policy gaps.
+
+With RDKit 2025.09.6 active, the pinned Jmol inputs above and Java available,
+run from the public repository root:
+
+```sh
+python3 validation/ring-chronology/check_alkene_auxiliaries.py
+python3 validation/ring-chronology/check_alkene_donors.py
+python3 validation/ring-chronology/check_core_copies.py
+python3 validation/ring-chronology/check_cumulene_interior.py /path/to/centres-1.0.jar
+```
+
+All four honor `JMOL_JAR` and `JMOL_SOURCES` and require no Hanson SDF. The last
+checker uses Java source-file launching for the included adapter; this workflow
+was checked with OpenJDK 25. Obtain the external binary from the
+[Centres 1.0 upstream release](https://github.com/SiMolecule/centres/releases).
+The checker requires SHA-256
+`99fd24cfbb73a138942cf30012980d2174b5a185c61739550a118b16ba1f03bd`;
+it does not substitute the separately prepared pinned-core snapshot jar.
+No external JAR is redistributed here.
+
+Recorded reference replay results:
+
+- Auxiliary panel: Jmol 12/12 bluebook, 12/12 joined, 72/72 fused, 16/16 nested,
+  and 42/42 nested-bridge readings. RDKit matches 0/12, 0/12, 72/72, 12/16,
+  and 40/42 respectively.
+- Donor panel: 168 coordinate tables, 336 Jmol readings, 236/336 RDKit agreement.
+- Cumulene panel: 52 regenerated coordinate tables and 104 original/mirror
+  Jmol readings.
+- Interior trienes: eight regenerated structures, 16 Jmol readings and 32
+  Centres readings across both endpoint orders.
+
+These scripts fail when a frozen observation or regenerated table changes;
+program disagreements are retained explicitly. The new Lean validation files
+are `AlkeneAuxiliary`, `AlkeneAuxiliarySeries`, `AlkeneDonors`,
+`AlkeneLocalityConflict`, `CoreCopies`, `CumuleneInterior`, and
+`NestedAlkeneAuxiliary`. Run their kernel checks/replays only inside the verified
+aggregate memory scope after building the required imports with the bounded
+helper. `AlkeneAuxiliarySeries` prints
+`384 bond readings on 24 graphs across both numberings`.
+The endpoint-rooted alkyl series also checks the production before-return
+comparison at the predicted preceding and deciding depths; its 252-case
+stdout remains unchanged.

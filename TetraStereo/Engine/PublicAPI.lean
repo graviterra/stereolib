@@ -22,6 +22,8 @@ import TetraStereo.Engine.RingRecursiveSignedReport
 import TetraStereo.Engine.RingPopulationReport
 import TetraStereo.Engine.RingHydrogenReport
 import TetraStereo.Engine.RingAlkeneLocality
+import TetraStereo.Engine.RingCoreDirection
+import TetraStereo.Engine.RingAlkeneFaceParity
 import TetraStereo.Engine.RingHistoryConstitutionalHand
 import TetraStereo.Engine.RingHydrogenReportDomain
 import TetraStereo.Engine.RingWrittenHydrogenReadings
@@ -178,6 +180,39 @@ abbrev ringAlkeneSimpleExteriorReturn := RingEndocyclicCoreCut.simple_exterior_r
 
 /-- Rule 1a E/Z when each pair is ranked from its own alkene endpoint. -/
 abbrev ringAlkeneEndpointRootedBond? := RingAlkeneConfiguration.endpointRootedBond?
+
+/-- Rank both alkene ends through occurrence-relative Rule 3 on a written hydrocarbon. -/
+abbrev ringAlkeneAuxiliaryBond? := RingAlkeneAuxiliary.fromRaw?
+
+/-- E/Z or seqCis/seqTrans from the two independently ranked alkene ends, including interacting tetrahedral donors. -/
+abbrev ringAlkeneStereoFromRaw? := RingAlkeneAuxiliary.stereoFromRaw?
+
+/-- A constitutional comparison that agrees under every internal core-copy choice. -/
+abbrev ringInvariantCoreRay? := RingAlkeneAuxiliary.invariantCoreRay?
+
+/-- Terminal-to-terminal axial or planar assignment on a constitutionally resolved cumulene. -/
+abbrev ringCumuleneStereoFromRaw? := RingCoreCopies.cumuleneFromRaw?
+
+/-- Cumulene descriptor with terminal bonds counted once and ordinary interior duplicates retained. -/
+abbrev ringCumuleneDescriptorFromRaw? := RingAlkeneAuxiliary.cumuleneDescriptorFromRaw?
+
+
+abbrev ringCumuleneInteriorConsensus? := RingAlkeneAuxiliary.interiorInvariantCumuleneFromRaw?
+
+/-- A certified single interior-bond witness whenever an assigned cumulene fails interior consensus. -/
+abbrev ringCumuleneInteriorAudit? := RingAlkeneAuxiliary.cumuleneInteriorAudit?
+/-- Replay a selected set of interior bonds counted once on the perceived axis. -/
+abbrev ringCumuleneInteriorChoice? := RingAlkeneAuxiliary.cumuleneInteriorChoice?
+abbrev ringCumuleneInteriorSensitiveIff := RingAlkeneAuxiliary.cumuleneInteriorSensitive_iff
+
+/-- Require the same result even when the terminal copy policies vary. -/
+abbrev ringCumuleneInvariantDescriptor? := RingAlkeneAuxiliary.invariantCumuleneFromRaw?
+
+/-- Planar chirality with a witnessed plane and copy-invariant in-plane reference priorities. -/
+abbrev ringPlanarStereoInvariant? := RingAlkeneAuxiliary.invariantPlaneFromRaw?
+
+/-- Ranked trigonal faces for a single common molecular view. -/
+abbrev ringAlkeneFaces? := RingAlkeneFaceParity.fromRaw?
 
 /-- Fully separated constitutional ligands in physical atom IDs at a newest-first
 history of an admitted single-bond digraph. -/

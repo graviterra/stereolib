@@ -241,9 +241,99 @@ theorem exterior_agreement_iff (m : RawMolecule) (ordinary : OrdinaryOrders m) (
   rw [exterior_cut m ordinary p q a fuel outside, eq_comm]
   exact cut_invisible_iff _ _ _ _
 
+/-- Follow each written edge without cutting revisits. Extra copies of a
+multiple bond remain terminal. A depth bound keeps the walk tree finite. -/
+private def walkChild (n : CanonicalBranchNode) (s : Nat × Nat) : CanonicalBranchNode :=
+  ⟨s.1,n.atom,s.1 :: n.history,if s.2 != 0 then .multipleBondDuplicate n.depth else .realAtom⟩
+
+def walkTree (m : RawMolecule) : Nat → CanonicalBranchNode → Tree
+  | 0,n => .node n.atom []
+  | d+1,n => .node n.atom (if n.forcedLeaf then [] else
+      (m.canonicalChildCopies n).map fun s => walkTree m d (walkChild n s))
+
+/-- A repeated atom exactly on the boundary is allowed. Only expanding
+a repeated occurrence strictly inside the observed ball can expose the cut. -/
+def noInteriorReturn (m : RawMolecule) : Nat → CanonicalBranchNode → Bool
+  | 0,_ | 1,_ => true
+  | d+2,n => n.forcedLeaf || (m.canonicalChildCopies n).all fun s =>
+      s.2 != 0 || (!n.history.contains s.1 && noInteriorReturn m (d+1) (walkChild n s))
+
+/-- The atom-labelled occurrence tree agrees with unrestricted edge walks
+through any depth before an interior return. Holds on arbitrary raw graphs,
+including branched and fused graphs. This statement concerns atom labels,
+not duplicate provenance or priority rules that inspect it. -/
+theorem before_interior_return (m : RawMolecule) (d : Nat) (n : CanonicalBranchNode)
+    (safe : noInteriorReturn m d n = true) :
+    tree m (fun _ => false) d n = walkTree m d n := by
+  induction d generalizing n with
+  | zero => rfl
+  | succ d ih =>
+    cases leaf : n.forcedLeaf with
+    | true => simp [tree,walkTree,leaf]
+    | false =>
+      simp only [tree,walkTree,leaf,Bool.false_or,Bool.false_eq_true,if_false,expand m n leaf,
+        List.map_map,Tree.node.injEq,true_and,List.map_inj_left,Function.comp_apply]
+      intro s mem
+      cases d with
+      | zero => rfl
+      | succ k =>
+        have permitted := List.all_eq_true.mp
+          (show (m.canonicalChildCopies n).all _ = true from by
+            simpa only [noInteriorReturn,leaf,Bool.false_or] using safe) s mem
+        by_cases copy : s.2 = 0
+        · simp [copy] at permitted
+          have same : child n s = walkChild n s := by simp [child,walkChild,copy,permitted.1]
+          rw [same]
+          exact ih _ permitted.2
+        · have same : child n s = walkChild n s := by simp [child,walkChild,copy]
+          rw [same]
+          have terminal : (walkChild n s).forcedLeaf = true := by
+            simp [walkChild,copy,CanonicalBranchNode.forcedLeaf]
+          simp [tree,walkTree,terminal]
+
+/-- Detect an observable difference caused by opening the first ring closure
+along any walk. A closure with no outward children is invisible even when
+it occurs strictly inside the truncation. -/
+def exposesReturn (m : RawMolecule) : Nat → CanonicalBranchNode → Bool
+  | 0,_ | 1,_ => false
+  | d+2,n => !n.forcedLeaf && (m.canonicalChildCopies n).any fun s =>
+    if s.2 != 0 then false else if n.history.contains s.1 then
+      !(m.canonicalChildCopies (walkChild n s)).isEmpty
+    else exposesReturn m (d+1) (walkChild n s)
+
+/-- Necessary and sufficient for the *entire* truncated atom-labelled trees
+to agree. Their first visible difference must lie below a repeated occurrence.
+Distinct trees can still give the same atomic-number priority. -/
+theorem walk_agreement_iff (m : RawMolecule) (d : Nat) (n : CanonicalBranchNode) :
+    tree m (fun _ => false) d n = walkTree m d n ↔ exposesReturn m d n = false := by
+  induction d generalizing n with
+  | zero => simp [tree,walkTree,exposesReturn]
+  | succ d ih =>
+    cases d with
+    | zero => exact iff_of_true (before_interior_return _ _ _ rfl) rfl
+    | succ k =>
+      cases leaf : n.forcedLeaf with
+      | true => simp [tree,walkTree,exposesReturn,leaf]
+      | false =>
+        simp only [tree,walkTree,leaf,Bool.false_or,Bool.false_eq_true,if_false,expand m n leaf,
+          List.map_map,Tree.node.injEq,true_and,List.map_inj_left,Function.comp_apply,
+          exposesReturn,Bool.not_false,Bool.true_and,List.any_eq_false]
+        apply forall_congr'
+        intro s
+        apply forall_congr'
+        intro _
+        by_cases copy : s.2 = 0
+        · by_cases seen : s.1 ∈ n.history
+          · simp [child,walkChild,copy,seen,CanonicalBranchNode.forcedLeaf]
+          · have same : child n s = walkChild n s := by simp [child,walkChild,copy,seen]
+            simpa [same,copy,seen,tree,walkTree] using ih (walkChild n s)
+        · simp [child,walkChild,copy,CanonicalBranchNode.forcedLeaf]
+
 end TetraStereo.Engine.RingEndocyclicCoreCut
 
 assert_kernel_only TetraStereo.Engine.RingEndocyclicCoreCut.real_partner_return
 assert_kernel_only TetraStereo.Engine.RingEndocyclicCoreCut.partner_cut
 assert_kernel_only TetraStereo.Engine.RingEndocyclicCoreCut.exterior_agreement_iff
 assert_kernel_only TetraStereo.Engine.RingEndocyclicCoreCut.simple_exterior_return
+assert_kernel_only TetraStereo.Engine.RingEndocyclicCoreCut.before_interior_return
+assert_kernel_only TetraStereo.Engine.RingEndocyclicCoreCut.walk_agreement_iff

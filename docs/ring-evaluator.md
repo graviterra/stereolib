@@ -24,6 +24,76 @@ at rerooted auxiliaries described below.
 The accumulated-reference regenerated profile and pinned Centres 1.0 adapter remain separately
 named procedures. Agreement with any one procedure does not establish agreement with another.
 
+## Occurrence-relative alkene and core-copy readers
+
+The new `Engine.ringAlkeneAuxiliaryBond?` ranks alkene ends through occurrence-relative
+Rule 3, including reciprocal dependencies between remote double bonds. The separate
+`ringAlkeneStereoFromRaw?` also uses supported tetrahedral donors to return E/Z or
+seqCis/seqTrans. These extend the opt-in alkene routes; they do not replace the single-bond
+hydrogen-consensus report. Molecular proofs cover the written cyclobutane diene, a bridged diene
+and a fused triene. The target-bond noninterference theorem allows every change to that bond's
+own auxiliary observations without changing its end priorities.
+[Evaluator and theorems](../TetraStereo/Engine/RingAlkeneAuxiliary.lean) ·
+[Molecular laws](../validation/ring-chronology/AlkeneAuxiliary.lean)
+
+Cumulene APIs now distinguish a chosen descriptor from copy-policy consensus. The project's
+conditional reader counts each direct terminal C=C once and retains ordinary interior duplicates.
+`ringCumuleneInteriorConsensus?` varies only interior choices; the stricter
+`ringCumuleneInvariantDescriptor?` varies terminal choices too. A new localized-carbenium triene
+separates these conventions: retained interior copies give E where single interior edges give Z
+on its cyclic ethyl control. Centres and Jmol disagree on these saved structures. The kernel
+checks the relevant molecular comparisons; agreement with either implementation is not source approval.
+[Core-copy policies](../TetraStereo/Engine/RingCoreCopies.lean) ·
+[Discriminating molecular controls](../validation/ring-chronology/CumuleneInterior.lean) ·
+[Source interpretation and replay limits](../validation/ring-chronology/random-rings/alkene-auxiliaries/README.md)
+
+Import `TetraStereo.Engine.PublicAPI` for the aliases. The alkene calls take a raw molecule,
+coordinates and zero-based endpoint IDs. The Rule 3 route requires valence-complete neutral C/H
+input with supported isolated double bonds and can handle multiply bridged endocyclic graphs.
+Missing references, active dependencies or unusable geometry can leave it undetermined.
+The donor-aware and cumulene routes have their own structural checks; use each declaration's
+domain rather than transferring admission from another endpoint.
+
+| Task | Public name |
+| --- | --- |
+| Return ranked alkene ends and Rule 3 deciding spheres | `ringAlkeneAuxiliaryBond?` |
+| Return E/Z or seqCis/seqTrans with supported tetrahedral donors | `ringAlkeneStereoFromRaw?` |
+| Apply the terminal-once/interior-expanded cumulene convention | `ringCumuleneDescriptorFromRaw?` |
+| Locate one interior bond that changes an assigned descriptor | `ringCumuleneInteriorAudit?` |
+| Replay a supplied interior selection | `ringCumuleneInteriorChoice?` |
+| Audit all interior choices with terminals fixed | `ringCumuleneInteriorConsensus?` |
+| Require agreement across terminal and interior choices | `ringCumuleneInvariantDescriptor?` |
+| Check a supplied planar stereogenic unit | `ringPlanarStereoInvariant?` |
+| Rank trigonal faces in a common molecular view | `ringAlkeneFaces?` |
+
+For an audit, supply the same raw molecule, coordinates and terminal atom IDs as for
+`ringCumuleneDescriptorFromRaw?`. A result of `some (.invariant d)` certifies agreement over
+all interior choices with the terminals counted once. A result of `some (.sensitive d c)`
+gives two choices to pass to `ringCumuleneInteriorChoice?`. The first, `c.background`,
+returns `some d`. The second, `c.background ++ [c.bond]`, returns `c.afterReading`, which
+may be a different descriptor or `none`. An outer `none` from the audit means the baseline
+did not assign a descriptor. Bond pairs use zero-based atom IDs oriented from the first
+terminal toward the second, in traversal order.
+
+The initial subset search can take exponentially many readings. Once it finds a differing
+subset, it bisects prefix lengths to locate one decisive addition, even when intermediate
+readings change more than once. The witness need not be unique. On the cyclic ethyl fixture
+at seed 41984, the two choices are `[]` and `[(2,3)]`, which give E and Z on both geometries.
+[Public equivalence](../TetraStereo/Engine/RingAlkeneAuxiliary.lean) ·
+[Executable control](../validation/ring-chronology/CumuleneInterior.lean)
+
+A consensus endpoint returning outer `none` must not be read as agreement or as a completed
+chemical refusal. The chosen-policy descriptor and the consensus audits answer separate questions.
+The planar call requires a witnessed plane and physical reference data; it does not discover
+arbitrary planar stereogenic units.
+
+The [auxiliary/core replay guide](../validation/ring-chronology/random-rings/alkene-auxiliaries/README.md)
+links the exact fixtures, source passages and commands. It separates kernel molecular proofs,
+finite conformer panels and implementation comparisons. Prepare only the selected Lean dependencies
+with the bounded helper and run each driver in the enforced aggregate-memory scope. The
+interior-copy Python replay additionally needs RDKit 2025.09.6, digest-matching Jmol jars and the
+pinned Centres 1.0 jar, plus Java source-file launching with sibling sources.
+
 ## Cyclic-alkene geometry and priority conventions
 
 The opt-in `Engine.ringAlkeneEndpointRootedBond?` now ranks each exterior ligand pair from
