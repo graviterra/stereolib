@@ -18,6 +18,7 @@ when auxiliary Rule 1b distances are measured from the active focus instead of t
 
 | Result | What the evidence establishes |
 | --- | --- |
+| Cumulene interactions of arbitrarily high order | For every positive integer `k`, the constructed ring’s ranking model changes its descriptor only when all `k` interior duplicate pairs are suppressed. Lean connects the complete donor branches to both raw tree builders at every order. Public descriptor replay covers all 256 choices at order eight. [Family theorem](TetraStereo/Examples/CumuleneRingFamily.lean) · [Raw-tree bridge](TetraStereo/Examples/CumuleneRingSortedTrees.lean) · [Public replay](validation/ring-chronology/CumuleneRingFamily.lean) |
 | One interior bond can decide a cumulene descriptor | Whenever the retained-interior convention assigns a descriptor and consensus over interior choices fails, the public audit identifies one bond and two replayable choices differing only there. On the saved cyclic ethyl triene, changing bond 2–3 takes E to Z. [Molecular theorem](TetraStereo/Engine/RingAlkeneAuxiliary.lean) · [Replay](validation/ring-chronology/CumuleneInterior.lean) |
 | Selected monoalkene and exocyclic reports | A separate live endpoint extends the single-bond route; molecular theorems cover specified bicyclohexene and exocyclic graphs. [Scope](TetraStereo/Engine/RingMonoalkeneReport.lean) · [Molecular reports](TetraStereo/Examples/ExocyclicRingReports.lean) |
 | Whole-report cyclic family | On the 25-atom paired-cyclopropyl graph, seven oriented volumes determine every requested row. Of 64 donor-triple pairs, Rule 4b decides 48, Rule 5 decides eight complementary pairs, and eight identical pairs refuse. [Report](TetraStereo/Examples/PairedCyclopropylPublic.lean) · [Classification](TetraStereo/Examples/PairedCyclopropylComparison.lean) |
@@ -345,7 +346,7 @@ in the result field. Counterexamples are useful without a repair. See
 Sources live in [OneCenter](TetraStereo/OneCenter) (models, algorithms, proofs),
 [Engine](TetraStereo/Engine), [Certificate](TetraStereo/Certificate),
 [Examples](TetraStereo/Examples) and [UniversalProof](TetraStereo/UniversalProof). The
-[module inventory](source-modules.json) records 4,764 maintained Lean modules, or 4,765 source
+[module inventory](source-modules.json) records 4,773 maintained Lean modules, or 4,774 source
 files with the umbrella. A module count is
 not a theorem count, and the words "complete" or
 "universal" in a name do not override the hypotheses of its declarations.
@@ -358,10 +359,10 @@ python3 -B tools/check_source_tree.py
 ```
 
 Build selected modules under an enforced memory limit. GitHub runs static source checks.
-The December 2 verification built the public API with the development dependency cache and
-checked ten kernel-only declarations through that import. The single-bond diagnostic and
-molecular controls have focused replays. The build ran under a 6 GiB process-tree limit with
-swap disabled. A clean build of the full distribution remains unverified.
+The latest focused verification selected the public API and the sorted-tree proof for the
+cumulene family, using the development dependency cache and a 6 GiB process-tree limit with
+swap disabled. The molecular replays check the donor trees and the final public readings
+separately. A clean build of the full distribution remains unverified.
 [Build instructions](BUILDING.md) · [Verification record](RING_STATUS.md#verification-boundary)
 
 ## Citation and license

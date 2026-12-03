@@ -61,6 +61,7 @@ domain rather than transferring admission from another endpoint.
 | Apply the terminal-once/interior-expanded cumulene convention | `ringCumuleneDescriptorFromRaw?` |
 | Locate one interior bond that changes an assigned descriptor | `ringCumuleneInteriorAudit?` |
 | Replay a supplied interior selection | `ringCumuleneInteriorChoice?` |
+| Measure the interaction for a specified descriptor or refusal | `ringCumuleneInteriorInteraction?` |
 | Audit all interior choices with terminals fixed | `ringCumuleneInteriorConsensus?` |
 | Require agreement across terminal and interior choices | `ringCumuleneInvariantDescriptor?` |
 | Check a supplied planar stereogenic unit | `ringPlanarStereoInvariant?` |
@@ -72,8 +73,19 @@ all interior choices with the terminals counted once. A result of `some (.sensit
 gives two choices to pass to `ringCumuleneInteriorChoice?`. The first, `c.background`,
 returns `some d`. The second, `c.background ++ [c.bond]`, returns `c.afterReading`, which
 may be a different descriptor or `none`. An outer `none` from the audit means the baseline
-did not assign a descriptor. Bond pairs use zero-based atom IDs oriented from the first
-terminal toward the second, in traversal order.
+did not assign a descriptor. Bond pairs use zero-based atom IDs oriented along the perceived axis, from the
+lower-numbered terminal to the higher-numbered terminal, in traversal order. Swapping the
+terminal arguments leaves that order unchanged.
+
+Pass a raw molecule, coordinates, terminal IDs, an ordered selection of interior bonds and
+a target reading to `ringCumuleneInteriorInteraction?`. Use `some d` for a particular
+descriptor and `none` for an undetermined reading. On a valid selection, `some true` means
+an odd number of its subchoices produced the target and `some false` means an even number.
+An outer `none` rejects the request. Combining these coefficients by exclusive-or across
+all subchoices reconstructs whether the public reading equals the target. The general
+calculation considers up to `2^k` subchoices for `k` selected bonds.
+[Soundness and reconstruction](../TetraStereo/Engine/RingAlkeneAuxiliary.lean) ·
+[Molecular interaction controls](../validation/ring-chronology/CumuleneInteriorInteractions.lean)
 
 The initial subset search can take exponentially many readings. Once it finds a differing
 subset, it bisects prefix lengths to locate one decisive addition, even when intermediate

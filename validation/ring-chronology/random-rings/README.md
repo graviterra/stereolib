@@ -196,3 +196,40 @@ helper. `AlkeneAuxiliarySeries` prints
 The endpoint-rooted alkyl series also checks the production before-return
 comparison at the predicted preceding and deciding depths; its 252-case
 stdout remains unchanged.
+
+## Higher-order interior-copy interactions
+
+`CumuleneInteriorInteractions.lean` replays every physical interior-bond subset
+on nine saved graphs, their coordinate hands, and selected dependency controls.
+`CumuleneRingFamily.lean` checks the raw public donor sorter, first unequal
+sphere and descriptor at each tested mask. Its defaults exhaust orders 1, 2
+and 8, then test boundary choices at orders 9 and 12. Passing positive integers
+selects those orders with the boundary choices. `CumuleneRingTrees.lean` compares
+both raw occurrence builders against all eight complete donor rays, including
+branching: all masks at orders 0–8 and selected masks at 9 and 15. Run Lean
+only within the verified memory scope after bounded dependency builds.
+
+The two exposed independent replays use RDKit 2025.09.6 and the same pinned
+Centres 1.0 executable JAR described above:
+
+```sh
+python3 validation/ring-chronology/check_cumulene_interactions.py /path/to/centres-1.0.jar
+python3 validation/ring-chronology/check_cumulene_ring_family.py /path/to/centres-1.0.jar
+```
+
+The first verifies the SHA-pinned nine-graph input table, regenerates its graphs
+and coordinates and checks 12 planar baseline readings. Axial graphs are still
+regenerated but are not assigned by that planar adapter. It rejects unexpected
+stderr, duplicate rows and incomplete results.
+
+The second checks 12 primary planar readings at orders 1, 9 and 15 with empty
+diagnostics, then 12 axial primary readings at orders 2, 8 and 12 with exactly
+24 recorded `Stereo Focus mismatch!` auxiliary diagnostics. These diagnostics
+are part of the observed primary/auxiliary distinction, not a clean auxiliary
+assignment. The checker separately matches every primary label and diagnostic
+line; it rejects anything else. Its JVM integer cache covers every adapter ID,
+its run has a finite timeout, and optional JVM performance-data files are
+disabled to avoid host lock warnings. No diagnostic text is filtered out.
+
+The [panel guide](alkene-auxiliaries/README.md) explains the all-order molecular
+proofs and convention boundaries. No new external source corpus is needed.

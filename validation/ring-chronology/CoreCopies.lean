@@ -69,6 +69,13 @@ theorem strict_triene_interior_replay :
     query [] = some .capitalZ ∧ query [(2,3)] = some .capitalZ ∧
       query [(1,2)] = none ∧ query [(2,3),(2,3)] = none := by decide +kernel
 
+/-- The physical interior of a constitutionally fixed axis has zero nonconstant
+coefficients. An invalid face and a valid zero coefficient remain distinguishable. -/
+theorem strict_triene_interaction :
+    let query := RingAlkeneAuxiliary.cumuleneInteriorInteraction? triene (frame triene 1 4 0 5 1 0) 1 4
+    query [] (some .capitalZ) = some true ∧ query [(2,3)] (some .capitalZ) = some false ∧
+      query [(2,3)] none = some false ∧ query [(1,2)] none = none := by decide +kernel
+
 theorem bluebook_allene :
     cumuleneFromRaw? allene (frame allene 1 3 0 4 0 1) 1 3 = some (.axial .Ra) ∧
     cumuleneFromRaw? allene (frame allene 1 3 0 4 0 (-1)) 1 3 = some (.axial .Sa) := by decide +kernel
@@ -327,3 +334,4 @@ def main : IO Unit := do
   CoreCopiesWitness.replayPlanes
   CoreCopiesWitness.replayChains
   CoreCopiesWitness.replayConformers
+assert_kernel_only CoreCopiesWitness.strict_triene_interaction

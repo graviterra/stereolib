@@ -625,21 +625,17 @@ private def EndPlan.selection : EndPlan → Nat × Nat × RingAlkeneDonors.End
   | .ordered a b x y => (a,b,.ordered x y)
   | .multiple a b d x y => (a,b,.donors d x y)
 
-/-- For a hydrocarbon with one maximal cumulene and no other multiple
-bonds, only tetrahedral donors can break a constitutional terminal tie. No
-internal edge is itself an independent source of alkene geometry. -/
-private def donorAxisFromTree? (m : RawMolecule) (g : SpatialConfiguration) (chain : List Nat)
-    (project : CanonicalSourceTree → CanonicalSourceTree) : Option BlueBookP91.Descriptor := do
-  let (p,pi,q,qi) ← cumulatedChainTerminalFrame? chain
-  let rank := planWithCore? m (fun _ _ _ => some none) project
-  let (a,b,l) := (← rank p pi).selection
-  let (x,y,r) := (← rank q qi).selection
-  let geom := fun n => g.positions[n]?
+/-- Apply the terminal-reference geometry to two ranked end plans. Reflection
+of each donor frame determines the case of the descriptor. -/
+def descriptorOfCumuleneEnds? (geom : Geometry) (planar : Bool) (p q : Nat)
+    (near far : Nat × Nat × RingAlkeneDonors.End) : Option BlueBookP91.Descriptor := do
+  let (a,b,l) := near
+  let (x,y,r) := far
   let mirror := LocalizedGenericMarkedRecalculation.mirror geom
   let left ← l.first? geom
   let right ← r.first? geom
   let pseudo := (left != (← l.first? mirror)) != (right != (← r.first? mirror))
-  if chain.length % 2 == 0 then
+  if planar then
     let sameSide ← RingMonoalkeneReport.Exocyclic.cisArm? geom p q a b x y
     let z := (left == right) == sameSide
     return if pseudo then (if z then .seqCis else .seqTrans) else (if z then .capitalZ else .capitalE)
@@ -648,6 +644,17 @@ private def donorAxisFromTree? (m : RawMolecule) (g : SpatialConfiguration) (cha
   let hand ← RingCoreCopies.axial? geom p q start other finish last
   return if pseudo then (if hand == .Ra then .lowercaseM else .lowercaseP)
     else (if hand == .Ra then .capitalM else .capitalP)
+
+/-- For a hydrocarbon with one maximal cumulene and no other multiple
+bonds, only tetrahedral donors can break a constitutional terminal tie. No
+internal edge is itself an independent source of alkene geometry. -/
+private def donorAxisFromTree? (m : RawMolecule) (g : SpatialConfiguration) (chain : List Nat)
+    (project : CanonicalSourceTree → CanonicalSourceTree) : Option BlueBookP91.Descriptor := do
+  let (p,pi,q,qi) ← cumulatedChainTerminalFrame? chain
+  let rank := planWithCore? m (fun _ _ _ => some none) project
+  let near := (← rank p pi).selection
+  let far := (← rank q qi).selection
+  descriptorOfCumuleneEnds? (fun n => g.positions[n]?) (chain.length % 2 == 0) p q near far
 
 private def donorAxisReading? (m : RawMolecule) (g : SpatialConfiguration) (chain : List Nat)
     (scaffold chosen : RingCoreCopies.Edges) : Option BlueBookP91.Descriptor :=
@@ -667,7 +674,7 @@ private def cumulenePlan? (m : RawMolecule) (g : SpatialConfiguration) (i j : Na
   | some (.alkene .Z) => return .fixed .capitalZ
   | _ =>
     guard (g.positions.length == m.atomCount && m.atoms.all (fun a => a.element == .C || a.element == .H))
-    let chain ← RingCoreCopies.chainWith? m i j true
+    let chain ← RingCoreCopies.auxiliaryChain? m i j
     let core := chain.zip chain.tail
     guard (m.bonds.all fun b => b.kind == .single || RingCoreCopies.joins core b.source b.target)
     return .copies core (donorAxisReading? m g chain core)
@@ -700,19 +707,110 @@ def cumuleneDescriptorFromRaw? (m : RawMolecule) (g : SpatialConfiguration) (i j
   let (_,read) ← interiorProblem? m g i j
   read []
 
+/-- The strict constitutional fast path compresses its search to zero variables.
+The actual axis still determines which counterfactual requests are well formed. -/
+private def fixedInterior? (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat) :
+    Option RingCoreCopies.Edges := do
+  let .fixed _ ← cumulenePlan? m g i j | none
+  let chain ← RingCoreCopies.chain? m i j
+  return (chain.zip chain.tail).tail.dropLast
+
+private def permits (edges chosen : RingCoreCopies.Edges)
+    (fixed : Unit → Option RingCoreCopies.Edges) : Bool :=
+  chosen.isSublist edges || (fixed ()).any (chosen.isSublist ·)
+
+private theorem permits_sublist (edges face s : RingCoreCopies.Edges)
+    (fixed : Unit → Option RingCoreCopies.Edges) (sub : s.Sublist face)
+    (ok : permits edges face fixed = true) : permits edges s fixed = true := by
+  simp only [permits, Bool.or_eq_true] at *
+  rcases ok with h | h
+  · exact Or.inl (List.isSublist_iff_sublist.mpr (sub.trans (List.isSublist_iff_sublist.mp h)))
+  · right
+    cases hf : fixed () with
+    | none => simp [hf] at h
+    | some es =>
+      simp [hf] at h ⊢
+      exact sub.trans h
+
 /-- Replay a proposed set of interior bonds counted once. Supply the oriented
 edges in their order on the perceived axis. An invalid selection is rejected. -/
 def cumuleneInteriorChoice? (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat)
-    (chosen : RingCoreCopies.Edges) := do
+    (chosen : RingCoreCopies.Edges) : Option BlueBookP91.Descriptor := do
   let (edges,read) ← interiorProblem? m g i j
-  if chosen.isSublist edges then return ← read chosen
-  -- A constitutionally strict axis has no search variables. Its physical
-  -- interior bonds are still admissible when replaying a caller's policy.
-  let .fixed descriptor ← cumulenePlan? m g i j | none
-  let chain ← RingCoreCopies.chain? m i j
-  let physicalInterior := (chain.zip chain.tail).tail.dropLast
-  guard (chosen.isSublist physicalInterior)
-  return descriptor
+  guard (permits edges chosen fun _ => fixedInterior? m g i j)
+  read chosen
+
+/-- Coefficient for a specified reading on a physically valid face of the policy
+cube. A target of `none` asks about refusal. An outer `none` rejects the request. -/
+def cumuleneInteriorInteraction? (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat)
+    (face : RingCoreCopies.Edges) (target : Option BlueBookP91.Descriptor) : Option Bool := do
+  let (edges,read) ← interiorProblem? m g i j
+  guard (permits edges face fun _ => fixedInterior? m g i j)
+  -- A nonempty face admitted only by the fixed-axis fallback has constant reading.
+  if face.isSublist edges then
+    return RingCorePolicyChange.interaction (fun s => decide (read s = target)) face
+  return false
+
+private theorem interaction_on_problem (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat)
+    (face edges : RingCoreCopies.Edges) (target : Option BlueBookP91.Descriptor)
+    (read : RingCoreCopies.Edges → Option BlueBookP91.Descriptor)
+    (hp : interiorProblem? m g i j = some (edges,read))
+    (ok : permits edges face (fun _ => fixedInterior? m g i j) = true) :
+    cumuleneInteriorInteraction? m g i j face target =
+      some (RingCorePolicyChange.interaction (fun s => decide (read s = target)) face) := by
+  by_cases sub : face.isSublist edges = true
+  · simp [cumuleneInteriorInteraction?, hp, ok, List.isSublist_iff_sublist.mp sub]
+  · have extra : (fixedInterior? m g i j).any (face.isSublist ·) = true := by
+      simpa [permits, sub] using ok
+    cases plan : cumulenePlan? m g i j with
+    | none => simp [fixedInterior?, plan] at extra
+    | some c =>
+      cases c with
+      | copies axis r => simp [fixedInterior?, plan] at extra
+      | fixed d =>
+        obtain ⟨rfl,rfl⟩ : [] = edges ∧ (fun _ => some d) = read := by
+          simpa [interiorProblem?, plan] using hp
+        cases face with
+        | nil => simp at sub
+        | cons e es =>
+          simp [cumuleneInteriorInteraction?, hp, ok, RingCorePolicyChange.interaction]
+
+/-- Every reported coefficient is the parity of actual public readings on that face. -/
+theorem cumuleneInteriorInteraction_sound (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat)
+    (face : RingCoreCopies.Edges) (target : Option BlueBookP91.Descriptor) (b : Bool)
+    (h : cumuleneInteriorInteraction? m g i j face target = some b) :
+    RingCorePolicyChange.interaction (fun s => decide (cumuleneInteriorChoice? m g i j s = target)) face = b := by
+  cases hp : interiorProblem? m g i j with
+  | none => simp [cumuleneInteriorInteraction?, hp] at h
+  | some pair =>
+    obtain ⟨edges, read⟩ := pair
+    by_cases ok : permits edges face (fun _ => fixedInterior? m g i j) = true
+    · rw [interaction_on_problem _ _ _ _ _ _ _ _ hp ok, Option.some.injEq] at h
+      rw [← h]
+      apply RingCorePolicyChange.interaction_congr
+      intro s sub
+      simp [cumuleneInteriorChoice?, hp, permits_sublist _ _ _ _ sub ok]
+    · simp [cumuleneInteriorInteraction?, hp, ok] at h
+
+/-- On any admitted face, XOR of the reported coefficients of its subchoices
+reconstructs whether the actual public reading equals the requested letter or refusal. -/
+theorem cumuleneInteriorInteraction_reconstruct (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat)
+    (face : RingCoreCopies.Edges) (target : Option BlueBookP91.Descriptor)
+    (accepted : (cumuleneInteriorInteraction? m g i j face target).isSome) :
+    RingCorePolicyChange.interaction (fun s => (cumuleneInteriorInteraction? m g i j s target).getD false) face =
+      decide (cumuleneInteriorChoice? m g i j face = target) := by
+  cases hp : interiorProblem? m g i j with
+  | none => simp [cumuleneInteriorInteraction?, hp] at accepted
+  | some pair =>
+    obtain ⟨edges,read⟩ := pair
+    by_cases ok : permits edges face (fun _ => fixedInterior? m g i j) = true
+    · simp [cumuleneInteriorChoice?, hp, ok]
+      rw [← RingCorePolicyChange.interaction_involution (fun s => decide (read s = target)) face]
+      apply RingCorePolicyChange.interaction_congr
+      intro s sub
+      rw [interaction_on_problem _ _ _ _ _ _ _ _ hp (permits_sublist _ _ _ _ sub ok)]
+      rfl
+    · simp [cumuleneInteriorInteraction?, hp, ok] at accepted
 
 /-- Diagnose a successful public cumulene descriptor. On disagreement, return
 one interior bond and the background on which that one bond changes the reading. -/
@@ -754,8 +852,8 @@ theorem cumuleneInteriorAudit_spec (m : RawMolecule) (g : SpatialConfiguration) 
         obtain ⟨base,⟨sub,before,after,changed⟩,failed⟩ := spec
         have short := (List.sublist_append_left c.background [c.bond]).trans sub
         refine ⟨base,failed,⟨⟨_,h,sub⟩,?_,?_,changed⟩⟩
-        · simpa [cumuleneInteriorChoice?,h,short] using before
-        · simpa [cumuleneInteriorChoice?,h,sub] using after
+        · simpa [cumuleneInteriorChoice?,permits,h,short] using before
+        · simpa [cumuleneInteriorChoice?,permits,h,sub] using after
 
 /-- Exact public failure criterion at every assigned molecular request. -/
 theorem cumuleneInteriorSensitive_iff (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat)
@@ -901,3 +999,5 @@ assert_kernel_only TetraStereo.Engine.RingAlkeneAuxiliary.stereoFromRaw_mirror
 
 assert_kernel_only TetraStereo.Engine.RingAlkeneAuxiliary.cumuleneInteriorAudit_spec
 assert_kernel_only TetraStereo.Engine.RingAlkeneAuxiliary.cumuleneInteriorSensitive_iff
+assert_kernel_only TetraStereo.Engine.RingAlkeneAuxiliary.cumuleneInteriorInteraction_reconstruct
+assert_kernel_only TetraStereo.Engine.RingAlkeneAuxiliary.cumuleneInteriorInteraction_sound

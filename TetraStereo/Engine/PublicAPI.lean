@@ -203,6 +203,8 @@ abbrev ringCumuleneInteriorConsensus? := RingAlkeneAuxiliary.interiorInvariantCu
 abbrev ringCumuleneInteriorAudit? := RingAlkeneAuxiliary.cumuleneInteriorAudit?
 /-- Replay a selected set of interior bonds counted once on the perceived axis. -/
 abbrev ringCumuleneInteriorChoice? := RingAlkeneAuxiliary.cumuleneInteriorChoice?
+/-- Boolean interaction of any order for a particular letter or refusal on a cumulene axis. -/
+abbrev ringCumuleneInteriorInteraction? := RingAlkeneAuxiliary.cumuleneInteriorInteraction?
 abbrev ringCumuleneInteriorSensitiveIff := RingAlkeneAuxiliary.cumuleneInteriorSensitive_iff
 
 /-- Require the same result even when the terminal copy policies vary. -/

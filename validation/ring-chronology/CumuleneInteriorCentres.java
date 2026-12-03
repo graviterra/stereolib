@@ -2,6 +2,7 @@
 import com.simolecule.centres.Labeller;
 import com.simolecule.centres.config.Configuration;
 import com.simolecule.centres.config.ExtendedCisTrans;
+import com.simolecule.centres.config.ExtendedTetrahedral;
 import com.simolecule.centres.config.Tetrahedral;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -21,6 +22,7 @@ class CumuleneInteriorCentres extends CentresProbe {
   }
 
   private String label(Path input, int direction) throws Exception {
+    Integer axialFocus = null;
     List<Configuration<Integer,Integer>> configurations = new ArrayList<>();
     for (String line : Files.readAllLines(input)) {
       String[] fields = line.split(" ");
@@ -32,11 +34,21 @@ class CumuleneInteriorCentres extends CentresProbe {
             new Integer[]{v[1],v[2],v[3],v[4]}, v[5]));
         case "X" -> configurations.add(new ExtendedCisTrans<>(v[4],
             new Integer[]{v[direction],v[1-direction]}, new Integer[]{v[2+direction],v[3-direction]}, v[5]));
+        case "Y" -> {
+          // Midpoint, two ends, two ligands on each end, coordinate hand.
+          axialFocus = v[0];
+          int near = direction == 0 ? 3 : 5;
+          int far = direction == 0 ? 5 : 3;
+          configurations.add(new ExtendedTetrahedral<>(
+              new Integer[]{axialFocus, v[1+direction], v[2-direction]},
+              new Integer[]{v[near], v[near+1], v[far], v[far+1]}, v[7]));
+        }
         default -> throw new IllegalArgumentException(line);
       }
     }
     new Labeller<Integer,Integer>().label(this, configurations);
-    return bondLabel == null ? "tie" : bondLabel.toString();
+    Object label = axialFocus == null ? bondLabel : getAtomProp(axialFocus, CIP_LABEL_KEY);
+    return label == null ? "tie" : label.toString();
   }
 
   public static void main(String[] args) throws Exception {

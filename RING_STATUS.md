@@ -4,6 +4,35 @@ The ring programme now has an explicit executable development profile and an ind
 source-model connection to its detected-centre report. This is a scoped source update, not a
 claim of full CIP correctness, chemical completion or release readiness.
 
+## Cumulene interactions at every positive order
+
+For each positive integer `k`, the project constructs a ring with `k` interior double bonds.
+The family’s ranking model gives the same descriptor for every proper subset of suppressed
+interior duplicate pairs. Suppressing all `k` changes it. On the supplied coordinates,
+odd orders change from seqTrans to seqCis and even orders from m to p. Thus checking choices
+up to any fixed order can miss a change in this model. The molecules have fully specified
+formal carbon valences and supplied coordinates. Spin state and experimental stability are open.
+[Family construction and descriptor theorems](TetraStereo/Examples/CumuleneRingFamily.lean)
+
+Lean also proves that the production priority-sorted tree builder succeeds at every atom of
+every family member. For either route around the ring to the shared donor and every selection
+of interior bonds, the four complete donor branches agree with the directly constructed tree
+up to sibling reordering. This preserves atom IDs, parent histories and duplicate tags.
+The remaining step for an all-order **public descriptor** theorem is to prove that the live
+sorter puts those physical atoms in the predicted order and that the public admission,
+donor selection and geometry steps deliver the family descriptor.
+[Sorted-tree proof](TetraStereo/Examples/CumuleneRingSortedTrees.lean) ·
+[Occurrence transport](TetraStereo/Engine/RingSourceTreeTransport.lean)
+
+The public interaction query counts, modulo two, the subchoices that give a specified
+descriptor or an undetermined reading. Lean proves that the coefficients reconstruct the
+public result on every admitted selection. An independent replay compares full donor trees
+over 539 selections. The public descriptor replay exhausts orders 1, 2 and 8 and tests the
+two extremes and each single retained bond at orders 9, 12 and 15.
+[Public interaction theorem](TetraStereo/Engine/RingAlkeneAuxiliary.lean) ·
+[Tree replay](validation/ring-chronology/CumuleneRingTrees.lean) ·
+[Descriptor replay](validation/ring-chronology/CumuleneRingFamily.lean)
+
 ## Which interior bond changes the final descriptor?
 
 For any raw cumulene request where the retained-interior convention assigns a descriptor,
@@ -532,6 +561,17 @@ Jmol correspondence nor justify retrying every baseline refusal in full mode.
 
 ## Verification boundary
 
+The December 2 family update checked the combined dependency closure of the public API and
+the family’s sorted-tree theorem using the existing development cache. The exported
+sorted-tree file also passed direct elaboration, and a fresh import passed twelve
+kernel-only assertions for transport, descriptor interactions and reconstruction. The
+complete-tree replay compared 8,624 donor branches across 539 bond selections. The pinned
+Centres 1.0 replay reproduced 12 planar primary labels with no diagnostics and 12 axial
+primary labels with 24 expected auxiliary focus diagnostics. Those diagnostics limit what
+the axial replay establishes about auxiliary assignments.
+[Tree replay](validation/ring-chronology/CumuleneRingTrees.lean) ·
+[External reader and diagnostic checks](validation/ring-chronology/check_cumulene_ring_family.py)
+
 On December 2 the bounded helper built the public API using its selected dependency closure
 and the existing development cache. The public API build, new molecular proof and core-copy controls
 ran under 6 GiB. Broader fixture replays ran serially with swap disabled and individual
@@ -630,8 +670,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,764 maintained Lean modules.
-The original umbrella brings the package total to 4,765 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,773 maintained Lean modules.
+The original umbrella brings the package total to 4,774 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

@@ -153,5 +153,114 @@ def audit? {α : Type} [DecidableEq α] (edges : Edges) (read : Edges → Option
 theorem audit_spec {α : Type} [DecidableEq α] (edges : Edges) (read : Edges → Option α) :
     Correct edges read (audit? edges read) := (certifiedAudit edges read).property
 
+/-- Boolean Möbius coefficient on a face of the policy cube, with one position
+per switch. The empty face records the baseline. -/
+def interaction {β : Type} (test : List β → Bool) : List β → Bool
+  | [] => test []
+  | e :: es => xor (interaction test es) (interaction (fun s => test (e :: s)) es)
+
+private theorem interaction_xor {β : Type} (f g : List β → Bool) (s : List β) :
+    interaction (fun t => xor (f t) (g t)) s = xor (interaction f s) (interaction g s) := by
+  induction s generalizing f g with
+  | nil => rfl
+  | cons e es ih =>
+    simp only [interaction, ih]
+    generalize interaction f es = a
+    generalize interaction g es = b
+    generalize interaction (fun s => f (e :: s)) es = c
+    generalize interaction (fun s => g (e :: s)) es = d
+    cases a <;> cases b <;> cases c <;> cases d <;> rfl
+
+/-- XOR of the coefficients on all subchoices recovers the original observation,
+for any order of interaction and without a monotonicity hypothesis. -/
+theorem interaction_involution {β : Type} (f : List β → Bool) (s : List β) :
+    interaction (interaction f) s = f s := by
+  induction s generalizing f with
+  | nil => rfl
+  | cons e es ih =>
+    change xor (interaction (interaction f) es)
+      (interaction (fun t => xor (interaction f t) (interaction (fun u => f (e :: u)) t)) es) = _
+    rw [interaction_xor, ih, ih]
+    cases f es <;> cases f (e :: es) <;> rfl
+
+/-- Coefficients of any two policy observations agree everywhere exactly when
+the observations agree everywhere. -/
+theorem interaction_injective {β : Type} {f g : List β → Bool}
+    (h : interaction f = interaction g) : f = g := by
+  funext s
+  rw [← interaction_involution f s, h, interaction_involution]
+
+theorem interaction_congr {β : Type} (f g : List β → Bool) (face : List β)
+    (h : ∀ s, s.Sublist face → f s = g s) : interaction f face = interaction g face := by
+  induction face generalizing f g with
+  | nil => exact h [] (.refl _)
+  | cons e es ih =>
+    exact congrArg₂ xor (ih _ _ fun s hs => h _ (hs.cons _))
+      (ih _ _ fun s hs => h _ (hs.cons₂ _))
+
+/-- If every proper subchoice gives the same observations for two readers,
+the full-face coefficient distinguishes them exactly when their last readings differ.
+This includes a change from an assigned letter to refusal. -/
+theorem interaction_top_iff {β : Type} (f g : List β → Bool) (face : List β)
+    (proper : ∀ s, s.Sublist face → s.length < face.length → f s = g s) :
+    interaction f face = interaction g face ↔ f face = g face := by
+  induction face generalizing f g with
+  | nil => rfl
+  | cons e es ih =>
+    have same := interaction_congr f g es (fun s hs =>
+      proper s (hs.cons _) (Nat.lt_succ_of_le hs.length_le))
+    have tail := ih (fun s => f (e :: s)) (fun s => g (e :: s)) (fun s hs lt =>
+      proper _ (hs.cons₂ _) (Nat.succ_lt_succ lt))
+    simp only [interaction, same]
+    cases interaction g es <;> simpa using tail
+
+namespace CarbonSpine
+open TetraStereo.OneCenter
+open RawMolecule (CanonicalAtomicEntry compareSparseCanonicalLayers compareCIPAtomicLabel)
+
+/-- One real forward carbon in slot zero. Every later carbon at this sphere
+is a terminal duplicate. Entries carry full slot paths and exact nuclear charges. -/
+private def entry (path : List Nat) (slot z : Nat) : CanonicalAtomicEntry := (path ++ [slot], ⟨z,1⟩)
+private def carbon (p : List Nat) := [entry p 0 6]
+private def copies (p : List Nat) (back forward : Bool) :=
+  carbon p ++ (if back || forward then [entry p 1 6] else []) ++
+    (if back && forward then [entry p 2 6] else [])
+
+/-- An interior bond contributes a forward duplicate at one sphere and a back
+duplicate at the next. Its real edge survives under every policy. -/
+def axisLayers (p : List Nat) (back : Bool) : List Bool → List (List CanonicalAtomicEntry)
+  | [] => [copies p back false]
+  | keep :: rest => copies p back keep :: axisLayers (p ++ [0]) keep rest
+
+/-- Matching single-child carbon path ending with the ordered children C,H,H. -/
+def competitorLayers (p : List Nat) : Nat → List (List CanonicalAtomicEntry)
+  | 0 => [carbon p ++ [entry p 1 1,entry p 2 1]]
+  | n+1 => carbon p :: competitorLayers (p ++ [0]) n
+
+private theorem self_entry (p : List Nat) :
+    RawMolecule.compareSparseCanonicalEntry compareCIPAtomicLabel (entry p 0 6) (entry p 0 6) = .eq := by
+  simp [RawMolecule.compareSparseCanonicalEntry, RawMolecule.compareCanonicalPath, entry,
+    Ordering.byKey, compareCIPAtomicLabel, compareLex, flip]
+
+/-- For any number of interior bonds, the first retained duplicate decides the
+sparse Rule 1a comparison. If every pair is suppressed, the competing terminal
+C,H,H outranks C. The result survives every continuation beyond these layers. -/
+theorem first_retained (p : List Nat) (mask : List Bool) (left right : List (List CanonicalAtomicEntry)) :
+    compareSparseCanonicalLayers compareCIPAtomicLabel
+      (axisLayers p false mask ++ left) (competitorLayers p mask.length ++ right) =
+        if mask.contains true then .gt else .lt := by
+  induction mask generalizing p with
+  | nil =>
+    simp [axisLayers, competitorLayers, copies, carbon, compareSparseCanonicalLayers,
+      RawMolecule.compareSparseCanonicalLayer, List.compareLex, self_entry]
+  | cons keep rest ih =>
+    cases keep <;> simp [axisLayers, competitorLayers, copies, carbon, compareSparseCanonicalLayers,
+      RawMolecule.compareSparseCanonicalLayer, List.compareLex, self_entry] at *
+    exact ih _
+end CarbonSpine
+
 end TetraStereo.Engine.RingCorePolicyChange
 assert_kernel_only TetraStereo.Engine.RingCorePolicyChange.audit_spec
+assert_kernel_only TetraStereo.Engine.RingCorePolicyChange.interaction_involution
+assert_kernel_only TetraStereo.Engine.RingCorePolicyChange.interaction_top_iff
+assert_kernel_only TetraStereo.Engine.RingCorePolicyChange.CarbonSpine.first_retained

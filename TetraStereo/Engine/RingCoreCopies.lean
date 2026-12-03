@@ -308,7 +308,7 @@ theorem terminalReading_of_consensus {α : Type} [DecidableEq α] (first last : 
 
 /-- Fully written cumulenes with a carbon axis and two exterior rays at each
 end. Ranking uses the unmodified complete canonical keys on the exterior. -/
-private def supported (m : RawMolecule) (allowCarbenium : Bool) :=
+private def supported (m : RawMolecule) (allowCarbenium allowDivalent : Bool) :=
   m.stereochemicalAdmissible? && m.bonds.all (fun b => b.kind == .single || b.kind == .double) &&
     m.atoms.zipIdx.all fun (a,i) =>
       !a.aromatic && a.isotope?.isNone && a.explicitHydrogens == 0 &&
@@ -316,18 +316,29 @@ private def supported (m : RawMolecule) (allowCarbenium : Bool) :=
         allowCarbenium && a.charge == 1 && a.element == .C && (m.writtenNeighbors i).length == 3 &&
           (m.writtenNeighbors i).all fun j => m.bondOrder i j == 1 && m.atomZAt j == 6
       else match a.element with
-      | .C => m.incidentBondOrderSum i == 4
+      | .C => m.incidentBondOrderSum i == 4 ||
+          (allowDivalent && a.explicitHydrogens? == some 0 && a.tetrahedral?.isNone &&
+            (m.writtenNeighbors i).length == 2 &&
+            (m.writtenNeighbors i).all fun j => m.bondOrder i j == 1 && m.atomZAt j == 6)
       | .O => m.incidentBondOrderSum i == 2
       | .H | .F | .Cl | .Br | .I => m.incidentBondOrderSum i == 1
       | _ => false
 
 /-- Find the unique supported maximal carbon axis with these physical terminals. -/
-def chainWith? (m : RawMolecule) (i j : Nat) (allowCarbenium : Bool) : Option (List Nat) := do
-  guard (supported m allowCarbenium)
+private def chainFor? (m : RawMolecule) (i j : Nat) (allowCarbenium allowDivalent : Bool) : Option (List Nat) := do
+  guard (supported m allowCarbenium allowDivalent)
   let [chain] := m.extendedDoubleBondChains.filter (fun c =>
     c.head? == some (min i j) && c.getLast? == some (max i j)) | none
   guard (chain.Nodup && chain.all (fun atom => m.atomZAt atom == 6))
   return chain
+
+def chainWith? (m : RawMolecule) (i j : Nat) (allowCarbenium : Bool) :=
+  chainFor? m i j allowCarbenium false
+
+/-- Formal, fully written carbon skeleton for auxiliary donor ranking. A neutral
+two-coordinate carbon requires a bracket declaration of zero hydrogens and two
+single bonds to carbon. The graph specifies connectivity, not a spin state. -/
+def auxiliaryChain? (m : RawMolecule) (i j : Nat) := chainFor? m i j true true
 
 /-- Neutral constitutionally ranked axis. -/
 def chain? (m : RawMolecule) (i j : Nat) := chainWith? m i j false
@@ -358,7 +369,7 @@ def cumuleneFromRaw? (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat) :
 
 theorem cumulene_reverse (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat) :
     cumuleneFromRaw? m g i j = cumuleneFromRaw? m g j i := by
-  simp only [cumuleneFromRaw?,chain?,chainWith?,Nat.min_comm i j,Nat.max_comm i j]
+  simp only [cumuleneFromRaw?,chain?,chainWith?,chainFor?,Nat.min_comm i j,Nat.max_comm i j]
 
 end TetraStereo.Engine.RingCoreCopies
 assert_kernel_only TetraStereo.Engine.RingCoreCopies.exterior_preserved

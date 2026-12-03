@@ -31,7 +31,7 @@ def dot(a, b):
     return sum(x*y for x, y in zip(a, b, strict=True))
 
 
-def write_graph(m, points, path):
+def write_graph(m, points, path, chain=(1, 2, 3, 4), references=(0, 5)):
     lines = [f"A {a.GetAtomicNum()} {a.GetFormalCharge()}" for a in m.GetAtoms()]
     for b in m.GetBonds():
         lines.append(f"B {b.GetBeginAtomIdx()} {b.GetEndAtomIdx()} {int(b.GetBondTypeAsDouble())}")
@@ -44,14 +44,17 @@ def write_graph(m, points, path):
                 raise ValueError(f"flat tetrahedron at {a.GetIdx()}")
             lines.append("T " + " ".join(map(str, [a.GetIdx(), *kids, 2 if volume < 0 else 1])))
     # Only relative geometry is supplied to Centres. Each reader ranks its own ligands.
-    axis = difference(points[4], points[1])
-    near = cross(axis, difference(points[0], points[1]))
-    far = cross(axis, difference(points[5], points[4]))
+    start, end = chain[0], chain[-1]
+    first, last = references
+    axis = difference(points[end], points[start])
+    near = cross(axis, difference(points[first], points[start]))
+    far = cross(axis, difference(points[last], points[end]))
     side = dot(near, far)
     if side == 0:
         raise ValueError("ambiguous terminal geometry")
-    carrier = m.GetBondBetweenAtoms(2, 3).GetIdx()
-    lines.append(f"X 1 4 0 5 {carrier} {2 if side > 0 else 1}")
+    middle = len(chain) // 2
+    carrier = m.GetBondBetweenAtoms(chain[middle-1], chain[middle]).GetIdx()
+    lines.append(f"X {start} {end} {first} {last} {carrier} {2 if side > 0 else 1}")
     path.write_text("\n".join(lines))
 
 
