@@ -368,13 +368,38 @@ def rawDonorTrees? (k i : Nat) (s : RingCoreCopies.Edges) : Option (List Canonic
   RingAlkeneAuxiliary.incidentAt? (path k i ++ [shared k]) none
     (RingCoreCopies.project (core k) (physicalOnce k s) root)
 
+private theorem incoming_source (trail : List Nat) (last : Nat) (t : CanonicalSourceTree) (prev : Option CanonicalSourceTree)
+    {back : CanonicalSourceTree} {rest : List CanonicalSourceTree}
+    (read : RingAlkeneAuxiliary.incidentAt? (trail++[last]) prev t = some (back::rest)) :
+    (RingAlkeneAuxiliary.source back).atom = trail.getLastD (RingAlkeneAuxiliary.source t).atom := by
+  induction trail generalizing t prev with
+  | nil =>
+    simp only [List.nil_append,RingAlkeneAuxiliary.incidentAt?] at read
+    split at read
+    · cases read
+      rfl
+    · contradiction
+  | cons a trail ih =>
+    simp only [List.cons_append,RingAlkeneAuxiliary.incidentAt?] at read
+    split at read
+    · rename_i x chosen
+      have hx : x ∈ (RingAlkeneAuxiliary.children t).filter
+          (fun c => !(RingAlkeneAuxiliary.source c).forcedLeaf && (RingAlkeneAuxiliary.source c).atom == a) := by
+        rw [chosen]; simp
+      have atom := (List.mem_filter.mp hx).2
+      simp only [Bool.and_eq_true,beq_iff_eq] at atom
+      simpa only [List.getLastD_cons,atom.2] using ih x _ read
+    · contradiction
+
 private theorem all_rays (bs : List Bool) (i : Nat) (s : RingCoreCopies.Edges) (arm : i<2)
     (mask : bs = (interior bs.length).map (fun e => !s.contains e)) (sub : s.Sublist (interior bs.length)) :
     let k := bs.length
     ∃ back out side hydrogen, rawDonorTrees? k i s = some [back,out,side,hydrogen] ∧
       SameShape (view k back) (Priority.donorRays bs).incoming ∧
       view k out = (Priority.donorRays bs).outgoing ∧ view k side = (Priority.donorRays bs).pendant ∧
-      view k hydrogen = Priority.h := by
+      view k hydrogen = Priority.h ∧
+      [back,out,side,hydrogen].map (fun t => (RingAlkeneAuxiliary.source t).atom) =
+        [start k i+(k+2),otherAtom k i,start k 2,carbonCount k+1] := by
   let k := bs.length
   let d := 13*k+52
   let fuel := d+1+(k+2)+1
@@ -389,12 +414,13 @@ private theorem all_rays (bs : List Bool) (i : Nat) (s : RingCoreCopies.Edges) (
       [otherRay k i d,pendantRay k i d,donorH k i d] := by
     rw [unfoldRows,donor_children k i arm]; simp [RingAlkeneAuxiliary.children,otherRay,pendantRay,donorH]
   change ∃ back out side hydrogen, rawDonorTrees? k i s = some [back,out,side,hydrogen] ∧ _
-  refine ⟨back,otherRay k i d,pendantRay k i d,donorH k i d,?_,?_,?_,?_,donor_hydrogen k i d⟩
-  · unfold rawDonorTrees?
+  have raw : rawDonorTrees? k i s = some [back,otherRay k i d,pendantRay k i d,donorH k i d] := by
+    unfold rawDonorTrees?
     rw [raw_tree_eq_unfoldRows _ _ (by rw [atom_count]; omega),count]
     change RingAlkeneAuxiliary.incidentAt? _ none (RingCoreCopies.project _ _ (unfoldRows k (fuel+1) _)) = _
     rw [projected_root,pathEq,enter_arm k i fuel s _ arm]
     simpa only [donorSides] using read
+  refine ⟨back,otherRay k i d,pendantRay k i d,donorH k i d,raw,?_,?_,?_,donor_hydrogen k i d,?_⟩
   · have size : (restRoute k i 0 (k+2)).length = k+3 := by simp [restRoute,run]
     rw [bshape,size]
     change SameShape _ (Priority.move (k+3) _)
@@ -403,6 +429,28 @@ private theorem all_rays (bs : List Bool) (i : Nat) (s : RingCoreCopies.Edges) (
     exact @cut_shape bs i d s arm mask sub ok room
   · exact donor_outgoing k i d arm ok
   · exact donor_pendant k i d arm room
+
+  · unfold rawDonorTrees? at raw
+    rw [raw_tree_eq_unfoldRows _ _ (by rw [atom_count]; omega)] at raw
+    have parent := incoming_source (path k i) (shared k) _ none raw
+    have last (v : Nat) : (path k i).getLastD v = start k i+(k+2) := by
+      simp [path,r,run,List.range_succ]
+    simp only [last] at parent
+    simp [parent,otherRay,pendantRay,donorH,source_rows,child,k]
+
+/-- The actual input to the donor sort carries each physical atom together
+with its ray shape, including the incoming atom reconstructed by the zipper. -/
+theorem labelled_raw_donor_trees (k i : Nat) (s : RingCoreCopies.Edges) (arm : i<2) (sub : s.Sublist (interior k)) :
+    let bs := (interior k).map (fun e => !s.contains e)
+    ∃ back out side hydrogen, rawDonorTrees? k i s = some [back,out,side,hydrogen] ∧
+      SameShape (view k back) (Priority.donorRays bs).incoming ∧
+      view k out = (Priority.donorRays bs).outgoing ∧ view k side = (Priority.donorRays bs).pendant ∧
+      view k hydrogen = Priority.h ∧
+      [back,out,side,hydrogen].map (fun t => (RingAlkeneAuxiliary.source t).atom) =
+        [start k i+(k+2),otherAtom k i,start k 2,carbonCount k+1] := by
+  let bs := (interior k).map (fun e => !s.contains e)
+  have len : bs.length = k := by simp [bs,(physical_switches k).1]
+  simpa only [len] using all_rays bs i s arm (by rw [len]) (by rwa [len])
 
 /-- For every order, every sublist of suppressed physical interior bonds and
 either path to the donor, the general reader succeeds. Its four complete
@@ -416,9 +464,8 @@ theorem general_raw_donor_trees (k i : Nat) (s : RingCoreCopies.Edges) (arm : i<
       atomicTree (molecule k) (RingAlkeneAuxiliary.forwardTree out) = (Priority.donorRays bs).outgoing ∧
       atomicTree (molecule k) (RingAlkeneAuxiliary.forwardTree side) = (Priority.donorRays bs).pendant ∧
       atomicTree (molecule k) (RingAlkeneAuxiliary.forwardTree hydrogen) = .node 1 [] := by
-  let bs := (interior k).map (fun e => !s.contains e)
-  have len : bs.length = k := by simp [bs,(physical_switches k).1]
-  simpa only [len] using all_rays bs i s arm (by rw [len]) (by rwa [len])
+  obtain ⟨a,b,c,h,read,sa,sb,sc,sh,_⟩ := labelled_raw_donor_trees k i s arm sub
+  exact ⟨a,b,c,h,read,sa,sb,sc,sh⟩
 
 end TetraStereo.Examples.CumuleneRingFamily.RawTrees
 

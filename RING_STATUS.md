@@ -1,4 +1,4 @@
-# Ring source status — 2 December 2026
+# Ring source status — 3 December 2026
 
 The ring programme now has an explicit executable development profile and an independent
 source-model connection to its detected-centre report. This is a scoped source update, not a
@@ -6,23 +6,30 @@ claim of full CIP correctness, chemical completion or release readiness.
 
 ## Cumulene interactions at every positive order
 
-For each positive integer `k`, the project constructs a ring with `k` interior double bonds.
-The family’s ranking model gives the same descriptor for every proper subset of suppressed
-interior duplicate pairs. Suppressing all `k` changes it. On the supplied coordinates,
-odd orders change from seqTrans to seqCis and even orders from m to p. Thus checking choices
-up to any fixed order can miss a change in this model. The molecules have fully specified
-formal carbon valences and supplied coordinates. Spin state and experimental stability are open.
-[Family construction and descriptor theorems](TetraStereo/Examples/CumuleneRingFamily.lean)
+The public reader now has an end-to-end theorem for the constructed ring family. For every
+positive integer `k` and every valid selection of its `k` interior bonds, the reader returns
+the following descriptor on the supplied geometry.
 
-Lean also proves that the production priority-sorted tree builder succeeds at every atom of
-every family member. For either route around the ring to the shared donor and every selection
-of interior bonds, the four complete donor branches agree with the directly constructed tree
-up to sibling reordering. This preserves atom IDs, parent histories and duplicate tags.
-The remaining step for an all-order **public descriptor** theorem is to prove that the live
-sorter puts those physical atoms in the predicted order and that the public admission,
-donor selection and geometry steps deliver the family descriptor.
-[Sorted-tree proof](TetraStereo/Examples/CumuleneRingSortedTrees.lean) ·
-[Occurrence transport](TetraStereo/Engine/RingSourceTreeTransport.lean)
+| Order | Any interior duplicate pair retained | All interior pairs suppressed |
+| --- | --- | --- |
+| Odd | seqTrans | seqCis |
+| Even and positive | m | p |
+
+Two selections give different public descriptors exactly when one suppresses the whole
+interior and the other retains at least one pair. Order zero has just the empty selection
+and gives p. The scope is the generated formal graphs, supplied coordinates and terminal
+copy convention. Universal IUPAC chemical completeness remains open.
+[Public descriptor and equivalence theorems](TetraStereo/Examples/CumuleneRingEndTheorem.lean) ·
+[Family construction](TetraStereo/Examples/CumuleneRingFamily.lean)
+
+Exchanging the two ring arms and their attached hydrogens preserves every field of the
+constitutional comparison. The live planner therefore reaches the same physical donor on
+both paths. Its four neighbors sort with opposite permutation parities on those paths.
+Full suppression switches which path has even parity. The public theorem carries that
+result through the terminal geometry to the descriptor above.
+[Arm exchange](TetraStereo/Examples/CumuleneRingExchange.lean) ·
+[Physical donor order](TetraStereo/Examples/CumuleneRingDonorOrder.lean) ·
+[Ranked donor address](TetraStereo/Examples/CumuleneRingRankedAddress.lean)
 
 The public interaction query counts, modulo two, the subchoices that give a specified
 descriptor or an undetermined reading. Lean proves that the coefficients reconstruct the
@@ -561,6 +568,14 @@ Jmol correspondence nor justify retrying every baseline refusal in full mode.
 
 ## Verification boundary
 
+On December 3 the bounded check selected the public API and the all-order descriptor
+theorem. A fresh import checked the equality using the public API alias. A separate kernel
+reduction covers order zero. The molecular replay tests the two physical donor frames,
+both parities, the winning arms and the resulting descriptor over 50 selections. It
+also checks arm agreement at selected larger orders through 32 (503 atoms).
+[Order-zero certificate](validation/ring-chronology/CumuleneRingEndCertificates.lean) ·
+[End-to-end replay](validation/ring-chronology/CumuleneRingEndRank.lean)
+
 The December 2 family update checked the combined dependency closure of the public API and
 the family’s sorted-tree theorem using the existing development cache. The exported
 sorted-tree file also passed direct elaboration, and a fresh import passed twelve
@@ -670,8 +685,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,773 maintained Lean modules.
-The original umbrella brings the package total to 4,774 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,787 maintained Lean modules.
+The original umbrella brings the package total to 4,788 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

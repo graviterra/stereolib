@@ -233,3 +233,20 @@ disabled to avoid host lock warnings. No diagnostic text is filtered out.
 
 The [panel guide](alkene-auxiliaries/README.md) explains the all-order molecular
 proofs and convention boundaries. No new external source corpus is needed.
+
+## Public donor parity and end ranks
+
+The [panel guide](alkene-auxiliaries/README.md) now links the all-order donor
+parity, arm-occurrence and public endpoint theorems.
+`CumuleneRingEndCertificates.lean` supplies the kernel-reduced order-zero base.
+`CumuleneRingEndRank.lean` exercises 50 masks at orders 0, 1, 2, 3, 4, 7 and 8,
+checking the actual donor-neighbour sets, both frame parities, opposite ring
+winners and public descriptors. It separately checks the mask-independent
+arm premise at orders 5, 6, 9, 10, 12, 16, 20, 24 and 32.
+
+After bounded import builds, kernel-check the certificate file and run the
+end-rank driver only inside the verified aggregate memory scope described in
+[BUILDING.md](../../../BUILDING.md). No external input or new reference-program
+resource is required. Existing saved tables and Python checker expectations
+are unchanged. The public-family statements retain their supplied-geometry,
+mask-admissibility and explicit source-convention boundaries.

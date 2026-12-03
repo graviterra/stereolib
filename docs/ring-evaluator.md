@@ -87,6 +87,15 @@ calculation considers up to `2^k` subchoices for `k` selected bonds.
 [Soundness and reconstruction](../TetraStereo/Engine/RingAlkeneAuxiliary.lean) ·
 [Molecular interaction controls](../validation/ring-chronology/CumuleneInteriorInteractions.lean)
 
+For the generated shared-donor ring family, import
+`TetraStereo.Examples.CumuleneRingEndTheorem` to use `public_ring_descriptor`.
+Given the family order and an ordered sublist of its physical interior bonds, the theorem
+computes the result of `ringCumuleneInteriorChoice?` on the supplied coordinates. At
+positive odd orders full suppression changes seqTrans to seqCis. At positive even orders
+it changes m to p. The order-zero case returns p for its only valid selection.
+[Descriptor theorem](../TetraStereo/Examples/CumuleneRingEndTheorem.lean) ·
+[Public replay](../validation/ring-chronology/CumuleneRingEndRank.lean)
+
 The initial subset search can take exponentially many readings. Once it finds a differing
 subset, it bisects prefix lengths to locate one decisive addition, even when intermediate
 readings change more than once. The witness need not be unique. On the cyclic ethyl fixture

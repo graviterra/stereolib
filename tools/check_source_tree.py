@@ -58,6 +58,8 @@ AUXILIARY_FILES = {
     'validation/ring-chronology/CumuleneInterior.lean',
     'validation/ring-chronology/CumuleneInteriorCentres.java',
     'validation/ring-chronology/CumuleneInteriorInteractions.lean',
+    'validation/ring-chronology/CumuleneRingEndCertificates.lean',
+    'validation/ring-chronology/CumuleneRingEndRank.lean',
     'validation/ring-chronology/CumuleneRingFamily.lean',
     'validation/ring-chronology/CumuleneRingTrees.lean',
     'validation/ring-chronology/CyclicAlkeneConfiguration.lean',
