@@ -1,0 +1,20 @@
+# How a pendant substitution reaches the whole double-bond descriptor
+
+The six-membered ring in the [donor transfer experiment](pendant-donor-transfer.md) has two paths from the exocyclic alkene to the same tetrahedral carbon. Replacing methyl with fluorine at the far alkene carbon can exchange the first two priorities at that donor. The whole-bond result depends on another question. Does the substituent attached to the shared donor contain a second tetrahedral centre that distinguishes like and unlike descriptor pairs?
+
+| Tether fork | Far substituent | Target π copies retained | Target π counted once |
+| --- | --- | --- | --- |
+| Neutral quaternary carbon | Methyl | E | E |
+| Neutral quaternary carbon | Fluorine | Z | E |
+| Trivalent carbon cation | Methyl | seqTrans | seqCis |
+| Trivalent carbon cation | Fluorine | seqTrans | seqTrans |
+
+The entries use one fixed rational coordinate assignment. The far substituent outranks hydrogen in every row. At the neutral fork the extra tetrahedron matters. Exchanging two of its reference positions alone reverses each E/Z result, while reflecting the entire molecule preserves it. At the trivalent fork, exchanging those positions leaves the result unchanged. Reflection interchanges seqCis and seqTrans. Exchanging the far alkene substituent positions changes every descriptor. The replay exercises all combinations and both endpoint orders. Its coordinates test orientation predicates and make no conformational-energy claim. [Molecular replay](../../PendantBondDescriptor.lean)
+
+The Blue Book distinguishes priority obtained from like/unlike descriptor pairs under Rule 4b from enantiomorphic ligands distinguished under Rule 5. It describes seqCis and seqTrans at a double bond as reflection-variant. The four rows here are calculated examples. Deciding which copy treatment to use where the columns disagree still requires independent chemical justification. [IUPAC Blue Book P-92.5.2](https://iupac.qmul.ac.uk/BlueBook/P9.html#P-92.5.2) · [P-92.6](https://iupac.qmul.ac.uk/BlueBook/P9.html#P-92.6)
+
+## What the public reader can assign
+
+For a previously unanswered exocyclic monoalkene, the reader checks explicit atom and bond data, independently compiles both copy treatments, and looks for the same shared donor and alkene frame in both. It checks that all four occurrence orders permute the same four physical neighbours. Each plan has three possible outcomes relative to a fixed reference tetrahedron. The paths tie, the first path wins when the reference reads R, or it wins when the reference reads S. For a measured donor and the same measured alkene face, Lean proves that the two descriptors agree exactly when these behaviours agree. This criterion also determines the reading for every new geometry. A certificate proves equality of both whole-bond readings, including degeneracy. The public reader can then evaluate one of them. A numerical coincidence at a single conformation cannot produce the certificate. [Executable certificate](../../../../TetraStereo/Engine/RingMonoalkeneCopyAudit.lean)
+
+The fallback checks fully written natural-abundance exocyclic monoalkenes with neutral carbon, hydrogen, saturated neutral oxygen, monovalent halogens and trivalent carbon cations in the specified valence model. It requires zero annotated hydrogen counts on the expanded atom records. Its new assignments require the single shared-donor certificate. The separate audit also exposes the complete coupled plans used for the neutral fork. For both original charged molecules, Lean checks both complete plans from their graphs and proves the public result for every coordinate table of the correct length. Fluorine gives the measured shared-donor descriptor at every defined geometry. Methyl leaves the public result undetermined at every geometry. The chloro, bromo and iodo variants also give the same sequence descriptor under both treatments in the molecular replay. Previous successful public readings are preserved. Agreement under the two treatments establishes independence of that particular copy choice within the modeled endpoint construction. Universal ring coverage remains open.

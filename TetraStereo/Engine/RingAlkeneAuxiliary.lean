@@ -1,11 +1,12 @@
+import TetraStereo.Engine.RingAlkenePendantExchange
 import TetraStereo.Engine.RingCorePolicyChange
 import TetraStereo.Engine.RingCoreCopies
 import TetraStereo.OneCenter.CIPObservedPlanarSpatialConformance
 import TetraStereo.OneCenter.P91DescriptorSyntax
 import TetraStereo.Engine.RingAlkeneDonors
 
-/-! Occurrence-relative Rule 3 for isolated C=C bonds on fully written C/H
-graphs. Both references for a remote bond are ranked on the actual occurrence
+/-! Occurrence-relative Rule 3 for isolated C=C bonds on fully written graphs
+with carbon, hydrogen, saturated oxygen and monovalent halogens. Both references for a remote bond are ranked on the actual occurrence
 tree rooted at the target end. Coordinates supply every auxiliary geometry. -/
 set_option autoImplicit false
 namespace TetraStereo.Engine.RingAlkeneAuxiliary
@@ -71,6 +72,50 @@ end
 private def exterior? (m : RawMolecule) (v w : Nat) : Option (Nat × Nat) := do
   let [a,b] := (m.writtenNeighbors v).erase w | none
   return (a,b)
+
+/-- Identical terminal ligands at one end certify a nonstereogenic remote
+double bond. The exchange preserves every atom and bond and fixes incident
+ligands at all other atoms, by `RingTerminalPair.Equivalent.swap_symmetry`
+and `other_ligands_fixed`. Missing coordinates never create this witness. -/
+def terminalPair (m : RawMolecule) (p q : Nat) : Bool := Id.run do
+  let some (a,b) := exterior? m p q | return false
+  if m.writtenNeighbors a != [p] || m.writtenNeighbors b != [p] then return false
+  if h : p < m.atomCount ∧ a < m.atomCount ∧ b < m.atomCount then
+    return decide (RingTerminalPair.Equivalent m ⟨p,h.1⟩ ⟨a,h.2.1⟩ ⟨b,h.2.2⟩)
+  return false
+
+private theorem terminalPair_sound {m : RawMolecule} {p q : Nat} (ok : terminalPair m p q = true) :
+    ∃ i a b : RingTerminalPair.Atom m, i.val = p ∧ exterior? m p q = some (a.val,b.val) ∧
+      RingTerminalPair.Equivalent m i a b := by
+  cases ex : exterior? m p q with
+  | none => simp [terminalPair,ex] at ok
+  | some pair =>
+    obtain ⟨a,b⟩ := pair
+    by_cases leaves : m.writtenNeighbors a = [p] ∧ m.writtenNeighbors b = [p]
+    · by_cases h : p < m.atomCount ∧ a < m.atomCount ∧ b < m.atomCount
+      · exact ⟨⟨p,h.1⟩,⟨a,h.2.1⟩,⟨b,h.2.2⟩,rfl,rfl,by simpa [terminalPair,ex,leaves.1,leaves.2,h] using ok⟩
+      · simp [terminalPair,ex,leaves.1,leaves.2,h] at ok
+    · have failed : m.writtenNeighbors a ≠ [p] ∨ m.writtenNeighbors b ≠ [p] := by tauto
+      simp [terminalPair,ex,failed] at ok
+
+/-- The two actual exterior ligands can be exchanged while preserving every
+atom record and bond. Every ligand at any other focus remains fixed. -/
+theorem terminalPair_exchange {m : RawMolecule} {p q : Nat} (ok : terminalPair m p q = true) :
+    ∃ i a b : RingTerminalPair.Atom m, i.val = p ∧ (m.writtenNeighbors p).erase q = [a.val,b.val] ∧
+      a ≠ b ∧ (∀ v, m.atoms.get (Equiv.swap a b v) = m.atoms.get v) ∧
+      Equiv.swap a b ∈ m.toMoleculeGraph.Aut ∧
+      ∀ k v, k ≠ i → m.toMoleculeGraph.Adj k v → Equiv.swap a b v = v := by
+  obtain ⟨i,a,b,root,read,pair⟩ := terminalPair_sound ok
+  refine ⟨i,a,b,root,?_,pair.1,pair.swap_symmetry.1,pair.swap_symmetry.2,
+    fun _ _ other adj => pair.other_ligands_fixed other adj⟩
+  unfold exterior? at read
+  split at read <;> simp_all
+
+/-- A terminal pair at either end, or a verified exchange of saturated
+pendants at either end, rules out a geometric descriptor for this bond. -/
+def nonstereogenicBond (m : RawMolecule) (p q : Nat) : Bool :=
+  terminalPair m p q || terminalPair m q p ||
+    (RingAlkenePendantExchange.check? m p q).isSome || (RingAlkenePendantExchange.check? m q p).isSome
 
 /-- A physical frame specifies the reference order on each side; its bit
 says whether the two first references are cis in the four-ray measurement. -/
@@ -249,6 +294,8 @@ private def observer (m : RawMolecule) (read : Frame → Option Bool) (center : 
     if n.forcedLeaf || f.forcedLeaf || m.bondOrder n.atom f.atom != 2 then return none
     guard (n.atom != center && f.atom != center)
     let bond := (min n.atom f.atom,max n.atom f.atom)
+    if nonstereogenicBond m n.atom f.atom then
+      return some ⟨bond,n.atom,f.atom,some entry,.nonstereogenic⟩
     guard (!active.contains bond)
     match fuel with
     | 0 => none
@@ -259,12 +306,26 @@ private def observer (m : RawMolecule) (read : Frame → Option Bool) (center : 
       let cis ← read ⟨n.atom,f.atom,a,b,x,y⟩
       return some ⟨bond,n.atom,f.atom,some entry,if cis then .seqcis else .seqtrans⟩
 
+/-- Every certified nonstereogenic bond supplies an actual Rule 3 observation at
+a remote real double bond for every geometry, dependency stack and fuel. -/
+private theorem observer_of_nonstereogenicBond (m : RawMolecule) (read : Frame → Option Bool)
+    (center fuel entry : Nat) (active : List (Nat × Nat)) (near far : CanonicalSourceTree)
+    (realNear : (source near).forcedLeaf = false) (realFar : (source far).forcedLeaf = false)
+    (dbl : m.bondOrder (source near).atom (source far).atom = 2)
+    (hn : (source near).atom ≠ center) (hf : (source far).atom ≠ center)
+    (twins : nonstereogenicBond m (source near).atom (source far).atom) :
+    observer m read center fuel active entry near far =
+      some (some ⟨(min (source near).atom (source far).atom,max (source near).atom (source far).atom),
+        (source near).atom,(source far).atom,some entry,.nonstereogenic⟩) := by
+  cases fuel <;> simp only [observer,realNear,realFar,dbl,Bool.false_or,twins,ite_true] <;> simp [hn,hf,guard]
+
 /-- Geometry belonging to an active dependency, or incident on the original
 focus, cannot affect any newly resolved observation anywhere in the recursion.
 This applies to both incoming and outgoing components after reorientation. -/
-private theorem observer_independent (m : RawMolecule) (f g : Frame → Option Bool)
+private theorem observer_congr (m : RawMolecule) (f g : Frame → Option Bool)
     (p fuel : Nat) (active : List (Nat × Nat))
-    (h : ∀ v : Frame, v.p ≠ p → v.q ≠ p → (min v.p v.q,max v.p v.q) ∉ active → f v = g v) :
+    (h : ∀ v : Frame, v.p ≠ p → v.q ≠ p → (min v.p v.q,max v.p v.q) ∉ active →
+      nonstereogenicBond m v.p v.q = false → f v = g v) :
     observer m f p fuel active = observer m g p fuel active := by
   induction fuel generalizing active with
   | zero =>
@@ -285,10 +346,19 @@ private theorem observer_independent (m : RawMolecule) (f g : Frame → Option B
     by_cases cycle : bond ∈ active
     · simp [observer,bond,n,t] at cycle ⊢
       simp [cycle]
+    by_cases twins : nonstereogenicBond m n.atom t.atom
+    · dsimp only [n,t] at twins
+      simp only [observer,twins,ite_true]
     have same (a b x y : Nat) : f ⟨n.atom,t.atom,a,b,x,y⟩ = g ⟨n.atom,t.atom,a,b,x,y⟩ :=
-      h _ hn ht cycle
+      h _ hn ht cycle (Bool.eq_false_iff.mpr twins)
     dsimp only [bond,n,t] at step same
     simp only [observer,step,same]
+
+private theorem observer_independent (m : RawMolecule) (f g : Frame → Option Bool)
+    (p fuel : Nat) (active : List (Nat × Nat))
+    (h : ∀ v : Frame, v.p ≠ p → v.q ≠ p → (min v.p v.q,max v.p v.q) ∉ active → f v = g v) :
+    observer m f p fuel active = observer m g p fuel active :=
+  observer_congr m f g p fuel active (fun v hn ht free _ => h v hn ht free)
 
 private def armWithEdge? (m : RawMolecule) (edge : EdgeReader) (a : Nat) (root : CanonicalSourceTree) := do
   let [t] := (children root).filter (fun t => (source t).atom == a && !(source t).forcedLeaf) | none
@@ -328,12 +398,212 @@ theorem endPriority_independent (m : RawMolecule) (p q : Nat) (f g : Frame → O
   have same := observer_independent m f g p (frames m).length [] (fun v hn ht _ => h v hn ht)
   simp only [endPriority?,rootedKey?,same]
 
+/-- Replacing or erasing all physical readings on certified nonstereogenic
+bonds at once preserves the entire ligand ranking, through arbitrarily
+nested reference dependencies, for every molecule and queried endpoint. -/
+theorem endPriority_ignores_nonstereogenic (m : RawMolecule) (p q : Nat) (read replacement : Frame → Option Bool) :
+    endPriority? m (fun f => if nonstereogenicBond m f.p f.q
+      then replacement f else read f) p q = endPriority? m read p q := by
+  have same := observer_congr m _ read p (frames m).length [] (fun v _ _ _ no =>
+    show (if nonstereogenicBond m v.p v.q then replacement v else read v) = read v by simp [no])
+  simp only [endPriority?,rootedKey?,same]
+
 theorem changing_target (m : RawMolecule) (p q : Nat) (read replacement : Frame → Option Bool) :
     endPriority? m (fun f => if (f.p = p ∧ f.q = q) ∨ (f.p = q ∧ f.q = p)
       then replacement f else read f) p q = endPriority? m read p q := by
   apply endPriority_independent
   intro f hp hq
   simp [hp,hq]
+
+/-- A missing observation belongs to a particular rerooted occurrence. Its
+two cut components distinguish different visits to the same physical bond. -/
+private abbrev Slot := Nat × CanonicalSourceTree × CanonicalSourceTree
+private abbrev Guess := Slot → Option OfficialRule3Geometry
+
+private def geometries : List (Option OfficialRule3Geometry) :=
+  [none,some .nonstereogenic,some .seqtrans,some .seqcis]
+
+private theorem geometry_mem (v : Option OfficialRule3Geometry) : v ∈ geometries := by
+  cases v with
+  | none => decide
+  | some g => cases g <;> decide
+
+/-- Enumerate lazily. Each completed observation table is checked before the
+next is constructed. A single refusal or a change of winning ligand stops the search. -/
+private def everyObservation (test : Guess → Bool) : List Slot → Guess → Bool
+  | [],g => test g
+  | s::ss,g => geometries.all fun v => everyObservation test ss (Function.update g s v)
+
+private theorem everyObservation_iff (test : Guess → Bool) (slots : List Slot) (g : Guess) :
+    everyObservation test slots g = true ↔
+      ∀ h : Guess, (∀ s, s ∉ slots → h s = g s) → test h = true := by
+  induction slots generalizing g with
+  | nil =>
+    constructor
+    · intro result h same
+      have eq : h = g := funext (fun s => same s (by simp))
+      exact eq ▸ result
+    · intro all; exact all g (fun _ _ => rfl)
+  | cons s ss ih =>
+    simp only [everyObservation,List.all_eq_true,ih]
+    constructor
+    · intro all h same
+      apply all (h s) (geometry_mem _) h
+      intro v outside
+      by_cases hit : v = s
+      · subst v; simp
+      · simpa [Function.update_of_ne hit] using same v (by simp [hit,outside])
+    · intro all val _ h same
+      apply all h
+      intro v outside
+      have hv : v ≠ s ∧ v ∉ ss := by simpa using outside
+      simpa [Function.update_of_ne hv.1] using same v hv.2
+
+private def MayVary (m : RawMolecule) (center : Nat) (edge : EdgeReader) (s : Slot) : Prop :=
+  let p := source s.2.1
+  let q := source s.2.2
+  p.forcedLeaf = false ∧ q.forcedLeaf = false ∧ p.atom ≠ center ∧ q.atom ≠ center ∧
+    m.bondOrder p.atom q.atom = 2 ∧ edge s.1 s.2.1 s.2.2 = none
+
+private instance {m center edge s} : Decidable (MayVary m center edge s) := by unfold MayVary; infer_instance
+
+private def unresolved (m : RawMolecule) (center : Nat) (edge : EdgeReader) :
+    Nat → CanonicalSourceTree → CanonicalSourceTree → List Slot
+  | 0,_,_ => []
+  | d+1,back,t => (children t).flatMap fun child =>
+    let near := cut t child (some back)
+    let entry := (source back).atom
+    let slot := (entry,near,child)
+    (if MayVary m center edge slot then [slot] else []) ++ unresolved m center edge d near child
+
+private theorem unresolved_failed (m : RawMolecule) (p : Nat) (edge : EdgeReader)
+    (fuel : Nat) (back t : CanonicalSourceTree) (s : Slot) (mem : s ∈ unresolved m p edge fuel back t) :
+    MayVary m p edge s := by
+  induction fuel generalizing back t with
+  | zero => simp [unresolved] at mem
+  | succ d ih =>
+    obtain ⟨child,_,h⟩ := List.mem_flatMap.mp mem
+    rcases List.mem_append.mp h with head | sub
+    · split at head
+      · rename_i found
+        simp only [List.mem_singleton] at head
+        subst s
+        exact found
+      · simp at head
+    · exact ih _ _ sub
+
+private def completeOccurrences (edge : EdgeReader) (slots : List Slot) (guess : Guess) : EdgeReader :=
+  fun entry near far =>
+    let s := (entry,near,far)
+    if s ∈ slots then
+      let p := (source near).atom
+      let q := (source far).atom
+      some ((guess s).map fun v => ⟨(min p q,max p q),p,q,some entry,v⟩)
+    else edge entry near far
+
+private def rankWithOccurrences? (m : RawMolecule) (edge : EdgeReader) (root : CanonicalSourceTree)
+    (a b : Nat) (slots : List Slot) (guess : Guess) : Option Rank := do
+  let filled := completeOccurrences edge slots guess
+  let x ← armWithEdge? m filled a root
+  let y ← armWithEdge? m filled b root
+  let (depth,order) ← pairedOrder? x y
+  strict? a b (some depth) order
+
+private def certainRank? (m : RawMolecule) (edge : EdgeReader) (root : CanonicalSourceTree)
+    (a b : Nat) (slots : List Slot) : Option Rank := do
+  let rank := rankWithOccurrences? m edge root a b slots
+  let first ← rank (fun _ => none)
+  guard (everyObservation (fun g => rank g == some first) slots (fun _ => none))
+  return first
+
+/-- Every combination of missing occurrence readings gives exactly the
+returned senior, junior and deciding sphere with the actual key assembler
+and sibling sorting. This includes the absence of an observation. -/
+private theorem certainRank_iff (m : RawMolecule) (edge : EdgeReader) (root : CanonicalSourceTree)
+    (a b : Nat) (slots : List Slot) (r : Rank) :
+    certainRank? m edge root a b slots = some r ↔
+      ∀ g, rankWithOccurrences? m edge root a b slots g = some r := by
+  let rank := rankWithOccurrences? m edge root a b slots
+  have restrict (g : Guess) : rank (fun s => if s ∈ slots then g s else none) = rank g := by
+    have eq : completeOccurrences edge slots (fun s => if s ∈ slots then g s else none) =
+        completeOccurrences edge slots g := by
+      funext entry near far
+      by_cases h : (entry,near,far) ∈ slots <;> simp [completeOccurrences,h]
+    simp only [rank,rankWithOccurrences?,eq]
+  unfold certainRank?
+  change (do let first ← rank (fun _ => none); guard (everyObservation (fun g => rank g == some first) slots (fun _ => none)); pure first) = _ ↔ _
+  constructor
+  · intro ok g
+    obtain ⟨first,_,rest⟩ := Option.bind_eq_some_iff.mp ok
+    by_cases yes : everyObservation (fun g => rank g == some first) slots (fun _ => none)
+    · simp [yes] at rest
+      subst first
+      have h := (everyObservation_iff _ _ _).mp yes (fun s => if s ∈ slots then g s else none)
+        (fun s outside => by simp [outside])
+      simpa [restrict] using h
+    · simp [yes,guard] at rest
+  · intro total
+    have all : everyObservation (fun g => rank g == some r) slots (fun _ => none) :=
+      (everyObservation_iff _ _ _).mpr (fun g _ => by simp [rank,total])
+    have first : rank (fun _ => none) = some r := total _
+    simp [first,all]
+
+private structure MissingRank (m : RawMolecule) (p : Nat) (edge : EdgeReader) where
+  a : Nat
+  b : Nat
+  root : CanonicalSourceTree
+  slots : List Slot
+  unknown : ∀ s ∈ slots, MayVary m p edge s
+
+private def missingRank? (m : RawMolecule) (edge : EdgeReader) (p q : Nat) : Option (MissingRank m p edge) := do
+  let (a,b) ← exterior? m p q
+  let x ← RingMonoalkeneReport.key? m p a
+  let y ← RingMonoalkeneReport.key? m p b
+  guard (RawMolecule.compareCanonicalBranchKeys x y == .eq)
+  let k ← m.buildCanonicalBranchKeyAuthoritativeWithRule1b representedRule1bObservation
+    (m.atomCount+2) (canonicalCenterRoot p)
+  guard k.complete
+  let root ← k.sourceTree?
+  let missing := fun arm => do
+    let [t] := (children root).filter (fun t => (source t).atom == arm && !(source t).forcedLeaf) | none
+    let back := cut root t none
+    return (⟨unresolved m p edge (m.atomCount+2) back t,
+      unresolved_failed m p edge (m.atomCount+2) back t⟩ : {ss : List Slot // ∀ s ∈ ss, MayVary m p edge s})
+  let xs ← missing a
+  let ys ← missing b
+  let slots := xs.val ++ ys.val
+  guard (!slots.isEmpty)
+  return ⟨a,b,root,slots,fun s h => (List.mem_append.mp h).elim (xs.property s) (ys.property s)⟩
+
+private def rankAfterMissing? (m : RawMolecule) (p q : Nat) (edge : EdgeReader) : Option Rank := do
+  let u ← missingRank? m edge p q
+  certainRank? m edge u.root u.a u.b u.slots
+
+/-- Try the exact occurrence reader first. For a constitutional tie that it
+cannot decide, retain every unresolved remote real double-bond occurrence as
+a separate unknown. Earlier nested references that also failed receive their
+own unknown, regardless of their distance from the original root. -/
+def certainEndPriority? (m : RawMolecule) (read : Frame → Option Bool) (p q : Nat) : Option Rank := do
+  if let some r := endPriority? m read p q then return r
+  rankAfterMissing? m p q (observer m read p (frames m).length [])
+
+/-- For every graph a returned rank either comes directly from the strict
+reader or is unanimous over all independent readings of the unknown
+occurrences found in the two constitutionally tied arms. -/
+theorem certainEndPriority_iff (m : RawMolecule) (read : Frame → Option Bool) (p q : Nat) (r : Rank) :
+    let edge := observer m read p (frames m).length []
+    certainEndPriority? m read p q = some r ↔ endPriority? m read p q = some r ∨
+      (endPriority? m read p q = none ∧ ∃ u, missingRank? m edge p q = some u ∧
+        ∀ g, rankWithOccurrences? m edge u.root u.a u.b u.slots g = some r) := by
+  dsimp only
+  cases first : endPriority? m read p q with
+  | some rank => simp [certainEndPriority?,first]
+  | none => simp [certainEndPriority?,first,rankAfterMissing?,Option.bind_eq_some_iff,certainRank_iff]
+
+theorem certainEndPriority_independent (m : RawMolecule) (p q : Nat) (f g : Frame → Option Bool)
+    (h : AgreeAway p f g) : certainEndPriority? m f p q = certainEndPriority? m g p q := by
+  have eq := observer_independent m f g p (frames m).length [] (fun v hn ht _ => h v hn ht)
+  simp only [certainEndPriority?,endPriority_independent m p q f g h,eq]
 
 structure Report where
   left : Rank
@@ -346,15 +616,76 @@ side pairings. No final or auxiliary E/Z label is supplied. -/
 def fromReadings? (m : RawMolecule) (readings : Readings) (i j : Nat) : Option Report := do
   let p := min i j
   let q := max i j
-  guard (RingAlkeneConfiguration.supported m && m.atoms.all (fun a => a.element == .C || a.element == .H) &&
+  guard (RingAlkeneConfiguration.supportedWithIsotopes m &&
     m.bondOrder p q == 2 && readings.map Prod.fst == frames m)
   let bits := readings.flatMap fun (f,v) => f.expand v
-  let l ← endPriority? m (lookup bits) p q
-  let r ← endPriority? m (lookup bits) q p
+  let l ← certainEndPriority? m (lookup bits) p q
+  let r ← certainEndPriority? m (lookup bits) q p
   let cis ← lookup bits ⟨p,q,l.senior,l.junior,r.senior,r.junior⟩
   return ⟨l,r,if cis then .Z else .E⟩
 
-/-- Reads one isolated alkene on a valence-complete neutral C/H graph,
+/-- One unranked pairing per physical bond, shared by both directions and
+by every occurrence of that bond in a ring digraph. -/
+private def Frame.bond (f : Frame) : Nat × Nat := (min f.p f.q,max f.p f.q)
+
+private def unknownRemote (ij : Nat × Nat) (row : Frame × Option Bool) : Bool :=
+  row.2.isNone && row.1.bond != ij
+
+/-- Fill deliberately unspecified remote pairings. The queried bond and
+all supplied observations retain their original physical pairings. -/
+def completeRemote (i j : Nat) (partialTable : Readings) (choice : Nat × Nat → Bool) : Readings :=
+  partialTable.map fun row =>
+    if unknownRemote (min i j,max i j) row then (row.1,some (choice row.1.bond)) else row
+
+/-- Read a partial table only if *every* completion of its remote pairings
+produces the same full report, including both senior ligands and their
+deciding spheres. A refusal on any completion vetoes the assignment. -/
+def fromPartialReadings? (m : RawMolecule) (partialTable : Readings) (i j : Nat) : Option Report :=
+  let unknown := (partialTable.filter (unknownRemote (min i j,max i j))).map (fun row => row.1.bond)
+  if unknown.isEmpty then fromReadings? m partialTable i j else
+    RingCoreCopies.consensus? unknown (fun mask =>
+      fromReadings? m (completeRemote i j partialTable mask.contains) i j)
+
+theorem fromPartialReadings_iff (m : RawMolecule) (partialTable : Readings) (i j : Nat) (r : Report) :
+    fromPartialReadings? m partialTable i j = some r ↔
+      ∀ choice : Nat × Nat → Bool, fromReadings? m (completeRemote i j partialTable choice) i j = some r := by
+  let unknown := (partialTable.filter (unknownRemote (min i j,max i j))).map fun row => row.1.bond
+  have mem (row) (h : row ∈ partialTable) (u : unknownRemote (min i j,max i j) row) : row.1.bond ∈ unknown :=
+    List.mem_map.mpr ⟨row,List.mem_filter.mpr ⟨h,u⟩,rfl⟩
+  change (if unknown.isEmpty then _ else _) = some r ↔ _
+  by_cases empty : unknown.isEmpty
+  · rw [if_pos empty]
+    have unchanged (choice) : completeRemote i j partialTable choice = partialTable := by
+      unfold completeRemote
+      conv_rhs => rw [← List.map_id partialTable]
+      apply List.map_congr_left
+      intro row hr
+      have no : ¬unknownRemote (min i j,max i j) row := by
+        intro yes
+        have := mem row hr yes
+        simp [List.isEmpty_iff.mp empty] at this
+      simp [no]
+    simp only [unchanged]
+    exact ⟨fun h _ => h,fun h => h (fun _ => false)⟩
+  · rw [if_neg empty,RingCoreCopies.consensus_iff]
+    constructor
+    · intro all choice
+      have test := all (unknown.filter choice) (List.filter_sublist ..)
+      suffices agree : completeRemote i j partialTable (unknown.filter choice).contains =
+          completeRemote i j partialTable choice by rwa [agree] at test
+      apply List.map_congr_left
+      intro row hr
+      by_cases u : unknownRemote (min i j,max i j) row
+      · have present := mem row hr u
+        have bit : (unknown.filter choice).contains row.1.bond = choice row.1.bond := by
+          apply Bool.eq_iff_iff.mpr
+          simp [present]
+        simp only [u,ite_true,bit]
+      · simp [u]
+    · intro all mask _
+      exact all mask.contains
+
+/-- Reads one isolated alkene on a supported valence-complete neutral graph,
 including multiply bridged rings. Every required source must resolve. -/
 def fromRaw? (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat) : Option Report := do
   guard (g.positions.length == m.atomCount)
@@ -465,6 +796,107 @@ theorem invariantCoreRay_iff (m : RawMolecule) (root : Nat) (path : List Nat) (a
     | some tree => simpa [invariantCoreRay?,coreRayComparison?,h] using
         RingCoreCopies.projectionConsensus_iff core tree (compareProjectedRays? m path a b) o
 
+/-- A complete component incident to an occurrence of a tetrahedral donor. -/
+structure DonorRay where
+  atom : Nat
+  key : RawMolecule.CanonicalBranchKey
+
+private def allRealKnown (m : RawMolecule) (ray : DonorRay) : Bool :=
+  ray.key.sourceOccurrences.all fun (_,n) => !n.forcedLeaf && (m.atomMassAt? n.atom).isSome
+
+/-- The full Rule 1a comparison can decide even on the component returning
+towards the alkene. A mass decision requires both complete components to
+contain only real atoms of known mass and the preceding Rule 1b keys to tie. -/
+def donorRayBefore (m : RawMolecule) (a b : DonorRay) : Bool :=
+  let one := RawMolecule.compareSparseCanonicalLayers RawMolecule.compareCIPAtomicLabel a.key.rule1a b.key.rule1a
+  one == .gt || (one == .eq && allRealKnown m a && allRealKnown m b &&
+    RawMolecule.compareSparseCanonicalLayers RawMolecule.compareRule1bRootDistance a.key.rule1b b.key.rule1b == .eq &&
+    RawMolecule.compareSparseCanonicalLayers compare a.key.rule2 b.key.rule2 == .gt)
+
+theorem donorRayBefore_iff (m : RawMolecule) (a b : DonorRay) :
+    donorRayBefore m a b = true ↔
+      RawMolecule.compareSparseCanonicalLayers RawMolecule.compareCIPAtomicLabel
+        a.key.rule1a b.key.rule1a = .gt ∨
+      (RawMolecule.compareSparseCanonicalLayers RawMolecule.compareCIPAtomicLabel
+        a.key.rule1a b.key.rule1a = .eq ∧
+       (∀ e ∈ a.key.sourceOccurrences, e.2.forcedLeaf = false ∧ (m.atomMassAt? e.2.atom).isSome) ∧
+       (∀ e ∈ b.key.sourceOccurrences, e.2.forcedLeaf = false ∧ (m.atomMassAt? e.2.atom).isSome) ∧
+       RawMolecule.compareSparseCanonicalLayers RawMolecule.compareRule1bRootDistance
+         a.key.rule1b b.key.rule1b = .eq ∧
+       RawMolecule.compareSparseCanonicalLayers compare a.key.rule2 b.key.rule2 = .gt) := by
+  simp [donorRayBefore,allRealKnown,List.all_eq_true,and_assoc]
+
+theorem donorRayBefore_constitution {m : RawMolecule} {a b : DonorRay} (win : donorRayBefore m a b) :
+    RawMolecule.compareCanonicalBranchKeys a.key b.key = .gt := by
+  rcases (donorRayBefore_iff ..).mp win with one | ⟨one,_,_,origins,mass⟩
+  · simp [RawMolecule.compareCanonicalBranchKeys,compareLex,Ordering.byKey,one]
+  · simp [RawMolecule.compareCanonicalBranchKeys,compareLex,Ordering.byKey,one,origins,mass]
+
+/-- A ring closure across a real single bond supplies its neighbour's
+position in the physical tetrahedron. The occurrence remains a terminal
+duplicate when its constitutional component is ranked. -/
+def donorHead (m : RawMolecule) (root : Nat) (path : List Nat) (side : CanonicalSourceTree) : Bool :=
+  let n := source side
+  let site := path.getLast?.getD root
+  let history := (root :: path).reverse
+  match n.provenance with
+  | .realAtom => true
+  | .ringDuplicate d => (children side).isEmpty && n.parent == site && m.bondOrder site n.atom == 1 &&
+      n.history == n.atom :: history && (root :: path).idxOf? n.atom == some d
+  | _ => false
+
+theorem donorHead_ring_iff {m : RawMolecule} {root : Nat} {path : List Nat} {side : CanonicalSourceTree} {d : Nat}
+    (kind : (source side).provenance = .ringDuplicate d) :
+    donorHead m root path side = true ↔ (children side).isEmpty = true ∧
+      (source side).parent = path.getLast?.getD root ∧ m.bondOrder (path.getLast?.getD root) (source side).atom = 1 ∧
+      (source side).history = (source side).atom :: (root :: path).reverse ∧
+      (root :: path).idxOf? (source side).atom = some d := by
+  simp [donorHead,kind,and_assoc]
+
+def donorRays? (m : RawMolecule) (root : Nat) (path : List Nat)
+    (view : CanonicalSourceTree) : Option (List DonorRay) := do
+  let site := path.getLast?.getD root
+  let ns := m.writtenNeighbors site
+  guard (m.atomZAt site == 6 && ns.length == 4 && decide (RingSilentPair.Neighbors m site ns))
+  let sides ← incidentAt? path none view
+  guard (sides.all (donorHead m root path) && decide ((sides.map (fun t => (source t).atom)).Perm ns))
+  sides.mapM fun side => do
+    let key ← component? m remoteDistance (fun _ _ _ => some none) (2*m.atomCount+3) 1 view side none
+    return ⟨(source side).atom,key.constitutional⟩
+
+private def strictDonorOrder? (m : RawMolecule) (rays : List DonorRay) : Option (List Nat) := do
+  let sorted ← rays.permutations'.find? fun order => decide (order.Pairwise (fun a b => donorRayBefore m a b = true))
+  return sorted.map DonorRay.atom
+
+/-- Rebuild the physical donor rays in a projected copy policy, including
+the full cut back towards the focus, and check all six comparisons. -/
+def projectedDonorOrder? (m : RawMolecule) (root : Nat) (path : List Nat)
+    (view : CanonicalSourceTree) : Option (List Nat) := do
+  strictDonorOrder? m (← donorRays? m root path view)
+
+theorem projectedDonorOrder_sound {m : RawMolecule} {root : Nat} {path order : List Nat} {view}
+    (read : projectedDonorOrder? m root path view = some order) :
+    ∃ (rays ranked : List DonorRay), donorRays? m root path view = some rays ∧ ranked.Perm rays ∧
+      ranked.Pairwise (fun a b => donorRayBefore m a b = true) ∧ ranked.map DonorRay.atom = order := by
+  obtain ⟨rays,found,next⟩ := Option.bind_eq_some_iff.mp read
+  obtain ⟨row,selected,ids⟩ := Option.bind_eq_some_iff.mp next
+  exact ⟨rays,row,found,List.mem_permutations'.mp (List.mem_of_find?_eq_some selected),
+    of_decide_eq_true (List.find?_some (p := fun (order : List DonorRay) => decide
+      (order.Pairwise (fun a b => donorRayBefore m a b = true))) selected),Option.some.inj ids⟩
+
+/-- Certify a donor order that survives every choice of the internal
+multiple-bond copies in a supplied connected stereogenic core. -/
+def invariantDonorOrder? (m : RawMolecule) (root : Nat) (path : List Nat) (core : RingCoreCopies.Edges) := do
+  let tree ← coreTree? m root core
+  RingCoreCopies.projectionConsensus? core tree (projectedDonorOrder? m root path)
+
+theorem invariantDonorOrder_iff (m : RawMolecule) (root : Nat) (path order : List Nat)
+    (core : RingCoreCopies.Edges) :
+    invariantDonorOrder? m root path core = some order ↔ ∃ tree, coreTree? m root core = some tree ∧
+      ∀ chosen, chosen.Sublist core → projectedDonorOrder? m root path
+        (RingCoreCopies.project (RingCoreCopies.joins core) (RingCoreCopies.joins chosen) tree) = some order := by
+  simp [invariantDonorOrder?,Option.bind_eq_some_iff,RingCoreCopies.projectionConsensus_iff]
+
 /-- Source-shaped cyclophane plane. The graph and coordinates supply the two
 in-plane ligand priorities and signed tetrahedron. The observation supplies
 the plane, pilot, bridge and physical restriction of torsion. Only bonds
@@ -549,19 +981,25 @@ private def dependentRays? (m : RawMolecule) (root t : CanonicalSourceTree) (cs 
       return RawMolecule.compareCanonicalRule3Keys x.full y.full
     return ⟨atom,row.count .gt,idx⟩
 
-private def donorBranch? (m : RawMolecule) (root : CanonicalSourceTree) (edge : EdgeReader) :
+private def standardDonorSite? (m : RawMolecule) (root : CanonicalSourceTree)
+    (repeatSite : CanonicalSourceTree → Bool) (t : CanonicalSourceTree) (cs : List DonorBranch) :
+    Option RingAlkeneDonors.Site :=
+  if !tetraCandidate m (source t) then some .absent else
+    match tetraOrderIn? m root (source t) with
+    | some order => some (.fixed order)
+    | none => if repeatSite t then some .absent else (dependentRays? m root t cs).map .dependent
+
+private def donorBranch? (m : RawMolecule) (edge : EdgeReader)
+    (site? : CanonicalSourceTree → List DonorBranch → Option RingAlkeneDonors.Site) :
     Nat → CanonicalSourceTree → CanonicalSourceTree → Option CanonicalRule3Observation →
       Option DonorBranch
   | 0,_,_,_ => none
   | n+1,back,t,obs => do
     let cs ← (children t).mapM fun child => do
       let near := cut t child (some back)
-      donorBranch? m root edge n near child (← edge (source back).atom near child)
+      donorBranch? m edge site? n near child (← edge (source back).atom near child)
     let atRoot ← m.canonicalRootKeyAuthoritativeWithRule1b? representedRule1bObservation (source t) true
-    let frame ← if !tetraCandidate m (source t) then some RingAlkeneDonors.Site.absent else
-      match tetraOrderIn? m root (source t) with
-      | some order => some (.fixed order)
-      | none => if forcedRepeat m t then some .absent else (dependentRays? m root t cs).map .dependent
+    let frame ← site? t cs
     let rank := fun (key : DonorBranch → CanonicalRule3Key) (c : DonorBranch) =>
       cs.countP (fun other => RawMolecule.compareCanonicalRule3Keys (key other) (key c) == .lt)
     let kids := cs.map fun c => (rank DonorBranch.head c,rank DonorBranch.full c,c.tree)
@@ -569,11 +1007,15 @@ private def donorBranch? (m : RawMolecule) (root : CanonicalSourceTree) (edge : 
       RawMolecule.assembleCanonicalRule3Key atRoot obs (RawMolecule.sortCanonicalRule3Keys (cs.map DonorBranch.full)),
       .node frame (.ofList kids)⟩
 
-private def donorArm? (m : RawMolecule) (root projected : CanonicalSourceTree) (edge : EdgeReader)
-    (a : Nat) := do
+private def compileDonorArm? (m : RawMolecule) (root : CanonicalSourceTree) (edge : EdgeReader)
+    (a : Nat) (site? : CanonicalSourceTree → List DonorBranch → Option RingAlkeneDonors.Site) := do
   let [t] := (children root).filter (fun t => (source t).atom == a && !(source t).forcedLeaf) | none
-  let branch ← donorBranch? m projected edge (m.atomCount+2) (cut root t none) t none
+  let branch ← donorBranch? m edge site? (m.atomCount+2) (cut root t none) t none
   return branch.tree
+
+private def donorArm? (m : RawMolecule) (root projected : CanonicalSourceTree) (edge : EdgeReader)
+    (a : Nat) (repeatSite : CanonicalSourceTree → Bool := forcedRepeat m) :=
+  compileDonorArm? m root edge a (standardDonorSite? m projected repeatSite)
 
 private inductive EndPlan where
   | ranked (high low : Nat)
@@ -914,6 +1356,155 @@ def BondPlan.outcome? (g : Geometry) : BondPlan → Option StereoOutcome
     let gm := LocalizedGenericMarkedRecalculation.mirror g
     RingAlkeneDonors.combine? (l.first? g) (r.first? g) (l.first? gm) (r.first? gm) (f.measure g)
 
+/-- With one strict tetrahedral donor on each matched arm there is no
+second hand to compare under Rule 4b. Equal hands give no descriptor;
+opposite hands select the R arm, and the physical pairing gives seqCis
+or seqTrans. This holds for any two orders and any measured coordinate table. -/
+theorem ranked_against_single_donors (f : Frame) (x y : List Nat) (g : Geometry)
+    (a b : RS) (cis : Bool) (hx : LocalizedGenericMarkedRecalculation.readback? g x = some a)
+    (hy : LocalizedGenericMarkedRecalculation.readback? g y = some b) (hc : f.measure g = some cis) :
+    (BondPlan.coupled f .ranked (.ordered [x] [y])).outcome? g =
+      (if a = b then none else some (.enantiomorphicDoubleBond
+        (if (a == .R) == cis then .seqCis else .seqTrans))) := by
+  have choice (l r : RS) (geom : Geometry)
+      (h : LocalizedGenericMarkedRecalculation.readback? geom x = some l)
+      (k : LocalizedGenericMarkedRecalculation.readback? geom y = some r) :
+      (RingAlkeneDonors.End.ordered [x] [y]).first? geom =
+        (if l == r then none else some (l == .R)) := by
+    cases l <;> cases r <;> simp [RingAlkeneDonors.End.first?,h,k] <;> rfl
+  have hm := LocalizedGenericMarkedRecalculation.readback_mirror g x
+  have km := LocalizedGenericMarkedRecalculation.readback_mirror g y
+  rw [hx] at hm
+  rw [hy] at km
+  simp only [BondPlan.outcome?,choice _ _ _ hx hy,choice _ _ _ hm km,hc]
+  cases a <;> cases b <;> cases cis <;> rfl
+
+private theorem strandHands_mirror (g : Geometry) (orders : List (List Nat)) :
+    orders.mapM (LocalizedGenericMarkedRecalculation.readback? (LocalizedGenericMarkedRecalculation.mirror g)) =
+      (orders.mapM (LocalizedGenericMarkedRecalculation.readback? g)).map (List.map RS.swap) := by
+  induction orders with
+  | nil => rfl
+  | cons head tail ih =>
+    simp only [List.mapM_cons,LocalizedGenericMarkedRecalculation.readback_mirror,ih]
+    cases LocalizedGenericMarkedRecalculation.readback? g head <;>
+      cases tail.mapM (LocalizedGenericMarkedRecalculation.readback? g) <;> rfl
+
+private theorem strandWord_mirror (s : RS) (xs : List RS) :
+    RingAlkeneDonors.pairWord s.swap (xs.map RS.swap) = RingAlkeneDonors.pairWord s xs := by
+  induction xs with
+  | nil => rfl
+  | cons h t ih => cases h <;> cases s <;> simpa [RingAlkeneDonors.pairWord,RS.swap] using ih
+
+/-- For a single ranked end opposite any ordered sequence of corresponding
+strict donors, the first difference in like/unlike pairs gives ordinary E/Z.
+On a complete Rule 4b tie the first hands give the sequence descriptor or a
+tie. This law covers all strand lengths and all defined coordinate readings. -/
+theorem ranked_against_donor_strands (f : Frame) (x y : List (List Nat)) (g : Geometry)
+    (a b : RS) (xs ys : List RS) (cis : Bool)
+    (hx : x.mapM (LocalizedGenericMarkedRecalculation.readback? g) = some (a::xs))
+    (hy : y.mapM (LocalizedGenericMarkedRecalculation.readback? g) = some (b::ys)) (hc : f.measure g = some cis) :
+    let c := compare (RingAlkeneDonors.pairWord a xs) (RingAlkeneDonors.pairWord b ys)
+    (BondPlan.coupled f .ranked (.ordered x y)).outcome? g =
+      (if c = .eq then
+        (if a = b then none else some (.enantiomorphicDoubleBond
+          (if (a == .R) == cis then .seqCis else .seqTrans)))
+       else some (.alkene (if (c == .gt) == cis then .Z else .E))) := by
+  have hm := strandHands_mirror g x
+  have km := strandHands_mirror g y
+  rw [hx] at hm
+  rw [hy] at km
+  simp only [Option.map_some,List.map_cons] at hm km
+  have choice (geom : Geometry) (l r : RS) (ls rs : List RS)
+      (h : x.mapM (LocalizedGenericMarkedRecalculation.readback? geom) = some (l::ls))
+      (k : y.mapM (LocalizedGenericMarkedRecalculation.readback? geom) = some (r::rs)) :
+      (RingAlkeneDonors.End.ordered x y).first? geom = RingAlkeneDonors.orderedFirst? l r ls rs := by
+    simp [RingAlkeneDonors.End.first?,h,k]
+  simp only [BondPlan.outcome?,choice _ _ _ _ _ hx hy,choice _ _ _ _ _ hm km,
+    RingAlkeneDonors.orderedFirst?,strandWord_mirror,hc]
+  cases compare (RingAlkeneDonors.pairWord a xs) (RingAlkeneDonors.pairWord b ys) <;>
+    cases a <;> cases b <;> cases cis <;> rfl
+
+private theorem coupled_ranked_swap (f : Frame) (e : RingAlkeneDonors.End) (g : Geometry) :
+    (BondPlan.coupled f e .ranked).outcome? g = (BondPlan.coupled f .ranked e).outcome? g := by
+  change RingAlkeneDonors.combine? (e.first? g) (some true) (e.first? _) (some true) (f.measure g) =
+    RingAlkeneDonors.combine? (some true) (e.first? g) (some true) (e.first? _) (f.measure g)
+  rcases e.first? g with _ | ⟨_ | _⟩ <;>
+    rcases e.first? (LocalizedGenericMarkedRecalculation.mirror g) with _ | ⟨_ | _⟩ <;>
+    rcases f.measure g with _ | ⟨_ | _⟩ <;> rfl
+
+/-- When the return path visits the same donors in reverse order and
+exchanges their hands, a palindrome gives a sequence descriptor. A reversed
+and hand-exchanged palindrome is an exact tie. All other words give E/Z. -/
+theorem rejoining_ring_word (f : Frame) (x y : List (List Nat)) (g : Geometry)
+    (s t : RS) (xs ys : List RS) (cis : Bool) (reversePath : (s :: xs).reverse = t :: ys)
+    (forward : x.mapM (LocalizedGenericMarkedRecalculation.readback? g) = some (s :: xs))
+    (back : y.mapM (LocalizedGenericMarkedRecalculation.readback? g) = some ((t :: ys).map RS.swap))
+    (face : f.measure g = some cis) :
+    (BondPlan.coupled f (.ordered x y) .ranked).outcome? g =
+      (if (s :: xs).reverse = s :: xs then some (.enantiomorphicDoubleBond
+          (if (s == .R) == cis then .seqCis else .seqTrans))
+       else if (s :: xs).reverse = (s :: xs).map RS.swap then none
+       else some (.alkene (if (compare (RingAlkeneDonors.pairWord s xs)
+         (RingAlkeneDonors.pairWord t ys) == .gt) == cis then .Z else .E))) := by
+  rw [coupled_ranked_swap,ranked_against_donor_strands f x y g s t.swap xs (ys.map RS.swap) cis forward back face]
+  rw [reversePath,RingAlkeneAuxiliary.strandWord_mirror]
+  cases s <;> cases t <;> simp [RS.swap,RingAlkeneDonors.pairWord_complete] <;> rfl
+
+/-- A word equal to its reversed, hand-swapped word has even length:
+every R must have an S partner. -/
+theorem even_of_reversed_swap {xs : List RS} (h : xs.reverse = xs.map RS.swap) : xs.length % 2 = 0 := by
+  have counts := congrArg (List.count RS.R) h
+  have complement (ys : List RS) : (ys.map RS.swap).count .R = ys.count .S := by
+    induction ys with
+    | nil => rfl
+    | cons a ys ih => cases a <;> simp [RS.swap,ih]
+  have total (ys : List RS) : ys.length = ys.count .R + ys.count .S := by
+    induction ys with
+    | nil => rfl
+    | cons a ys ih => cases a <;> simp [ih] <;> omega
+  rw [List.count_reverse,complement] at counts
+  have := total xs
+  omega
+/-- The two lists visit the same physical tetrahedra in reverse order.
+Only their first two priorities exchange. The opposite hand at each return
+follows from signed volume, including when geometry is unavailable. -/
+theorem reversed_frame_readback (g : Geometry) (frames : List (Nat × Nat × Nat × Nat)) :
+    (frames.reverse.map (fun (a,b,c,d) => [b,a,c,d])).mapM (LocalizedGenericMarkedRecalculation.readback? g) =
+      ((frames.map (fun (a,b,c,d) => [a,b,c,d])).mapM (LocalizedGenericMarkedRecalculation.readback? g)).map
+        (fun hs => hs.reverse.map RS.swap) := by
+  induction frames with
+  | nil => rfl
+  | cons head rest ih =>
+    obtain ⟨a,b,c,d⟩ := head
+    simp only [List.reverse_cons,List.map_append,List.map_cons,List.map_nil,List.mapM_append,List.mapM_cons,
+      List.mapM_nil,ih,LocalizedMarkedTerminalGaugeSwap.readback_swap12 g a b c d]
+    cases (rest.map (fun (a,b,c,d) => [a,b,c,d])).mapM (LocalizedGenericMarkedRecalculation.readback? g) <;>
+      cases LocalizedGenericMarkedRecalculation.readback? g [a,b,c,d] <;> simp
+
+/-- Defined geometry on a ring with an odd number of donors cannot give
+a tie if the two frames at each shared atom exchange the incoming and
+outgoing priorities. Only the forward hands and their order are supplied. -/
+theorem rejoining_odd_assigned (f : Frame) (g : Geometry) (sites : List (Nat × Nat × Nat × Nat))
+    (s : RS) (xs : List RS) (cis : Bool) (odd : (s :: xs).length % 2 = 1)
+    (read : (sites.map (fun (a,b,c,d) => [a,b,c,d])).mapM (LocalizedGenericMarkedRecalculation.readback? g) =
+      some (s :: xs)) (face : f.measure g = some cis) :
+    ((BondPlan.coupled f (.ordered (sites.map (fun (a,b,c,d) => [a,b,c,d]))
+      (sites.reverse.map (fun (a,b,c,d) => [b,a,c,d]))) .ranked).outcome? g).isSome = true := by
+  have back := reversed_frame_readback g sites
+  rw [read] at back
+  simp only [Option.map_some] at back
+  cases h : (s :: xs).reverse with
+  | nil => have impossible := congrArg List.length h; simp at impossible
+  | cons t ys =>
+    rw [h] at back
+    rw [rejoining_ring_word _ _ _ _ _ _ _ _ _ h read back face]
+    have diff : (s :: xs).reverse ≠ (s :: xs).map RS.swap := by
+      intro anti
+      have := even_of_reversed_swap anti
+      omega
+    simp only [if_neg diff]
+    split <;> rfl
+
 private def assembleEnds? (read : Frame → Option Bool) (p q : Nat) (l r : EndPlan) : Option BondPlan := do
   match l,r with
   | .ranked a b, .ranked x y =>
@@ -925,13 +1516,486 @@ private def assembleEnds? (read : Frame → Option Bool) (p q : Nat) (l r : EndP
     let (x,y,right) := r.selection
     return .coupled ⟨p,q,a,b,x,y⟩ left right
 
+private def donorPath? (m : RawMolecule) (p arm v : Nat) : Option (List Nat) := do
+  let k ← RingMonoalkeneReport.key? m p arm
+  let [(_,n)] := k.sourceOccurrences.filter (fun (_,n) => !n.forcedLeaf && n.atom == v) | none
+  return n.history.reverse.tail
+
+/-- One measured tetrahedron on a real path inside a detached arm. Its rays
+must be distinguished before any donor hands are considered. -/
+structure PositionedDonor (m : RawMolecule) (p arm : Nat) (core : RingCoreCopies.Edges)
+    (tree : CanonicalSourceTree) where
+  site : Nat
+  path : List Nat
+  order : List Nat
+  occurrence : donorPath? m p arm site = some path
+  invariant : ∀ chosen, chosen.Sublist core → projectedDonorOrder? m p path
+    (RingCoreCopies.project (RingCoreCopies.joins core) (RingCoreCopies.joins chosen) tree) = some order
+
+private def positionedDonor? (m : RawMolecule) (p arm : Nat) (core : RingCoreCopies.Edges)
+    (tree : CanonicalSourceTree) (site : Nat) : Option (PositionedDonor m p arm core tree) := do
+  let ⟨path,found⟩ ← (donorPath? m p arm site).attach
+  let ⟨order,strict⟩ ← (RingCoreCopies.projectionConsensus? core tree (projectedDonorOrder? m p path)).attach
+  return ⟨site,path,order,found,(RingCoreCopies.projectionConsensus_iff ..).mp strict⟩
+
+/-- Order by ancestry, or by the verified physical ray order of a common
+parent for two immediate sibling donors. Equivalent rays cannot acquire an
+order from atom numbers or from their positions in the bond table. -/
+private def donorPrecedes {m p arm core tree} (rows : List (PositionedDonor m p arm core tree))
+    (a b : PositionedDonor m p arm core tree) : Bool :=
+  decide (a.path <+: b.path ∧ a.path.length < b.path.length) ||
+    rows.any fun parent => a.path == parent.path ++ [a.site] && b.path == parent.path ++ [b.site] &&
+      parent.order.contains a.site && parent.order.contains b.site &&
+      parent.order.idxOf a.site < parent.order.idxOf b.site
+
+/-- Every active site is included and every pair has a proved relative
+position. At a sibling fork the parent itself must have a constitutional
+order surviving all copy choices. -/
+structure DonorStrand (m : RawMolecule) (p arm : Nat) (support : List Nat)
+    (core : RingCoreCopies.Edges) (tree : CanonicalSourceTree) where
+  rows : List (PositionedDonor m p arm core tree)
+  nonempty : rows ≠ []
+  exhaustive : (rows.map (·.site)).Perm (support.filter (fun v => !decide (RingSharedArmRefusal.Inactive m v)))
+  ordered : rows.Pairwise (fun a b => donorPrecedes rows a b = true)
+  saturated : ∀ a ∈ support, ((m.writtenNeighbors a).all fun w => m.bondOrder a w == 1) = true
+
+private def donorStrand? (m : RawMolecule) (p arm : Nat) (support : List Nat)
+    (core : RingCoreCopies.Edges) (tree : CanonicalSourceTree) : Option (DonorStrand m p arm support core tree) := do
+  let active := support.filter (fun v => !decide (RingSharedArmRefusal.Inactive m v))
+  guard (!active.isEmpty)
+  let donors ← active.mapM (positionedDonor? m p arm core tree)
+  let rows := donors.mergeSort (donorPrecedes donors)
+  if h : rows ≠ [] ∧ (rows.map (·.site)).Perm active ∧
+      rows.Pairwise (fun a b => donorPrecedes rows a b = true) ∧
+      ∀ a ∈ support, ((m.writtenNeighbors a).all fun w => m.bondOrder a w == 1) = true then
+    return ⟨rows,h.1,h.2.1,h.2.2.1,h.2.2.2⟩
+  none
+
+theorem DonorStrand.covers {m p a support core tree} (s : DonorStrand m p a support core tree)
+    (v : Nat) : v ∈ s.rows.map (·.site) ↔ v ∈ support ∧ ¬ RingSharedArmRefusal.Inactive m v := by
+  simp [s.exhaustive.mem_iff]
+
+/-- Every non-ancestral comparison in the admitted list is witnessed by a
+shared parent's strictly ordered physical rays under every core projection. -/
+theorem DonorStrand.sibling_witness {m p arm support core tree}
+    (s : DonorStrand m p arm support core tree) {a b : PositionedDonor m p arm core tree}
+    (before : [a,b].Sublist s.rows) (apart : ¬ a.path <+: b.path) :
+    ∃ parent ∈ s.rows, a.path = parent.path ++ [a.site] ∧ b.path = parent.path ++ [b.site] ∧
+      a.site ∈ parent.order ∧ b.site ∈ parent.order ∧ parent.order.idxOf a.site < parent.order.idxOf b.site ∧
+      ∀ chosen, chosen.Sublist core → projectedDonorOrder? m p parent.path
+        (RingCoreCopies.project (RingCoreCopies.joins core) (RingCoreCopies.joins chosen) tree) = some parent.order := by
+  have pair := s.ordered.sublist before
+  have h : donorPrecedes s.rows a b = true := (List.pairwise_cons.mp pair).1 b (by simp)
+  simp [donorPrecedes,apart,List.any_eq_true,and_assoc] at h
+  obtain ⟨parent,mem,pa,pb,ma,mb,lt⟩ := h
+  exact ⟨parent,mem,pa,pb,ma,mb,lt,parent.invariant⟩
+
+private def imageIn {m : RawMolecule} {p q : Nat} (arms : RingAlkenePendantExchange.Matched m p q)
+    (a : Nat) := if h : a < m.atomCount then (arms.exchange ⟨a,h⟩).val else a
+
+/-- The identical constitutional exchange must transport each entire
+donor path and its ordered physical rays. Both strands use the same complete
+occurrence tree and every projection of the target double bond. -/
+structure MatchedDonorStrands (m : RawMolecule) (p q : Nat) where
+  arms : RingAlkenePendantExchange.Matched m p q
+  tree : CanonicalSourceTree
+  rooted : coreTree? m p [(p,q)] = some tree
+  left : DonorStrand m p arms.left arms.xs [(p,q)] tree
+  right : DonorStrand m p arms.right arms.ys [(p,q)] tree
+  transported : left.rows.map (fun d => (imageIn arms d.site,d.path.map (imageIn arms),d.order.map (imageIn arms))) =
+    right.rows.map (fun d => (d.site,d.path,d.order))
+
+def matchedDonorStrands? (m : RawMolecule) (p q : Nat) : Option (MatchedDonorStrands m p q) := do
+  let arms ← RingAlkenePendantExchange.match? m p q
+  let core := [(p,q)]
+  let ⟨tree,rooted⟩ ← (coreTree? m p core).attach
+  let x ← donorStrand? m p arms.left arms.xs core tree
+  let y ← donorStrand? m p arms.right arms.ys core tree
+  if h : x.rows.map (fun d => (imageIn arms d.site,d.path.map (imageIn arms),d.order.map (imageIn arms))) =
+      y.rows.map (fun d => (d.site,d.path,d.order)) then
+    return ⟨arms,tree,rooted,x,y,h⟩
+  none
+
+/-- A saturated carbon bearing two or three terminal donor groups with the
+same elements. Isotopes can split the groups into different priorities.
+With two groups the remaining outward ray must be H or a halogen. Each
+donor has four different neighbouring elements and three terminal leaves. -/
+private def terminalDonorFork (m : RawMolecule) (p v : Nat) : Bool := Id.run do
+  let terminal := fun parent w => [1,9,17,35,53].contains (m.atomZAt w) &&
+    m.writtenNeighbors w == [parent] && m.bondOrder parent w == 1
+  let ns := m.writtenNeighbors v
+  if m.atomZAt v != 6 || ns.length != 4 || !ns.contains p || !ns.all (fun w => m.bondOrder v w == 1) then
+    return false
+  let out := ns.erase p
+  let (twigs,tips) := out.partition (fun w => m.atomZAt w == 6)
+  if twigs.length < 2 || !tips.all (terminal v) then return false
+  let signature := fun w => do
+    let neighbors := m.writtenNeighbors w
+    let leaves := neighbors.erase v
+    guard (neighbors.contains v && leaves.length == 3 && decide (neighbors.map m.atomZAt).Nodup &&
+      leaves.all (terminal w))
+    return (leaves.map m.atomZAt).mergeSort
+  let a :: others := twigs | return false
+  let some first := signature a | return false
+  return others.all (fun b => signature b == some first)
+
+structure ForkTrees where
+  first : Nat
+  second : Nat
+  left : RingAlkeneDonors.Tree
+  right : RingAlkeneDonors.Tree
+  deriving DecidableEq
+
+/-- Compile two complete donor hierarchies, allowing the fork carbon to be
+nonstereogenic or pseudoasymmetric according to its children's hands, or strictly chiral when isotope
+substitution distinguishes every child ray. -/
+private def forkTreesIn? (m : RawMolecule) (p q : Nat) (arms : RingAlkenePendantExchange.Matched m p q)
+    (root projected : CanonicalSourceTree) : Option ForkTrees := do
+  let silent : EdgeReader := fun _ _ _ => some none
+  -- The hydrocarbon repetition shortcut groups by atomic number. Isotopes
+  -- can break that equivalence. Let the full child profiles establish ties.
+  let dynamic := fun (_ : CanonicalSourceTree) => false
+  return ⟨arms.left,arms.right,← donorArm? m root projected silent arms.left dynamic,
+    ← donorArm? m root projected silent arms.right dynamic⟩
+
+def forkTrees? (m : RawMolecule) (p q : Nat) : Option ForkTrees := do
+  guard (RingAlkeneConfiguration.supportedWithIsotopes m)
+  let arms ← RingAlkenePendantExchange.match? m p q
+  guard (terminalDonorFork m p arms.left && terminalDonorFork m p arms.right)
+  let tree ← coreTree? m p [(p,q)]
+  RingCoreCopies.projectionConsensus? [(p,q)] tree (forkTreesIn? m p q arms tree)
+
+/-- Both copy policies must give the same two hierarchies. The active sites
+may occupy equivalent sibling branches and the parent may acquire r/s. -/
+theorem forkTrees_sound {m : RawMolecule} {p q : Nat} {plan : ForkTrees}
+    (read : forkTrees? m p q = some plan) :
+    ∃ (arms : RingAlkenePendantExchange.Matched m p q) (tree : CanonicalSourceTree),
+      terminalDonorFork m p arms.left = true ∧ terminalDonorFork m p arms.right = true ∧
+      coreTree? m p [(p,q)] = some tree ∧ ∀ chosen, chosen.Sublist [(p,q)] →
+        forkTreesIn? m p q arms tree
+          (RingCoreCopies.project (RingCoreCopies.joins [(p,q)]) (RingCoreCopies.joins chosen) tree) = some plan := by
+  by_cases clean : RingAlkeneConfiguration.supportedWithIsotopes m = true
+  · cases ha : RingAlkenePendantExchange.match? m p q with
+    | none => simp [forkTrees?,clean,ha] at read
+    | some arms =>
+      by_cases h : terminalDonorFork m p arms.left = true ∧ terminalDonorFork m p arms.right = true
+      · cases ht : coreTree? m p [(p,q)] with
+        | none => simp [forkTrees?,clean,ha,ht] at read
+        | some tree =>
+          have all := (RingCoreCopies.projectionConsensus_iff [(p,q)] tree (forkTreesIn? m p q arms tree) plan).mp
+            (by simpa [forkTrees?,clean,ha,h.1,h.2,ht] using read)
+          exact ⟨arms,tree,h.1,h.2,rfl,all⟩
+      · simp [forkTrees?,clean,ha,h] at read
+  · simp [forkTrees?,clean] at read
+
+/-- Nonterminal occurrences of potentially stereogenic atoms in sphere
+order. The same physical atom may appear repeatedly with different histories. -/
+private def activeOccurrences (m : RawMolecule) (k : RawMolecule.CanonicalBranchKey) :=
+  k.sourceNodes.flatten.filter fun (_,n) => !n.forcedLeaf && !decide (RingSharedArmRefusal.Inactive m n.atom)
+
+private def occurrenceOrder? (m : RawMolecule) (p q : Nat) (tree : CanonicalSourceTree)
+    (entry : RawMolecule.CanonicalSourceEntry) := do
+  let path := entry.2.history.reverse.tail
+  guard (entry.2.history.reverse == p :: path && path.getLast? == some entry.2.atom)
+  RingCoreCopies.projectionConsensus? [(p,q)] tree (projectedDonorOrder? m p path)
+
+structure RingOccurrenceArm (m : RawMolecule) (p q arm : Nat) (tree : CanonicalSourceTree) where
+  key : RawMolecule.CanonicalBranchKey
+  compiled : RingMonoalkeneReport.key? m p arm = some key
+  saturated : ∀ e ∈ key.sourceNodes.flatten, e.2.forcedLeaf = false →
+    ((m.writtenNeighbors e.2.atom).all fun w => m.bondOrder e.2.atom w == 1) = true
+  occupied : activeOccurrences m key ≠ []
+  distinctSpheres : (activeOccurrences m key).Pairwise (fun a b => a.1.length < b.1.length)
+  orders : List (List Nat)
+  exhaustive : (activeOccurrences m key).mapM (occurrenceOrder? m p q tree) = some orders
+
+private def ringOccurrenceArm? (m : RawMolecule) (p q arm : Nat) (tree : CanonicalSourceTree) :
+    Option (RingOccurrenceArm m p q arm tree) := do
+  let ⟨key,hk⟩ ← (RingMonoalkeneReport.key? m p arm).attach
+  if h : (∀ e ∈ key.sourceNodes.flatten, e.2.forcedLeaf = false →
+        ((m.writtenNeighbors e.2.atom).all fun w => m.bondOrder e.2.atom w == 1) = true) ∧
+      activeOccurrences m key ≠ [] ∧ (activeOccurrences m key).Pairwise (fun a b => a.1.length < b.1.length) then
+    let ⟨orders,all⟩ ← ((activeOccurrences m key).mapM (occurrenceOrder? m p q tree)).attach
+    return ⟨key,hk,h.1,h.2.1,h.2.2,orders,all⟩
+  none
+
+/-- The occurrence addresses agree through Rule 4a. Each occupied sphere
+contains exactly one chiral occurrence, strictly ranked before its hand is
+read. Saturation excludes a hidden Rule 3 contributor. -/
+structure RingOccurrencePair (m : RawMolecule) (p q : Nat) where
+  first : Nat
+  second : Nat
+  incident : exterior? m p q = some (first,second)
+  tree : CanonicalSourceTree
+  rooted : coreTree? m p [(p,q)] = some tree
+  left : RingOccurrenceArm m p q first tree
+  right : RingOccurrenceArm m p q second tree
+  constitution : RawMolecule.compareCanonicalBranchKeys left.key right.key = .eq
+  addresses : (activeOccurrences m left.key).map Prod.fst = (activeOccurrences m right.key).map Prod.fst
+
+def ringOccurrencePair? (m : RawMolecule) (p q : Nat) : Option (RingOccurrencePair m p q) := do
+  let ⟨(a,b),incident⟩ ← (exterior? m p q).attach
+  let ⟨tree,rooted⟩ ← (coreTree? m p [(p,q)]).attach
+  let left ← ringOccurrenceArm? m p q a tree
+  let right ← ringOccurrenceArm? m p q b tree
+  if h : RawMolecule.compareCanonicalBranchKeys left.key right.key = .eq ∧
+      (activeOccurrences m left.key).map Prod.fst = (activeOccurrences m right.key).map Prod.fst then
+    return ⟨a,b,incident,tree,rooted,left,right,h.1,h.2⟩
+  none
+
+private theorem ringOccurrenceArm_exact {m p q arm tree} (a : RingOccurrenceArm m p q arm tree) :
+    ringOccurrenceArm? m p q arm tree = some a := by
+  obtain ⟨k,hk,sat,occupied,sparse,orders,all⟩ := a
+  simp [ringOccurrenceArm?,Option.attach_eq_some _ ⟨_,hk⟩,occupied,sparse,
+    Option.attach_eq_some _ ⟨_,all⟩]
+  simpa using sat
+
+/-- The executable recognizer accepts every pair meeting the occurrence
+conditions, including pairs with overlapping physical supports. -/
+theorem ringOccurrencePair_exact {m p q} (pair : RingOccurrencePair m p q) :
+    ringOccurrencePair? m p q = some pair := by
+  obtain ⟨a,b,incident,tree,rooted,left,right,tie,aligned⟩ := pair
+  simp [ringOccurrencePair?,Option.attach_eq_some _ ⟨_,incident⟩,Option.attach_eq_some _ ⟨_,rooted⟩,
+    ringOccurrenceArm_exact left,ringOccurrenceArm_exact right,tie,aligned]
+
+/-- Every active occurrence contributes a frame computed in its own history,
+under both treatments of the target double bond. -/
+theorem RingOccurrenceArm.frame_at {m p q arm tree} (a : RingOccurrenceArm m p q arm tree)
+    {entry : RawMolecule.CanonicalSourceEntry} (mem : entry ∈ activeOccurrences m a.key) :
+    ∃ order ∈ a.orders, ∀ chosen, chosen.Sublist [(p,q)] →
+      projectedDonorOrder? m p entry.2.history.reverse.tail
+        (RingCoreCopies.project (RingCoreCopies.joins [(p,q)]) (RingCoreCopies.joins chosen) tree) = some order := by
+  obtain ⟨order,found,rank⟩ := RingRetainedReferenceGroup.forInput a.exhaustive mem
+  refine ⟨order,found,(RingCoreCopies.projectionConsensus_iff ..).mp ?_⟩
+  unfold occurrenceOrder? at rank
+  obtain ⟨_,_,read⟩ := Option.bind_eq_some_iff.mp rank
+  exact read
+
+/-- Every unresolved constitutional tie at a dependent donor must connect
+two outgoing physical rays. Their child profiles have already been computed.
+An incoming tie would require a new root and is left open. -/
+private def saturatedSite? (m : RawMolecule) (p : Nat) (view t : CanonicalSourceTree) :
+    Option RingAlkeneDonors.Site := do
+  let n := source t
+  if n.forcedLeaf || decide (RingSharedArmRefusal.Inactive m n.atom) then return .absent
+  let rays ← donorRays? m p n.history.reverse.tail view
+  if let some order := strictDonorOrder? m rays then return .fixed order
+  let outgoing := (children t).map fun child => (source child).atom
+  let ranked ← rays.mapM fun a => do
+    let index := outgoing.idxOf? a.atom
+    let row ← rays.mapM fun b => do
+      if a.atom == b.atom then return Ordering.eq
+      if donorRayBefore m a b then return Ordering.gt
+      if donorRayBefore m b a then return Ordering.lt
+      guard (RawMolecule.compareCanonicalBranchKeys a.key b.key == .eq &&
+        index.isSome && (outgoing.idxOf? b.atom).isSome)
+      return Ordering.eq
+    return (⟨a.atom,row.count .gt,index⟩ : RingAlkeneDonors.Ray)
+  return .dependent ranked
+
+private def saturatedArmKey? (m : RawMolecule) (p a : Nat) := do
+  let key ← RingMonoalkeneReport.key? m p a
+  guard (key.sourceNodes.flatten.all fun (_,n) => n.forcedLeaf ||
+    (m.writtenNeighbors n.atom).all fun w => m.bondOrder n.atom w == 1)
+  return key
+
+private def saturatedTreesIn? (m : RawMolecule) (p a b : Nat) (view : CanonicalSourceTree) :
+    Option ForkTrees := do
+  let compile := fun v => compileDonorArm? m view (fun _ _ _ => some none) v
+    (fun t _ => saturatedSite? m p view t)
+  return ⟨a,b,← compile a,← compile b⟩
+
+/-- Occurrence hierarchy for constitutionally tied saturated arms. Histories
+separate the two visits to the same physical donor. Any number of child
+occurrences may contribute at one sphere. -/
+def saturatedRingTrees? (m : RawMolecule) (p q : Nat) : Option ForkTrees := do
+  guard (RingAlkeneConfiguration.supportedWithIsotopes m)
+  let (a,b) ← exterior? m p q
+  let l ← saturatedArmKey? m p a
+  let r ← saturatedArmKey? m p b
+  guard (RawMolecule.compareCanonicalBranchKeys l r == .eq)
+  let root ← coreTree? m p [(p,q)]
+  RingCoreCopies.projectionConsensus? [(p,q)] root (saturatedTreesIn? m p a b)
+
+/-- These graph and occurrence conditions are necessary and sufficient for
+the hierarchy recognizer. Both projections must produce the same complete
+pair of donor trees, including every dependent frame. -/
+theorem saturatedRingTrees_iff (m : RawMolecule) (p q : Nat) (pair : ForkTrees) :
+    saturatedRingTrees? m p q = some pair ↔
+    RingAlkeneConfiguration.supportedWithIsotopes m = true ∧ ∃ a b l r root,
+      exterior? m p q = some (a,b) ∧ saturatedArmKey? m p a = some l ∧
+      saturatedArmKey? m p b = some r ∧ RawMolecule.compareCanonicalBranchKeys l r = .eq ∧
+      coreTree? m p [(p,q)] = some root ∧ ∀ chosen, chosen.Sublist [(p,q)] →
+        saturatedTreesIn? m p a b
+          (RingCoreCopies.project (RingCoreCopies.joins [(p,q)]) (RingCoreCopies.joins chosen) root) = some pair := by
+  cases ok : RingAlkeneConfiguration.supportedWithIsotopes m <;>
+    cases ends : exterior? m p q with
+    | none => simp [saturatedRingTrees?,ok,ends]
+    | some e =>
+      obtain ⟨a,b⟩ := e
+      cases hl : saturatedArmKey? m p a <;> cases hr : saturatedArmKey? m p b <;>
+        simp [saturatedRingTrees?,ok,ends,hl,hr,Option.bind_eq_some_iff,
+          RingCoreCopies.projectionConsensus_iff,and_assoc]
+
+private def saturatedEnd? (m : RawMolecule) (p q : Nat) : Option EndPlan := do
+  let pair ← saturatedRingTrees? m p q
+  return .multiple pair.first pair.second (m.atomCount+2) pair.left pair.right
+
+/-- At a constitutionally tied end, a checked exchange can identify one
+strict tetrahedral frame in each saturated pendant at any depth. Only the
+two measured hands remain after every other local site is certified inactive. -/
+private def earlierDonorEnd? (m : RawMolecule) (read : Frame → Option Bool) (p q : Nat) : Option EndPlan := do
+  if let some rank := certainEndPriority? m read p q then return .ranked rank.senior rank.junior
+  if let some pair := RingAlkenePendantExchange.donorPair? (RingAlkenePendantExchange.commonMassSpellings m) p q then
+    return .ordered pair.arms.left pair.arms.right [pair.first.frame.order] [pair.second.frame.order]
+  if let some ds := matchedDonorStrands? (RingAlkenePendantExchange.commonMassSpellings m) p q then
+    return .ordered ds.arms.left ds.arms.right (ds.left.rows.map (·.order)) (ds.right.rows.map (·.order))
+  if let some fork := forkTrees? m p q then
+    return .multiple fork.first fork.second (m.atomCount+2) fork.left fork.right
+  if let some pair := ringOccurrencePair? m p q then
+    return .ordered pair.first pair.second pair.left.orders pair.right.orders
+  -- The older occurrence reader also admits direct donors when equivalent
+  -- isotope spellings prevent an atom-record-preserving exchange.
+  let (a,b) ← exterior? m p q
+  let direct := fun v =>
+    let ns := m.writtenNeighbors v
+    m.atomZAt v == 6 && ns.length == 4 && ns.contains p &&
+      ns.all (fun w => m.bondOrder v w == 1) && decide (ns.map m.atomZAt).Nodup &&
+      (ns.erase p).all (fun w => m.writtenNeighbors w == [v])
+  guard (direct a && direct b)
+  planEnd? m read p q
+
+private def pendantDonorEnd? (m : RawMolecule) (read : Frame → Option Bool) (p q : Nat) : Option EndPlan :=
+  (earlierDonorEnd? m read p q).orElse fun _ => saturatedEnd? m p q
+
 def bondPlan? (m : RawMolecule) (readings : Readings) (i j : Nat) : Option BondPlan := do
+  let plainHydrocarbon := m.atoms.all (fun a =>
+    (a.element == .C || a.element == .H) && a.isotope?.isNone)
+  if let some result := fromReadings? m readings i j then return .ordinary result.ez
   let p := min i j
   let q := max i j
-  guard (RingAlkeneConfiguration.supported m && m.atoms.all (fun a => a.element == .C || a.element == .H) &&
+  guard (RingAlkeneConfiguration.supportedWithIsotopes m &&
     m.bondOrder p q == 2 && readings.map Prod.fst == frames m)
   let read := lookup (readings.flatMap fun (f,v) => f.expand v)
-  assembleEnds? read p q (← planEnd? m read p q) (← planEnd? m read q p)
+  let endAt := if plainHydrocarbon then
+    fun a b => (planEnd? m read a b).orElse fun _ => saturatedEnd? m a b
+    else pendantDonorEnd? m read
+  assembleEnds? read p q (← endAt p q) (← endAt q p)
+
+/-- The production planner uses exactly the two certified physical orders
+when one end is ranked earlier and the other contains a corresponding
+isolated donor pair. Atom indices in this statement are in axis order. -/
+theorem bondPlan_ranked_against_pendants (m : RawMolecule) (table : Readings) (i j : Nat)
+    (ij : i ≤ j) (rank : Rank) (pair : RingAlkenePendantExchange.DonorPair (RingAlkenePendantExchange.commonMassSpellings m) j i)
+    (hetero : m.atoms.all (fun a => (a.element == .C || a.element == .H) && a.isotope?.isNone) = false)
+    (supported : RingAlkeneConfiguration.supportedWithIsotopes m = true)
+    (dbl : m.bondOrder i j = 2) (framesOK : table.map Prod.fst = frames m)
+    (ordinary : fromReadings? m table i j = none)
+    (left : certainEndPriority? m (lookup (table.flatMap fun (f,v) => f.expand v)) i j = some rank)
+    (right : certainEndPriority? m (lookup (table.flatMap fun (f,v) => f.expand v)) j i = none)
+    (matched : RingAlkenePendantExchange.donorPair? (RingAlkenePendantExchange.commonMassSpellings m) j i = some pair) :
+    bondPlan? m table i j = some (.coupled ⟨i,j,rank.senior,rank.junior,pair.arms.left,pair.arms.right⟩
+      .ranked (.ordered [pair.first.frame.order] [pair.second.frame.order])) := by
+  let read := lookup (table.flatMap fun (f,v) => f.expand v)
+  have l : pendantDonorEnd? m read i j = some (.ranked rank.senior rank.junior) := by
+    simp [pendantDonorEnd?,earlierDonorEnd?,read,left]
+  have r : pendantDonorEnd? m read j i = some (.ordered pair.arms.left pair.arms.right
+      [pair.first.frame.order] [pair.second.frame.order]) := by
+    simp [pendantDonorEnd?,earlierDonorEnd?,read,right,matched]
+  simp [bondPlan?,ordinary,min_eq_left ij,max_eq_right ij,supported,dbl,framesOK,hetero,
+    show lookup (table.flatMap fun (f,v) => f.expand v) = read from rfl,l,r,assembleEnds?,EndPlan.selection]
+
+/-- Production certificate for one earlier-ranked endpoint opposite any
+accepted pair of isotope-ranked donor strands. -/
+theorem bondPlan_ranked_against_strands (m : RawMolecule) (table : Readings) (i j : Nat)
+    (ij : i ≤ j) (rank : Rank) (ds : MatchedDonorStrands (RingAlkenePendantExchange.commonMassSpellings m) j i)
+    (hetero : m.atoms.all (fun a => (a.element == .C || a.element == .H) && a.isotope?.isNone) = false)
+    (supported : RingAlkeneConfiguration.supportedWithIsotopes m = true)
+    (dbl : m.bondOrder i j = 2) (framesOK : table.map Prod.fst = frames m)
+    (ordinary : fromReadings? m table i j = none)
+    (left : certainEndPriority? m (lookup (table.flatMap fun (f,v) => f.expand v)) i j = some rank)
+    (right : certainEndPriority? m (lookup (table.flatMap fun (f,v) => f.expand v)) j i = none)
+    (localPair : RingAlkenePendantExchange.donorPair? (RingAlkenePendantExchange.commonMassSpellings m) j i = none)
+    (matched : matchedDonorStrands? (RingAlkenePendantExchange.commonMassSpellings m) j i = some ds) :
+    bondPlan? m table i j = some (.coupled ⟨i,j,rank.senior,rank.junior,ds.arms.left,ds.arms.right⟩
+      .ranked (.ordered (ds.left.rows.map (·.order)) (ds.right.rows.map (·.order)))) := by
+  let read := lookup (table.flatMap fun (f,v) => f.expand v)
+  have l : pendantDonorEnd? m read i j = some (.ranked rank.senior rank.junior) := by
+    simp [pendantDonorEnd?,earlierDonorEnd?,read,left]
+  have r : pendantDonorEnd? m read j i = some (.ordered ds.arms.left ds.arms.right
+      (ds.left.rows.map (·.order)) (ds.right.rows.map (·.order))) := by
+    simp [pendantDonorEnd?,earlierDonorEnd?,read,right,localPair,matched]
+  simp [bondPlan?,ordinary,min_eq_left ij,max_eq_right ij,supported,dbl,framesOK,hetero,
+    show lookup (table.flatMap fun (f,v) => f.expand v) = read from rfl,l,r,assembleEnds?,EndPlan.selection]
+
+
+theorem bondPlan_ranked_against_forks (m : RawMolecule) (table : Readings) (i j : Nat)
+    (ij : i ≤ j) (rank : Rank) (fork : ForkTrees)
+    (hetero : m.atoms.all (fun a => (a.element == .C || a.element == .H) && a.isotope?.isNone) = false)
+    (supported : RingAlkeneConfiguration.supportedWithIsotopes m = true)
+    (dbl : m.bondOrder i j = 2) (framesOK : table.map Prod.fst = frames m)
+    (ordinary : fromReadings? m table i j = none)
+    (left : certainEndPriority? m (lookup (table.flatMap fun (f,v) => f.expand v)) i j = some rank)
+    (right : certainEndPriority? m (lookup (table.flatMap fun (f,v) => f.expand v)) j i = none)
+    (localPair : RingAlkenePendantExchange.donorPair? (RingAlkenePendantExchange.commonMassSpellings m) j i = none)
+    (strand : matchedDonorStrands? (RingAlkenePendantExchange.commonMassSpellings m) j i = none)
+    (matched : forkTrees? m j i = some fork) :
+    bondPlan? m table i j = some (.coupled ⟨i,j,rank.senior,rank.junior,fork.first,fork.second⟩
+      .ranked (.donors (m.atomCount+2) fork.left fork.right)) := by
+  let read := lookup (table.flatMap fun (f,v) => f.expand v)
+  have l : pendantDonorEnd? m read i j = some (.ranked rank.senior rank.junior) := by
+    simp [pendantDonorEnd?,earlierDonorEnd?,read,left]
+  have r : pendantDonorEnd? m read j i = some (.multiple fork.first fork.second (m.atomCount+2) fork.left fork.right) := by
+    simp [pendantDonorEnd?,earlierDonorEnd?,read,right,localPair,strand,matched]
+  simp [bondPlan?,ordinary,min_eq_left ij,max_eq_right ij,supported,dbl,framesOK,hetero,
+    show lookup (table.flatMap fun (f,v) => f.expand v) = read from rfl,l,r,assembleEnds?,EndPlan.selection]
+
+
+
+
+theorem bondPlan_rejoining_ring (m : RawMolecule) (table : Readings) (p q : Nat) (pq : p ≤ q)
+    (pair : RingOccurrencePair m p q) (rank : Rank)
+    (hetero : m.atoms.all (fun a => (a.element == .C || a.element == .H) && a.isotope?.isNone) = false)
+    (supported : RingAlkeneConfiguration.supportedWithIsotopes m = true)
+    (dbl : m.bondOrder p q = 2) (framesOK : table.map Prod.fst = frames m)
+    (ordinary : fromReadings? m table p q = none)
+    (left : certainEndPriority? m (lookup (table.flatMap fun (f,v) => f.expand v)) p q = none)
+    (right : certainEndPriority? m (lookup (table.flatMap fun (f,v) => f.expand v)) q p = some rank)
+    (localPair : RingAlkenePendantExchange.donorPair? (RingAlkenePendantExchange.commonMassSpellings m) p q = none)
+    (strand : matchedDonorStrands? (RingAlkenePendantExchange.commonMassSpellings m) p q = none)
+    (fork : forkTrees? m p q = none) (returned : ringOccurrencePair? m p q = some pair) :
+    bondPlan? m table p q = some (.coupled ⟨p,q,pair.first,pair.second,rank.senior,rank.junior⟩
+      (.ordered pair.left.orders pair.right.orders) .ranked) := by
+  let read := lookup (table.flatMap fun (f,v) => f.expand v)
+  have l : pendantDonorEnd? m read p q = some (.ordered pair.first pair.second pair.left.orders pair.right.orders) := by
+    simp [pendantDonorEnd?,earlierDonorEnd?,read,left,localPair,strand,fork,returned]
+  have r : pendantDonorEnd? m read q p = some (.ranked rank.senior rank.junior) := by
+    simp [pendantDonorEnd?,earlierDonorEnd?,read,right]
+  simp [bondPlan?,ordinary,min_eq_left pq,max_eq_right pq,supported,dbl,framesOK,hetero,
+    show lookup (table.flatMap fun (f,v) => f.expand v) = read from rfl,l,r,assembleEnds?,EndPlan.selection]
+
+/-- Once the earlier public comparisons have been exhausted at one end,
+a saturated hierarchy is sufficient at that end against an ordinary rank
+at the other. Each prerequisite can be certified independently. -/
+theorem bondPlan_of_saturated (m : RawMolecule) (table : Readings) (p q : Nat) (pq : p ≤ q)
+    (pair : ForkTrees) (rank : Rank)
+    (hetero : m.atoms.all (fun a => (a.element == .C || a.element == .H) && a.isotope?.isNone) = false)
+    (supported : RingAlkeneConfiguration.supportedWithIsotopes m = true)
+    (dbl : m.bondOrder p q = 2) (framesOK : table.map Prod.fst = frames m)
+    (ordinary : fromReadings? m table p q = none)
+    (left : earlierDonorEnd? m (lookup (table.flatMap fun (f,v) => f.expand v)) p q = none)
+    (right : certainEndPriority? m (lookup (table.flatMap fun (f,v) => f.expand v)) q p = some rank)
+    (shape : saturatedRingTrees? m p q = some pair) :
+    bondPlan? m table p q = some (.coupled ⟨p,q,pair.first,pair.second,rank.senior,rank.junior⟩
+      (.donors (m.atomCount+2) pair.left pair.right) .ranked) := by
+  let read := lookup (table.flatMap fun (f,v) => f.expand v)
+  have l : pendantDonorEnd? m read p q =
+      some (.multiple pair.first pair.second (m.atomCount+2) pair.left pair.right) := by
+    simp [pendantDonorEnd?,read,left,saturatedEnd?,shape]
+  have r : pendantDonorEnd? m read q p = some (.ranked rank.senior rank.junior) := by
+    simp [pendantDonorEnd?,earlierDonorEnd?,read,right]
+  simp [bondPlan?,ordinary,min_eq_left pq,max_eq_right pq,supported,dbl,framesOK,hetero,
+    show lookup (table.flatMap fun (f,v) => f.expand v) = read from rfl,l,r,assembleEnds?,EndPlan.selection]
 
 /-- Coordinate reader for ordinary and enantiomorphic double bonds, including
 interacting tetrahedral donors at either or both endpoints. -/
@@ -940,6 +2004,49 @@ def stereoFromRaw? (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat) : Op
   let geom := fun v => g.positions[v]?
   let plan ← bondPlan? m ((frames m).map fun f => (f,f.measure geom)) i j
   plan.outcome? geom
+
+def Report.outcome (r : Report) : StereoOutcome :=
+  match r.ez with
+  | .E => .alkene .E
+  | .Z => .alkene .Z
+
+/-- Complete transfer from sparse hand readings to the public molecular
+descriptor. Both the first rule and its sign may be obtained without
+specifying coordinates at any unrelated atom. -/
+theorem stereoFromRaw_of_hands (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat)
+    (f : Frame) (d : Nat) (x y : RingAlkeneDonors.Tree) (hands : RingAlkeneDonors.Hands)
+    (k km : RingRetainedStereoDecision.Result) (cis : Bool)
+    (size : g.positions.length = m.atomCount)
+    (planned : bondPlan? m ((frames m).map fun t => (t,t.measure (fun a => g.positions[a]?))) i j =
+      some (.coupled f (.donors d x y) .ranked))
+    (face : f.measure (fun a => g.positions[a]?) = some cis)
+    (realizes : ∀ a b, hands a = some b → LocalizedGenericMarkedRecalculation.readback? (fun v => g.positions[v]?) a = some b)
+    (read : RingAlkeneDonors.compareHands? d x y hands = some k)
+    (reflected : RingAlkeneDonors.compareHands? d x y (fun a => (hands a).map RS.swap) = some km) :
+    let winner := fun (s : Int) => if s = 0 then none else some (decide (s > 0))
+    stereoFromRaw? m g i j =
+      RingAlkeneDonors.combine? (winner k.score) (some true) (winner km.score) (some true) (some cis) := by
+  let geom : Geometry := fun a => g.positions[a]?
+  have mirrorRealizes (a : List Nat) (b : RS) (entry : (hands a).map RS.swap = some b) :
+      LocalizedGenericMarkedRecalculation.readback? (LocalizedGenericMarkedRecalculation.mirror geom) a = some b := by
+    obtain ⟨u,h,rfl⟩ := Option.map_eq_some_iff.mp entry
+    rw [LocalizedGenericMarkedRecalculation.readback_mirror,realizes a u h]; rfl
+  have now := RingAlkeneDonors.compareHands_realized geom realizes read
+  have later := RingAlkeneDonors.compareHands_realized (LocalizedGenericMarkedRecalculation.mirror geom)
+    mirrorRealizes reflected
+  dsimp only [geom] at now later
+  by_cases a : k.score = 0 <;> by_cases b : km.score = 0 <;>
+    simp [stereoFromRaw?,size,planned,BondPlan.outcome?,RingAlkeneDonors.End.first?,now,later,face,a,b]
+
+/-- A successful ordinary Rule 3 report takes precedence over any
+tetrahedral-donor comparison for every graph and coordinate table. -/
+theorem stereoFromRaw_of_report (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat)
+    (r : Report) (success : fromRaw? m g i j = some r) :
+    stereoFromRaw? m g i j = some r.outcome := by
+  by_cases size : g.positions.length = m.atomCount
+  · simp [fromRaw?,size] at success
+    cases h : r.ez <;> simp [stereoFromRaw?,size,bondPlan?,success,BondPlan.outcome?,Report.outcome,h]
+  · simp [fromRaw?,size,guard] at success
 
 open LocalizedGenericMarkedRecalculation (mirror) in
 /-- Reflecting every coordinate preserves ordinary E/Z and refusal, and
@@ -986,6 +2093,38 @@ theorem paired_path_parity (cisFirstA cisFirstB : Bool) :
     RingEndocyclicClosure.descriptor cisFirstA cisFirstB true =
       RingEndocyclicClosure.descriptor cisFirstB cisFirstA true := by
   cases cisFirstA <;> cases cisFirstB <;> rfl
+
+assert_kernel_only endPriority_ignores_nonstereogenic
+assert_kernel_only certainEndPriority_iff
+assert_kernel_only certainEndPriority_independent
+assert_kernel_only unresolved_failed
+assert_kernel_only bondPlan_ranked_against_pendants
+assert_kernel_only bondPlan_ranked_against_strands
+assert_kernel_only bondPlan_ranked_against_forks
+assert_kernel_only bondPlan_rejoining_ring
+assert_kernel_only rejoining_ring_word
+assert_kernel_only reversed_frame_readback
+assert_kernel_only even_of_reversed_swap
+assert_kernel_only rejoining_odd_assigned
+assert_kernel_only donorHead_ring_iff
+assert_kernel_only stereoFromRaw_of_hands
+assert_kernel_only bondPlan_of_saturated
+assert_kernel_only saturatedRingTrees_iff
+assert_kernel_only ringOccurrencePair_exact
+assert_kernel_only RingOccurrenceArm.frame_at
+assert_kernel_only forkTrees_sound
+assert_kernel_only ranked_against_donor_strands
+assert_kernel_only DonorStrand.sibling_witness
+assert_kernel_only DonorStrand.covers
+assert_kernel_only donorRayBefore_constitution
+assert_kernel_only donorRayBefore_iff
+assert_kernel_only projectedDonorOrder_sound
+assert_kernel_only invariantDonorOrder_iff
+assert_kernel_only ranked_against_single_donors
+assert_kernel_only fromPartialReadings_iff
+assert_kernel_only stereoFromRaw_of_report
+assert_kernel_only terminalPair_exchange
+assert_kernel_only observer_of_nonstereogenicBond
 
 end TetraStereo.Engine.RingAlkeneAuxiliary
 assert_kernel_only TetraStereo.Engine.RingAlkeneAuxiliary.fromRaw_swap

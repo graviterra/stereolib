@@ -24,6 +24,42 @@ at rerooted auxiliaries described below.
 The accumulated-reference regenerated profile and pinned Centres 1.0 adapter remain separately
 named procedures. Agreement with any one procedure does not establish agreement with another.
 
+## Constitutional and coupled-oxime readers
+
+These opt-in readers have separate domains from `ringMolecularReportFromRaw?`.
+
+| Task | Public name or module entry point |
+| --- | --- |
+| Rank written ligands through isotope priority on perfectly matched mancude components | `ringMancudeConstitutionalRank?` |
+| Read an external C=C using independent endpoint roots | `ringMancudeConstitutionalAlkene?` |
+| Read a neutral tetrahedral carbon with four strictly constitutionally ranked ligands | `ringMancudeConstitutionalTetrahedral?` |
+| Read the recognized cyclic oxime's coupled descriptors | `ringCyclicOximeReport?` |
+| Compare constitutional outcomes across shared mixed policies | `RingMixedPolicyReport` |
+
+The mancude aliases are defined in
+[`RingMancudeConstitution`](../TetraStereo/Engine/RingMancudeConstitution.lean).
+Its intake requires explicit atoms and hydrogens and a perfect matching on each detected
+conjugated ring component. It removes internal π orders and installs terminal copies using
+feasible-partner atomic-number means and attachment distances. Rule 2 reads real-atom isotope
+masses. A constitutional tie does not supply later stereochemical priority. Lean proves that
+admitted matching changes preserving incident double-bond counts leave every observation on
+the prepared graph unchanged. This uses the 2018 attachment-distance proposal; independent
+chemical approval remains separate.
+
+The [nonmancude valence theorem](../TetraStereo/Engine/RingAlkeneValencePolicy.lean) proves
+full recursive key independence from modeled mixed real/duplicate precedence on its own intake,
+with a fixed outward digraph and metric. It does not make independent-root and entered-root
+readings coincide. For other retained trees,
+[exact search](../TetraStereo/Engine/RingMixedPolicyReport.lean) uses one policy throughout all
+sorts and comparisons. [Transitive extension](../TetraStereo/Engine/RingTransitivePolicy.lean)
+further filters the outcomes by whether a global transitive policy realizes the transcript.
+Search cost can grow exponentially with the distinct mixed questions encountered.
+
+The [cyclic oxime reader](../TetraStereo/Engine/RingCyclicOxime.lean) computes local auxiliary
+orders and checks their agreement under two target π-copy treatments. Its profile and parity
+proofs retain explicit hypotheses; it is not a general imine or arbitrary-coordinate success
+claim. See the [current scope and verification boundary](../RING_STATUS.md).
+
 ## Occurrence-relative alkene and core-copy readers
 
 The new `Engine.ringAlkeneAuxiliaryBond?` ranks alkene ends through occurrence-relative

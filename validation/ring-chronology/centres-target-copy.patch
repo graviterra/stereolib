@@ -1,0 +1,68 @@
+--- a/core/src/main/java/com/simolecule/centres/Digraph.java
++++ b/core/src/main/java/com/simolecule/centres/Digraph.java
+@@ -23,6 +23,17 @@
+   private       Node<A, B>    tmproot;
+   private int numNodes = 0;
+   private A rule6Ref;
++
++  // Experimental switches apply only to the double bond being labelled.
++  private B targetBond;
++  public void setPrimarySp2Bond(B bond) {
++    targetBond = bond;
++  }
++
++  private static final boolean FORWARD = Boolean.getBoolean("cip.target.forward");
++  private static final boolean BACKWARD = Boolean.getBoolean("cip.target.backward");
++
++  private static final boolean TRACE = Boolean.getBoolean("cip.target.trace");
+ 
+   public Digraph(BaseMol<A, B> mol)
+   {
+@@ -153,7 +164,9 @@
+ 
+         // duplicate nodes for bond orders (except for root atoms...)
+         // for example >S=O
+-        if (!root.equals(beg)) {
++        if (!root.equals(beg) || (FORWARD && bond.equals(targetBond))) {
++          if (TRACE && root.equals(beg) && bord == 2)
++            System.err.println("primary-sp2 forward");
+           if (mol.getCharge(atom) < 0 && mol.getFractionalAtomicNum(atom).getDen() > 1) {
+             end = beg.newTerminalChild(nbrIdx, nbr, Node.BOND_DUPLICATE);
+             numNodes++;
+@@ -169,7 +182,9 @@
+       }
+       // bond order expansion (backwards)
+       else if (bond.equals(prev)) {
+-        if (!root.getAtom().equals(nbr)) {
++        if (!root.getAtom().equals(nbr) || (BACKWARD && bond.equals(targetBond))) {
++          if (TRACE && root.getAtom().equals(nbr) && bord == 2)
++            System.err.println("primary-sp2 backward");
+           for (int i = 1; i < bord; i++) {
+             Node<A, B> end = beg.newTerminalChild(nbrIdx, nbr, Node.BOND_DUPLICATE);
+             numNodes++;
+--- a/core/src/main/java/com/simolecule/centres/config/Sp2Bond.java
++++ b/core/src/main/java/com/simolecule/centres/config/Sp2Bond.java
+@@ -38,6 +38,7 @@
+   public Descriptor label(SequenceRule<A, B> comp)
+   {
+     final Digraph<A, B> digraph = getDigraph();
++    digraph.setPrimarySp2Bond(bond);
+ 
+     final A focus1 = getFoci()[0];
+     final A focus2 = getFoci()[1];
+@@ -52,6 +53,7 @@
+ 
+     List<Edge<A, B>> edges1 = new ArrayList<>(root1.getEdges());
+     edges1.remove(internal);
++    edges1.removeIf(e -> bond.equals(e.getBond()) && e.getEnd().isSet(Node.BOND_DUPLICATE));
+ 
+     Priority priority1 = comp.sort(root1, edges1);
+     if (!priority1.isUnique())
+@@ -61,6 +63,7 @@
+     digraph.changeRoot(root2);
+     List<Edge<A, B>> edges2 = new ArrayList<>(root2.getEdges());
+     edges2.remove(internal);
++    edges2.removeIf(e -> bond.equals(e.getBond()) && e.getEnd().isSet(Node.BOND_DUPLICATE));
+ 
+     Priority priority2 = comp.sort(root2, edges2);
+     if (!priority2.isUnique())

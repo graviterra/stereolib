@@ -14,10 +14,13 @@ when auxiliary Rule 1b distances are measured from the active focus instead of t
 [Ring proof status](RING_STATUS.md) · [Run or replay the ring evaluator](docs/ring-evaluator.md) ·
 [Proved acyclic results](#what-is-proved) · [Collaborate](#collaborate)
 
-## Ring results as of 3 December 2026
+## Ring results as of 4 December 2026
 
 | Result | What the evidence establishes |
 | --- | --- |
+| Kekulé-invariant constitutional ranking | An opt-in reader proves the prepared graph and every observation on it unchanged under admitted matching changes. Identical pyridyl arms tie on all four drawings; isotope enrichment consistently selects the heavier arm. The construction uses the 2018 multiple-bond attachment-distance proposal. [Theorem and reader](TetraStereo/Engine/RingMancudeConstitution.lean) |
+| Which mixed policies can change a result | On the supported nonmancude alkene intake, all modeled mixed real/duplicate policies give identical full keys on a fixed outward digraph. Outside it, exact outcome search and a transitive-extension decision characterize the modeled alternatives. The fresh-versus-entered root choice remains open. [Valence theorem](TetraStereo/Engine/RingAlkeneValencePolicy.lean) · [Transitive policies](TetraStereo/Engine/RingTransitivePolicy.lean) |
+| Coupled cyclic oxime | The scoped reader recovers the Blue Book methyl example's seqCis,R on supplied geometry. Profile and parity theorems retain explicit order hypotheses. [Reader](TetraStereo/Engine/RingCyclicOxime.lean) |
 | Public cumulene descriptors at every family order | For every positive order `k` in the constructed ring family, the public reader gives one descriptor whenever any interior duplicate pair is retained, and another when all `k` pairs are suppressed. On the supplied geometry the change is seqTrans to seqCis at odd orders and m to p at even orders. [Public theorem](TetraStereo/Examples/CumuleneRingEndTheorem.lean) · [Donor-order replay](validation/ring-chronology/CumuleneRingEndRank.lean) |
 | One interior bond can decide a cumulene descriptor | Whenever the retained-interior convention assigns a descriptor and consensus over interior choices fails, the public audit identifies one bond and two replayable choices differing only there. On the saved cyclic ethyl triene, changing bond 2–3 takes E to Z. [Molecular theorem](TetraStereo/Engine/RingAlkeneAuxiliary.lean) · [Replay](validation/ring-chronology/CumuleneInterior.lean) |
 | Selected monoalkene and exocyclic reports | A separate live endpoint extends the single-bond route; molecular theorems cover specified bicyclohexene and exocyclic graphs. [Scope](TetraStereo/Engine/RingMonoalkeneReport.lean) · [Molecular reports](TetraStereo/Examples/ExocyclicRingReports.lean) |
@@ -346,7 +349,7 @@ in the result field. Counterexamples are useful without a repair. See
 Sources live in [OneCenter](TetraStereo/OneCenter) (models, algorithms, proofs),
 [Engine](TetraStereo/Engine), [Certificate](TetraStereo/Certificate),
 [Examples](TetraStereo/Examples) and [UniversalProof](TetraStereo/UniversalProof). The
-[module inventory](source-modules.json) records 4,787 maintained Lean modules, or 4,788 source
+[module inventory](source-modules.json) records 4,866 maintained Lean modules, or 4,867 source
 files with the umbrella. A module count is
 not a theorem count, and the words "complete" or
 "universal" in a name do not override the hypotheses of its declarations.
@@ -362,7 +365,9 @@ Build selected modules under an enforced memory limit. GitHub runs static source
 The December 3 check selected the public API and the all-order cumulene descriptor proof,
 using the existing development cache and a 6 GiB process-tree limit with swap disabled.
 The validation driver checks the physical donor frames, their parities and the resulting
-public descriptors. A clean build of the full distribution remains unverified.
+public descriptors. Later focused checkpoints cover the December 3–4 additions using predecessor caches.
+This update checks the exported sources and links without rebuilding. A clean build of the full
+distribution remains unverified.
 [Build instructions](BUILDING.md) · [Verification record](RING_STATUS.md#verification-boundary)
 
 ## Citation and license

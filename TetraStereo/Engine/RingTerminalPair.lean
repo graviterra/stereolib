@@ -121,36 +121,44 @@ private theorem swap_preserves {α β : Type} [DecidableEq α] {a b : α}
 
 /-- The identical atoms can be exchanged while preserving every atom record
 and every bond across the molecule, including bonds closing a ring. -/
-theorem Certificate.swap_symmetry {m i} (c : Certificate m i) :
-    let swap := Equiv.swap c.left c.right
+theorem Equivalent.swap_symmetry {m i x y} (h : Equivalent m i x y) :
+    let swap := Equiv.swap x y
     (∀ a : Atom m, m.atoms.get (swap a) = m.atoms.get a) ∧ swap ∈ m.toMoleculeGraph.Aut := by
   let G := m.toMoleculeGraph
-  have specs := swap_preserves m.atoms.get c.equivalent.2.2.2.1
-  have masses : G.atomMass c.left = G.atomMass c.right :=
-    congrArg (fun v : Option Nat => v.getD 0) c.equivalent.2.2.2.2.2
-  have rows (v : Atom m) : G.bond c.left v = G.bond c.right v :=
-    (c.equivalent.2.1.2.2 v).trans (c.equivalent.2.2.1.2.2 v).symm
+  have specs := swap_preserves m.atoms.get h.2.2.2.1
+  have masses : G.atomMass x = G.atomMass y :=
+    congrArg (fun v : Option Nat => v.getD 0) h.2.2.2.2.2
+  have rows (v : Atom m) : G.bond x v = G.bond y v :=
+    (h.2.1.2.2 v).trans (h.2.2.1.2.2 v).symm
   refine ⟨specs,fun a => congrArg (fun s : AtomSpec => s.element.atomicNumber) (specs a),
     swap_preserves G.atomMass masses,fun a => congrArg AtomSpec.charge (specs a),?_⟩
   intro u v
-  let swap := Equiv.swap c.left c.right
+  let swap := Equiv.swap x y
   have first := swap_preserves (fun x => G.bond x (swap v)) (rows (swap v)) u
-  have cols := (G.bond_symm u c.left).trans ((rows u).trans (G.bond_symm c.right u))
+  have cols := (G.bond_symm u x).trans ((rows u).trans (G.bond_symm y u))
   exact first.trans (swap_preserves (G.bond u) cols v)
+
+theorem Certificate.swap_symmetry {m i} (c : Certificate m i) :
+    let swap := Equiv.swap c.left c.right
+    (∀ a : Atom m, m.atoms.get (swap a) = m.atoms.get a) ∧ swap ∈ m.toMoleculeGraph.Aut := c.equivalent.swap_symmetry
 
 /-- At every other focus, the exchange fixes each individual incident
 ligand. No remote stereocenter changes its oriented ligand arrangement. -/
-theorem Certificate.other_ligands_fixed {m i} (c : Certificate m i)
-    {k a : Atom m} (other : k.val ≠ i) (incident : m.toMoleculeGraph.Adj k a) :
-    Equiv.swap c.left c.right a = a := by
-  have different : k ≠ (⟨i,c.bound⟩ : Atom m) := fun h => other (congrArg Fin.val h)
+theorem Equivalent.other_ligands_fixed {m i x y} (h : Equivalent m i x y)
+    {k a : Atom m} (other : k ≠ i) (incident : m.toMoleculeGraph.Adj k a) :
+    Equiv.swap x y a = a := by
   have pos := m.toMoleculeGraph.adj_symm.mp incident
   unfold MoleculeGraph.Adj at pos
   apply Equiv.swap_apply_of_ne_of_ne
   · rintro rfl
-    simp [c.equivalent.2.1.2.2,different] at pos
+    simp [h.2.1.2.2,other] at pos
   · rintro rfl
-    simp [c.equivalent.2.2.1.2.2,different] at pos
+    simp [h.2.2.1.2.2,other] at pos
+
+theorem Certificate.other_ligands_fixed {m i} (c : Certificate m i)
+    {k a : Atom m} (other : k.val ≠ i) (incident : m.toMoleculeGraph.Adj k a) :
+    Equiv.swap c.left c.right a = a :=
+  c.equivalent.other_ligands_fixed (fun eq => other (congrArg Fin.val eq)) incident
 
 end TetraStereo.Engine.RingTerminalPair
 

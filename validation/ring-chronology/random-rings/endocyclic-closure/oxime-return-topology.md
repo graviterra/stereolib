@@ -1,0 +1,17 @@
+# Why the live return wins in the cyclic oxime comparison
+
+Follow either ring arm from the opposite tetrahedral carbon to the imine carbon. At that incidence the two components can both lead back to the same physical tetrahedral carbon. One occurrence is real and retains two carbon neighbors and a hydrogen. The other occurrence is a terminal ring duplicate. If each arm contains `k` methylenes before the returning carbon, both produce the same first `k+1` Rule 1a spheres. Only the live return supplies a next sphere. It wins at `k+2`, counting the first atom of a ray as sphere 1.
+
+## What the kernel checks
+
+* [RingReturnStem](../../RingReturnStem.lean) derives the common sparse rows directly from the production ray-key compiler for any length of methylene path, allowing either order of the hydrogen siblings.
+* [RingReturnTerminal](../../RingReturnTerminal.lean) derives the first terminal rows from the children's atomic labels. [RingReturnPresence](../../RingReturnPresence.lean) proves a more general equivalence for two successfully compiled paths ending at carbon. When one terminal has no children, the other wins at exactly `k+2` if it has any represented child. When both have no children the Rule 1a lists tie. This depends on the engine's sparse representation. A represented zero label contributes a row, whereas an absent child contributes none. The molecular application uses the observed C,C,H inventory.
+* [RingReturnWalk](../../RingReturnWalk.lean) lifts a physical single-bond itinerary with the specified local C/H/H environment into an occurrence path whenever its starting occurrence tree was built. The occurrence history determines whether the terminal revisit is a duplicate. The reverse-cut theorem transports an existing incoming path through a walk with a real endpoint, preserving its two hydrogen siblings at each cut.
+* [CyclicOximeKeyTotal](../../CyclicOximeKeyTotal.lean) proves that every graph accepted by the raw oxime frame reader supplies complete constitutional keys for **every finite source tree**. Neutral atoms and the isolated imine double bond discharge the authoritative label lookup, including on cut components.
+* [CyclicOximeReturnTotal](../../CyclicOximeReturnTotal.lean) proves that the topology-only checker and the previous return checker accept precisely the same queries on every such graph. Given the two paths, the production comparison yields strict priority and the first differing sphere follows. The caller supplies neither compiled keys nor an expected comparison result.
+
+The [molecular replay](../../CyclicOximeReturnTopologyReplay.lean) exercises both routes around straight-chain, branched and nested-pendant oximes on even rings from four to sixteen members. Swapping the nominated live and duplicate rays reverses the production comparison. An overlong stem fails the topology check.
+
+## Remaining proof obligation
+
+The comparison theorem applies to arbitrary path length. The next family-level obligation is to construct both incidences and their terminal inventories directly from a raw ring skeleton satisfying a stated chemical specification. The current frame reader also computes priority orders as part of admission. Its success alone does not specify the matching paths. The earlier [two-count descriptor theorem](oxime-stem-prediction.md) still requires its auxiliary ranking and final atom-order evidence. Universal IUPAC ring coverage and external source approval remain open.

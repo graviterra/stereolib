@@ -15,6 +15,10 @@ from lean_source import imports
 
 
 class SourceDistributionTests(unittest.TestCase):
+    def test_smiles_code_is_not_a_link(self):
+        text = 'See [`case`](case.md) for `[C@H](C)[C+](CC)`. [Proof](Proof.lean)'
+        self.assertEqual(checker.markdown_links(text), ['case.md', 'Proof.lean'])
+
     def test_distribution_rejects_non_source_material(self):
         for name in ['.env', 'private/settings.json', 'SESSION_NOTES.md', 'docs/PLAN.md',
                      'output/build.log', 'TetraStereo/data.json', '../README.md']:

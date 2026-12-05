@@ -1,3 +1,4 @@
+import TetraStereo.Engine.RingOximeLikePair
 import TetraStereo.OneCenter.CertificateExport
 import TetraStereo.OneCenter.OfficialCIPEngine
 import TetraStereo.OneCenter.CIPRules
@@ -22,6 +23,10 @@ import TetraStereo.Engine.RingRecursiveSignedReport
 import TetraStereo.Engine.RingPopulationReport
 import TetraStereo.Engine.RingHydrogenReport
 import TetraStereo.Engine.RingAlkeneLocality
+import TetraStereo.Engine.RingAlkeneSphereAudit
+import TetraStereo.Engine.RingMancudePositions
+import TetraStereo.Engine.RingMancudeConstitution
+import TetraStereo.Engine.RingMonoalkeneCopyAudit
 import TetraStereo.Engine.RingCoreDirection
 import TetraStereo.Engine.RingAlkeneFaceParity
 import TetraStereo.Engine.RingHistoryConstitutionalHand
@@ -158,6 +163,68 @@ abbrev ringEndocyclicAnalysisFromRaw? := RingEndocyclicClosure.fromRaw?
 /-- Ring-relative geometry, root comparisons, a root-duplicate control and the naming policy of a cyclic C=C. -/
 abbrev ringAlkeneConfigurationFromRaw? := RingAlkeneConfiguration.fromRaw?
 
+/-- First unequal Rule 1a spheres for both endpoint histories and the axis-pi control. -/
+abbrev ringAlkeneSphereAudit? := RingAlkeneSphereAudit.audit?
+
+/-- Atomic label of a written π copy, including the local-position mean on
+perfectly matched components and the vacancy mean on simple odd carbon anions. -/
+abbrev ringMancudePositionLabel? := RingMancudePositions.label?
+
+/-- First unequal ligand sphere using the same local-position average. -/
+abbrev ringMancudePositionArms? := RingMancudePositions.compareArms?
+
+/-- R/S at a carbon whose four ligands separate under the position-based Rule 1a reader. -/
+abbrev ringMancudePositionTetrahedral? := RingMancudePositions.tetrahedral?
+
+/-- Vacancy sites of a supplied conjugated graph under specified internally
+matched ring systems. The caller supplies distinct component atoms. -/
+abbrev ringRetainedVacancySites := RingMancudePositions.retainedVacancySites
+
+/-- First deciding sphere with CIP 1966 additive labels for pentalene diide. -/
+abbrev ringPentalene1966Arms? := RingMancudePositions.historicalArms?
+
+/-- Tetrahedral descriptor with CIP 1966 additive labels for pentalene diide. -/
+abbrev ringPentalene1966Tetrahedral? := RingMancudePositions.historicalTetrahedral?
+
+/-- CIP 1966 vacancy sites on a specified carbon monoanion skeleton. -/
+abbrev ringFusedMonoanion1966Sites? := RingMancudePositions.fusedMonoanionSites?
+
+/-- Rule 1a comparison including the recognized CIP 1966 fused carbon ions. -/
+abbrev ringFused1966Arms? := RingMancudePositions.fused1966Arms?
+
+/-- Strict tetrahedral descriptor including the recognized CIP 1966 fused carbon ions. -/
+abbrev ringFused1966Tetrahedral? := RingMancudePositions.fused1966Tetrahedral?
+
+/-- CIP 1966 local duplicate label on supported cyclic anions, including azolides. -/
+abbrev ringMancude1966VacancyLabel? := RingMancudePositions.vacancyLabel1966?
+
+/-- First unequal Rule 1a sphere including the three named five-membered nitrogen anions. -/
+abbrev ringMancude1966Arms? := RingMancudePositions.mancude1966Arms?
+
+/-- Strict tetrahedral descriptor using the same historical mancude conventions. -/
+abbrev ringMancude1966Tetrahedral? := RingMancudePositions.mancude1966Tetrahedral?
+
+/-- E/Z on a separating C=C using the same Rule 1a vacancy conventions. -/
+abbrev ringMancude1966Alkene? := RingMancudePositions.mancude1966Alkene?
+
+/-- Fresh, entered and both mixed E/Z readings on a strict axis, including rings. -/
+abbrev ringMancude1966AlkeneReadings? := RingMancudePositions.mancude1966AlkeneReadings?
+
+/-- Coupled Rule 5 bond and Rule 3 atom assignments on supported even cyclic oximes. -/
+abbrev ringCyclicOximeReport? := RingCyclicOxime.fromRaw?
+
+/-- Joint atom and imine configuration, including ordinary E/Z from Rule 4b. -/
+abbrev ringCyclicOximeConfiguration? := RingOximeLikePair.fromRaw?
+
+/-- Predict whether seqCis accompanies R on each OH face from the input bonds. -/
+abbrev ringCyclicOximeCoupling? := RingCyclicOxime.rawCoupling?
+
+/-- Four Rule 1a endpoint-history readings for a fixed neutral C=C, C=N or N=N. -/
+abbrev ringMancude1966PlanarReadings? := RingMancudePositions.mancude1966PlanarReadings?
+
+/-- Strict Rule 1a descriptor shared by all four fresh/entered readings. -/
+abbrev ringMancude1966RootInvariantAlkene? := RingMancudePositions.rootInvariantAlkene?
+
 /-- Full Rule 1a sphere agreement for both detached exterior ligand fragments. -/
 abbrev ringAlkeneDetachedLigands? := RingAlkeneLocality.checkedDetachment?
 
@@ -181,11 +248,26 @@ abbrev ringAlkeneSimpleExteriorReturn := RingEndocyclicCoreCut.simple_exterior_r
 /-- Rule 1a E/Z when each pair is ranked from its own alkene endpoint. -/
 abbrev ringAlkeneEndpointRootedBond? := RingAlkeneConfiguration.endpointRootedBond?
 
-/-- Rank both alkene ends through occurrence-relative Rule 3 on a written hydrocarbon. -/
+/-- Rank both alkene ends through occurrence-relative Rule 3 on a supported fully written graph with carbon double bonds and known isotope masses. -/
 abbrev ringAlkeneAuxiliaryBond? := RingAlkeneAuxiliary.fromRaw?
 
-/-- E/Z or seqCis/seqTrans from the two independently ranked alkene ends, including interacting tetrahedral donors. -/
-abbrev ringAlkeneStereoFromRaw? := RingAlkeneAuxiliary.stereoFromRaw?
+/-- Certify a complete ring-alkene report over every completion of unspecified remote pairings. -/
+abbrev ringAlkenePartialPairings? := RingAlkeneAuxiliary.fromPartialReadings?
+
+/-- E/Z or seqCis/seqTrans from the two independently ranked alkene ends, including interacting hydrocarbon donors and matched saturated arms with
+a sequence of tetrahedral donors on one path. Each such donor has a strict
+constitutional order under both treatments of the target double bond. A
+strictly ranked parent can order donor occurrences on sibling branches.
+Matched arms can also carry two or three terminally substituted donor
+branches, including partial isotope ties that give pseudoasymmetric parents.
+Rejoining saturated arms can read the same donors at distinct occurrences
+when their active addresses align and each occupied sphere has one donor. -/
+abbrev ringAlkeneStereoFromRaw? := RingMonoalkeneCopyAudit.stereoFromRaw?
+
+
+
+
+abbrev ringMonoalkeneCopyPlans? := RingMonoalkeneCopyAudit.plans?
 
 /-- A constitutional comparison that agrees under every internal core-copy choice. -/
 abbrev ringInvariantCoreRay? := RingAlkeneAuxiliary.invariantCoreRay?

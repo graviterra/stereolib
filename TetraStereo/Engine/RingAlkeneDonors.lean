@@ -37,22 +37,24 @@ private def rayOrder? (cs : List ArmProfile) (rev : Bool) (rays : List Ray) :
     let row ← rays.mapM (cmp ray)
     return ((row.count .gt),ray.atom,row.count .eq)
   if ranked.any (fun r => r.2.2 > 1) then return none
-  let ranks := ranked.mergeSort fun a b => a.1 ≥ b.1
+  let ranks := CentresRing.replayListSort (fun a b => a.1 ≥ b.1) ranked
   let [a,b,c,d] := ranks | none
   guard ([a.1,b.1,c.1,d.1] == [3,2,1,0])
   return some [a.2.1,b.2.1,c.2.1,d.2.1]
 
-private def Site.labels? (g : Geometry) (cs : List ArmProfile) : Site → Option (Option RingNestedActivePair.Labels)
+abbrev Hands := List Nat → Option RS
+
+private def Site.labels? (read : Hands) (cs : List ArmProfile) : Site → Option (Option RingNestedActivePair.Labels)
   | .absent => some none
   | .fixed atoms => do
-    let h ← readback? g atoms
+    let h ← read atoms
     return some (.chiral h,.chiral h.swap)
   | .dependent rays => do
     match ← rayOrder? cs false rays, ← rayOrder? cs true rays with
     | none,none => return none
     | some order,some reflected =>
-      let a ← readback? g order
-      let b ← readback? (mirror g) reflected
+      let a ← read order
+      let b := (← read reflected).swap
       if a == b then return some (.pseudoasymmetric (pseudoRSOfRS a),.pseudoasymmetric (pseudoRSOfRS b))
       return some (.chiral a,.chiral b)
     | _,_ => none
@@ -77,22 +79,33 @@ private def Forest.entries : Forest → List (Nat × Nat × Tree)
   | .nil => []
   | .cons s d t rest => (s,d,t)::rest.entries
 
-private def profile? (g : Geometry) : Nat → Nat → Nat → Tree → Option ArmProfile
+/-- The same stable sibling order with structural recursion for closed
+kernel computations. Its compiled implementation uses the library sort. -/
+private def siblingOrder {α κ : Type} [LinearOrder κ] (key : α → κ) (xs : List α) :=
+  CentresRing.replayListSort (fun a b => decide (key b ≤ key a)) xs
+
+private theorem siblingOrder_eq {α κ : Type} [LinearOrder κ] (key : α → κ) (xs : List α) :
+    siblingOrder key xs = order key xs := CentresRing.replayListSort_eq ..
+
+private def packProfile (sh de : Nat) (cs : List ArmProfile) (labs : Option RingNestedActivePair.Labels) :
+    ArmProfile := Id.run do
+  let h := RingNestedActivePair.upper (labs.map Prod.fst)
+  let us := cs.map ArmProfile.unit
+  let unit : Branch := ⟨[sh],[[[de]]],RingNestedActivePair.unit (labs.map Prod.fst),
+    rows (siblingOrder Branch.shallow us) (siblingOrder Branch.deep us)⟩
+  let pass := fun (prior : Branch) (value : Nat) (kids : List Branch) =>
+    RingRetainedStereoRefinement.extend prior value (siblingOrder Branch.shallow kids) (siblingOrder Branch.deep kids)
+  let pair := fun (seed : RS) => pass unit (h == some seed).toNat (cs.map fun c => c.localPair seed)
+  let lower := pass unit (RingNestedActivePair.lower (labs.map Prod.fst)) (cs.map ArmProfile.lower)
+  let fixed := fun (seed : RS) => pass lower (h == some seed).toNat (cs.map fun c => c.fixedPair seed)
+  return ⟨unit,RingRetainedReferenceGroup.joinHits labs (cs.map fun c => (c.unit,c.hits)),
+    pair .R,pair .S,lower,fixed .R,fixed .S⟩
+
+private def profile? (read : Hands) : Nat → Nat → Nat → Tree → Option ArmProfile
   | 0,_,_,_ => none
   | n+1,sh,de,.node frame children => do
-    let cs ← children.entries.mapM fun (a,b,c) => profile? g n a b c
-    let labs ← frame.labels? g cs
-    let h := RingNestedActivePair.upper (labs.map Prod.fst)
-    let us := cs.map ArmProfile.unit
-    let unit : Branch := ⟨[sh],[[[de]]],RingNestedActivePair.unit (labs.map Prod.fst),
-      rows (order Branch.shallow us) (order Branch.deep us)⟩
-    let pass := fun (prior : Branch) (value : Nat) (kids : List Branch) =>
-      RingRetainedStereoRefinement.extend prior value (order Branch.shallow kids) (order Branch.deep kids)
-    let pair := fun (seed : RS) => pass unit (h == some seed).toNat (cs.map fun c => c.localPair seed)
-    let lower := pass unit (RingNestedActivePair.lower (labs.map Prod.fst)) (cs.map ArmProfile.lower)
-    let fixed := fun (seed : RS) => pass lower (h == some seed).toNat (cs.map fun c => c.fixedPair seed)
-    return ⟨unit,RingRetainedReferenceGroup.joinHits labs (cs.map fun c => (c.unit,c.hits)),
-      pair .R,pair .S,lower,fixed .R,fixed .S⟩
+    let cs ← children.entries.mapM fun (a,b,c) => profile? read n a b c
+    return packProfile sh de cs (← frame.labels? read cs)
 
 /-- With one donor per occupied sphere, each ligand has a unique reference.
 The sequence retains the position of every subsequent like/unlike pair. -/
@@ -129,6 +142,97 @@ inductive End where
   | donors (depth : Nat) (first second : Tree)
   deriving Repr, DecidableEq, Inhabited
 
+/-- First deciding rule and signed priority of two complete occurrence trees
+in the given geometry. A successful zero is an exact tie. -/
+def compareHands? (d : Nat) (x y : Tree) (read : Hands) : Option Result := do
+  decide? (← profile? read d 0 0 x) (← profile? read d 0 0 y) false
+
+def compareTrees? (d : Nat) (x y : Tree) (g : Geometry) : Option Result :=
+  compareHands? d x y (readback? g)
+
+theorem compareTrees_first {d : Nat} {x y : Tree} {g : Geometry} {k : Result} :
+    compareTrees? d x y g = some k ↔
+      ∃ l r, profile? (readback? g) d 0 0 x = some l ∧ profile? (readback? g) d 0 0 y = some r ∧
+        First l r false k := by
+  cases lx : profile? (readback? g) d 0 0 x <;> cases ry : profile? (readback? g) d 0 0 y <;>
+    simp [compareTrees?,compareHands?,lx,ry,first_iff]
+
+private theorem bind_extends {α β : Type} {x y : Option α} {f g : α → Option β}
+    (left : ∀ a, x = some a → y = some a)
+    (right : ∀ a b, f a = some b → g a = some b) (b : β) (ok : x.bind f = some b) :
+    y.bind g = some b := by
+  obtain ⟨a,h,v⟩ := Option.bind_eq_some_iff.mp ok
+  rw [left a h]
+  exact right a b v
+
+private theorem mapM_extends {α β : Type} (xs : List α) {f g : α → Option β}
+    (each : ∀ a b, f a = some b → g a = some b) (ys : List β) :
+    xs.mapM f = some ys → xs.mapM g = some ys := by
+  induction xs generalizing ys with
+  | nil => exact id
+  | cons a xs ih =>
+    simp only [List.mapM_cons]
+    apply bind_extends (each a)
+    intro b
+    apply bind_extends ih
+    exact fun _ _ => id
+
+private theorem labels_extend {f g : Hands} (extendsRead : ∀ a b, f a = some b → g a = some b)
+    (cs : List ArmProfile) (site : Site) (out : Option RingNestedActivePair.Labels) :
+    site.labels? f cs = some out → site.labels? g cs = some out := by
+  cases site with
+  | absent => exact id
+  | fixed a =>
+    apply bind_extends (extendsRead a)
+    exact fun _ _ => id
+  | dependent rays =>
+    cases a : rayOrder? cs false rays <;> cases b : rayOrder? cs true rays <;>
+      simp only [Site.labels?,a,b] <;> try exact id
+    rename_i l r
+    cases l <;> cases r <;> try exact id
+    rename_i l r
+    apply bind_extends (extendsRead l)
+    intro h
+    apply bind_extends (extendsRead r)
+    exact fun _ _ => id
+
+private theorem profile_extends {f g : Hands} (more : ∀ a b, f a = some b → g a = some b)
+    (n sh de : Nat) (t : Tree) (out : ArmProfile) :
+    profile? f n sh de t = some out → profile? g n sh de t = some out := by
+  induction n generalizing sh de t out with
+  | zero => exact id
+  | succ n ih =>
+    obtain ⟨site,kids⟩ := t
+    simp only [profile?]
+    apply bind_extends (mapM_extends kids.entries (fun (a,b,c) => ih a b c))
+    intro cs
+    apply bind_extends (labels_extend more cs site)
+    exact fun _ _ => id
+
+/-- A successful comparison using only a partial table of physical hands
+holds for every geometry realizing those entries. This includes exact ties
+and the first deciding rule at any depth of a branched or rejoining arm. -/
+theorem compareHands_realized {d : Nat} {x y : Tree} {read : Hands} {k : Result} (g : Geometry)
+    (realizes : ∀ a b, read a = some b → readback? g a = some b)
+    (ok : compareHands? d x y read = some k) : compareTrees? d x y g = some k := by
+  apply bind_extends (profile_extends realizes d 0 0 x) _ k ok
+  intro _
+  apply bind_extends (profile_extends realizes d 0 0 y)
+  exact fun _ _ => id
+
+/-- If reflection exchanges the two middle rays, its change of oriented
+volume cancels that exchange. Both attachment readings are the same
+lowercase hand, for every defined signed tetrahedron. -/
+theorem dependent_middle_swap (g : Geometry) (cs : List ArmProfile) (rays : List Ray)
+    (a b c d : Nat) (h : RS)
+    (order : rayOrder? cs false rays = some (some [a,b,c,d]))
+    (reflected : rayOrder? cs true rays = some (some [a,c,b,d]))
+    (hand : readback? g [a,b,c,d] = some h) :
+    (Site.dependent rays).labels? (readback? g) cs =
+      some (some (.pseudoasymmetric (pseudoRSOfRS h),.pseudoasymmetric (pseudoRSOfRS h))) := by
+  cases h <;> simp [Site.labels?,order,reflected,
+    LocalizedMarkedTerminalGaugeSwap.readback_swap23,hand,RS.swap]
+
 /-- Which written ligand wins, including Rule 4b's locally chosen references
 and Rule 5's fixed references. An exact tie or unavailable hand has no winner. -/
 def End.first? : End → Geometry → Option Bool
@@ -143,7 +247,7 @@ def End.first? : End → Geometry → Option Bool
     let t::ys ← y.mapM (readback? g) | none
     orderedFirst? s t xs ys
   | .donors d x y,g => do
-    let result ← decide? (← profile? g d 0 0 x) (← profile? g d 0 0 y) false
+    let result ← compareTrees? d x y g
     guard (result.score != 0)
     return result.score > 0
 
@@ -172,6 +276,9 @@ theorem two_rule5 (a b c : Bool) :
   cases a <;> cases b <;> cases c <;> rfl
 
 end TetraStereo.Engine.RingAlkeneDonors
+assert_kernel_only TetraStereo.Engine.RingAlkeneDonors.compareHands_realized
+assert_kernel_only TetraStereo.Engine.RingAlkeneDonors.compareTrees_first
+assert_kernel_only TetraStereo.Engine.RingAlkeneDonors.dependent_middle_swap
 assert_kernel_only TetraStereo.Engine.RingAlkeneDonors.combine_reflection
 assert_kernel_only TetraStereo.Engine.RingAlkeneDonors.pairWord_complete
 assert_kernel_only TetraStereo.Engine.RingAlkeneDonors.orderedFirst_tied

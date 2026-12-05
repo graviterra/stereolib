@@ -1,8 +1,74 @@
-# Ring source status — 3 December 2026
+# Ring source status — 4 December 2026
 
 The ring programme now has an explicit executable development profile and an independent
 source-model connection to its detected-centre report. This is a scoped source update, not a
 claim of full CIP correctness, chemical completion or release readiness.
+
+## Constitutional priorities across alternative ring drawings
+
+A new opt-in constitutional reader makes the prepared graph independent of admitted Kekulé
+bond-order changes on perfectly matched mancude components. Lean proves equality for every
+observation on that prepared graph, including full recursively sorted keys, ties and geometric
+readouts, at arbitrary component size and fusion topology. The hypotheses preserve connectivity,
+atom numbering, bond-record order and each atom's incident double-bond count, and require both
+written inputs to pass admission. Copies use feasible-partner mean atomic numbers, the 2018
+attachment-distance proposal for multiple-bond copies, and zero isotope mass; real atoms retain
+their isotope masses. This proves representation invariance of that construction, not universal
+chemical correctness. Components with an unmatched site remain outside this reader.
+[Construction and invariance theorem](TetraStereo/Engine/RingMancudeConstitution.lean) ·
+[Feasible partners](TetraStereo/Engine/RingMancudePositions.lean)
+
+The discriminating molecule is F–CH=C(2-pyridyl)₂. The earlier represented-atom distance reader
+assigned opposite E/Z labels on opposite Kekulé drawings despite the identical substituents.
+The new reader ties the unenriched arms on all four drawings. Carbon-13 enrichment at either
+attachment or two bonds farther into an arm selects that arm consistently. A separate rational
+leaf theorem characterizes exactly when ancestor atomic-label words can recover copy flags;
+a charged cyclic ether shows that no ancestor depth always suffices.
+[Copy-identity proof](TetraStereo/Engine/RingRationalLeaves.lean) ·
+[Molecular replay](validation/ring-chronology/MancudeConstitutionReplay.lean) ·
+[Copy-identity controls](validation/ring-chronology/RationalLeafReplay.lean)
+
+## Which ambiguity can affect a constitutional result?
+
+On the supported nonmancude isotope-aware alkene intake, Lean derives full-key independence
+from every modeled mixed real/duplicate precedence on a fixed outward digraph. The proof uses
+valence to recover copy flags from addressed atomic labels and child presence; it places no
+bound on ring size, bridges or path length. It fixes the distance observer, within-class distance
+order and unavailable-comparison fallback. Fractional duplicate labels and later stereochemical
+rules have separate obligations. In particular, the saved cis octyl and decyl structures still
+give Z from independent roots and E when entered from the opposite alkene carbon. The source
+choice for that return remains open.
+[Valence domain](TetraStereo/Engine/RingAlkeneValence.lean) ·
+[Recursive policy independence](TetraStereo/Engine/RingAlkeneValencePolicy.lean)
+
+For retained trees outside that domain, a finite decision-tree search computes exactly the
+outcomes of all shared mixed policies, including unsuccessful reads. A further theorem decides
+which finite transcripts extend to a globally transitive policy on both infinite distance chains.
+A synthetic two-ether graph permits S,S; R,S; and R,R at its two retained auxiliary sites, while
+transitivity excludes S,R. These are constitutional-reader and local-frame results; they do not
+select the chemically correct policy or establish later-rule coverage.
+[Exact search](TetraStereo/Engine/RingMixedPolicySearch.lean) ·
+[Reader connection](TetraStereo/Engine/RingMixedPolicyReport.lean) ·
+[Transitive extension](TetraStereo/Engine/RingTransitivePolicy.lean)
+
+## Coupled oxime readings and reconstructed roots
+
+The opt-in cyclic oxime reader recovers seqCis and R on the supplied Blue Book methyl geometry.
+For recognized alkyl profiles, the unbounded profile theorem identifies when a pendant passes
+exactly one ring direction. Its geometry theorem takes the four computed ray orders as
+hypotheses; deriving those orders for every admitted raw graph remains open. These scoped
+interfaces leave the single-bond hydrogen-consensus endpoint unchanged.
+[Oxime reader](TetraStereo/Engine/RingCyclicOxime.lean) ·
+[Source and theorem scope](validation/ring-chronology/random-rings/endocyclic-closure/coupled-oxime.md)
+
+On the Blue Book alcohol, two retained paths distinguish construction-root distances,
+auxiliary-focus distances and rebuilding afresh: their paired readings are respectively R,R;
+R,S; and S,S. The path-specific auxiliary letters are predictions of those procedures, not
+letters supplied by the source. A general path-reversal theorem identifies real occurrences
+across construction roots and characterizes unique neighboring occurrences by a graph bridge.
+It does not establish equality of complete ligand keys after rebuilding.
+[Path reversal and bridge theorem](TetraStereo/Engine/RingPathReversal.lean) ·
+[Reconstruction witnesses and census](validation/ring-chronology/random-rings/endocyclic-closure/closure-reconstructed-roots.md)
 
 ## Cumulene interactions at every positive order
 
@@ -568,6 +634,14 @@ Jmol correspondence nor justify retrying every baseline refusal in full mode.
 
 ## Verification boundary
 
+The December 3–4 successor evidence records focused bounded checks and saved molecular replays
+for the constitutional, mixed-policy, oxime and root-reconstruction developments above.
+The latest mancude and nonmancude checkpoints use the predecessor development caches and
+3 GiB process-tree limits with swap disabled. General theorems and finite molecular replay
+have distinct scopes. This documentation update performs static inspection and link checks;
+it does not rerun Lean, replay the whole corpus or establish a clean public build.
+
+
 On December 3 the bounded check selected the public API and the all-order descriptor
 theorem. A fresh import checked the equality using the public API alias. A separate kernel
 reduction covers order zero. The molecular replay tests the two physical donor frames,
@@ -685,8 +759,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,787 maintained Lean modules.
-The original umbrella brings the package total to 4,788 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,866 maintained Lean modules.
+The original umbrella brings the package total to 4,867 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

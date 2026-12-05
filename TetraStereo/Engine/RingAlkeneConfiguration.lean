@@ -9,20 +9,44 @@ open BlueBookP93.Cyclic (CisTrans DoubleBondDescriptorPolicy MonocyclicDoubleBon
 open LocalizedGenericMarkedRecalculation (Geometry mirror)
 open RingEndocyclicClosure (Alternatives descriptor)
 
-/-- Fully written neutral alicyclic C/H graphs, also allowing saturated O
-and monovalent halogens in substituents. Each multiple bond is an isolated
-or conjugated C=C. Aromatic spellings and cumulative segments are excluded. -/
-def supported (m : RawMolecule) : Bool :=
+/-- The valence and connectivity checks shared by the ring alkene readers.
+The isotope predicate selects the mass data available to the caller. -/
+private def supportedBy (acceptMass : AtomSpec → Bool) (m : RawMolecule) : Bool :=
   m.stereochemicalAdmissible? &&
     m.bonds.all (fun b => b.kind == .single ||
       (b.kind == .double && m.atomZAt b.source == 6 && m.atomZAt b.target == 6)) &&
     m.atoms.zipIdx.all fun (a,i) =>
-      a.charge == 0 && !a.aromatic && a.isotope?.isNone && a.explicitHydrogens == 0 &&
+      a.charge == 0 && !a.aromatic && acceptMass a && a.explicitHydrogens == 0 &&
       match a.element with
       | .C => m.incidentBondOrderSum i == 4 && (m.writtenNeighbors i).length ≥ 3
       | .O => m.incidentBondOrderSum i == 2
       | .H | .F | .Cl | .Br | .I => m.incidentBondOrderSum i == 1
       | _ => false
+
+/-- Fully written neutral alicyclic C/H graphs, also allowing saturated O
+and monovalent halogens in substituents. Each multiple bond is an isolated
+or conjugated C=C. Aromatic spellings and cumulative segments are excluded. -/
+def supported (m : RawMolecule) : Bool :=
+  supportedBy (fun a => a.isotope?.isNone) m
+
+/-- The Rule 2 reader uses the actual atom and isotope labels. Every explicit
+isotope must have a mass in the same frozen table used to compile the key. -/
+def supportedWithIsotopes (m : RawMolecule) : Bool :=
+  supportedBy (fun a => a.isotope?.isNone || (RawMolecule.rule2MassPico? a.element a.isotope?).isSome) m
+
+/-- No lookup of an explicitly specified isotope can reach the internal
+zero-mass fallback on a graph admitted to the isotope-aware reader. -/
+theorem explicit_mass_known {m : RawMolecule} (ok : supportedWithIsotopes m)
+    {a : AtomSpec} {i : Nat} (row : (a,i) ∈ m.atoms.zipIdx) (explicit : a.isotope?.isSome) :
+    (RawMolecule.rule2MassPico? a.element a.isotope?).isSome = true := by
+  unfold supportedWithIsotopes supportedBy at ok
+  simp only [Bool.and_eq_true] at ok
+  have checked := List.all_eq_true.mp ok.2 (a,i) row
+  cases h : a.isotope? with
+  | none => simp [h] at explicit
+  | some n => simpa only [h,Option.isNone_some,Bool.false_or] using
+      (show a.isotope?.isNone || (RawMolecule.rule2MassPico? a.element a.isotope?).isSome from by
+        simp only [Bool.and_eq_true] at checked; exact checked.1.1.2)
 
 private def alternatePath? (m : RawMolecule) (p q : Nat) :
     Nat → List Nat → Nat → Option (List Nat)
@@ -240,3 +264,5 @@ assert_kernel_only TetraStereo.Engine.RingAlkeneConfiguration.cis_gives_E_iff
 assert_kernel_only TetraStereo.Engine.RingAlkeneConfiguration.no_axis_duplicate_threshold
 assert_kernel_only TetraStereo.Engine.RingAlkeneConfiguration.endpointRootedBond_swap
 assert_kernel_only TetraStereo.Engine.RingAlkeneConfiguration.first_rooted_difference
+
+assert_kernel_only TetraStereo.Engine.RingAlkeneConfiguration.explicit_mass_known

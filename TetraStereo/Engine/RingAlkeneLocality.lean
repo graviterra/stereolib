@@ -72,21 +72,22 @@ def beforeReturnOrder? (s : Site) (d : Nat) : Option Ordering := do
   guard (o != .eq)
   return o
 
-/-- Grow from one attachment in the component outside the two core atoms.
-Each other attachment to the core becomes a terminal copy. An exterior C=C
-adds a terminal copy in each direction, including when the real parent
-is omitted. This construction uses written neighbours and atomic numbers
-directly. No production digraph, root history, or downstream CIP rule is read. -/
-def detachedArm? (s : Site) : Nat → Nat → Nat → Option Layers
-  | 0, _, _ => none
-  | fuel+1, prev, v => do
+/-- Expand each real exterior atom along its own path. Every return to an
+ancestor or to the core terminates at a copy. An edge of order k contributes
+k−1 additional terminal copies even when its real parent is omitted. -/
+def detachedFrom? (s : Site) : Nat → List Nat → Nat → Nat → Option Layers
+  | 0, _, _, _ => none
+  | fuel+1, seen, prev, v => do
     let z := s.mol.atomZAt v
-    if v == s.near || v == s.far then return leaf z
+    if v == s.near || v == s.far || seen.contains v then return leaf z
     let children ← (s.mol.writtenNeighbors v).mapM fun w => do
-      let extra := if s.mol.bondOrder v w == 2 then [leaf (s.mol.atomZAt w)] else []
+      let extra := List.replicate (s.mol.bondOrder v w - 1) (leaf (s.mol.atomZAt w))
       if w == prev then return extra
-      return (← detachedArm? s fuel v w) :: extra
+      return (← detachedFrom? s fuel (v::seen) v w) :: extra
     return assemble z children.flatten
+
+def detachedArm? (s : Site) (fuel prev v : Nat) : Option Layers :=
+  detachedFrom? s fuel [prev] prev v
 
 def detached? (s : Site) : Option (Layers × Layers) := do
   let arm := detachedArm? s (s.mol.atomCount+1) s.near
@@ -118,20 +119,22 @@ private theorem preserve_children {α β : Type} (xs : List α) (f g : α → Op
 /-- Finite propagation theorem for arbitrarily many remote changes. A
 successful fragment is reproduced at any greater traversal depth if the
 atomic numbers and exterior adjacency agree up to the core. -/
-theorem fragment_preserved {s t : Site} {region : Nat → Prop} (agree : FragmentAgreement s t region)
-    (fuel extra prev v : Nat) (inside : region v) (layers : Layers)
-    (got : detachedArm? s fuel prev v = some layers) :
-    detachedArm? t (fuel+extra) prev v = some layers := by
-  induction fuel generalizing prev v layers with
-  | zero => simp [detachedArm?] at got
+private theorem visited_fragment_preserved {s t : Site} {region : Nat → Prop} (agree : FragmentAgreement s t region)
+    (fuel extra : Nat) (seen : List Nat) (prev v : Nat) (inside : region v) (layers : Layers)
+    (got : detachedFrom? s fuel seen prev v = some layers) :
+    detachedFrom? t (fuel+extra) seen prev v = some layers := by
+  induction fuel generalizing seen prev v layers with
+  | zero => simp [detachedFrom?] at got
   | succ n ih =>
     rw [Nat.succ_add]
-    simp only [detachedArm?, ← agree.near, ← agree.far, ← agree.label v inside] at got ⊢
+    simp only [detachedFrom?, ← agree.near, ← agree.far, ← agree.label v inside] at got ⊢
     by_cases hn : v = s.near
     · simpa [hn] using got
     by_cases hf : v = s.far
     · simpa [hf] using got
-    simp [hn, hf, Option.bind_eq_some_iff] at got ⊢
+    by_cases repeated : v ∈ seen
+    · simpa [hn,hf,repeated] using got
+    simp [hn, hf, repeated, Option.bind_eq_some_iff] at got ⊢
     have adj := agree.exterior v inside hn hf
     rw [← adj.1]
     obtain ⟨cs,hcs,result⟩ := got
@@ -143,7 +146,13 @@ theorem fragment_preserved {s t : Site} {region : Nat → Prop} (agree : Fragmen
     · simpa [parent] using old
     simp [parent, Option.bind_eq_some_iff] at old ⊢
     obtain ⟨sub,ok,endEq⟩ := old
-    exact ⟨sub,ih _ _ mem _ ok,endEq⟩
+    exact ⟨sub,ih _ _ _ mem _ ok,endEq⟩
+
+theorem fragment_preserved {s t : Site} {region : Nat → Prop} (agree : FragmentAgreement s t region)
+    (fuel extra prev v : Nat) (inside : region v) (layers : Layers)
+    (got : detachedArm? s fuel prev v = some layers) :
+    detachedArm? t (fuel+extra) prev v = some layers :=
+  visited_fragment_preserved agree fuel extra [prev] prev v inside layers got
 
 /-- An arbitrary extension of the molecule can alter anything beyond the
 two core atoms. If it preserves both near-end exterior components, their
@@ -202,17 +211,30 @@ private def ringSenior? (s : Site) : Option Bool := do
   | .lt => return false
   | .eq => none
 
-/-- Conditional whole-bond E/Z from two complete, independently constructed and
-cross-checked fragment pairs. Return the geometric descriptor even when the
-preferred name omits it. A Rule 1a tie or unusable geometry is unresolved. -/
+/-- In a connected polycycle the selected bond is endocyclic exactly when
+its ends remain connected after deleting it. Either exterior ligand can be
+the first geometric reference, provided its ranking uses the same order. -/
+private def polycyclicReferences? (m : RawMolecule) (p q : Nat) : Option (Nat × Nat × Nat × Nat) := do
+  guard (m.bondOrder p q == 2)
+  let edges := m.bonds.map fun b => (b.source,b.target)
+  let reached := RawMolecule.reachableWithoutEdge (p,q) m.atomCount edges [p] [p]
+  guard ((List.range m.atomCount).all reached.contains)
+  let [a,b] := (m.writtenNeighbors p).erase q | none
+  let [x,y] := (m.writtenNeighbors q).erase p | none
+  return (a,b,x,y)
+
+/-- Conditional whole-bond E/Z from two independently constructed fragment
+pairs, each checked against the partner-entered production keys. The polycyclic
+case uses the two written exterior neighbours as geometric references. -/
 def detachedBond? (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat) : Option AlkeneEZ := do
   guard (supported m && g.positions.length == m.atomCount)
   let p := min i j
   let q := max i j
-  let f := (← frame? m p q).val
-  let cis ← f.cis? (fun v => g.positions[v]?) p q
-  let l ← ringSenior? ⟨m,p,q,f.leftRing,f.leftOther⟩
-  let r ← ringSenior? ⟨m,q,p,f.rightRing,f.rightOther⟩
+  let (a,b,x,y) ← if m.bonds.length > m.atomCount then polycyclicReferences? m p q
+    else (frame? m p q).map fun ⟨f,_⟩ => (f.leftRing,f.leftOther,f.rightRing,f.rightOther)
+  let cis ← RingMonoalkeneReport.Exocyclic.cisArm? (fun v => g.positions[v]?) p q a b x y
+  let l ← ringSenior? ⟨m,p,q,a,b⟩
+  let r ← ringSenior? ⟨m,q,p,x,y⟩
   return RingEndocyclicClosure.descriptor cis l r
 
 theorem detachedBond_swap (m : RawMolecule) (g : SpatialConfiguration) (i j : Nat) :

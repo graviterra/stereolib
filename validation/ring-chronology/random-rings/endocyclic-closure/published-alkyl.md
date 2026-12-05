@@ -1,0 +1,16 @@
+# A published name distinguishes the two alkene return conventions
+
+Preparatory Example 15, step 2 of EP 4 466 250 B1 draws a cyclooctene with a straight ten-carbon substituent. In the product drawing in paragraph 0594, the ring continuations at the two alkene carbons lie on the same side of the C=C line. The heading assigns Z. Paragraphs 0595–0597 repeat the name and show the intermediate again. This establishes how the authors paired a drawing and a name. Their account gives no priority derivation or independent stereochemical measurement in that step. [Holland et al., pp. 72–73](https://data.epo.org/publication-server/rest/v1.2/publication-dates/2025-03-26/patents/EP4466250NWB1/document.pdf#page=72)
+
+Nattmann and coauthors draw the same ring configuration for compound 7 with a six-carbon substituent and assign Z. This shorter chain is a control because the ring wins under both constructions. The octyl comparison uses the previously audited PubChem CID 140927347. The heptyl entry is a calculated boundary case. [Nattmann et al., supporting information, p. S26](https://pure.mpg.de/rest/items/item_3008270_2/component/file_3008271/content?download=true#page=26) · [Octyl source audit](../cyclic-alkene-configuration/source-adjudication.md)
+
+| Straight chain on cyclooctene | First unequal sphere at substituted carbon | Ring-cis label with fresh root | Ring-cis label with opposite carbon already visited | Physical ring geometry from OPSIN 2.10.0 on the Z name |
+|---|---|---|---|---|
+| Hexyl | VII | Z | Z | cis |
+| Heptyl | VIII | Z | E | cis |
+| Octyl | VIII | Z | E | trans |
+| Decyl | VIII | Z | E | trans |
+
+At the H-bearing alkene carbon the ring outranks H in sphere I. At the substituted carbon in octyl and decyl, both arms tie through sphere VII. Starting there makes the opposite carbon a real occurrence on return. At sphere VIII its children have atomic numbers (6,6,1), compared with (6,1,1) on the chain. Starting with the opposite carbon already visited gives a terminal duplicate there with no children, and the chain wins. For heptyl the competing terminal methyl gives (1,1,1) at that sphere. This explains why heptyl distinguishes the two histories even though OPSIN reads its Z name as ring-cis. A parser's agreement on one compound does not identify its internal construction. [Molecular replay](../../PublishedAlkylReturns.lean) · [General return and profile proofs](../../../../TetraStereo/Engine/RingEndocyclicClosure.lean)
+
+The Lean theorem `PublishedAlkylReturns.transfer` assumes one fixed choice between these two root conventions. For a ring with k methylene rows, a straight chain longer than k distinguishes the models. If the ring wins on one such observation, the fresh convention is forced within the pair and the ring wins for every positive straight-chain length at that ring size. The theorem concerns the two specified profiles. The replay builds the explicit-hydrogen graphs for all four rows and compares the production Rule 1a keys at both ends. Applying the theorem to the patent takes its drawn face and printed descriptor as evidence of published usage. Extending the conclusion to branched substituents, other stereogenic cores, or a universal IUPAC rule requires further justification. [Lean theorem and replay](../../PublishedAlkylReturns.lean)

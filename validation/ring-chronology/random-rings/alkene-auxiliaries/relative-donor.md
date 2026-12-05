@@ -1,0 +1,27 @@
+# What relative donor configurations determine
+
+The Blue Book assigns E at the central double bond and s at each of the two ethyl-bearing carbons in its illustrated 4,4′-diethyl-1,1′-bi(cyclohexylidene). Each path around one ring reaches the same donor atom with the first two tetrahedral rays exchanged. Sequence Rule 5 selects the path giving the R auxiliary hand at each end. Reflecting both hands exchanges both winners and preserves E. The published name specifies additional features beyond the bond descriptor. [IUPAC P-93.5.1.4.2.2, example 4](https://iupac.qmul.ac.uk/BlueBook/P9.html#P-93.5.1.4.2.2)
+
+## Where the missing tags went
+
+We replayed the two directions of each stored C=C bond, including the original geometry and its reflection. The six compared fields are the two labels, both ordered pairs of physical senior ligand IDs, and the fresh/fresh and entered/entered labels reconstructed from the endpoint ranks. All rows were checked against the frozen Lean table.
+
+| Input to RDKit 2025.09.6 CIPLabeler | Six-field matches, out of 342 |
+|---|---:|
+| Legacy stereo perception, archived reference pairing | 258 |
+| Newer stereo perception, same pairing | 322 |
+| Newer perception with tetrahedral tags set from the four ordered neighbor positions | 342 |
+
+independent review proposed restoring tetrahedral tags with the graph and alkene pairing fixed. In the shared-donor and Blue Book families the legacy 3D route removed the tags at atoms 4 and 9. Restoring either alone left the central label absent. Restoring both recovered all eight assigned readings in each family. In the mixed family, restoring atom 9 alone recovered 48 assignments and left the other 16 readings unassigned. The restoration used RDKit's own raw 3D tag measurement. Only the indicated sites changed. The newer perception mode also retained those tags without intervention. The two natural 3D labels in that mode agreed with its fixed-pairing labels in both directions throughout the 342 readings. On the published geometry, seed 76192, this gave E,s,s in both reflections. [Pinned RDKit 3D pipeline](https://github.com/rdkit/rdkit/blob/Release_2025_09_6/Code/GraphMol/Chirality.cpp#L3550-L3563) · [Intervention and replay code](../../check_donor_retention.py)
+
+The remaining 20 newer-mode differences were confined to the dependent-donor panel. Supplying the four-ligand hand at every eligible explicit tetrahedral carbon across the whole dataset gave agreement on all six fields. The two independently implemented route calculations still exhibit the same 18 bond-direction-sensitive readings. Agreement on those alternatives leaves open which route a naming rule requires. [Donor geometry controls](donor-geometry.md) · [Orientation study](../endocyclic-closure/bond-orientation.md)
+
+## When only relative stereo is available
+
+For a compiled comparison with two exchanged rays at each donor, let c be the measured cis relation between the first two endpoint references, and d be true when the ordered donor hands differ. The central descriptor is Z exactly when c and d differ. This calculation can use the relative bit directly.
+
+The input to the Lean solver is a finite list of same-hand or opposite-hand relations between ordered physical tetrahedral frames. Each connected component has one free choice of hand. Joining two previously independent components fixes their relative orientation. A link within a component either agrees with the established relative hand or contradicts it. The theorem `query_exact` proves the complete set of possible relative hands. In the undetermined case both values have satisfying assignments. An inconsistent network has none. The algorithm processes the relations without enumerating all absolute assignments. These witnesses are assignments of signs; physical realizability of every abstract sign assignment is a separate property.
+
+The molecular entry point `fromSpecification?` verifies that the actual bond planner identified the paired, transposed ligand orders, uses the declared planar readings in their given reference orders, and then queries the two donor frames. Together `specification_agrees` and `coordinate_completion` show that every full coordinate realization of the observations gives the same assigned bond descriptor. Other bond plans are outside this reader. [Solver and molecular transfer](../../../../TetraStereo/Engine/RingRelativeDonor.lean)
+
+The independent test took four saved configurations in each of the methyl- and ethyl-substituted families and their reflections. Each was serialized to CXSMILES twice, with one AND group containing both donors and with two separate AND groups. The strings contained no coordinates or atom maps. RDKit reparsed each string and enumerated its permitted group inversions. Lean reconstructed the newly numbered molecular graph, corrected each donor hand for the written ligand order, and computed the allowed bond descriptors from the relative relations. The 16 joint-group readings each fixed the original descriptor. Each of the 16 split-group readings permitted E and Z. Replacing the joint relation by two successive relations through a reversed donor frame preserved its result. Closing the chain with the opposite relation returned an inconsistency in all 16 tests. [CXSMILES replay](../../check_relative_donor_groups.py) · [Lean molecular replay](../../RelativeDonor.lean) · [RDKit enhanced stereochemistry](https://www.rdkit.org/docs/RDKit_Book.html#enhanced-stereochemistry-and-substructure-search)
