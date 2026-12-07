@@ -2,8 +2,34 @@
 
 # Stereolib
 
-Stereolib uses Lean 4 to check how the Cahn–Ingold–Prelog (CIP) sequence rules and a molecule’s
-three-dimensional geometry determine a tetrahedral descriptor. For a restricted class of
+Stereolib uses Lean 4 to study how molecular structure and geometry determine stereochemical descriptors.
+
+## Predicting isotope placement before synthesis
+
+**Where would you put a single ¹³C to get E or Z?** In a computed C₂₄H₄₀ cage, labelling one
+methylene gives **E** at the double bond. Labelling a constitutionally equivalent methylene
+gives **Z**, with all 64 atomic coordinates held fixed. Even with the isotope marked, the
+two products have the same connectivity. They are diastereomers on the specified geometry.
+
+![Exterior cycle of the cage. The two methylenes next to L₀ give E or Z depending on which one carries carbon-13.](docs/papers/data/crosslinked-alkene/balanced-sites.svg)
+
+The four paths joining the cage junctions also make a prediction possible for other structures.
+With alternating 11-bond and 3-bond paths, place the two attachments of one long path on the
+same side of the double bond. A single ¹³C at successive positions 4, 5, 6 and 7 along that
+path, counted from its left junction, predicts **E, Z, Z, E**. RDKit reproduced this sequence outside the original sweep.
+With one-bond short paths and odd-length long paths, selecting the long-path pairing requires
+at least two exterior labels, and two suffice. Synthesis and configurational lifetime of the
+pictured cage remain open. [Report, coordinate file and diagram](docs/papers/crosslinked-alkene-equal-arrivals.md) · [Molecular replay](validation/ring-chronology/check_crosslinked_span_widths.py) · [Lean arithmetic proof](validation/ring-chronology/CrosslinkedSpanWidth.lean)
+
+**When two assignments compete.** On the saved ring-cis geometry of 1-octylcyclooctene,
+ranking the ligands from the carbon that bears them gives **Z**. Entering it from the other
+alkene carbon gives **E**. The report identifies the deciding carbon in sphere VIII and explains
+why we assign **Z** to this structure. An explicit IUPAC adjudication of this molecule remains
+unverified. [Competing assignments on the same geometry](docs/papers/octylcyclooctene-root-assignment.md)
+
+## What the evaluator covers
+
+For a restricted class of
 acyclic molecules, the evaluator has a proof for its entire report, including justified
 refusals. For rings, the public molecular API completes ordinary hydrogens, supplies selected pyramidal
 frames and returns a report only when all admitted orientations of unplaced P–H bonds agree.
@@ -14,12 +40,12 @@ when auxiliary Rule 1b distances are measured from the active focus instead of t
 [Ring proof status](RING_STATUS.md) · [Run or replay the ring evaluator](docs/ring-evaluator.md) ·
 [Proved acyclic results](#what-is-proved) · [Collaborate](#collaborate)
 
-## Ring results as of 4 December 2026
+## Other ring results
 
 | Result | What the evidence establishes |
 | --- | --- |
 | Kekulé-invariant constitutional ranking | An opt-in reader proves the prepared graph and every observation on it unchanged under admitted matching changes. Identical pyridyl arms tie on all four drawings; isotope enrichment consistently selects the heavier arm. The construction uses the 2018 multiple-bond attachment-distance proposal. [Theorem and reader](TetraStereo/Engine/RingMancudeConstitution.lean) |
-| Which mixed policies can change a result | On the supported nonmancude alkene intake, all modeled mixed real/duplicate policies give identical full keys on a fixed outward digraph. Outside it, exact outcome search and a transitive-extension decision characterize the modeled alternatives. The fresh-versus-entered root choice remains open. [Valence theorem](TetraStereo/Engine/RingAlkeneValencePolicy.lean) · [Transitive policies](TetraStereo/Engine/RingTransitivePolicy.lean) |
+| Which mixed policies can change a result | On the supported nonmancude alkene intake, all modeled mixed real/duplicate policies give identical full keys on a fixed outward digraph. Outside it, exact outcome search and a transitive-extension decision characterize the modeled alternatives. The general root choice remains open when both ends require a ring-return comparison. [Valence theorem](TetraStereo/Engine/RingAlkeneValencePolicy.lean) · [Transitive policies](TetraStereo/Engine/RingTransitivePolicy.lean) |
 | Coupled cyclic oxime | The scoped reader recovers the Blue Book methyl example's seqCis,R on supplied geometry. Profile and parity theorems retain explicit order hypotheses. [Reader](TetraStereo/Engine/RingCyclicOxime.lean) |
 | Public cumulene descriptors at every family order | For every positive order `k` in the constructed ring family, the public reader gives one descriptor whenever any interior duplicate pair is retained, and another when all `k` pairs are suppressed. On the supplied geometry the change is seqTrans to seqCis at odd orders and m to p at even orders. [Public theorem](TetraStereo/Examples/CumuleneRingEndTheorem.lean) · [Donor-order replay](validation/ring-chronology/CumuleneRingEndRank.lean) |
 | One interior bond can decide a cumulene descriptor | Whenever the retained-interior convention assigns a descriptor and consensus over interior choices fails, the public audit identifies one bond and two replayable choices differing only there. On the saved cyclic ethyl triene, changing bond 2–3 takes E to Z. [Molecular theorem](TetraStereo/Engine/RingAlkeneAuxiliary.lean) · [Replay](validation/ring-chronology/CumuleneInterior.lean) |
@@ -349,7 +375,7 @@ in the result field. Counterexamples are useful without a repair. See
 Sources live in [OneCenter](TetraStereo/OneCenter) (models, algorithms, proofs),
 [Engine](TetraStereo/Engine), [Certificate](TetraStereo/Certificate),
 [Examples](TetraStereo/Examples) and [UniversalProof](TetraStereo/UniversalProof). The
-[module inventory](source-modules.json) records 4,866 maintained Lean modules, or 4,867 source
+[module inventory](source-modules.json) records 4,867 maintained Lean modules, or 4,868 source
 files with the umbrella. A module count is
 not a theorem count, and the words "complete" or
 "universal" in a name do not override the hypotheses of its declarations.

@@ -284,6 +284,12 @@ def directional? : ParsedBondKind → Option Bool
   | down => some false
   | _ => none
 
+/-- Reorient a bond token to the opposite traversal direction. -/
+def reversed : ParsedBondKind → ParsedBondKind
+  | .up => .down
+  | .down => .up
+  | kind => kind
+
 end ParsedBondKind
 
 /-- A parsed bond between atom indices. -/
@@ -1067,9 +1073,9 @@ def resolveRingBondKind (state : ParseState) (opening : RingOpening) (current : 
     Except ParserError ParsedBondKind :=
   match opening.bond?, state.pendingBond? with
   | some left, some right =>
-      if left = right then Except.ok left else Except.error "conflicting ring-closure bond markers"
+      if left = right.reversed then Except.ok left else Except.error "conflicting ring-closure bond markers"
   | some left, none => Except.ok left
-  | none, some right => Except.ok right
+  | none, some right => Except.ok right.reversed
   | none, none =>
       match state.molecule.atomAt? opening.atom, state.molecule.atomAt? current with
       | some left, some right => Except.ok (RawMolecule.defaultBondKind left right)

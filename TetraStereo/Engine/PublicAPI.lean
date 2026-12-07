@@ -26,6 +26,7 @@ import TetraStereo.Engine.RingAlkeneLocality
 import TetraStereo.Engine.RingAlkeneSphereAudit
 import TetraStereo.Engine.RingMancudePositions
 import TetraStereo.Engine.RingMancudeConstitution
+import TetraStereo.Engine.RingBridgeDisposition
 import TetraStereo.Engine.RingMonoalkeneCopyAudit
 import TetraStereo.Engine.RingCoreDirection
 import TetraStereo.Engine.RingAlkeneFaceParity

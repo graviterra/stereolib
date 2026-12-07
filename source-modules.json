@@ -109,6 +109,7 @@
     "TetraStereo.Engine.RingBondVariantReadback",
     "TetraStereo.Engine.RingBranchMatching",
     "TetraStereo.Engine.RingBranchSymmetry",
+    "TetraStereo.Engine.RingBridgeDisposition",
     "TetraStereo.Engine.RingBridgedPairs",
     "TetraStereo.Engine.RingBridgeheadNitrogen",
     "TetraStereo.Engine.RingBridgeheadNitrogenTransport",

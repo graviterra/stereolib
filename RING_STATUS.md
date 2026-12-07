@@ -1,8 +1,25 @@
-# Ring source status — 4 December 2026
+# Ring source status — 7 December 2026
 
 The ring programme now has an explicit executable development profile and an independent
 source-model connection to its detected-centre report. This is a scoped source update, not a
 claim of full CIP correctness, chemical completion or release readiness.
+
+## Isotope placement in cross-linked alkene cages
+
+Two constitutionally equivalent methylenes in a computed C₂₄H₄₀ cage give E and Z on
+separate ¹³C substitutions at fixed coordinates. In the four-arc family with unequal lengths,
+a single isotope inside a long arc selects its two attachments precisely when |2t − u| < v,
+where u and v are the long and short lengths in bonds and t is measured from the left junction.
+The report derives the molecular comparison by hand. Lean checks the interval and when it
+contains an integer site. The molecular replay checks 14,080 single-label frames, including
+768 equal-distance frames, and 1,024 two-label controls. The 11/3 prediction is a separate
+check beyond the original length range.
+[Report and reproducible checks](docs/papers/crosslinked-alkene-equal-arrivals.md)
+
+The public bridge reader also distinguishes bridge-cis and bridge-trans dispositions in
+[10.10]betweenanene. This geometrical distinction can be read before assigning CIP priorities.
+[Betweenanene analysis](docs/papers/betweenanene-bridge-stereochemistry.md) ·
+[Lean replay](validation/ring-chronology/BetweenaneneReplay.lean)
 
 ## Constitutional priorities across alternative ring drawings
 
@@ -759,8 +776,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,866 maintained Lean modules.
-The original umbrella brings the package total to 4,867 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,867 maintained Lean modules.
+The original umbrella brings the package total to 4,868 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.
