@@ -4,6 +4,20 @@ The ring programme now has an explicit executable development profile and an ind
 source-model connection to its detected-centre report. This is a scoped source update, not a
 claim of full CIP correctness, chemical completion or release readiness.
 
+## Counting circuits in cyclic polyalkenes
+
+Between each neighboring pair of C=C bonds, two equal carbon chains can exchange names.
+Lean proves that the parity of the same-side chain exchanges classifies the indexed alkene
+frames for every positive ring length. Leaving one frame unspecified permits both classes.
+In coordinates the two possibilities can be read by tracing one chain: it returns to its
+start after one lap, or to the opposite chain and needs a second lap.
+
+On four longer-chain triene and tetraene models, the isotope replay covered 13,440 single-mark-per-pair
+placements and 512 coordinate-free SMILES readouts with unequal isotope patterns. The archived
+GFN2-xTB coordinates and vibrational spectra support local minima for both classes on each of
+those two skeletons. Experimental interconversion barriers and lifetimes remain open.
+[Proof, molecular controls and structures](docs/papers/alkene-circuit-parity.md)
+
 ## Isotope placement in cross-linked alkene cages
 
 Two constitutionally equivalent methylenes in a computed C₂₄H₄₀ cage give E and Z on

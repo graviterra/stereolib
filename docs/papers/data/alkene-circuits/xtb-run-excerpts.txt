@@ -1,0 +1,42 @@
+GFN2-xTB 6.7.1 (edcfbbe). Excerpts from the optimization and numerical Hessian output.
+Each Hessian run took the corresponding optimization output (xtbopt.xyz) as its input.
+
+4-5-6-7-one
+  Optimization output SHA-256 79c59d6f0dbb97b95514855511aa4946b3cf037418b9ccc135f1609e9973f80b
+    *** GEOMETRY OPTIMIZATION CONVERGED AFTER 39 ITERATIONS ***
+    | TOTAL ENERGY             -130.914829676456 Eh   |
+    | GRADIENT NORM               0.000073505799 Eh/α |
+    normal termination of xtb
+  Hessian output SHA-256 87465e6e5e4b35e2245cc8ae30acada3e3d7d33516f6b578f629f637b504e1cb
+    :  # imaginary freq.                       0      :
+    normal termination of xtb
+
+4-5-6-7-two
+  Optimization output SHA-256 5c6085fe50b9ec2675c416516e97992d18547d57c2be39a4962a6d2a28de6c31
+    *** GEOMETRY OPTIMIZATION CONVERGED AFTER 25 ITERATIONS ***
+    | TOTAL ENERGY             -130.932403181464 Eh   |
+    | GRADIENT NORM               0.000120350028 Eh/α |
+    normal termination of xtb
+  Hessian output SHA-256 a0110a1d4b3ca782e9e617ba26a10d295a145365098486fb11a50df998109d0e
+    :  # imaginary freq.                       0      :
+    normal termination of xtb
+
+5-6-7-one
+  Optimization output SHA-256 11f2302170dad0d37a5e35a2625534fa9bb087c6915d982e9e1ac9bbf3f3861b
+    *** GEOMETRY OPTIMIZATION CONVERGED AFTER 85 ITERATIONS ***
+    | TOTAL ENERGY             -107.620417683751 Eh   |
+    | GRADIENT NORM               0.000107560070 Eh/α |
+    normal termination of xtb
+  Hessian output SHA-256 54d91aeec513a7dfc8d417d40ad2ada857b37d634b41bdb5f468a503975a4fd0
+    :  # imaginary freq.                       0      :
+    normal termination of xtb
+
+5-6-7-two
+  Optimization output SHA-256 4a76b5a88bc72cf353346e1badb31ef4afdcbb74c86f5cee51bb61161d4fbac0
+    *** GEOMETRY OPTIMIZATION CONVERGED AFTER 28 ITERATIONS ***
+    | TOTAL ENERGY             -107.686333405814 Eh   |
+    | GRADIENT NORM               0.000351468463 Eh/α |
+    normal termination of xtb
+  Hessian output SHA-256 f834ec67e02711eb8e462d980d2ec5707634339bb174b0ab2a5f62f2839eda94
+    :  # imaginary freq.                       0      :
+    normal termination of xtb
