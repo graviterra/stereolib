@@ -33,6 +33,9 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'docs/papers/data/alkene-link-types/whitehead-min-32.sdf',
+    'validation/ring-chronology/check_six_vertex_published_controls.py',
+    'validation/ring-chronology/check_whitehead_translated_cage.py',
     'docs/papers/data/bridgehead-geometry/bicyclopentane-reconstructed.xyz',
     'docs/papers/data/bridgehead-geometry/bond-order.html',
     'docs/papers/data/bridgehead-geometry/propellane-nist.xyz',

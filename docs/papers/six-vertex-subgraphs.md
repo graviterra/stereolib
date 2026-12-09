@@ -58,3 +58,24 @@ Run the following check with the dependencies of the six-vertex reader.
 python3 tools/six_vertex_subgraph_profile.py docs/papers/data/six-vertex-motion/subdivided-k5-moment.json
 python3 validation/ring-chronology/check_six_vertex_subgraph_invariants.py
 ```
+
+## An independent check of the six-point signs
+
+[Finschi’s rank-four catalogue on six points](https://finschi.com/math/om/?p=catpc&card=6&rank=4) records the orientation signs of ordered tetrahedra. We expanded the catalogue entries under relabelling and orientation reversal, using the column order printed in the catalogue. The resulting sign patterns agree entry for entry with all **3,120 general-position cases** and all **9,000 walls** where exactly one tetrahedron is flat. This checks the input to the component calculation. The motion criterion also uses the proof that identifies which walls a given graph can cross.
+
+For the complete graph K₆, the [same replay](../../validation/ring-chronology/check_six_vertex_published_controls.py) finds one linked pair of triangles and no trefoil in 20 labelled components. Each of the other 240 has three linked pairs and one trefoil.
+
+```sh
+curl -fL 'https://finschi.com/math/om/?p=catpc&card=6&rank=4' -o OT-6-4.html
+python3 validation/ring-chronology/check_six_vertex_published_controls.py OT-6-4.html
+```
+
+## What individual ring shapes miss on a larger graph
+
+Take two 32-carbon rings joined by one bridge. In the [deposited coordinates](data/alkene-link-types/whitehead-min-32.sdf) they form a Whitehead link. Translate just the second ring by 100 Å along the x-axis. Both endpoint graphs are embedded. Every vector between two vertices of the same ring is unchanged, so each individual ring keeps its exact shape. At the second endpoint a plane separates the rings. Their Conway polynomial changes from −z³ to zero, although their linking number is zero at both endpoints. A crossing-free motion of the connected graph between these endpoints would give a crossing-free motion of the ring pair, which that polynomial rules out. The translation constructs the second endpoint and makes no claim to be an allowed motion between them.
+
+The [exact-coordinate replay](../../validation/ring-chronology/check_whitehead_translated_cage.py) checks all 2,080 heavy-bond pairs at each endpoint. The comparison concerns the 64-site straight-edge graph with variable bond lengths. The stretched bridge has no proposed molecular energy or lifetime.
+
+```sh
+python3 validation/ring-chronology/check_whitehead_translated_cage.py
+```

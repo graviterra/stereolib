@@ -1,6 +1,6 @@
 # A bond-table permutation changes the reported stereochemistry of an inverted carbon
 
-Four 3D mol files contain exactly the same [1.1.1]propellane coordinates, atom indices, isotope labels and chemical bonds. Only the order of the bond records differs. RDKit reports **RR, RS, SR and SS** at the two bridgeheads. The effect reproduces in releases 2024.09.6 and 2025.09.6. In a bicyclo[1.1.1]pentane control, all 40,320 relevant bond-record permutations give the same assignments.
+Four 3D mol files contain exactly the same [1.1.1]propellane coordinates, atom indices, isotope labels and chemical bonds. Only the order of the bond records differs. RDKit reports **RR, RS, SR and SS** at the two bridgeheads. Releases 2024.09.6, 2025.09.6 and 2026.09.3 give identical counts across the 5,040 heavy-bond orders (540 RR, 720 RS, 3,240 SR and 540 SS). In a bicyclo[1.1.1]pentane control, all 40,320 relevant bond-record permutations give the same assignments.
 
 The parent propellane geometry comes from gas-phase electron diffraction. The isotope pattern is a computational test that distinguishes the three otherwise equivalent bridges. The four outputs describe one input geometry. They do not establish four stereoisomers or any experimental assignment to an isotope-labelled product.
 
