@@ -4,6 +4,10 @@ The ring programme now has an explicit executable development profile and an ind
 source-model connection to its detected-centre report. This is a scoped source update, not a
 claim of full CIP correctness, chemical completion or release readiness.
 
+## Ring embeddings at fixed E or Z
+
+For every nonnegative *M*, a construction with 12*M* + 10 carbons per ring realizes at least 2*M* + 1 embeddings at each fixed alkene assignment. Lean verifies the crossing and index arithmetic. The geometric closure argument and the classical invariance of linking number complete the mathematical argument. On a fixed C₆₄ skeleton, exact link invariants distinguish at least 49 embeddings at E and 49 at Z. The quantum evidence covers seven per descriptor using unlabelled parent minima and reflected coordinates with isotope labels applied afterward. These results concern what a local assignment can encode. Chemical completeness of the ring evaluator remains open. [Report, diagrams and reproduction package](docs/papers/alkene-whitehead-stereochemistry.md)
+
 ## Preserving partial ring geometry during structure exchange
 
 On the C₄₆H₇₆ cage, two distinct Standard InChIs encode disjoint sets of 20 complete configurations yet give the same canonical SMILES after ordinary RDKit 2025.09.6 import, even with newer stereo perception. That setting preserves all 40 fully specified records and 504 of the 621 records overall. Starting from each original identifier, the recovery tool preserves all 621 through an ordinary SMILES round trip with newer perception. [Partial observations and replay](docs/papers/partial-ring-stereochemistry.md)

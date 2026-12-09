@@ -27,6 +27,19 @@ alkene carbon gives **E**. The report identifies the deciding carbon in sphere V
 why we assign **Z** to this structure. An explicit IUPAC adjudication of this molecule remains
 unverified. [Competing assignments on the same geometry](docs/papers/octylcyclooctene-root-assignment.md)
 
+## How much can one E/Z assignment leave unresolved?
+
+Two carbon rings are joined by a C=C. A ¹³C label beside each end fixes which arm has priority.
+The alkene can keep its **E** assignment while the rings thread through space in different ways.
+The same is true at **Z**. As the rings grow, the number of distinguishable polygonal embeddings
+at either fixed descriptor has **no upper bound**.
+
+On one C₆₄H₁₂₄ skeleton, the construction gives **at least 49 embeddings at E and 49 at Z**.
+Within either group, all examples have the same canonical isomeric SMILES and full Standard InChI.
+A separate calculation using GFN2-xTB parent minima and their mirrors gives **seven at each descriptor**
+with the labels applied afterward. Experimental isolation and lifetimes remain open.
+[Report and ring diagrams](docs/papers/alkene-whitehead-stereochemistry.md) · [Coordinates, proofs and replays](docs/papers/data/alkene-link-types/reproduction.zip)
+
 ## When two incompatible observations become the same SMILES
 
 In a C₄₆H₇₆ cage, follow one double-bond spoke outward and a second one back.

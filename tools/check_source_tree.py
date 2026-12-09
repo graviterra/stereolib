@@ -19,7 +19,45 @@ ROOT_FILES = {
 }
 TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.py'}
 ASSET_FILES = {'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
+# Only the reviewed byte-for-byte coordinate and replay deposit is admitted.
+REPRODUCTION_ARCHIVE = 'docs/papers/data/alkene-link-types/reproduction.zip'
+REPRODUCTION_SHA256 = 'e7a27b794d05a0ed54d9b63aa6761def6640c1edcb0f74d275de0ca2c95a912e'
 AUXILIARY_FILES = {
+    REPRODUCTION_ARCHIVE,
+    'docs/papers/alkene-link-ecd.md',
+    'docs/papers/alkene-oriented-ring-linking.md',
+    'docs/papers/alkene-whitehead-stereochemistry.md',
+    'docs/papers/data/alkene-link-ecd/README.md',
+    'docs/papers/data/alkene-link-ecd/SHA256SUMS',
+    'docs/papers/data/alkene-link-ecd/path-spectrum.svg',
+    'docs/papers/data/alkene-link-ecd/software.sha256',
+    'docs/papers/data/alkene-link-types/README.md',
+    'docs/papers/data/alkene-link-types/SHA256SUMS',
+    'docs/papers/data/alkene-link-types/carbon-rings.svg',
+    'docs/papers/data/alkene-linked-rings/README.md',
+    'docs/papers/data/alkene-linked-rings/SHA256SUMS',
+    'docs/papers/data/alkene-linked-rings/ring-linking.svg',
+    'docs/papers/linked-ring-mirror-isotopies.md',
+    'tools/alkene_braid_family.py',
+    'tools/alkene_link_ecd.py',
+    'tools/alkene_link_polynomial.py',
+    'tools/alkene_ring_linking.py',
+    'tools/linked_diol_stereo.py',
+    'tools/ring_link_diagram.py',
+    'validation/ring-chronology/AlkeneBraidFamily.lean',
+    'validation/ring-chronology/AlkeneLinkPolynomial.lean',
+    'validation/ring-chronology/AlkeneOrientedLink.lean',
+    'validation/ring-chronology/alkene_link_mirror_path.py',
+    'validation/ring-chronology/check_32_carbon_braid.py',
+    'validation/ring-chronology/check_alkene_braid_family.py',
+    'validation/ring-chronology/check_alkene_link_ecd.py',
+    'validation/ring-chronology/check_alkene_link_types.py',
+    'validation/ring-chronology/check_alkene_ring_linking.py',
+    'validation/ring-chronology/check_link_type_cip_collisions.py',
+    'validation/ring-chronology/check_linked_diol_stereo.py',
+    'validation/ring-chronology/check_positive_link_type_cip_collisions.py',
+    'validation/ring-chronology/check_ring_link_diagram.py',
+    'validation/ring-chronology/check_whitehead_cleavage_embedding.py',
     'docs/papers/partial-ring-stereochemistry.md',
     'docs/papers/cyclic-directional-smiles.md',
     'docs/papers/data/alkene-theta/partial-exchange.tsv',
@@ -814,6 +852,10 @@ def main() -> int:
             errors.append(f'Outside source-distribution allowlist: {path}')
             continue
         try:
+            if path == REPRODUCTION_ARCHIVE:
+                if hashlib.sha256(full.read_bytes()).hexdigest() != REPRODUCTION_SHA256:
+                    errors.append(f'Reproduction archive checksum changed: {path}')
+                continue
             text = full.read_text(encoding='utf-8')
         except (OSError, UnicodeError) as error:
             errors.append(f'Cannot read tracked file: {path}: {error}')

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 465" role="img" aria-labelledby="title desc">
+<title id="title">Two predictions of electronic circular dichroism change sign in a single linked configuration</title>
+<desc id="desc">Both estimates start negative and finish positive as the geometry is interpolated between two linked C48H92 structures. Their zero crossings fall in different intervals, near 73 and 74 percent.</desc>
+<rect width="730" height="465" fill="white"/>
+<g font-family="sans-serif" fill="#222"><text x="78" y="32" font-size="22" font-weight="bold">A bright transition reverses sign at fixed J = −1</text>
+<text x="78" y="58" font-size="15">Computed first electronic transition in the 24 + 24 linked hydrocarbon</text>
+<path d="M80 357.0H670" stroke="#ddd"/>
+<text x="68" y="362.0" text-anchor="end" font-size="13">-60</text>
+<path d="M80 308.0H670" stroke="#ddd"/>
+<text x="68" y="313.0" text-anchor="end" font-size="13">-40</text>
+<path d="M80 259.0H670" stroke="#ddd"/>
+<text x="68" y="264.0" text-anchor="end" font-size="13">-20</text>
+<path d="M80 210.0H670" stroke="#555"/>
+<text x="68" y="215.0" text-anchor="end" font-size="13">0</text>
+<path d="M80 161.0H670" stroke="#ddd"/>
+<text x="68" y="166.0" text-anchor="end" font-size="13">20</text>
+<path d="M80 112.0H670" stroke="#ddd"/>
+<text x="68" y="117.0" text-anchor="end" font-size="13">40</text>
+<text x="80" y="389" text-anchor="middle" font-size="13">0.00</text>
+<text x="227.5" y="389" text-anchor="middle" font-size="13">0.25</text>
+<text x="375.0" y="389" text-anchor="middle" font-size="13">0.50</text>
+<text x="522.5" y="389" text-anchor="middle" font-size="13">0.75</text>
+<text x="670" y="389" text-anchor="middle" font-size="13">1.00</text>
+<polyline fill="none" stroke="#70366b" stroke-width="2.5" stroke-dasharray="" points="80.00,355.68 227.50,303.77 375.00,261.28 448.75,234.41 504.80,212.28 510.70,209.56 514.83,208.29 516.01,207.70 517.19,207.10 522.50,203.79 670.00,95.43"/>
+<circle cx="80.00" cy="355.68" r="3.6" fill="#70366b"/>
+<circle cx="227.50" cy="303.77" r="3.6" fill="#70366b"/>
+<circle cx="375.00" cy="261.28" r="3.6" fill="#70366b"/>
+<circle cx="448.75" cy="234.41" r="3.6" fill="#70366b"/>
+<circle cx="504.80" cy="212.28" r="3.6" fill="#70366b"/>
+<circle cx="510.70" cy="209.56" r="3.6" fill="#70366b"/>
+<circle cx="514.83" cy="208.29" r="3.6" fill="#70366b"/>
+<circle cx="516.01" cy="207.70" r="3.6" fill="#70366b"/>
+<circle cx="517.19" cy="207.10" r="3.6" fill="#70366b"/>
+<circle cx="522.50" cy="203.79" r="3.6" fill="#70366b"/>
+<circle cx="670.00" cy="95.43" r="3.6" fill="#70366b"/>
+<polyline fill="none" stroke="#007477" stroke-width="2.5" stroke-dasharray="6 4" points="80.00,308.73 227.50,276.19 375.00,246.29 448.75,228.32 504.80,214.03 510.70,212.20 514.83,210.99 516.01,210.60 517.19,210.20 522.50,207.96 670.00,137.77"/>
+<circle cx="80.00" cy="308.73" r="3.6" fill="#007477"/>
+<circle cx="227.50" cy="276.19" r="3.6" fill="#007477"/>
+<circle cx="375.00" cy="246.29" r="3.6" fill="#007477"/>
+<circle cx="448.75" cy="228.32" r="3.6" fill="#007477"/>
+<circle cx="504.80" cy="214.03" r="3.6" fill="#007477"/>
+<circle cx="510.70" cy="212.20" r="3.6" fill="#007477"/>
+<circle cx="514.83" cy="210.99" r="3.6" fill="#007477"/>
+<circle cx="516.01" cy="210.60" r="3.6" fill="#007477"/>
+<circle cx="517.19" cy="210.20" r="3.6" fill="#007477"/>
+<circle cx="522.50" cy="207.96" r="3.6" fill="#007477"/>
+<circle cx="670.00" cy="137.77" r="3.6" fill="#007477"/>
+<text x="375" y="415" text-anchor="middle" font-size="15">Fraction of the straight coordinate interpolation</text>
+<text transform="translate(22 226) rotate(-90)" font-size="14" text-anchor="middle">Rotatory strength (10⁻⁴⁰ cgs)</text>
+<path d="M138 444h30" stroke="#70366b" stroke-width="3"/><text x="177" y="449" font-size="14">Length form</text>
+<path d="M345 444h30" stroke="#007477" stroke-width="3" stroke-dasharray="6 4"/><text x="382" y="449" font-size="14">Corrected velocity form</text></g></svg>
