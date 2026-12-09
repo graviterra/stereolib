@@ -1,8 +1,12 @@
-# Ring source status — 8 December 2026
+# Ring source status — 9 December 2026
 
 The ring programme now has an explicit executable development profile and an independent
 source-model connection to its detected-centre report. This is a scoped source update, not a
 claim of full CIP correctness, chemical completion or release readiness.
+
+## Six labelled vertices
+
+For simple graphs on six labelled vertices, spatial-graph homology together with all ordered six-cycle types classifies straight-edge motions with variable lengths and angles and no continuous local stereo constraints. An exact Python comparison covers 156 graph types and 3,120 general-position point-order types. The proof explains why these cases cover all embeddings. A separate coordinate certificate gives exactly 28 classes for a five-clique with an additional vertex attached to two clique vertices. These are results about motion of a graph in space. The status of the IUPAC evaluator is unchanged. [Theorem and examples](docs/papers/six-vertex-subgraphs.md) · [Independent 28-class certificate](docs/papers/six-vertex-28-certificate.md)
 
 ## Straight-bond ring motions
 

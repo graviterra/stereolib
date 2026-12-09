@@ -27,6 +27,14 @@ alkene carbon gives **E**. The report identifies the deciding carbon in sphere V
 why we assign **Z** to this structure. An explicit IUPAC adjudication of this molecule remains
 unverified. [Competing assignments on the same geometry](docs/papers/octylcyclooctene-root-assignment.md)
 
+## Can a cage have a hand when every ring is unknotted?
+
+Take a complete five-site cage and insert a sixth site along one bond. In the deposited drawing, every ring is unknotted and there are no two disjoint rings to link. With the six sites individually identified, the drawing still cannot move into its mirror while its bonds stay straight. If equally labelled sites can exchange, **none of the 24 patterns with two available labels** distinguishes the mirrors. With three available labels, **9 of 180** do.
+
+This example comes from a complete motion test for **every simple graph on six fixed, labelled vertices**. Two drawings can move into one another exactly when they agree on the spatial-graph homology of the whole skeleton and on the ordered shape of every six-edge ring, including the hand and geometric curl of a trefoil. Bond lengths and angles may vary. The test imposes no local stereochemical constraints.
+
+[Mirror coordinates and colouring rule](docs/papers/six-vertex-cage-colours.md) · [Proof and coordinate reader](docs/papers/six-vertex-subgraphs.md) · [Census of all 156 graph types](docs/papers/six-vertex-motion-census.md)
+
 ## When do two drawings of a ring represent the same configuration?
 
 For a three-ring diether, **48 deposited structures give exactly 36 configurations** when all 210 bonds must stay straight and all four stereocentres must keep their hands throughout a motion. Including the reflected structures gives **46 configurations in total**, comprising six achiral forms and twenty enantiomer pairs. Thirty all-atom paths supply the missing identifications. The model allows bond lengths and angles to vary, so these paths establish equivalence without predicting a rate of interconversion.
