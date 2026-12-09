@@ -4,6 +4,10 @@ The ring programme now has an explicit executable development profile and an ind
 source-model connection to its detected-centre report. This is a scoped source update, not a
 claim of full CIP correctness, chemical completion or release readiness.
 
+## Straight-bond ring motions
+
+The 48 deposited diether structures give 36 configurations under straight-bond motion with four continuously preserved tetrahedral configurations. Their mirrors bring the total to 46. For a fixed atom correspondence, the general reduction removes pendant trees while retaining the required local geometry on the ring skeleton. Lean verifies the local cone algebra. The whole-graph extension is proved in prose. For graphs with one cycle, the reduction applies at every ring length. The executable classification covers three through seven ring atoms. These results use variable bond lengths and angles and do not change the scope of the IUPAC evaluator. [Proofs, bounds and replays](docs/papers/ring-motion-replays.md)
+
 ## Ring embeddings at fixed E or Z
 
 For every nonnegative *M*, a construction with 12*M* + 10 carbons per ring realizes at least 2*M* + 1 embeddings at each fixed alkene assignment. Lean verifies the crossing and index arithmetic. The geometric closure argument and the classical invariance of linking number complete the mathematical argument. On a fixed C₆₄ skeleton, exact link invariants distinguish at least 49 embeddings at E and 49 at Z. The quantum evidence covers seven per descriptor using unlabelled parent minima and reflected coordinates with isotope labels applied afterward. These results concern what a local assignment can encode. Chemical completeness of the ring evaluator remains open. [Report, diagrams and reproduction package](docs/papers/alkene-whitehead-stereochemistry.md)

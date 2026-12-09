@@ -74,12 +74,12 @@ def molecular_polygons(mol):
 def _segments(cycles, bridge):
     seg = [(a, b, i) for i, ring in enumerate(cycles) for a, b in edges(ring)]
     if bridge is not None:
-        seg.append((*bridge, 2))
+        seg.append((*bridge, len(cycles)))
     return seg
 
 
 def exact_diagram(xyz, cycles, view, bridge=None):
-    """Return two cyclic words of (crossing id, over, sign) from an integer view.
+    """Return one cyclic word (crossing id, over, sign) per ring from an integer view.
 
     Passing a bridge additionally requires its entire projection to miss every
     nonincident ring edge. The word specifies the two rings after bridge deletion.
@@ -145,14 +145,14 @@ def exact_diagram(xyz, cycles, view, bridge=None):
         if point in locations:
             raise Irregular("multiple crossing in projection")
         locations.add(point)
-        if k == 2 or l == 2:
+        if k == len(cycles) or l == len(cycles):
             raise Irregular("bridge is not clear in this view")
         idx = len(locations)
         crossing_sign = sign if ht > 0 else -sign
         events[i].append((Fraction(t, den), (idx, ht > 0, crossing_sign)))
         events[j].append((Fraction(s, den), (idx, ht < 0, crossing_sign)))
     return tuple(tuple(e for (_, _, which), evs in zip(seg, events, strict=True) if which == k
-                       for _, e in sorted(evs)) for k in range(2))
+                       for _, e in sorted(evs)) for k in range(len(cycles)))
 
 
 def canonical(words):

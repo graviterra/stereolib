@@ -27,6 +27,12 @@ alkene carbon gives **E**. The report identifies the deciding carbon in sphere V
 why we assign **Z** to this structure. An explicit IUPAC adjudication of this molecule remains
 unverified. [Competing assignments on the same geometry](docs/papers/octylcyclooctene-root-assignment.md)
 
+## When do two drawings of a ring represent the same configuration?
+
+For a three-ring diether, **48 deposited structures give exactly 36 configurations** when all 210 bonds must stay straight and all four stereocentres must keep their hands throughout a motion. Including the reflected structures gives **46 configurations in total**, comprising six achiral forms and twenty enantiomer pairs. Thirty all-atom paths supply the missing identifications. The model allows bond lengths and angles to vary, so these paths establish equivalence without predicting a rate of interconversion.
+
+[See how the ring ends exchange](docs/papers/straight-bond-ring-configurations.md) · [Side-chain theorem](docs/papers/tetrahedral-ring-core.md) · [Coordinates, viewer and replays](docs/papers/ring-motion-replays.md)
+
 ## How much can one E/Z assignment leave unresolved?
 
 Two carbon rings are joined by a C=C. A ¹³C label beside each end fixes which arm has priority.
