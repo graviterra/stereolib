@@ -144,6 +144,18 @@ theorem theta_configurations :
 
 assert_kernel_only theta_configurations
 
+/-- Leave all four bridgehead hands and the first spoke unspecified. The
+relative frame of spokes B and C remains invariant under both hub exchanges. -/
+private def bcClasses (agree : Bool) : List Nat :=
+  ((thetaStates.filter (fun t => (t.frames.testBit 1 == t.frames.testBit 0) == agree)).map orbitCode).eraseDups
+
+set_option maxRecDepth 8192 in
+theorem partial_observations_partition_cage :
+    (bcClasses true).length = 20 ∧ (bcClasses false).length = 20 ∧
+    (bcClasses true).all (fun c => !(bcClasses false).contains c) = true := by decide
+
+assert_kernel_only partial_observations_partition_cage
+
 open TetraStereo.OneCenter TetraStereo.Engine
 
 /-- The same C46 skeleton as the four coordinate files. Construct every arm from its

@@ -20,6 +20,15 @@ ROOT_FILES = {
 TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.py'}
 ASSET_FILES = {'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 AUXILIARY_FILES = {
+    'docs/papers/partial-ring-stereochemistry.md',
+    'docs/papers/cyclic-directional-smiles.md',
+    'docs/papers/data/alkene-theta/partial-exchange.tsv',
+    'tools/ring_alkene_exchange.py',
+    'tools/cyclic_polyene_smiles.py',
+    'validation/ring-chronology/CyclicDirectionalSmiles.lean',
+    'validation/ring-chronology/check_partial_cage_exchange.py',
+    'validation/ring-chronology/check_ring_alkene_exchange.py',
+    'validation/ring-chronology/check_cyclic_polyene_smiles.py',
     'docs/papers/alkene-network-switching.md',
     'docs/papers/data/alkene-theta/000.sdf',
     'docs/papers/data/alkene-theta/000.vibspectrum',

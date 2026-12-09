@@ -27,6 +27,20 @@ alkene carbon gives **E**. The report identifies the deciding carbon in sphere V
 why we assign **Z** to this structure. An explicit IUPAC adjudication of this molecule remains
 unverified. [Competing assignments on the same geometry](docs/papers/octylcyclooctene-root-assignment.md)
 
+## When two incompatible observations become the same SMILES
+
+In a C₄₆H₇₆ cage, follow one double-bond spoke outward and a second one back.
+One record says you return to the same bridgehead. The other says you reach its twin.
+Both leave the third spoke and all four bridgehead configurations unspecified.
+**Each observation permits 20 of the 40 complete configurations. The two sets have no member in common.**
+
+RDKit 2025.09.6 with newer stereo perception converts the two distinct Standard InChIs to
+the **same canonical SMILES**. Across all 621 observations on this cage, its ordinary conversion
+preserved the full identifier in 504 cases, including all 40 fully specified configurations.
+Starting from the original InChIs, our tool wrote unlabelled SMILES that preserved all 621
+through an ordinary read, rewrite and re-read. Unspecified sites stayed unspecified.
+[Compare the two records](docs/papers/data/alkene-theta/partial-exchange.tsv) · [Method, historical control and replay](docs/papers/partial-ring-stereochemistry.md)
+
 ## What the evaluator covers
 
 For a restricted class of
@@ -44,7 +58,7 @@ when auxiliary Rule 1b distances are measured from the active focus instead of t
 
 | Result | What the evidence establishes |
 | --- | --- |
-| Four cage configurations share one isomeric SMILES | With the four bridgehead configurations fixed, RDKit 2025.09.6 writes the same canonical isomeric SMILES for four C₄₆H₇₆ models with distinct Standard InChIKeys from 3D. Two ¹³C bridgehead labels let the reader recover each configuration from text. [Report, diagram and coordinate files](docs/papers/alkene-network-switching.md) |
+| How three alkene spokes distinguish four cage configurations | At fixed bridgehead configurations, any two circuit readings determine the third. Four computed structures realize the four allowed patterns. Two ¹³C labels let the reader recover each configuration from text. [Report, diagram and coordinate files](docs/papers/alkene-network-switching.md) |
 | One stereochemical distinction across a ring of double bonds | Follow the same-side chains through every C=C. They form one circuit or two, even when individual alkene descriptors are unassigned. With one ¹³C per chain pair, an odd number of E assignments identifies one circuit. [Proof, diagram and molecular tests](docs/papers/alkene-circuit-parity.md) |
 | Kekulé-invariant constitutional ranking | An opt-in reader proves the prepared graph and every observation on it unchanged under admitted matching changes. Identical pyridyl arms tie on all four drawings; isotope enrichment consistently selects the heavier arm. The construction uses the 2018 multiple-bond attachment-distance proposal. [Theorem and reader](TetraStereo/Engine/RingMancudeConstitution.lean) |
 | Which mixed policies can change a result | On the supported nonmancude alkene intake, all modeled mixed real/duplicate policies give identical full keys on a fixed outward digraph. Outside it, exact outcome search and a transitive-extension decision characterize the modeled alternatives. The general root choice remains open when both ends require a ring-return comparison. [Valence theorem](TetraStereo/Engine/RingAlkeneValencePolicy.lean) · [Transitive policies](TetraStereo/Engine/RingTransitivePolicy.lean) |

@@ -4,6 +4,12 @@ The ring programme now has an explicit executable development profile and an ind
 source-model connection to its detected-centre report. This is a scoped source update, not a
 claim of full CIP correctness, chemical completion or release readiness.
 
+## Preserving partial ring geometry during structure exchange
+
+On the C₄₆H₇₆ cage, two distinct Standard InChIs encode disjoint sets of 20 complete configurations yet give the same canonical SMILES after ordinary RDKit 2025.09.6 import, even with newer stereo perception. That setting preserves all 40 fully specified records and 504 of the 621 records overall. Starting from each original identifier, the recovery tool preserves all 621 through an ordinary SMILES round trip with newer perception. [Partial observations and replay](docs/papers/partial-ring-stereochemistry.md)
+
+For a separate family of alternating rings of CH and two-coordinate N, the parity of the cis count and the presence of a CH–CH single bond determine whether ordinary directional bonds can express every frame and how many explicit hydrogens are needed. [Exact criterion and 4,096-case check](docs/papers/cyclic-directional-smiles.md)
+
 ## Three alkene spokes on four bridgeheads
 
 In the C₄₆H₇₆ cage, tracing any two spokes gives a walk that either returns to the starting bridgehead or reaches its twin. The A–B and B–C readings determine C–A. Four computed geometries realize the four allowed signatures at the same bridgehead hands. For variable hands, the three alkene frames and four local hands give 40 configurations up to exchanges of equivalent bridgeheads. A doubly ¹³C-labelled tracer recovered the parent class from SMILES in all 512 tested round trips. The mixed conformers are high in energy on the GFN2-xTB surface. Their experimental lifetimes remain open. [Network proof, structures and identifier comparison](docs/papers/alkene-network-switching.md)

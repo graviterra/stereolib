@@ -10,6 +10,8 @@ For the unlabelled pair we retain **bridge-cis (13c)** and **bridge-trans (13t)*
 
 This distinction can disappear during structure exchange. In RDKit 2025.09.6, ordinary SMILES import followed by standard InChI export gave the **same InChIKey** for the two unlabelled structures. Reading the original bond directions before stereo cleanup produced distinct double-bond layers and keys. The two experimental isomers therefore provide a direct test for software that imports, stores or exchanges alkene geometry. [Reproduce the InChIKeys](../../validation/ring-chronology/check_betweenanene_identifiers.py)
 
+Starting separately from the full Standard InChIs for 13c and 13t, the [recovery tool](partial-ring-stereochemistry.md#the-experimental-control) reconstructs the bridge arrangement for each.
+
 **Primary reference.** James A. Marshall and Morris Lewellyn, “[10.10]Betweenanene: The First Known Member of a Novel Class of Fused Bicyclic Trans Cycloalkenes,” *Journal of the American Chemical Society* **99** (1977), 3508–3510. [DOI 10.1021/ja00452a057](https://doi.org/10.1021/ja00452a057)
 
 The trans-bridged scaffold had a theoretical precedent in Cahn, Ingold and Prelog’s 1966 structure 57. Later authors also used *E/Z* terminology for the bridged geometries. The follow-up traces these precedents, derives the descriptor for every bridge-carbon isotope pattern, and relates the numbered counts to a published bit-reversal formula. [Cahn, Ingold and Prelog (1966)](https://doi.org/10.1002/anie.196603851) · [Isotope predictions, enumeration and prior work](betweenanene-isotope-patterns.md)

@@ -12,6 +12,11 @@ from rdkit.Chem import rdCIPLabeler
 from balanced_cage_stereo import diagonal_same_side
 
 
+def _flip(value, sign):
+    """Unspecified sites stay unspecified under a change of reference."""
+    return -1 if value == -1 else value ^ sign
+
+
 @dataclass(frozen=True, order=True)
 class Configuration:
     arm_lengths: tuple
@@ -19,7 +24,7 @@ class Configuration:
     alkene_frames: tuple
 
     def mirror(self):
-        return canonical(self.arm_lengths, tuple(1 - h for h in self.bridgehead_hands), self.alkene_frames)
+        return canonical(self.arm_lengths, tuple(_flip(h, 1) for h in self.bridgehead_hands), self.alkene_frames)
 
 
 def odd_order(order):
@@ -33,9 +38,9 @@ def canonical(lengths, hands, frames):
         odd = odd_order(order)
         for side, left, right in product(range(2), repeat=3):
             shape = tuple((lengths[i][side], lengths[i][1-side]) for i in order)
-            pair = tuple(hands[2*s+j] ^ odd for s, flip in ((side, left), (1-side, right))
+            pair = tuple(_flip(hands[2*s+j], odd) for s, flip in ((side, left), (1-side, right))
                          for j in (flip, 1-flip))
-            bits = tuple(frames[i] ^ left ^ right for i in order)
+            bits = tuple(_flip(frames[i], left ^ right) for i in order)
             readings.append(Configuration(shape, pair, bits))
     return min(readings)
 
@@ -109,12 +114,15 @@ def skeleton(mol):
     return Skeleton(sides, axes, carriers, lengths, hub_neighbors)
 
 
-def _hands(mol, sk):
+def _hands(mol, sk, *, partial=False):
     hands = []
     for pair in sk.hubs:
         for hub in pair:
             atom = mol.GetAtomWithIdx(hub)
             tag = atom.GetChiralTag()
+            if partial and tag == Chem.ChiralType.CHI_UNSPECIFIED:
+                hands.append(-1)
+                continue
             if tag not in (Chem.ChiralType.CHI_TETRAHEDRAL_CCW, Chem.ChiralType.CHI_TETRAHEDRAL_CW):
                 raise ValueError("expected four specified tetrahedral bridgeheads")
             local = sk.hub_neighbors[hub]
