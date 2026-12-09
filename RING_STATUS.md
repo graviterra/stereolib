@@ -1,8 +1,12 @@
-# Ring source status — 7 December 2026
+# Ring source status — 8 December 2026
 
 The ring programme now has an explicit executable development profile and an independent
 source-model connection to its detected-centre report. This is a scoped source update, not a
 claim of full CIP correctness, chemical completion or release readiness.
+
+## Three alkene spokes on four bridgeheads
+
+In the C₄₆H₇₆ cage, tracing any two spokes gives a walk that either returns to the starting bridgehead or reaches its twin. The A–B and B–C readings determine C–A. Four computed geometries realize the four allowed signatures at the same bridgehead hands. For variable hands, the three alkene frames and four local hands give 40 configurations up to exchanges of equivalent bridgeheads. A doubly ¹³C-labelled tracer recovered the parent class from SMILES in all 512 tested round trips. The mixed conformers are high in energy on the GFN2-xTB surface. Their experimental lifetimes remain open. [Network proof, structures and identifier comparison](docs/papers/alkene-network-switching.md)
 
 ## Counting circuits in cyclic polyalkenes
 

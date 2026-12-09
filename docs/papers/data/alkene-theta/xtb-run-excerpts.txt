@@ -1,0 +1,41 @@
+GFN2-xTB 6.7.1. Excerpts from each optimization and its subsequent Hessian calculation.
+
+000
+  opt.log SHA-256 7a625c3d300824ece1b0f5867cfe92266267c0306b0804fafc6bfa31b6ca6670
+    *** GEOMETRY OPTIMIZATION CONVERGED AFTER 67 ITERATIONS ***
+    | TOTAL ENERGY             -136.972106901532 Eh   |
+    | GRADIENT NORM               0.000182203810 Eh/α |
+    normal termination of xtb
+  hess.log SHA-256 43d49aa566cd65f4c62d266f89ec403908cda37025345ca00ba4e01d95c35399
+    :  # imaginary freq.                       0      :
+    normal termination of xtb
+
+001
+  opt.log SHA-256 1129f367c0b3d3ce1577447f930a8a0b88edd5e351e2fdbedb9dda2e3fc22a1f
+    *** GEOMETRY OPTIMIZATION CONVERGED AFTER 111 ITERATIONS ***
+    | TOTAL ENERGY             -136.686059734581 Eh   |
+    | GRADIENT NORM               0.000277559254 Eh/α |
+    normal termination of xtb
+  hess.log SHA-256 6a46ee4f892324d1694de9abe06c32fb18abc03135c6647ba9ec6a923bbb1690
+    :  # imaginary freq.                       0      :
+    normal termination of xtb
+
+010
+  opt.log SHA-256 28cf921411f9828ddf073f5aa8764feb8a2754069e8bbda2af5af96202c80d16
+    *** GEOMETRY OPTIMIZATION CONVERGED AFTER 51 ITERATIONS ***
+    | TOTAL ENERGY             -136.674383549296 Eh   |
+    | GRADIENT NORM               0.000622029088 Eh/α |
+    normal termination of xtb
+  hess.log SHA-256 c730ccb72058e647ab8ba99d81f8ecf7321d08a5ccf7795f64894a62e0aa217b
+    :  # imaginary freq.                       0      :
+    normal termination of xtb
+
+011
+  opt.log SHA-256 6e403615b2a8d207400b12ec3915323522ad9e1b0e14037fb0a4d8afde894512
+    *** GEOMETRY OPTIMIZATION CONVERGED AFTER 86 ITERATIONS ***
+    | TOTAL ENERGY             -136.569817049267 Eh   |
+    | GRADIENT NORM               0.000254181410 Eh/α |
+    normal termination of xtb
+  hess.log SHA-256 de4beae015bb0a51d7e4ec6b56ea35183d4fea18d358e1102ef313811485df98
+    :  # imaginary freq.                       0      :
+    normal termination of xtb
