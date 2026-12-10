@@ -1,8 +1,12 @@
-# Ring source status — 9 December 2026
+# Ring research and proof status
 
-The ring programme now has an explicit executable development profile and an independent
-source-model connection to its detected-centre report. This is a scoped source update, not a
-claim of full CIP correctness, chemical completion or release readiness.
+The public tetrahedral evaluator has a recursive source characterization. Independent chemical correctness for every ring in the intended domain remains open. This page records the domains, molecular witnesses and verification history. [Project overview](README.md) · [Evaluator and replay guide](docs/ring-evaluator.md)
+
+## December 10, 2026 public checkpoint
+
+The alkene endpoint census records 452 ligand comparisons on 226 isotope-labelled hydrocarbon skeletons. Atomic number decides 332, and direct isotope substitution distinguishes the remaining 120 after an unlabelled exchange. The expanded tetrahedral fork panel records 560 presentations and preserves all 384 earlier readings. Six Lean modules cover the combinatorics of direct isotope marks, alkene carrier exchanges and the transport and counting of ligand comparisons. These modules matched the sources of successful focused builds. [Endpoint data](docs/papers/data/alkene-endpoint-comparisons/tree.tsv) · [Fork controls](docs/papers/fork-class-priority.md) · [Lean sources](TetraStereo/Combinatorics) · [Verified research commit](https://github.com/graviterra/stereolib/commit/7a7491c754414934cbb275a679bb32a434c5c16d)
+
+Recent studies also give exact reconstruction results for particular ring families and document four pairs of glycan structures with identical computed systematic names. [Recovering ring configurations](docs/papers/ring-configuration-recovery.md) · [Glycan records and replays](docs/papers/glycan-name-collisions/README.md)
 
 ## Six labelled vertices
 

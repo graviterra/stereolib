@@ -2,6 +2,11 @@ cff-version: 1.2.0
 message: "Cite the exact source commit used. This is an active research project."
 title: "Stereolib: Machine-checked stereochemistry in Lean"
 type: software
+abstract: >-
+  Stereolib studies stereochemical assignment and ring geometry using Lean 4
+  proofs, molecular coordinates and executable comparisons. It includes
+  scoped CIP evaluators, isotope-labelling predictions, straight-bond motion
+  classifications and tests of stereochemical structure exchange.
 repository-code: "https://github.com/graviterra/stereolib"
 authors:
   - family-names: "Reale"
@@ -13,3 +18,7 @@ keywords:
   - Lean
   - formal verification
   - CIP
+  - cheminformatics
+  - isotope labelling
+  - molecular geometry
+  - chemical structure identifiers
