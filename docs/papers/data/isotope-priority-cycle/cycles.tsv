@@ -1,0 +1,58 @@
+ring_size	arm_A	arm_B	arm_C	measured_priority	connection_table_orders	directed_comparisons	SMILES_A_B_C
+3	natural C / natural C	natural C / 12C	12C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=C1)(N=C1C=[12CH]1)(N=C1[12CH]=[13CH]1)c1ccccn1
+3	natural C / natural C	natural C / 12C	12C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=C1)(N=C1C=[12CH]1)(N=C1[12CH]=[14CH]1)c1ccccn1
+3	natural C / natural C	natural C / 12C	13C / 13C	A>B, B>C, C>A	18	108	C(N=C1C=C1)(N=C1C=[12CH]1)(N=C1[13CH]=[13CH]1)c1ccccn1
+3	natural C / natural C	natural C / 12C	13C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=C1)(N=C1C=[12CH]1)(N=C1[13CH]=[14CH]1)c1ccccn1
+3	natural C / natural C	natural C / 12C	14C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=C1)(N=C1C=[12CH]1)(N=C1[14CH]=[14CH]1)c1ccccn1
+3	natural C / natural C	12C / 12C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=C1)(N=C1[12CH]=[12CH]1)(N=C1C=[13CH]1)c1ccccn1
+3	natural C / natural C	12C / 12C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=C1)(N=C1[12CH]=[12CH]1)(N=C1C=[14CH]1)c1ccccn1
+3	natural C / 12C	12C / 12C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=[12CH]1)(N=C1[12CH]=[12CH]1)(N=C1C=[13CH]1)c1ccccn1
+3	natural C / 12C	12C / 13C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=[12CH]1)(N=C1[12CH]=[13CH]1)(N=C1C=[13CH]1)c1ccccn1
+3	natural C / 12C	12C / 14C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=[12CH]1)(N=C1[12CH]=[14CH]1)(N=C1C=[13CH]1)c1ccccn1
+3	natural C / 12C	13C / 13C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=[12CH]1)(N=C1[13CH]=[13CH]1)(N=C1C=[13CH]1)c1ccccn1
+3	natural C / 12C	13C / 14C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=[12CH]1)(N=C1[13CH]=[14CH]1)(N=C1C=[13CH]1)c1ccccn1
+3	natural C / 12C	14C / 14C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=[12CH]1)(N=C1[14CH]=[14CH]1)(N=C1C=[13CH]1)c1ccccn1
+3	natural C / 12C	12C / 12C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=[12CH]1)(N=C1[12CH]=[12CH]1)(N=C1C=[14CH]1)c1ccccn1
+3	natural C / 12C	12C / 13C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=[12CH]1)(N=C1[12CH]=[13CH]1)(N=C1C=[14CH]1)c1ccccn1
+3	natural C / 12C	12C / 14C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=[12CH]1)(N=C1[12CH]=[14CH]1)(N=C1C=[14CH]1)c1ccccn1
+3	natural C / 12C	13C / 13C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=[12CH]1)(N=C1[13CH]=[13CH]1)(N=C1C=[14CH]1)c1ccccn1
+3	natural C / 12C	13C / 14C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=[12CH]1)(N=C1[13CH]=[14CH]1)(N=C1C=[14CH]1)c1ccccn1
+3	natural C / 12C	14C / 14C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=[12CH]1)(N=C1[14CH]=[14CH]1)(N=C1C=[14CH]1)c1ccccn1
+5	natural C / natural C	natural C / 12C	12C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC=C1)(N=C1C=CC=[12CH]1)(N=C1[12CH]=CC=[13CH]1)c1ccccn1
+5	natural C / natural C	natural C / 12C	12C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC=C1)(N=C1C=CC=[12CH]1)(N=C1[12CH]=CC=[14CH]1)c1ccccn1
+5	natural C / natural C	natural C / 12C	13C / 13C	A>B, B>C, C>A	18	108	C(N=C1C=CC=C1)(N=C1C=CC=[12CH]1)(N=C1[13CH]=CC=[13CH]1)c1ccccn1
+5	natural C / natural C	natural C / 12C	13C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC=C1)(N=C1C=CC=[12CH]1)(N=C1[13CH]=CC=[14CH]1)c1ccccn1
+5	natural C / natural C	natural C / 12C	14C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC=C1)(N=C1C=CC=[12CH]1)(N=C1[14CH]=CC=[14CH]1)c1ccccn1
+5	natural C / natural C	12C / 12C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC=C1)(N=C1[12CH]=CC=[12CH]1)(N=C1C=CC=[13CH]1)c1ccccn1
+5	natural C / natural C	12C / 12C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC=C1)(N=C1[12CH]=CC=[12CH]1)(N=C1C=CC=[14CH]1)c1ccccn1
+5	natural C / 12C	12C / 12C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC=[12CH]1)(N=C1[12CH]=CC=[12CH]1)(N=C1C=CC=[13CH]1)c1ccccn1
+5	natural C / 12C	12C / 13C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC=[12CH]1)(N=C1[12CH]=CC=[13CH]1)(N=C1C=CC=[13CH]1)c1ccccn1
+5	natural C / 12C	12C / 14C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC=[12CH]1)(N=C1[12CH]=CC=[14CH]1)(N=C1C=CC=[13CH]1)c1ccccn1
+5	natural C / 12C	13C / 13C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC=[12CH]1)(N=C1[13CH]=CC=[13CH]1)(N=C1C=CC=[13CH]1)c1ccccn1
+5	natural C / 12C	13C / 14C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC=[12CH]1)(N=C1[13CH]=CC=[14CH]1)(N=C1C=CC=[13CH]1)c1ccccn1
+5	natural C / 12C	14C / 14C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC=[12CH]1)(N=C1[14CH]=CC=[14CH]1)(N=C1C=CC=[13CH]1)c1ccccn1
+5	natural C / 12C	12C / 12C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC=[12CH]1)(N=C1[12CH]=CC=[12CH]1)(N=C1C=CC=[14CH]1)c1ccccn1
+5	natural C / 12C	12C / 13C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC=[12CH]1)(N=C1[12CH]=CC=[13CH]1)(N=C1C=CC=[14CH]1)c1ccccn1
+5	natural C / 12C	12C / 14C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC=[12CH]1)(N=C1[12CH]=CC=[14CH]1)(N=C1C=CC=[14CH]1)c1ccccn1
+5	natural C / 12C	13C / 13C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC=[12CH]1)(N=C1[13CH]=CC=[13CH]1)(N=C1C=CC=[14CH]1)c1ccccn1
+5	natural C / 12C	13C / 14C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC=[12CH]1)(N=C1[13CH]=CC=[14CH]1)(N=C1C=CC=[14CH]1)c1ccccn1
+5	natural C / 12C	14C / 14C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC=[12CH]1)(N=C1[14CH]=CC=[14CH]1)(N=C1C=CC=[14CH]1)c1ccccn1
+6	natural C / natural C	natural C / 12C	12C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=C1)(N=C1C=CC(=O)C=[12CH]1)(N=C1[12CH]=CC(=O)C=[13CH]1)c1ccccn1
+6	natural C / natural C	natural C / 12C	12C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=C1)(N=C1C=CC(=O)C=[12CH]1)(N=C1[12CH]=CC(=O)C=[14CH]1)c1ccccn1
+6	natural C / natural C	natural C / 12C	13C / 13C	A>B, B>C, C>A	18	108	C(N=C1C=CC(=O)C=C1)(N=C1C=CC(=O)C=[12CH]1)(N=C1[13CH]=CC(=O)C=[13CH]1)c1ccccn1
+6	natural C / natural C	natural C / 12C	13C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=C1)(N=C1C=CC(=O)C=[12CH]1)(N=C1[13CH]=CC(=O)C=[14CH]1)c1ccccn1
+6	natural C / natural C	natural C / 12C	14C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=C1)(N=C1C=CC(=O)C=[12CH]1)(N=C1[14CH]=CC(=O)C=[14CH]1)c1ccccn1
+6	natural C / natural C	12C / 12C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=C1)(N=C1[12CH]=CC(=O)C=[12CH]1)(N=C1C=CC(=O)C=[13CH]1)c1ccccn1
+6	natural C / natural C	12C / 12C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=C1)(N=C1[12CH]=CC(=O)C=[12CH]1)(N=C1C=CC(=O)C=[14CH]1)c1ccccn1
+6	natural C / 12C	12C / 12C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=[12CH]1)(N=C1[12CH]=CC(=O)C=[12CH]1)(N=C1C=CC(=O)C=[13CH]1)c1ccccn1
+6	natural C / 12C	12C / 13C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=[12CH]1)(N=C1[12CH]=CC(=O)C=[13CH]1)(N=C1C=CC(=O)C=[13CH]1)c1ccccn1
+6	natural C / 12C	12C / 14C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=[12CH]1)(N=C1[12CH]=CC(=O)C=[14CH]1)(N=C1C=CC(=O)C=[13CH]1)c1ccccn1
+6	natural C / 12C	13C / 13C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=[12CH]1)(N=C1[13CH]=CC(=O)C=[13CH]1)(N=C1C=CC(=O)C=[13CH]1)c1ccccn1
+6	natural C / 12C	13C / 14C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=[12CH]1)(N=C1[13CH]=CC(=O)C=[14CH]1)(N=C1C=CC(=O)C=[13CH]1)c1ccccn1
+6	natural C / 12C	14C / 14C	natural C / 13C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=[12CH]1)(N=C1[14CH]=CC(=O)C=[14CH]1)(N=C1C=CC(=O)C=[13CH]1)c1ccccn1
+6	natural C / 12C	12C / 12C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=[12CH]1)(N=C1[12CH]=CC(=O)C=[12CH]1)(N=C1C=CC(=O)C=[14CH]1)c1ccccn1
+6	natural C / 12C	12C / 13C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=[12CH]1)(N=C1[12CH]=CC(=O)C=[13CH]1)(N=C1C=CC(=O)C=[14CH]1)c1ccccn1
+6	natural C / 12C	12C / 14C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=[12CH]1)(N=C1[12CH]=CC(=O)C=[14CH]1)(N=C1C=CC(=O)C=[14CH]1)c1ccccn1
+6	natural C / 12C	13C / 13C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=[12CH]1)(N=C1[13CH]=CC(=O)C=[13CH]1)(N=C1C=CC(=O)C=[14CH]1)c1ccccn1
+6	natural C / 12C	13C / 14C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=[12CH]1)(N=C1[13CH]=CC(=O)C=[14CH]1)(N=C1C=CC(=O)C=[14CH]1)c1ccccn1
+6	natural C / 12C	14C / 14C	natural C / 14C	A>B, B>C, C>A	1	6	C(N=C1C=CC(=O)C=[12CH]1)(N=C1[14CH]=CC(=O)C=[14CH]1)(N=C1C=CC(=O)C=[14CH]1)c1ccccn1

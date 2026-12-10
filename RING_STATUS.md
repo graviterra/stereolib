@@ -2,6 +2,22 @@
 
 The public tetrahedral evaluator has a recursive source characterization. Independent chemical correctness for every ring in the intended domain remains open. This page records the domains, molecular witnesses and verification history. [Project overview](README.md) · [Evaluator and replay guide](docs/ring-evaluator.md)
 
+## When isotope comparisons give a cycle
+
+A computed tetrahedral carbon carries four arms that differ in isotope content. Permuting the branches in its SMILES and adjusting the tetrahedral token preserves the configured molecule. In the connected carbon-13 example (`four-pyridyl-C13` in the table), pinned CDK/Centres 1.0 gives R for 12 presentations and S for 12. RDKit 2025.09.6 gives S for all 24. A three-arm control exposes the underlying pairwise comparisons directly. A outranks B, B outranks C and C outranks A. A Lean theorem rules out a transitive order with these three signs. A second theorem classifies the insertion sort on all 64 strict orientations of four ligands. These observations establish a problem with the pinned assignment procedure. An independent chemical justification is still needed to choose a general mass convention for duplicate atoms. [All input SMILES and readings](docs/papers/data/isotope-priority-cycle/serializations.tsv) · [Pairwise comparisons](docs/papers/data/isotope-priority-cycle/cycles.tsv) · [Cycle theorem](TetraStereo/Combinatorics/IsotopePriorityCycle.lean) · [Four-ligand theorem](TetraStereo/Combinatorics/TetrahedralPriorityTournament.lean)
+
+The following command reads the three-arm example from a fresh root. Use Python with RDKit 2025.09.6. The independent Java replay takes the pinned Centres 1.0 release jar and checks its digest before comparing the same physical ligands. [Python reader](tools/fresh_isotope_priority.py) · [Java replay driver](validation/ring-chronology/check_cyclic_isotope_priority.py)
+
+```sh
+python3 tools/fresh_isotope_priority.py 'C(N=C1C=C1)(N=C1[12CH]=C1)(N=C1[13CH]=[13CH]1)c1ccccn1' --end 0 --ports 1 5 9
+```
+
+## Carbon-13 sites in dodecahedrane
+
+One ¹³C in the ideal dodecahedrane cage gives four distinct ligand priorities through Rule 2 at 12 of its 20 carbons. With two labels, 60 of the 190 indexed placements give four distinct priorities at every carbon. The census covers all 2²⁰ indexed placements and records results by enrichment level. The coordinate replay checks whole-molecule RDKit letters for selected geometries. The prism data mark the larger cases where only the priority test ran. [Counts](docs/papers/data/carbon-isotope-cages/counts.tsv) · [Site-by-site readings](docs/papers/data/carbon-isotope-cages/strict-sites.tsv) · [Coordinate models](docs/papers/data/carbon-isotope-cages/dodecahedranes.sdf) · [Enumeration and independent counting checks](validation/ring-chronology/check_dodeca_isotope_counts.py)
+
+Separate reconstruction work compares ring paths by the ancestors they revisit. Lean proves deletion and recovery under explicit component-reconstruction hypotheses. A molecular test examines all 672 choices of root on the 112 connected six-site graph types. [Root-deletion theorem](TetraStereo/Combinatorics/RootDeletionDeck.lean) · [Six-site replay](validation/ring-chronology/check_ancestor_return_inverse.py) · [Cactus port test](validation/ring-chronology/check_cactus_port_inverse.py)
+
 ## December 10, 2026 public checkpoint
 
 The alkene endpoint census records 452 ligand comparisons on 226 isotope-labelled hydrocarbon skeletons. Atomic number decides 332, and direct isotope substitution distinguishes the remaining 120 after an unlabelled exchange. The expanded tetrahedral fork panel records 560 presentations and preserves all 384 earlier readings. Six Lean modules cover the combinatorics of direct isotope marks, alkene carrier exchanges and the transport and counting of ligand comparisons. These modules matched the sources of successful focused builds. [Endpoint data](docs/papers/data/alkene-endpoint-comparisons/tree.tsv) · [Fork controls](docs/papers/fork-class-priority.md) · [Lean sources](TetraStereo/Combinatorics) · [Verified research commit](https://github.com/graviterra/stereolib/commit/7a7491c754414934cbb275a679bb32a434c5c16d)
@@ -816,8 +832,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,876 maintained Lean modules.
-The original umbrella brings the package total to 4,877 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,881 maintained Lean modules.
+The original umbrella brings the package total to 4,882 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

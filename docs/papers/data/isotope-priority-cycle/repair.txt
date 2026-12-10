@@ -1,0 +1,7 @@
+3-member ring: 100 ordered profile pairs and all 19 stock cycles checked
+5-member ring: 100 ordered profile pairs and all 19 stock cycles checked
+6-member ring: 100 ordered profile pairs and all 19 stock cycles checked
+four-pyridyl-C13: 24 spellings with C > D > A > B and tetrahedral hand S
+four-pyridyl-C14: 24 spellings with C > D > A > B and tetrahedral hand S
+four-pyridyl-C15: 24 spellings with C > D > A > B and tetrahedral hand S
+Four-port preorder and lazy-expansion regressions passed.

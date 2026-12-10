@@ -1,0 +1,421 @@
+cage	carbon_13_sites	carbon	distance_to_0	strict_through_rule_2	whole_RDKit
+dodecahedrane	-	0	0	0	unresolved through 2
+dodecahedrane	-	1	2	0	unresolved through 2
+dodecahedrane	-	2	2	0	unresolved through 2
+dodecahedrane	-	3	3	0	unresolved through 2
+dodecahedrane	-	4	2	0	unresolved through 2
+dodecahedrane	-	5	3	0	unresolved through 2
+dodecahedrane	-	6	3	0	unresolved through 2
+dodecahedrane	-	7	5	0	unresolved through 2
+dodecahedrane	-	8	1	0	unresolved through 2
+dodecahedrane	-	9	1	0	unresolved through 2
+dodecahedrane	-	10	1	0	unresolved through 2
+dodecahedrane	-	11	3	0	unresolved through 2
+dodecahedrane	-	12	3	0	unresolved through 2
+dodecahedrane	-	13	3	0	unresolved through 2
+dodecahedrane	-	14	2	0	unresolved through 2
+dodecahedrane	-	15	2	0	unresolved through 2
+dodecahedrane	-	16	2	0	unresolved through 2
+dodecahedrane	-	17	4	0	unresolved through 2
+dodecahedrane	-	18	4	0	unresolved through 2
+dodecahedrane	-	19	4	0	unresolved through 2
+dodecahedrane	0	0	0	0	unresolved through 2
+dodecahedrane	0	1	2	1	S
+dodecahedrane	0	2	2	1	S
+dodecahedrane	0	3	3	1	S
+dodecahedrane	0	4	2	1	S
+dodecahedrane	0	5	3	1	S
+dodecahedrane	0	6	3	1	S
+dodecahedrane	0	7	5	0	unresolved through 2
+dodecahedrane	0	8	1	0	unresolved through 2
+dodecahedrane	0	9	1	0	unresolved through 2
+dodecahedrane	0	10	1	0	unresolved through 2
+dodecahedrane	0	11	3	1	R
+dodecahedrane	0	12	3	1	R
+dodecahedrane	0	13	3	1	R
+dodecahedrane	0	14	2	1	R
+dodecahedrane	0	15	2	1	R
+dodecahedrane	0	16	2	1	R
+dodecahedrane	0	17	4	0	unresolved through 2
+dodecahedrane	0	18	4	0	unresolved through 2
+dodecahedrane	0	19	4	0	unresolved through 2
+dodecahedrane	0,3	0	0	1	S
+dodecahedrane	0,3	1	2	1	R
+dodecahedrane	0,3	2	2	1	R
+dodecahedrane	0,3	3	3	1	S
+dodecahedrane	0,3	4	2	1	S
+dodecahedrane	0,3	5	3	1	R
+dodecahedrane	0,3	6	3	1	R
+dodecahedrane	0,3	7	5	1	S
+dodecahedrane	0,3	8	1	1	R
+dodecahedrane	0,3	9	1	1	S
+dodecahedrane	0,3	10	1	1	R
+dodecahedrane	0,3	11	3	1	R
+dodecahedrane	0,3	12	3	1	S
+dodecahedrane	0,3	13	3	1	R
+dodecahedrane	0,3	14	2	1	R
+dodecahedrane	0,3	15	2	1	R
+dodecahedrane	0,3	16	2	1	R
+dodecahedrane	0,3	17	4	1	R
+dodecahedrane	0,3	18	4	1	R
+dodecahedrane	0,3	19	4	1	R
+dodecahedrane	1,2,3,4,5,6,11,14	0	0	1	R
+dodecahedrane	1,2,3,4,5,6,11,14	1	2	1	R
+dodecahedrane	1,2,3,4,5,6,11,14	2	2	1	S
+dodecahedrane	1,2,3,4,5,6,11,14	3	3	1	R
+dodecahedrane	1,2,3,4,5,6,11,14	4	2	1	S
+dodecahedrane	1,2,3,4,5,6,11,14	5	3	1	R
+dodecahedrane	1,2,3,4,5,6,11,14	6	3	1	S
+dodecahedrane	1,2,3,4,5,6,11,14	7	5	1	S
+dodecahedrane	1,2,3,4,5,6,11,14	8	1	1	R
+dodecahedrane	1,2,3,4,5,6,11,14	9	1	1	S
+dodecahedrane	1,2,3,4,5,6,11,14	10	1	1	S
+dodecahedrane	1,2,3,4,5,6,11,14	11	3	1	S
+dodecahedrane	1,2,3,4,5,6,11,14	12	3	1	R
+dodecahedrane	1,2,3,4,5,6,11,14	13	3	1	S
+dodecahedrane	1,2,3,4,5,6,11,14	14	2	1	R
+dodecahedrane	1,2,3,4,5,6,11,14	15	2	1	S
+dodecahedrane	1,2,3,4,5,6,11,14	16	2	1	R
+dodecahedrane	1,2,3,4,5,6,11,14	17	4	1	S
+dodecahedrane	1,2,3,4,5,6,11,14	18	4	1	R
+dodecahedrane	1,2,3,4,5,6,11,14	19	4	1	R
+prism-3	-	0	0	0	unresolved through 2
+prism-3	-	1	1	0	unresolved through 2
+prism-3	-	2	1	0	unresolved through 2
+prism-3	-	3	1	0	unresolved through 2
+prism-3	-	4	2	0	unresolved through 2
+prism-3	-	5	2	0	unresolved through 2
+prism-3	0	0	0	0	unresolved through 2
+prism-3	0	1	1	1	R
+prism-3	0	2	1	1	S
+prism-3	0	3	1	0	unresolved through 2
+prism-3	0	4	2	1	S
+prism-3	0	5	2	1	R
+prism-4	-	0	0	0	unresolved through 2
+prism-4	-	1	1	0	unresolved through 2
+prism-4	-	2	2	0	unresolved through 2
+prism-4	-	3	1	0	unresolved through 2
+prism-4	-	4	1	0	unresolved through 2
+prism-4	-	5	2	0	unresolved through 2
+prism-4	-	6	3	0	unresolved through 2
+prism-4	-	7	2	0	unresolved through 2
+prism-4	0	0	0	0	unresolved through 2
+prism-4	0	1	1	0	unresolved through 2
+prism-4	0	2	2	0	unresolved through 2
+prism-4	0	3	1	0	unresolved through 2
+prism-4	0	4	1	0	unresolved through 2
+prism-4	0	5	2	0	unresolved through 2
+prism-4	0	6	3	0	unresolved through 2
+prism-4	0	7	2	0	unresolved through 2
+prism-5	-	0	0	0	unresolved through 2
+prism-5	-	1	1	0	unresolved through 2
+prism-5	-	2	2	0	unresolved through 2
+prism-5	-	3	2	0	unresolved through 2
+prism-5	-	4	1	0	unresolved through 2
+prism-5	-	5	1	0	unresolved through 2
+prism-5	-	6	2	0	unresolved through 2
+prism-5	-	7	3	0	unresolved through 2
+prism-5	-	8	3	0	unresolved through 2
+prism-5	-	9	2	0	unresolved through 2
+prism-5	0	0	0	0	unresolved through 2
+prism-5	0	1	1	1	R
+prism-5	0	2	2	1	R
+prism-5	0	3	2	1	S
+prism-5	0	4	1	1	S
+prism-5	0	5	1	0	unresolved through 2
+prism-5	0	6	2	1	S
+prism-5	0	7	3	1	S
+prism-5	0	8	3	1	R
+prism-5	0	9	2	1	R
+prism-6	-	0	0	0	unresolved through 2
+prism-6	-	1	1	0	unresolved through 2
+prism-6	-	2	2	0	unresolved through 2
+prism-6	-	3	3	0	unresolved through 2
+prism-6	-	4	2	0	unresolved through 2
+prism-6	-	5	1	0	unresolved through 2
+prism-6	-	6	1	0	unresolved through 2
+prism-6	-	7	2	0	unresolved through 2
+prism-6	-	8	3	0	unresolved through 2
+prism-6	-	9	4	0	unresolved through 2
+prism-6	-	10	3	0	unresolved through 2
+prism-6	-	11	2	0	unresolved through 2
+prism-6	0	0	0	0	unresolved through 2
+prism-6	0	1	1	1	R
+prism-6	0	2	2	1	R
+prism-6	0	3	3	0	unresolved through 2
+prism-6	0	4	2	1	S
+prism-6	0	5	1	1	S
+prism-6	0	6	1	0	unresolved through 2
+prism-6	0	7	2	1	S
+prism-6	0	8	3	1	S
+prism-6	0	9	4	0	unresolved through 2
+prism-6	0	10	3	1	R
+prism-6	0	11	2	1	R
+prism-7	-	0	0	0	unresolved through 2
+prism-7	-	1	1	0	unresolved through 2
+prism-7	-	2	2	0	unresolved through 2
+prism-7	-	3	3	0	unresolved through 2
+prism-7	-	4	3	0	unresolved through 2
+prism-7	-	5	2	0	unresolved through 2
+prism-7	-	6	1	0	unresolved through 2
+prism-7	-	7	1	0	unresolved through 2
+prism-7	-	8	2	0	unresolved through 2
+prism-7	-	9	3	0	unresolved through 2
+prism-7	-	10	4	0	unresolved through 2
+prism-7	-	11	4	0	unresolved through 2
+prism-7	-	12	3	0	unresolved through 2
+prism-7	-	13	2	0	unresolved through 2
+prism-7	0	0	0	0	unresolved through 2
+prism-7	0	1	1	1	R
+prism-7	0	2	2	1	R
+prism-7	0	3	3	1	R
+prism-7	0	4	3	1	S
+prism-7	0	5	2	1	S
+prism-7	0	6	1	1	S
+prism-7	0	7	1	0	unresolved through 2
+prism-7	0	8	2	1	S
+prism-7	0	9	3	1	S
+prism-7	0	10	4	1	S
+prism-7	0	11	4	1	R
+prism-7	0	12	3	1	R
+prism-7	0	13	2	1	R
+prism-8	-	0	0	0	unresolved through 2
+prism-8	-	1	1	0	unresolved through 2
+prism-8	-	2	2	0	unresolved through 2
+prism-8	-	3	3	0	unresolved through 2
+prism-8	-	4	4	0	unresolved through 2
+prism-8	-	5	3	0	unresolved through 2
+prism-8	-	6	2	0	unresolved through 2
+prism-8	-	7	1	0	unresolved through 2
+prism-8	-	8	1	0	unresolved through 2
+prism-8	-	9	2	0	unresolved through 2
+prism-8	-	10	3	0	unresolved through 2
+prism-8	-	11	4	0	unresolved through 2
+prism-8	-	12	5	0	unresolved through 2
+prism-8	-	13	4	0	unresolved through 2
+prism-8	-	14	3	0	unresolved through 2
+prism-8	-	15	2	0	unresolved through 2
+prism-8	0	0	0	0	unresolved through 2
+prism-8	0	1	1	1	unchecked
+prism-8	0	2	2	1	unchecked
+prism-8	0	3	3	1	unchecked
+prism-8	0	4	4	0	unresolved through 2
+prism-8	0	5	3	1	unchecked
+prism-8	0	6	2	1	unchecked
+prism-8	0	7	1	1	unchecked
+prism-8	0	8	1	0	unresolved through 2
+prism-8	0	9	2	1	unchecked
+prism-8	0	10	3	1	unchecked
+prism-8	0	11	4	1	unchecked
+prism-8	0	12	5	0	unresolved through 2
+prism-8	0	13	4	1	unchecked
+prism-8	0	14	3	1	unchecked
+prism-8	0	15	2	1	unchecked
+prism-9	-	0	0	0	unresolved through 2
+prism-9	-	1	1	0	unresolved through 2
+prism-9	-	2	2	0	unresolved through 2
+prism-9	-	3	3	0	unresolved through 2
+prism-9	-	4	4	0	unresolved through 2
+prism-9	-	5	4	0	unresolved through 2
+prism-9	-	6	3	0	unresolved through 2
+prism-9	-	7	2	0	unresolved through 2
+prism-9	-	8	1	0	unresolved through 2
+prism-9	-	9	1	0	unresolved through 2
+prism-9	-	10	2	0	unresolved through 2
+prism-9	-	11	3	0	unresolved through 2
+prism-9	-	12	4	0	unresolved through 2
+prism-9	-	13	5	0	unresolved through 2
+prism-9	-	14	5	0	unresolved through 2
+prism-9	-	15	4	0	unresolved through 2
+prism-9	-	16	3	0	unresolved through 2
+prism-9	-	17	2	0	unresolved through 2
+prism-9	0	0	0	0	unresolved through 2
+prism-9	0	1	1	1	unchecked
+prism-9	0	2	2	1	unchecked
+prism-9	0	3	3	1	unchecked
+prism-9	0	4	4	1	unchecked
+prism-9	0	5	4	1	unchecked
+prism-9	0	6	3	1	unchecked
+prism-9	0	7	2	1	unchecked
+prism-9	0	8	1	1	unchecked
+prism-9	0	9	1	0	unresolved through 2
+prism-9	0	10	2	1	unchecked
+prism-9	0	11	3	1	unchecked
+prism-9	0	12	4	1	unchecked
+prism-9	0	13	5	1	unchecked
+prism-9	0	14	5	1	unchecked
+prism-9	0	15	4	1	unchecked
+prism-9	0	16	3	1	unchecked
+prism-9	0	17	2	1	unchecked
+prism-10	-	0	0	0	unresolved through 2
+prism-10	-	1	1	0	unresolved through 2
+prism-10	-	2	2	0	unresolved through 2
+prism-10	-	3	3	0	unresolved through 2
+prism-10	-	4	4	0	unresolved through 2
+prism-10	-	5	5	0	unresolved through 2
+prism-10	-	6	4	0	unresolved through 2
+prism-10	-	7	3	0	unresolved through 2
+prism-10	-	8	2	0	unresolved through 2
+prism-10	-	9	1	0	unresolved through 2
+prism-10	-	10	1	0	unresolved through 2
+prism-10	-	11	2	0	unresolved through 2
+prism-10	-	12	3	0	unresolved through 2
+prism-10	-	13	4	0	unresolved through 2
+prism-10	-	14	5	0	unresolved through 2
+prism-10	-	15	6	0	unresolved through 2
+prism-10	-	16	5	0	unresolved through 2
+prism-10	-	17	4	0	unresolved through 2
+prism-10	-	18	3	0	unresolved through 2
+prism-10	-	19	2	0	unresolved through 2
+prism-10	0	0	0	0	unresolved through 2
+prism-10	0	1	1	1	unchecked
+prism-10	0	2	2	1	unchecked
+prism-10	0	3	3	1	unchecked
+prism-10	0	4	4	1	unchecked
+prism-10	0	5	5	0	unresolved through 2
+prism-10	0	6	4	1	unchecked
+prism-10	0	7	3	1	unchecked
+prism-10	0	8	2	1	unchecked
+prism-10	0	9	1	1	unchecked
+prism-10	0	10	1	0	unresolved through 2
+prism-10	0	11	2	1	unchecked
+prism-10	0	12	3	1	unchecked
+prism-10	0	13	4	1	unchecked
+prism-10	0	14	5	1	unchecked
+prism-10	0	15	6	0	unresolved through 2
+prism-10	0	16	5	1	unchecked
+prism-10	0	17	4	1	unchecked
+prism-10	0	18	3	1	unchecked
+prism-10	0	19	2	1	unchecked
+prism-13	-	0	0	0	unresolved through 2
+prism-13	-	1	1	0	unresolved through 2
+prism-13	-	2	2	0	unresolved through 2
+prism-13	-	3	3	0	unresolved through 2
+prism-13	-	4	4	0	unresolved through 2
+prism-13	-	5	5	0	unresolved through 2
+prism-13	-	6	6	0	unresolved through 2
+prism-13	-	7	6	0	unresolved through 2
+prism-13	-	8	5	0	unresolved through 2
+prism-13	-	9	4	0	unresolved through 2
+prism-13	-	10	3	0	unresolved through 2
+prism-13	-	11	2	0	unresolved through 2
+prism-13	-	12	1	0	unresolved through 2
+prism-13	-	13	1	0	unresolved through 2
+prism-13	-	14	2	0	unresolved through 2
+prism-13	-	15	3	0	unresolved through 2
+prism-13	-	16	4	0	unresolved through 2
+prism-13	-	17	5	0	unresolved through 2
+prism-13	-	18	6	0	unresolved through 2
+prism-13	-	19	7	0	unresolved through 2
+prism-13	-	20	7	0	unresolved through 2
+prism-13	-	21	6	0	unresolved through 2
+prism-13	-	22	5	0	unresolved through 2
+prism-13	-	23	4	0	unresolved through 2
+prism-13	-	24	3	0	unresolved through 2
+prism-13	-	25	2	0	unresolved through 2
+prism-13	0	0	0	0	unresolved through 2
+prism-13	0	1	1	1	unchecked
+prism-13	0	2	2	1	unchecked
+prism-13	0	3	3	1	unchecked
+prism-13	0	4	4	1	unchecked
+prism-13	0	5	5	1	unchecked
+prism-13	0	6	6	1	unchecked
+prism-13	0	7	6	1	unchecked
+prism-13	0	8	5	1	unchecked
+prism-13	0	9	4	1	unchecked
+prism-13	0	10	3	1	unchecked
+prism-13	0	11	2	1	unchecked
+prism-13	0	12	1	1	unchecked
+prism-13	0	13	1	0	unresolved through 2
+prism-13	0	14	2	1	unchecked
+prism-13	0	15	3	1	unchecked
+prism-13	0	16	4	1	unchecked
+prism-13	0	17	5	1	unchecked
+prism-13	0	18	6	1	unchecked
+prism-13	0	19	7	1	unchecked
+prism-13	0	20	7	1	unchecked
+prism-13	0	21	6	1	unchecked
+prism-13	0	22	5	1	unchecked
+prism-13	0	23	4	1	unchecked
+prism-13	0	24	3	1	unchecked
+prism-13	0	25	2	1	unchecked
+prism-20	-	0	0	0	unresolved through 2
+prism-20	-	1	1	0	unresolved through 2
+prism-20	-	2	2	0	unresolved through 2
+prism-20	-	3	3	0	unresolved through 2
+prism-20	-	4	4	0	unresolved through 2
+prism-20	-	5	5	0	unresolved through 2
+prism-20	-	6	6	0	unresolved through 2
+prism-20	-	7	7	0	unresolved through 2
+prism-20	-	8	8	0	unresolved through 2
+prism-20	-	9	9	0	unresolved through 2
+prism-20	-	10	10	0	unresolved through 2
+prism-20	-	11	9	0	unresolved through 2
+prism-20	-	12	8	0	unresolved through 2
+prism-20	-	13	7	0	unresolved through 2
+prism-20	-	14	6	0	unresolved through 2
+prism-20	-	15	5	0	unresolved through 2
+prism-20	-	16	4	0	unresolved through 2
+prism-20	-	17	3	0	unresolved through 2
+prism-20	-	18	2	0	unresolved through 2
+prism-20	-	19	1	0	unresolved through 2
+prism-20	-	20	1	0	unresolved through 2
+prism-20	-	21	2	0	unresolved through 2
+prism-20	-	22	3	0	unresolved through 2
+prism-20	-	23	4	0	unresolved through 2
+prism-20	-	24	5	0	unresolved through 2
+prism-20	-	25	6	0	unresolved through 2
+prism-20	-	26	7	0	unresolved through 2
+prism-20	-	27	8	0	unresolved through 2
+prism-20	-	28	9	0	unresolved through 2
+prism-20	-	29	10	0	unresolved through 2
+prism-20	-	30	11	0	unresolved through 2
+prism-20	-	31	10	0	unresolved through 2
+prism-20	-	32	9	0	unresolved through 2
+prism-20	-	33	8	0	unresolved through 2
+prism-20	-	34	7	0	unresolved through 2
+prism-20	-	35	6	0	unresolved through 2
+prism-20	-	36	5	0	unresolved through 2
+prism-20	-	37	4	0	unresolved through 2
+prism-20	-	38	3	0	unresolved through 2
+prism-20	-	39	2	0	unresolved through 2
+prism-20	0	0	0	0	unresolved through 2
+prism-20	0	1	1	1	unchecked
+prism-20	0	2	2	1	unchecked
+prism-20	0	3	3	1	unchecked
+prism-20	0	4	4	1	unchecked
+prism-20	0	5	5	1	unchecked
+prism-20	0	6	6	1	unchecked
+prism-20	0	7	7	1	unchecked
+prism-20	0	8	8	1	unchecked
+prism-20	0	9	9	1	unchecked
+prism-20	0	10	10	0	unresolved through 2
+prism-20	0	11	9	1	unchecked
+prism-20	0	12	8	1	unchecked
+prism-20	0	13	7	1	unchecked
+prism-20	0	14	6	1	unchecked
+prism-20	0	15	5	1	unchecked
+prism-20	0	16	4	1	unchecked
+prism-20	0	17	3	1	unchecked
+prism-20	0	18	2	1	unchecked
+prism-20	0	19	1	1	unchecked
+prism-20	0	20	1	0	unresolved through 2
+prism-20	0	21	2	1	unchecked
+prism-20	0	22	3	1	unchecked
+prism-20	0	23	4	1	unchecked
+prism-20	0	24	5	1	unchecked
+prism-20	0	25	6	1	unchecked
+prism-20	0	26	7	1	unchecked
+prism-20	0	27	8	1	unchecked
+prism-20	0	28	9	1	unchecked
+prism-20	0	29	10	1	unchecked
+prism-20	0	30	11	0	unresolved through 2
+prism-20	0	31	10	1	unchecked
+prism-20	0	32	9	1	unchecked
+prism-20	0	33	8	1	unchecked
+prism-20	0	34	7	1	unchecked
+prism-20	0	35	6	1	unchecked
+prism-20	0	36	5	1	unchecked
+prism-20	0	37	4	1	unchecked
+prism-20	0	38	3	1	unchecked
+prism-20	0	39	2	1	unchecked
