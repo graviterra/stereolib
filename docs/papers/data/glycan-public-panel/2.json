@@ -1,0 +1,17 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 16216990,
+        "MolecularFormula": "C18H32O15",
+        "SMILES": "C[C@H]1[C@H]([C@H]([C@@H]([C@@H](O1)O[C@H]2[C@@H]([C@H](OC([C@@H]2O)O)CO)O[C@H]3[C@@H]([C@H]([C@H]([C@H](O3)CO)O)O)O)O)O)O",
+        "InChIKey": "WJPIUUDKRHCAEL-YVEAQFMBSA-N",
+        "IUPACName": "(2S,3S,4R,5S,6S)-2-[(3R,4R,5R,6R)-2,3-dihydroxy-6-(hydroxymethyl)-5-[(2S,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-4-yl]oxy-6-methyloxane-3,4,5-triol",
+        "AtomStereoCount": 15,
+        "DefinedAtomStereoCount": 14,
+        "UndefinedAtomStereoCount": 1,
+        "Title": "3-Fucosyllactose"
+      }
+    ]
+  }
+}

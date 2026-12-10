@@ -1,0 +1,11 @@
+saved-13-7 7-first/13-first through-1a=E/Z through-1b=E/Z through-2=E/Z
+saved-35-16 16-first/35-first through-1a=E/Z through-1b=E/Z through-2=E/Z
+isotope-0-0 0-first/1-first through-1a=Unknown/Unknown through-1b=Unknown/Unknown through-2=Unknown/Unknown
+isotope-0-7 0-first/1-first through-1a=Unknown/Unknown through-1b=Unknown/Unknown through-2=Unknown/Unknown
+isotope-0-8 0-first/1-first through-1a=Unknown/Unknown through-1b=Unknown/Unknown through-2=Unknown/Unknown
+isotope-3-0 0-first/1-first through-1a=Unknown/Unknown through-1b=Unknown/Unknown through-2=Unknown/Unknown
+isotope-3-7 0-first/1-first through-1a=Unknown/Unknown through-1b=Unknown/Unknown through-2=Z/Z
+isotope-3-8 0-first/1-first through-1a=Unknown/Unknown through-1b=Unknown/Unknown through-2=E/E
+isotope-5-0 0-first/1-first through-1a=Unknown/Unknown through-1b=Unknown/Unknown through-2=Unknown/Unknown
+isotope-5-7 0-first/1-first through-1a=Unknown/Unknown through-1b=Unknown/Unknown through-2=E/E
+isotope-5-8 0-first/1-first through-1a=Unknown/Unknown through-1b=Unknown/Unknown through-2=Z/Z

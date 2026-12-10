@@ -1,0 +1,42 @@
+# Counting descriptor outcomes when some ring geometries are unknown
+
+Consider a cyclobutane bearing F and methyl at every ring carbon. In the cyclic frame (previous carbon, next carbon, F, methyl), take the four clockwise parity bits to be **1, 0, unknown, 0**. The first site is necessarily **r**. The second can be **r or R**, the third **r or s**, and the fourth **r or S**. Filling in the unknown bit produces just two complete sequences, **r,R,s,S** and **r,r,r,r**. In particular, arbitrary choices from these four sets need not be jointly attainable.
+
+**Theorem.** In the domain of the [complete branched-ring assignment](branched-cycloalkane-stereo.md), the exact number of parity completions yielding each possible descriptor at each site can be computed in polynomial time. These count completions on the input’s numbered atoms. Symmetry-equivalent assignments are not identified. The five possible outcomes are R, S, r, s and absence. Input geometries at different physical ring atoms may be independently unspecified. Repeated occurrences of the *same* atom in a rooted digraph share its single bit. The result applies to graph assignments, without an assumption that every completion is experimentally realizable.
+
+## Affine comparison at one focus
+
+Expand the ring into the same path between duplicate carbons used in the complete calculation. All constitutional ligand ranks at an auxiliary occurrence are independent of the unknown parities. Encode an auxiliary R as one and S as zero. At an occurrence of a distinct-side site j its auxiliary bit is the exclusive-or of its physical parity and the sign bit of its fixed four-ligand ranking permutation. An affine expression in this argument is a sum of variable bits and a constant, with addition modulo two. Each known parity substitutes a constant. Equal-side sites contribute no variable and no auxiliary.
+
+Equal sides at the focus force absence. With distinct sides and distinct ring-direction keys, only the focus parity affects its label, by a single affine expression. Otherwise the two ring arms have identical constitution. Use the complete-path comparison, but carry all letters as affine expressions. At occupied distance d let P and M be the plus- and minus-arm auxiliary bits. Let U and V be the respective first auxiliary bits. At each distance after the references define
+
+* A = P ⊕ U and B = M ⊕ V, the unlike-pair indicators on each arm.
+* D = A ⊕ B, the indicator of a Rule 4b decision at this distance, provided that every earlier D was zero.
+
+Let F denote the focus R bit under a previous-direction win. This is the focus parity plus a fixed permutation bit. Exchange of the two tied directions flips the descriptor bit regardless of the ranks of the two side groups.
+
+Maintain a system of linear equations D = 0 for the prefix already examined. Temporarily impose D = 1 at the current distance. If consistent, a first difference occurs here, and the next (plus) direction wins exactly when A = 0. The final uppercase R bit is therefore F ⊕ 1 ⊕ A. Collect its attainable values in this branch. Release the temporary equation and extend the prefix with D = 0. If this extension is inconsistent, there can be no later decision and this focus is finished.
+
+On the remaining prefix, all like/unlike relationships match. Equal references (U ⊕ V = 0) give identical auxiliary sequences and hence an absent descriptor if that equation is consistent. Opposite references (U ⊕ V = 1) give Rule 5. The plus arm wins exactly when U = 1, so the lowercase r bit is F ⊕ U on this branch. With no occupied distances the descriptor is absent directly.
+
+These cases partition the physical completions by the first differing pair, or by how the references compare if no pair differs. Conversely, each consistent branch has a physical parity assignment because its variables were defined once per physical site. This establishes exactness in both directions. In particular the calculation preserves the dependence between references, later occurrences and the two representations of a midpoint.
+
+## Counting completions without listing them
+
+Gaussian elimination over the two-element field suffices. Store a bit for the constant and one for each unknown physical parity. Reduce an expression against leading pivots of the current equation system. A constant remainder gives a forced value. A remainder whose leading variable has no pivot can take either value, since that free variable may be chosen and pivot variables can then be solved. Each temporary branch adds at most one pivot, which can be removed without changing the prefix basis.
+
+Let u be the number of unknown parities on distinct-side physical ring atoms. A consistent branch of rank k has exactly 2^(u−k) completions, including the unrestricted hands that its equations never mention. A forced descriptor receives that entire count. If the descriptor bit is free, its level sets are two affine subspaces of the same dimension, so each letter receives exactly half. Add the counts from all disjoint first-decision branches. On the final equal-reference branch, all completions contribute to the absent outcome. At equal-side sites all 2^u completions contribute to absence regardless of decisions elsewhere. At every site, the sum of the resulting counts is 2^u.
+
+For a ring of n sites there are O(n) candidate decision distances per focus, each requiring O(n) reductions by individual pivot rows, each row having O(n) bits. Thus the linear algebra for **all** foci costs at most O(n⁴) bit operations and the simultaneous equation storage is O(n²) bits. The constitutional tree work is also polynomial in the explicit molecular input size. Each unfolded ligand has at most twice the physical molecule's atoms plus a constant number of phantoms. Its sphere rows store each atom once. The two sweeps reuse these row keys, with bounded degree at every combine operation. No enumeration of parity completions is necessary.
+
+The [indexed tree calculator](../../tools/partial_branched_ring_stereo.py) provides `descriptor_counts`, returning a dictionary of positive counts per site, and `attainable_descriptors`, returning its support. At distinct-side sites, supply a boolean for a fixed hand and `None` for an unknown hand. Equal sides require `None` and never receive a variable. The convention for the first and second side in the local frame is their input order. The returned counts and sets are marginals and do not encode correlations among different foci. The algorithm does not infer absolute geometry from an unmarked experimental sample or assign stereochemistry to pendant groups.
+
+The [independent RDKit replay](../../validation/ring-chronology/check_partial_branched_ring_stereo.py) checked exact counts on 720 partial inputs on rings of sizes three through seven using 1,354 fully specified graphs. On a 33-site ring with all hands unknown, five explicit assignments witness the five possible outcomes at a fixed site. Rotational symmetry transports the witnesses to every site. That larger test checks support, symmetry and total count without enumerating its 8,589,934,592 completions.
+
+The [uniform CHCl counting theorem](five-descriptors-at-one-ring-carbon.md) separately verifies the actual per-label multiplicities of the general solver for 33- and 34-membered rings using closed-form counts.
+
+## Reading a partially marked molecule
+
+Use `count_ring_descriptors(mol)` for an RDKit molecule. Its keys are the original ring atom indices and its values are the per-site completion histograms. The reader preserves the supplied CW and CCW tags and treats an unspecified tag on a distinct-side ring atom as unknown. A parser or standardization step that removes an input mark before the call therefore changes the question. Preserve the marks intended as constraints. The graph interface accepts absolute stereochemistry and rejects enhanced OR/AND groups, bond stereochemistry and non-tetrahedral atom tags.
+
+For example, `F[C@]1(C(F)(F)F)[C@H](CC)C(CC)[C@@H]1CC` has one unknown ring hand at atom 9 (zero-based SMILES order). Atom 1 gives s twice, atom 6 gives R twice, atom 9 gives r once and s once, and atom 12 gives S twice. To verify this independently, the SMILES was read without stereochemical cleanup using `Chem.MolFromSmiles(smiles, sanitize=False)` followed by `Chem.SanitizeMol(mol)`. On separate copies, assigning the two tetrahedral tags at atom 9 and running RDKit's true CIP labeler gave **s,R,r,S** and **s,R,s,S** in written ring order.

@@ -1,0 +1,90 @@
+[
+  {
+    "number_monosaccharides": 7,
+    "iupac": "alpha-D-Manp-(1->3)[alpha-D-Manp-(1->3)[alpha-D-Manp-(1->6)]-alpha-D-Manp-(1->6)]-alpha-D-Manp-(1->4)-beta-D-GlcpNAc-(1->4)-beta-D-GlcpNAc-(1->",
+    "wurcs": "WURCS=2.0/2,7,6/[a2122h-1b_1-5_2*NCC/3=O][a1122h-1a_1-5]/1-1-2-2-2-2-2/a4-b1_b4-c1_c3-d1_c6-e1_e3-f1_e6-g1",
+    "glytoucan": {
+      "glytoucan_ac": "G09609EN",
+      "glytoucan_url": "https://glytoucan.org/Structures/Glycans/G09609EN"
+    },
+    "CID": 101591430,
+    "url": "https://api.glygen.org/glycan/detail/G09609EN/"
+  },
+  {
+    "number_monosaccharides": 7,
+    "iupac": "alpha-D-Manp-(1->3)[beta-D-Manp-(1->3)[alpha-D-Manp-(1->6)]-alpha-D-Manp-(1->6)]-alpha-D-Manp-(1->4)-beta-D-GlcpNAc-(1->4)-beta-D-GlcpNAc-(1->",
+    "wurcs": "WURCS=2.0/3,7,6/[a2122h-1b_1-5_2*NCC/3=O][a1122h-1a_1-5][a1122h-1b_1-5]/1-1-2-2-2-3-2/a4-b1_b4-c1_c3-d1_c6-e1_e3-f1_e6-g1",
+    "glytoucan": {
+      "glytoucan_ac": "G98419ZA",
+      "glytoucan_url": "https://glytoucan.org/Structures/Glycans/G98419ZA"
+    },
+    "CID": 156619132,
+    "url": "https://api.glygen.org/glycan/detail/G98419ZA/"
+  },
+  {
+    "number_monosaccharides": 7,
+    "iupac": "beta-D-Manp-(1->6)-beta-D-Manp-(1->3)[beta-D-Manp-(1->3)-alpha-D-Manp-(1->6)]-beta-D-Manp-(1->4)-beta-D-GlcpNAc-(1->4)-beta-D-GlcpNAc-(1->",
+    "wurcs": "WURCS=2.0/3,7,6/[a2122h-1b_1-5_2*NCC/3=O][a1122h-1b_1-5][a1122h-1a_1-5]/1-1-2-2-2-3-2/a4-b1_b4-c1_c3-d1_c6-f1_d6-e1_f3-g1",
+    "glytoucan": {
+      "glytoucan_ac": "G58834YQ",
+      "glytoucan_url": "https://glytoucan.org/Structures/Glycans/G58834YQ"
+    },
+    "CID": 91848153,
+    "url": "https://api.glygen.org/glycan/detail/G58834YQ/"
+  },
+  {
+    "number_monosaccharides": 7,
+    "iupac": "beta-D-Manp-(1->3)[alpha-D-Manp-(1->3)[alpha-D-Manp-(1->6)]-alpha-D-Manp-(1->6)]-beta-D-Manp-(1->4)-beta-D-GlcpNAc-(1->4)-alpha-D-GlcpNAc-(1->",
+    "wurcs": "WURCS=2.0/4,7,6/[a2122h-1a_1-5_2*NCC/3=O][a2122h-1b_1-5_2*NCC/3=O][a1122h-1b_1-5][a1122h-1a_1-5]/1-2-3-3-4-4-4/a4-b1_b4-c1_c3-d1_c6-e1_e3-f1_e6-g1",
+    "glytoucan": {
+      "glytoucan_ac": "G47457DK",
+      "glytoucan_url": "https://glytoucan.org/Structures/Glycans/G47457DK"
+    },
+    "CID": 91854055,
+    "url": "https://api.glygen.org/glycan/detail/G47457DK/"
+  },
+  {
+    "number_monosaccharides": 7,
+    "iupac": "alpha-D-Manp-(1->3)[beta-D-Manp-(1->3)[beta-D-Manp-(1->6)]-alpha-D-Manp-(1->6)]-beta-D-Manp-(1->4)-beta-D-GlcpNAc-(1->4)-beta-D-GlcpNAc-(1->",
+    "wurcs": "WURCS=2.0/3,7,6/[a2122h-1b_1-5_2*NCC/3=O][a1122h-1b_1-5][a1122h-1a_1-5]/1-1-2-3-3-2-2/a4-b1_b4-c1_c3-d1_c6-e1_e3-f1_e6-g1",
+    "glytoucan": {
+      "glytoucan_ac": "G92303LR",
+      "glytoucan_url": "https://glytoucan.org/Structures/Glycans/G92303LR"
+    },
+    "CID": 91858366,
+    "url": "https://api.glygen.org/glycan/detail/G92303LR/"
+  },
+  {
+    "number_monosaccharides": 7,
+    "iupac": "alpha-D-Manp-(1->3)[alpha-D-Manp-(1->3)[alpha-D-Manp-(1->6)]-alpha-D-Manp-(1->6)]-beta-D-Manp-(1->4)-beta-D-GlcpNAc-(1->4)-alpha-D-GlcpNAc-(1->",
+    "wurcs": "WURCS=2.0/4,7,6/[a2122h-1a_1-5_2*NCC/3=O][a2122h-1b_1-5_2*NCC/3=O][a1122h-1b_1-5][a1122h-1a_1-5]/1-2-3-4-4-4-4/a4-b1_b4-c1_c3-d1_c6-e1_e3-f1_e6-g1",
+    "glytoucan": {
+      "glytoucan_ac": "G58214IQ",
+      "glytoucan_url": "https://glytoucan.org/Structures/Glycans/G58214IQ"
+    },
+    "CID": 91858938,
+    "url": "https://api.glygen.org/glycan/detail/G58214IQ/"
+  },
+  {
+    "number_monosaccharides": 7,
+    "iupac": "alpha-D-Manp-(1->3)[alpha-D-Manp-(1->3)[beta-D-Manp-(1->6)]-alpha-D-Manp-(1->6)]-beta-D-Manp-(1->4)-beta-D-GlcpNAc-(1->4)-beta-D-GlcpNAc-(1->",
+    "wurcs": "WURCS=2.0/3,7,6/[a2122h-1b_1-5_2*NCC/3=O][a1122h-1b_1-5][a1122h-1a_1-5]/1-1-2-3-3-3-2/a4-b1_b4-c1_c3-d1_c6-e1_e3-f1_e6-g1",
+    "glytoucan": {
+      "glytoucan_ac": "G34059IB",
+      "glytoucan_url": "https://glytoucan.org/Structures/Glycans/G34059IB"
+    },
+    "CID": 91859405,
+    "url": "https://api.glygen.org/glycan/detail/G34059IB/"
+  },
+  {
+    "number_monosaccharides": 7,
+    "iupac": "alpha-D-Manp-(1->6)-beta-D-Manp-(1->3)[beta-D-Manp-(1->3)-alpha-D-Manp-(1->6)]-beta-D-Manp-(1->4)-beta-D-GlcpNAc-(1->4)-beta-D-GlcpNAc-(1->",
+    "wurcs": "WURCS=2.0/3,7,6/[a2122h-1b_1-5_2*NCC/3=O][a1122h-1b_1-5][a1122h-1a_1-5]/1-1-2-2-3-3-2/a4-b1_b4-c1_c3-d1_c6-f1_d6-e1_f3-g1",
+    "glytoucan": {
+      "glytoucan_ac": "G23450YU",
+      "glytoucan_url": "https://glytoucan.org/Structures/Glycans/G23450YU"
+    },
+    "CID": 91862872,
+    "url": "https://api.glygen.org/glycan/detail/G23450YU/"
+  }
+]

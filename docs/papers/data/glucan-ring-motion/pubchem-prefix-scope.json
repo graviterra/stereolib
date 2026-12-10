@@ -1,0 +1,50 @@
+{
+  "pubchem": [
+    {
+      "CID": 25194049,
+      "SMILES": "C([C@@H]1[C@H]([C@@H]([C@@H]([C@H](O1)O[C@H]2[C@H]([C@@H]([C@H](O[C@@H]2O[C@H]3[C@H]([C@@H]([C@H](OC3O)CO)O)O)CO)O)O)O)O)O)O",
+      "InChIKey": "UQBIAGWOJDEOMN-CCFXQEQMSA-N",
+      "IUPACName": "(3S,4S,5S,6R)-3-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-6-(hydroxymethyl)oxane-2,4,5-triol",
+      "opsin_2_10_smi": "O[C@@H]1[C@@H]([C@H](O[C@@H]([C@H]1O)CO)O[C@@H]1C(O[C@@H]([C@H]([C@@H]1O)O)CO)O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO"
+    },
+    {
+      "CID": 91858407,
+      "SMILES": "C([C@@H]1[C@H]([C@@H]([C@@H]([C@H](O1)O[C@H]2[C@H]([C@@H]([C@H](O[C@@H]2O[C@H]3[C@@H]([C@H](OC([C@H]3O)O)CO)O)CO)O)O)O)O)O)O",
+      "InChIKey": "JJWHEUWGMUSEKK-CCFXQEQMSA-N",
+      "IUPACName": "(3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-6-(hydroxymethyl)oxane-2,3,5-triol",
+      "opsin_2_10_smi": "O[C@@H]1[C@@H]([C@H](O[C@@H]([C@H]1O)CO)O[C@@H]1[C@@H](C(O[C@@H]([C@H]1O)CO)O)O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO"
+    },
+    {
+      "CID": 439193,
+      "SMILES": "C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)OC[C@@H]2[C@H]([C@@H]([C@H](C(O2)O)O)O)O)O)O)O)O",
+      "InChIKey": "DLRVVLDZNNYCBX-RTPHMHGBSA-N",
+      "IUPACName": "(3R,4S,5S,6R)-6-[[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxane-2,3,4,5-tetrol",
+      "opsin_2_10_smi": "O[C@H]1[C@H](O[C@@H]([C@H]([C@@H]1O)O)CO)OC[C@@H]1[C@H]([C@@H]([C@H](C(O1)O)O)O)O"
+    },
+    {
+      "CID": 439512,
+      "SMILES": "C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O[C@H]2[C@@H]([C@H](OC([C@@H]2O)O)CO)O)O)O)O)O",
+      "InChIKey": "QIGJYVCQYDKYDW-NSYYTRPSSA-N",
+      "IUPACName": "(3R,4S,5R,6R)-6-(hydroxymethyl)-4-[(2R,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxane-2,3,5-triol",
+      "opsin_2_10_smi": "OC[C@@H]1[C@H]([C@@H]([C@H](C(O1)O)O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O"
+    }
+  ],
+  "synthetic": [
+    {
+      "name": "[(2R)-oxan-2-yl]oxymethane",
+      "opsin_2_10_smi": "O1[C@H](CCCC1)OC"
+    },
+    {
+      "name": "2-[[(2R)-oxan-2-yl]oxy]-2-methylpropane",
+      "opsin_2_10_smi": "O1[C@@H](CCCC1)OC(C)(C)C"
+    },
+    {
+      "name": "(2R)-2-methoxyoxane",
+      "opsin_2_10_smi": "CO[C@@H]1OCCCC1"
+    },
+    {
+      "name": "(2R)-2-(tert-butoxy)oxane",
+      "opsin_2_10_smi": "C(C)(C)(C)O[C@H]1OCCCC1"
+    }
+  ]
+}

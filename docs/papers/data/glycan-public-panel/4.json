@@ -1,0 +1,17 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 643987,
+        "MolecularFormula": "C23H39NO19",
+        "SMILES": "CC(=O)N[C@@H]1[C@H](C[C@@](O[C@H]1[C@@H]([C@@H](CO)O)O)(C(=O)O)OC[C@@H]2[C@@H]([C@@H]([C@H]([C@@H](O2)O[C@H]([C@@H](CO)O)[C@@H]([C@H](C=O)O)O)O)O)O)O",
+        "InChIKey": "VMWYCXKMRSTDSP-GIGDJUIZSA-N",
+        "IUPACName": "(2R,4S,5R,6R)-5-acetamido-4-hydroxy-6-[(1R,2R)-1,2,3-trihydroxypropyl]-2-[[(2R,3R,4S,5R,6S)-3,4,5-trihydroxy-6-[(2R,3R,4R,5R)-1,2,4,5-tetrahydroxy-6-oxohexan-3-yl]oxyoxan-2-yl]methoxy]oxane-2-carboxylic acid",
+        "AtomStereoCount": 15,
+        "DefinedAtomStereoCount": 15,
+        "UndefinedAtomStereoCount": 0,
+        "Title": "6'-Sialyllactose"
+      }
+    ]
+  }
+}

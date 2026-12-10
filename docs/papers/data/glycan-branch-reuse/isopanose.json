@@ -1,0 +1,16 @@
+{
+  "pubchem": {
+    "CID": 5461034,
+    "SMILES": "C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)OC[C@H]([C@H]([C@@H]([C@H](C=O)O)O)O[C@@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O)O)O)O)O)O)O)O",
+    "InChIKey": "FOMCONPAMXXLBX-MQHGYYCBSA-N",
+    "IUPACName": "(2R,3R,4R,5R)-2,3,5-trihydroxy-4,6-bis[[(2R,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy]hexanal",
+    "Title": "Isopanose"
+  },
+  "parsed": "O[C@@H](C=O)[C@H]([C@@H]([C@@H](CO[C@@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O",
+  "expanded": {
+    "RR": "O[C@@H](C=O)[C@H]([C@@H]([C@@H](CO[C@@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O",
+    "RS": "O[C@@H](C=O)[C@H]([C@@H]([C@@H](CO[C@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O",
+    "SR": "O[C@@H](C=O)[C@H]([C@@H]([C@@H](CO[C@@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O",
+    "SS": "O[C@@H](C=O)[C@H]([C@@H]([C@@H](CO[C@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O"
+  }
+}

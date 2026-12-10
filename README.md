@@ -413,12 +413,18 @@ in the result field. Counterexamples are useful without a repair. See
 | Mirror transport with no proper transport between branches | `Enantiomorphic` | [BranchSymmetry](TetraStereo/OneCenter/RootedTetrahedralBranchSymmetry.lean) |
 | Acyclic and cyclic physical domains | `OrderedTreePhysicalDomain`, `CyclicRootPhysicalDomain` | [acyclic](TetraStereo/OneCenter/LocalizedOrderedPhysicalMoleculeDomain.lean), [cyclic](TetraStereo/OneCenter/LocalizedCyclicRootPhysicalSetup.lean) |
 
+## Ring configurations and descriptor recovery
+
+How much geometry can you recover from a list of stereochemical descriptors? In one five-membered ring, changing three other local hands makes a single fixed carbon read R, S, r, s, or unassigned. The public examples include a forward calculation and an inverse calculation that counts the configurations compatible with an observation. [Five outcomes at one carbon](docs/papers/five-descriptors-at-one-ring-carbon.md) · [Recovering configurations](docs/papers/ring-configuration-recovery.md)
+
+Other studies examine how a nested ligand comparison can change an alkene assignment, how to distinguish mirror configurations of a seven-site cage under straight-bond motion, and how two distinct glycan structures can share a computed systematic name. [Branched ligand priorities](docs/papers/fork-class-priority.md) · [Seven-site cage](docs/papers/strict-seven-site-cage.md) · [Glycan structures and names](docs/papers/glycan-name-collisions/README.md)
+
 ## Working with the source
 
 Sources live in [OneCenter](TetraStereo/OneCenter) (models, algorithms, proofs),
 [Engine](TetraStereo/Engine), [Certificate](TetraStereo/Certificate),
 [Examples](TetraStereo/Examples) and [UniversalProof](TetraStereo/UniversalProof). The
-[module inventory](source-modules.json) records 4,867 maintained Lean modules, or 4,868 source
+[module inventory](source-modules.json) records 4,870 maintained Lean modules, or 4,871 source
 files with the umbrella. A module count is
 not a theorem count, and the words "complete" or
 "universal" in a name do not override the hypotheses of its declarations.

@@ -1,0 +1,896 @@
+[
+ {
+  "CID": 70698382,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-AQOPNEMVSA-N"
+ },
+ {
+  "CID": 71297616,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "XWWHPWNSSSAMOV-XUFDMPMHSA-N"
+ },
+ {
+  "CID": 5288963,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "PSQYVAWXWYMUIA-TXCUMNAZSA-N"
+ },
+ {
+  "CID": 91846289,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "DNDGAXCRSZUFJX-CTJLGXJESA-N"
+ },
+ {
+  "CID": 3081562,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]([C@H](C=O)NC(=O)C)[C@@H]([C@@H](CO[C@@H]2[C@H]([C@H]([C@@H]([C@H](O2)CO)O)O)O)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)CO)O)O",
+  "InChIKey": "HNQXDLYBFNWFEE-VHZSLYHRSA-N"
+ },
+ {
+  "CID": 3309561,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)NC1C(C(C(OC1OC(C(CO)O)C(C(C=O)NC(=O)C)O)CO)OC2C(C(C(C(O2)COC3C(C(C(C(O3)COC4C(C(C(C(O4)CO)O)O)O)O)OC5C(C(C(C(O5)CO)O)O)O)O)O)OC6C(C(C(C(O6)CO)O)O)O)O)O",
+  "InChIKey": "KIAGZJJOMMNKBW-UHFFFAOYSA-N"
+ },
+ {
+  "CID": 5288356,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@@H]([C@H](O[C@@H]2OC[C@@H]3[C@H]([C@@H]([C@@H]([C@@H](O3)O)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O[C@H]5[C@@H]([C@H]([C@@H]([C@H](O5)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)NC(=O)C)O)CO)O)O)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "SSYZKLFKIXYOAI-XDHBNRHBSA-N"
+ },
+ {
+  "CID": 91845824,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "RSFAAEVYEIUTSX-JFEACSNWSA-N"
+ },
+ {
+  "CID": 91849820,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "KVAHXPCLQGSXNG-JFEACSNWSA-N"
+ },
+ {
+  "CID": 91850001,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O[C@@H]7[C@@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "OXJBCMIEFDUYSO-AJTKCNKPSA-N"
+ },
+ {
+  "CID": 91850443,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "HFOLVZNHMRHOCK-RXJIBOMPSA-N"
+ },
+ {
+  "CID": 91853178,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "OHDSKATVGFPQJB-RXJIBOMPSA-N"
+ },
+ {
+  "CID": 91855307,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "PNYXPXJLRKKYRP-WHUPWIJDSA-N"
+ },
+ {
+  "CID": 91859405,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-ZRJXWEMWSA-N"
+ },
+ {
+  "CID": 156618458,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "JRFHFWBFODHEDI-RXJIBOMPSA-N"
+ },
+ {
+  "CID": 134780149,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@@H]2[C@H]([C@@H]([C@H]([C@@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@H]5[C@@H]([C@@H]([C@H]([C@@H](O5)CO)O)O)O)O)O[C@H]6[C@@H]([C@@H]([C@H]([C@@H](O6)CO)O)O)O)O)O)O[C@H]7[C@@H]([C@@H]([C@H]([C@@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-NRSOYTSJSA-N"
+ },
+ {
+  "CID": 91855811,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1OC[C@@H]2[C@@H]([C@@H]([C@H]([C@@H](O2)O[C@H]3[C@H]([C@H](O[C@@H]([C@@H]3O)O[C@H]4[C@H](O[C@H]([C@@H]([C@H]4O)O)O[C@@H]5[C@H](O[C@H]([C@@H]([C@H]5O)O)O)CO)CO)CO)O)NC(=O)C)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "BXUJDWVWXOFAAT-REGFQMBYSA-N"
+ },
+ {
+  "CID": 91860305,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@H](O[C@H]([C@@H]2O)O[C@@H]3[C@H](O[C@H]([C@@H]([C@H]3O)O)O)CO)CO)O)CO)O[C@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O[C@H]5[C@@H]([C@H]([C@@H]([C@H](O5)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O[C@@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O)O",
+  "InChIKey": "LTGQWPQKDGBKLP-VFWBZDSBSA-N"
+ },
+ {
+  "CID": 15601626,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)NC1C(C(C(OC1O)CO)OC2C(C(C(C(O2)CO)OC3C(C(C(C(O3)COC4C(C(C(C(O4)COC5C(C(C(C(O5)CO)O)O)O)O)OC6C(C(C(C(O6)CO)O)O)O)O)O)OC7C(C(C(C(O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-UHFFFAOYSA-N"
+ },
+ {
+  "CID": 24820129,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O)CO)O[C@H]2[C@H]([C@H]([C@@H]([C@H](O2)CO[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@H]7[C@@H]([C@H]([C@@H]([C@H](O7)CO)O)O)NC(=O)C)O)O",
+  "InChIKey": "WALCJONWGDBPBL-OMCWASJGSA-N"
+ },
+ {
+  "CID": 56836389,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@H](O[C@H]([C@@H]2O)O[C@@H]3[C@H](O[C@H]([C@@H]([C@H]3O)O)O)CO)CO)O)CO)O[C@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O[C@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O)O",
+  "InChIKey": "LTGQWPQKDGBKLP-VSAHECRRSA-N"
+ },
+ {
+  "CID": 71297617,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "KVAHXPCLQGSXNG-KGYOKZBASA-N"
+ },
+ {
+  "CID": 71297618,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "DNDGAXCRSZUFJX-CYHLSKDCSA-N"
+ },
+ {
+  "CID": 71297619,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O[C@H]6[C@@H]([C@H]([C@@H](O6)[C@@H](CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "JHWCKDMCLYBYMK-BCXJUIFGSA-N"
+ },
+ {
+  "CID": 71297620,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@@H]([C@H]([C@@H](O7)[C@@H](CO)O)O)O)O)O)O)O)O",
+  "InChIKey": "RJRTUSNTTWFQBB-DMDHGGICSA-N"
+ },
+ {
+  "CID": 71297621,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "HFOLVZNHMRHOCK-INJQVPMASA-N"
+ },
+ {
+  "CID": 91847193,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O[C@H]6[C@@H]([C@H]([C@@H](O6)[C@@H](CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "JHWCKDMCLYBYMK-DRNJDDOQSA-N"
+ },
+ {
+  "CID": 91847604,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](O[C@@H]([C@H]([C@H]2O)O[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O[C@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O)O)O)NC(=O)C)O[C@H]5[C@@H]([C@H](OC([C@H]5O)O)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)CO)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "OBTXAABMLILPSK-DSQFCEFOSA-N"
+ },
+ {
+  "CID": 91847623,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "KVAHXPCLQGSXNG-FEBLJARESA-N"
+ },
+ {
+  "CID": 91848119,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@H](O[C@H]([C@@H]2O)O[C@@H]3[C@H](O[C@H]([C@@H]([C@H]3O)O)O)CO)CO)O)CO)O[C@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O[C@H]5[C@@H]([C@H]([C@@H]([C@H](O5)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O)O",
+  "InChIKey": "LTGQWPQKDGBKLP-LBWIIDFPSA-N"
+ },
+ {
+  "CID": 91848153,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO[C@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "GAYSHPXYVYZPRH-JSOZQZMCSA-N"
+ },
+ {
+  "CID": 91848424,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "DNDGAXCRSZUFJX-XVFUUPFQSA-N"
+ },
+ {
+  "CID": 91848909,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "FXTHUXKQLCQCDE-QLUYHYDFSA-N"
+ },
+ {
+  "CID": 91849076,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "IFIPPJRALMONLH-RXJIBOMPSA-N"
+ },
+ {
+  "CID": 91849541,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O[C@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "AFOUSVDWAVHXBS-RHNNQIOVSA-N"
+ },
+ {
+  "CID": 91849846,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@@H]([C@H](O[C@H]([C@H]2O)O[C@@H]3[C@H](O[C@@H]([C@@H]([C@H]3O)O)O)CO)CO)O)CO)O[C@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O[C@@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO[C@@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "AIFKLPGTTIAHLH-RFLJTQCOSA-N"
+ },
+ {
+  "CID": 91849992,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "KVAHXPCLQGSXNG-AMKQCYGUSA-N"
+ },
+ {
+  "CID": 91850447,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-CZHPTCKSSA-N"
+ },
+ {
+  "CID": 91850448,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@H]([C@H]([C@@H]([C@H](O2)CO[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@H]7[C@@H]([C@H]([C@@H]([C@H](O7)CO)O)O)NC(=O)C)O)O",
+  "InChIKey": "WALCJONWGDBPBL-KXLFBJOYSA-N"
+ },
+ {
+  "CID": 91850904,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)O)O)O)O",
+  "InChIKey": "CYBZQHGNRZRCRF-XUFDMPMHSA-N"
+ },
+ {
+  "CID": 91850908,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "YJFXWODFJXTIBJ-AQOPNEMVSA-N"
+ },
+ {
+  "CID": 91850916,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-VIBXXJRSSA-N"
+ },
+ {
+  "CID": 91850917,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](O[C@H]([C@H]([C@H]2O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO)O)O)O)O)O[C@@H]4[C@H](OC([C@@H]([C@H]4O)NC(=O)C)O)CO)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)CO)O)O",
+  "InChIKey": "HBBNHDRCGGVOKI-PAHDVGIVSA-N"
+ },
+ {
+  "CID": 91851813,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](O[C@@H]([C@H]([C@H]2O)O[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O[C@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O)O)O)NC(=O)C)O[C@H]5[C@@H]([C@H](O[C@H]([C@H]5O)O)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)CO)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "OBTXAABMLILPSK-VQYNKZHHSA-N"
+ },
+ {
+  "CID": 91851836,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@@H]([C@H](O[C@H]([C@H]2O)O[C@@H]3[C@H](O[C@@H]([C@@H]([C@H]3O)O)O)CO)CO)O)CO)O[C@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O[C@@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "AIFKLPGTTIAHLH-FMRHXWHLSA-N"
+ },
+ {
+  "CID": 91853173,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O",
+  "InChIKey": "OHDSKATVGFPQJB-INJQVPMASA-N"
+ },
+ {
+  "CID": 91853597,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "PSQYVAWXWYMUIA-WDAJZLKYSA-N"
+ },
+ {
+  "CID": 91853598,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "QRPFIYFGOMMLKM-SXIIDBPQSA-N"
+ },
+ {
+  "CID": 91853606,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O[C@@H]2[C@H]([C@@H]([C@H](O[C@@H]2O[C@@H]3[C@H]([C@@H]([C@H](O[C@@H]3O[C@H]4[C@@H]([C@H](OC([C@@H]4O)O)CO[C@@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O)O)O)CO)O)O)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)NC(=O)C)O)CO)O)O",
+  "InChIKey": "LEJQKNASMICZFH-LEWDMZMOSA-N"
+ },
+ {
+  "CID": 91853693,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "FBPOIUBYDHOOFB-WDAJZLKYSA-N"
+ },
+ {
+  "CID": 91853971,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "ALZIJROASBAWFX-ALOBDDOASA-N"
+ },
+ {
+  "CID": 91854055,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-BJVZRVBPSA-N"
+ },
+ {
+  "CID": 91854056,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O[C@@H]7[C@@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O",
+  "InChIKey": "OXJBCMIEFDUYSO-DRQGBMBOSA-N"
+ },
+ {
+  "CID": 91854058,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O[C@@H]2[C@H]([C@@H]([C@H](O[C@@H]2O[C@@H]3[C@H]([C@@H]([C@H](O[C@@H]3O[C@H]4[C@@H]([C@H](O[C@@H]([C@@H]4O)O)CO[C@@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O)O)O)CO)O)O)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)NC(=O)C)O)CO)O)O",
+  "InChIKey": "LEJQKNASMICZFH-JSMXVAJYSA-N"
+ },
+ {
+  "CID": 91854059,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@H]([C@H]([C@@H]([C@H](O2)CO[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@H]6[C@@H]([C@H]([C@@H]([C@H](O6)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)NC(=O)C)O)O",
+  "InChIKey": "REBLMGWWIFAEGI-WFVCCKLVSA-N"
+ },
+ {
+  "CID": 91854480,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1OC[C@@H]2[C@@H]([C@@H]([C@H]([C@@H](O2)O[C@@H]3[C@H](OC([C@@H]([C@H]3O)O)O)CO)O)O[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O[C@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O[C@@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)O)NC(=O)C)O)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "GPSSKRFLSFNABQ-MTUMRYDMSA-N"
+ },
+ {
+  "CID": 91854485,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "C[C@H]1[C@H]([C@H]([C@@H]([C@@H](O1)O[C@@H]2[C@H]([C@H]([C@H](O[C@H]2O[C@H]([C@H](CO)NC(=O)C)[C@H]([C@@H](CO[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O)O)NC(=O)C)O)O)CO)O[C@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O)O)O[C@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O[C@H]6[C@@H]([C@H]([C@@H]([C@H](O6)C(=O)O)O)O)O)O)O)O)O",
+  "InChIKey": "CZRRGQGTCBAAAN-RUXGIRTQSA-N"
+ },
+ {
+  "CID": 91854921,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "YXHUWLKRVDUHTG-AQOPNEMVSA-N"
+ },
+ {
+  "CID": 91855240,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO[C@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "ALZIJROASBAWFX-CYIAHKEPSA-N"
+ },
+ {
+  "CID": 91855356,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "RSFAAEVYEIUTSX-KGYOKZBASA-N"
+ },
+ {
+  "CID": 91855365,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@H](O[C@H]([C@@H]2O)O[C@@H]3[C@H](O[C@H]([C@@H]([C@H]3O)O)O[C@H]4[C@H](O[C@H]([C@@H]([C@H]4O[C@H]5[C@@H]([C@H]([C@@H]([C@H](O5)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)NC(=O)C)O)O)CO)CO)CO)O)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "QXMDFTPSUTZHCT-BQVFEMKCSA-N"
+ },
+ {
+  "CID": 91855790,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1OC[C@@H]2[C@@H]([C@@H]([C@H]([C@@H](O2)O[C@@H]3[C@H](OC([C@@H]([C@H]3O)O)O)CO)O)O[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O[C@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O)O)O)NC(=O)C)O)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O[C@@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "WDXGBNZURQIDLJ-MTUMRYDMSA-N"
+ },
+ {
+  "CID": 91855806,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "DNDGAXCRSZUFJX-XOOGCUOBSA-N"
+ },
+ {
+  "CID": 91856245,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O",
+  "InChIKey": "IZLTYXPQAZGAME-WDAJZLKYSA-N"
+ },
+ {
+  "CID": 91856711,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@@H]([C@H](O[C@H]([C@H]2O)O[C@@H]3[C@H](O[C@H]([C@@H]([C@H]3O)O)O)CO)CO)O)CO)O[C@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O[C@@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "AIFKLPGTTIAHLH-ZYBPVXBCSA-N"
+ },
+ {
+  "CID": 91856715,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@@H]([C@H](O[C@H]([C@H]2O)O[C@@H]3[C@H](O[C@H]([C@@H]([C@H]3O)O)O)CO)CO)O)CO)O[C@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O[C@@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO[C@@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "AIFKLPGTTIAHLH-WMSQATEQSA-N"
+ },
+ {
+  "CID": 91857167,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@@H]([C@H](O[C@@H]2OC[C@@H]3[C@H]([C@@H]([C@@H](C(O3)O)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O[C@H]5[C@@H]([C@H]([C@@H]([C@H](O5)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)NC(=O)C)O)CO)O)O)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "SSYZKLFKIXYOAI-PWJJUFOLSA-N"
+ },
+ {
+  "CID": 91857172,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@@H]([C@H]([C@@H](O7)[C@@H](CO)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "RJRTUSNTTWFQBB-KIAXRUFISA-N"
+ },
+ {
+  "CID": 91857174,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "IZLTYXPQAZGAME-TXCUMNAZSA-N"
+ },
+ {
+  "CID": 91857603,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "FBPOIUBYDHOOFB-TXCUMNAZSA-N"
+ },
+ {
+  "CID": 91857615,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "CYBZQHGNRZRCRF-AQOPNEMVSA-N"
+ },
+ {
+  "CID": 91858050,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@@H]([C@H](O[C@@H]2O[C@H]3[C@@H]([C@H](O[C@H]([C@H]3O)O[C@@H]4[C@H](OC([C@@H]([C@H]4O)NC(=O)C)O)CO)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)CO)O)O)CO)O)O",
+  "InChIKey": "WALCJONWGDBPBL-UKOOWWFISA-N"
+ },
+ {
+  "CID": 91858302,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O)CO)O[C@@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "KVAHXPCLQGSXNG-MTKSLVORSA-N"
+ },
+ {
+  "CID": 91858366,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-JVHROFENSA-N"
+ },
+ {
+  "CID": 91858497,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@@H]([C@H](O[C@@H]([C@H]2O)O[C@H]3[C@@H]([C@H](O[C@H]([C@H]3O)O[C@@H]4[C@H](OC([C@@H]([C@H]4O)NC(=O)C)O)CO)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)CO)O)CO)O)O",
+  "InChIKey": "PEGDQPCTQSBWEX-WJGVEJFNSA-N"
+ },
+ {
+  "CID": 91858505,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "YJFXWODFJXTIBJ-XUFDMPMHSA-N"
+ },
+ {
+  "CID": 91858938,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-LIEBSNBRSA-N"
+ },
+ {
+  "CID": 91859411,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O[C@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)O)O)O",
+  "InChIKey": "AFOUSVDWAVHXBS-QGLGCHFBSA-N"
+ },
+ {
+  "CID": 91860289,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@@H]([C@H](O[C@@H]2OC[C@@H]3[C@@H]([C@@H]([C@H](C(O3)O)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O[C@H]5[C@@H]([C@H]([C@@H]([C@H](O5)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)NC(=O)C)O)CO)O)O)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "SSYZKLFKIXYOAI-AIKHURRESA-N"
+ },
+ {
+  "CID": 91860740,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O",
+  "InChIKey": "IFIPPJRALMONLH-INJQVPMASA-N"
+ },
+ {
+  "CID": 91860742,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@@H]([C@H](O[C@@H]2OC[C@@H]3[C@H]([C@@H]([C@@H]([C@H](O3)O)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O[C@H]5[C@@H]([C@H]([C@@H]([C@H](O5)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)NC(=O)C)O)CO)O)O)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "SSYZKLFKIXYOAI-GBAIRZRHSA-N"
+ },
+ {
+  "CID": 91860743,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "HFOLVZNHMRHOCK-QOQSTHSASA-N"
+ },
+ {
+  "CID": 91861622,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@@H]([C@H](O[C@@H]2O[C@H]3[C@@H]([C@H](O[C@H]([C@H]3O)O[C@@H]4[C@H](O[C@H]([C@@H]([C@H]4O)O)O[C@@H]5[C@H](OC([C@@H]([C@H]5O)NC(=O)C)O)CO)CO)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)CO)O)O)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "SSFDCALHYLZWCS-YRLTWCSQSA-N"
+ },
+ {
+  "CID": 91861631,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@@H]([C@H](O[C@@H]2O[C@H]3[C@@H]([C@H](O[C@H]([C@H]3O)O[C@@H]4[C@H](OC([C@@H]([C@H]4O)NC(=O)C)O)CO)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)CO)O)O)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "REBLMGWWIFAEGI-RKECMJLYSA-N"
+ },
+ {
+  "CID": 91862494,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1OC[C@@H]2[C@@H]([C@@H]([C@H](C(O2)O)O)O[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O[C@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O[C@@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O)O)O)O)NC(=O)C)O)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O[C@@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "HQJDYJYQUCAHHD-LYEBSPCRSA-N"
+ },
+ {
+  "CID": 91862510,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "C[C@H]1[C@H]([C@H]([C@@H]([C@@H](O1)O[C@@H]2[C@H]([C@H]([C@H](O[C@H]2O[C@H]([C@H](CO)NC(=O)C)[C@H]([C@@H](CO)O)O)CO)O[C@H]3[C@@H]([C@H]([C@H]([C@H](O3)CO)O[C@@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O)NC(=O)C)O)O)O[C@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O[C@H]6[C@@H]([C@H]([C@@H]([C@H](O6)C(=O)O)O)O)O)O)O)O)O",
+  "InChIKey": "YOCKQZGGTMSOOL-CCDGRGFZSA-N"
+ },
+ {
+  "CID": 91862872,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "GAYSHPXYVYZPRH-HQZBGSNBSA-N"
+ },
+ {
+  "CID": 101591430,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-RJZAXQANSA-N"
+ },
+ {
+  "CID": 102333313,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O)CO)O[C@@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-JOFSMOIRSA-N"
+ },
+ {
+  "CID": 102594053,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](OC1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O[C@H]3[C@@H](OC([C@@H]([C@@H]3O)O)O[C@H]4[C@@H](OC([C@@H]([C@@H]4O)O)O[C@H]5[C@@H](OC([C@@H]([C@@H]5O)O)O[C@H]6[C@@H](OC([C@@H]([C@@H]6O)O)O[C@H]7[C@@H](OC([C@@H]([C@@H]7O)O)O)CO)CO)CO)CO)CO)CO)CO)O)O",
+  "InChIKey": "JBGIXYKSAMRKNP-MPBMHFGESA-N"
+ },
+ {
+  "CID": 146017204,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@H](O[C@H]([C@@H]2O)O[C@@H]3[C@H](O[C@H]([C@@H]([C@H]3O)NC(=O)C)O[C@H]4[C@H]([C@H](O[C@H]([C@@H]4O)O[C@@H]5[C@H](OC([C@@H]([C@H]5O)O)O)CO)CO)O)CO)CO)O)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O[C@H]7[C@@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "LTGQWPQKDGBKLP-BVUDSAHXSA-N"
+ },
+ {
+  "CID": 146672812,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](O[C@@H]([C@H]([C@H]2O)O[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O[C@H]4[C@H]([C@H]([C@H]([C@H](O4)CO)O)O)O)O)NC(=O)C)O[C@H]5[C@@H]([C@H](O[C@H]([C@H]5O)O)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)CO)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "OBTXAABMLILPSK-XPKFNNELSA-N"
+ },
+ {
+  "CID": 156618345,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "ZQKNEBSIRSYYSB-SXIIDBPQSA-N"
+ },
+ {
+  "CID": 156618355,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "DNDGAXCRSZUFJX-SIMTZTAXSA-N"
+ },
+ {
+  "CID": 156618400,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO[C@@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "PNYXPXJLRKKYRP-AVHGLBSQSA-N"
+ },
+ {
+  "CID": 156618456,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "GPOSWKUUHXXDKL-ZRUYMOIRSA-N"
+ },
+ {
+  "CID": 156618512,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "RWFJTWZHINLRGM-AQOPNEMVSA-N"
+ },
+ {
+  "CID": 156618513,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "ADYZTOHBHXUATM-AQOPNEMVSA-N"
+ },
+ {
+  "CID": 156618524,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O)O[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "IQHWTOVMGSSHLL-LCMCTKPQSA-N"
+ },
+ {
+  "CID": 156618526,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "KVIDPWFPFMHLSR-AQOPNEMVSA-N"
+ },
+ {
+  "CID": 156618529,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "GAYSHPXYVYZPRH-AQOPNEMVSA-N"
+ },
+ {
+  "CID": 156618530,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "PMGQBLADSIDMFO-LVHWXVCSSA-N"
+ },
+ {
+  "CID": 156618543,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "QJYYGDVNLDYPAY-SIMTZTAXSA-N"
+ },
+ {
+  "CID": 156618544,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "KVAHXPCLQGSXNG-VWFOTKASSA-N"
+ },
+ {
+  "CID": 156618550,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "QLBJJRQATAPQAO-JLNHELCQSA-N"
+ },
+ {
+  "CID": 156618556,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "HFOLVZNHMRHOCK-XPPKBKSQSA-N"
+ },
+ {
+  "CID": 156618570,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "KVAHXPCLQGSXNG-SIMTZTAXSA-N"
+ },
+ {
+  "CID": 156618663,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "KVAHXPCLQGSXNG-ZOSZWLGJSA-N"
+ },
+ {
+  "CID": 156618669,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@H]([C@H]([C@@H]([C@H](O2)CO[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO)O)O)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O[C@H]7[C@@H]([C@H]([C@@H]([C@H](O7)CO)O)O)NC(=O)C)O)O)O)O)O)O)O)O)O",
+  "InChIKey": "CEXMTDVAHFIMLJ-KTCIMUQDSA-N"
+ },
+ {
+  "CID": 156618673,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "HFOLVZNHMRHOCK-RJZAXQANSA-N"
+ },
+ {
+  "CID": 156618706,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@H]([C@H](O[C@H]1O[C@H]2[C@H](O[C@@H]([C@H]([C@@H]2O[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O)O)O)NC(=O)C)O)CO[C@@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)CO)O[C@H]5[C@@H]([C@@H]([C@H]([C@H](O5)CO[C@@H]6[C@@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@H]7[C@@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "APROTIGRYXOCOJ-YRBIBHDNSA-N"
+ },
+ {
+  "CID": 156618707,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@H]1[C@@H]([C@H]([C@@H](O[C@H]1O[C@H]2[C@H](O[C@H]([C@@H]([C@@H]2O[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O)O)O)NC(=O)C)O)CO[C@H]4[C@H]([C@@H]([C@@H]([C@@H](O4)CO)O)O)O)CO)O[C@H]5[C@@H]([C@@H]([C@H]([C@H](O5)CO[C@@H]6[C@@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@H]7[C@@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "APROTIGRYXOCOJ-ZUXWIZFPSA-N"
+ },
+ {
+  "CID": 156618729,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "FKQLQOHOZFJIHK-TXCUMNAZSA-N"
+ },
+ {
+  "CID": 156619132,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-QPPKKLGPSA-N"
+ },
+ {
+  "CID": 156619133,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "HFOLVZNHMRHOCK-MSVOYRMKSA-N"
+ },
+ {
+  "CID": 156619134,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-LZADWAKWSA-N"
+ },
+ {
+  "CID": 168356450,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@H]1[C@@H]([C@@H]([C@@H](O[C@@H]1O[C@H]2[C@H](O[C@@H]([C@H]([C@@H]2O[C@H]3[C@@H]([C@H]([C@@H]([C@@H](O3)CO)O)O)O)NC(=O)C)O)CO[C@H]4[C@H]([C@@H]([C@H]([C@@H](O4)CO)O)O)O)CO)O[C@@H]5[C@@H]([C@@H]([C@H]([C@H](O5)CO[C@H]6[C@H]([C@@H]([C@H]([C@@H](O6)CO)O)O)O)O)O[C@H]7[C@@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "APROTIGRYXOCOJ-UHACLEKLSA-N"
+ },
+ {
+  "CID": 168356626,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "KVAHXPCLQGSXNG-LCMCTKPQSA-N"
+ },
+ {
+  "CID": 168357560,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@@H]([C@@H]([C@H](O4)CO[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO[C@@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "PNYXPXJLRKKYRP-NSNXDSHTSA-N"
+ },
+ {
+  "CID": 168358389,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "DNDGAXCRSZUFJX-LFWBMFKPSA-N"
+ },
+ {
+  "CID": 168360514,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](OC([C@@H]([C@H]2O)NC(=O)C)O)CO)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@@H]6[C@H]([C@@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "XWWHPWNSSSAMOV-PUKZAGPESA-N"
+ },
+ {
+  "CID": 168361483,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "HFOLVZNHMRHOCK-NMHQNWRKSA-N"
+ },
+ {
+  "CID": 168362502,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O[C@@H]2[C@H]([C@@H]([C@H](O[C@@H]2O[C@@H]3[C@@H]([C@@H]([C@H](O[C@@H]3O[C@H]4[C@@H]([C@H](OC([C@@H]4O)O)CO[C@@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O)O)O)CO)O)O)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)NC(=O)C)O)CO)O)O",
+  "InChIKey": "LEJQKNASMICZFH-IVIGLZJBSA-N"
+ },
+ {
+  "CID": 168363543,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-PCMQEPRMSA-N"
+ },
+ {
+  "CID": 168364946,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O[C@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-KINBMIGOSA-N"
+ },
+ {
+  "CID": 168367853,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1O[C@H]2[C@H](O[C@H]([C@@H]([C@@H]2O[C@H]3[C@@H]([C@H]([C@@H]([C@@H](O3)CO)O)O)O)NC(=O)C)O)CO[C@H]4[C@H]([C@@H]([C@H]([C@@H](O4)CO)O)O)O)CO)O[C@@H]5[C@@H]([C@@H]([C@H]([C@H](O5)CO[C@H]6[C@H]([C@@H]([C@H]([C@@H](O6)CO)O)O)O)O)O[C@H]7[C@@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "APROTIGRYXOCOJ-KQWCMTHRSA-N"
+ },
+ {
+  "CID": 168369668,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@@H]2[C@H](O[C@@H]([C@H]([C@H]2O)O[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O[C@H]4[C@H]([C@H]([C@H]([C@H](O4)CO)O)O)O)O)NC(=O)C)O[C@H]5[C@@H]([C@H](OC([C@H]5O)O)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)CO)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "OBTXAABMLILPSK-CKRNONEXSA-N"
+ },
+ {
+  "CID": 168371315,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1OC[C@@H]2[C@H]([C@@H]([C@@H]([C@H](O2)OC[C@@H]3[C@H]([C@@H]([C@@H]([C@@H](O3)O)O)O[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@H]5[C@@H]([C@H]([C@@H]([C@H](O5)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)NC(=O)C)O)O)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "GZNIFZCKOGGYDB-WCEYHLKGSA-N"
+ },
+ {
+  "CID": 168373179,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1OC[C@@H]2[C@@H]([C@@H]([C@H]([C@@H](O2)O[C@@H]3[C@H](OC([C@@H]([C@H]3O)O)O)CO)O)O[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O[C@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)O)NC(=O)C)O)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "GPSSKRFLSFNABQ-VOYFTGNRSA-N"
+ },
+ {
+  "CID": 168373892,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "KVAHXPCLQGSXNG-UNUIQJKUSA-N"
+ },
+ {
+  "CID": 168376101,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O[C@@H]2[C@H]([C@@H]([C@H](O[C@@H]2O[C@@H]3[C@@H]([C@@H]([C@H](O[C@@H]3O[C@H]4[C@@H]([C@H](O[C@@H]([C@@H]4O)O)CO[C@@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O)O)O)CO)O)O)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)NC(=O)C)O)CO)O)O",
+  "InChIKey": "LEJQKNASMICZFH-FXQOOWEKSA-N"
+ },
+ {
+  "CID": 168376452,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "JRFHFWBFODHEDI-OOKQGEEESA-N"
+ },
+ {
+  "CID": 171123420,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@H](O[C@@H]([C@@H]2O)O[C@H]3[C@H]([C@H](O[C@H]([C@@H]3O)O[C@@H]4[C@H](O[C@H]([C@@H]([C@H]4O)NC(=O)C)O[C@H]5[C@H]([C@H](O[C@H]([C@@H]5O)O[C@@H]6[C@H](O[C@H]([C@@H]([C@H]6O)O)O)CO)CO)O)CO)CO)O)CO)O)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "BKYMWBRPHGIOBJ-IQSPTSDYSA-N"
+ },
+ {
+  "CID": 171125874,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@H](O[C@@H]([C@@H]2O)O[C@H]3[C@H]([C@H](O[C@H]([C@@H]3O)O[C@@H]4[C@H](O[C@H]([C@@H]([C@H]4O)NC(=O)C)O[C@H]5[C@H]([C@H](O[C@H]([C@@H]5O)O[C@@H]6[C@H](O[C@@H]([C@@H]([C@H]6O)O)O)CO)CO)O)CO)CO)O)CO)O)CO)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "BKYMWBRPHGIOBJ-DVSIEYDRSA-N"
+ },
+ {
+  "CID": 171126167,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@H](O[C@H]([C@@H]2O)O[C@@H]3[C@H](O[C@@H]([C@@H]([C@H]3O)O)O)CO)CO)O)CO)O[C@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O[C@H]5[C@@H]([C@H]([C@@H]([C@H](O5)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O[C@@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O)O",
+  "InChIKey": "LTGQWPQKDGBKLP-FNWPOSCGSA-N"
+ },
+ {
+  "CID": 171126543,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "IQHWTOVMGSSHLL-QLUYHYDFSA-N"
+ },
+ {
+  "CID": 176512067,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O[C@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O[C@@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "RRWVAKKJXVXTSV-PQSQUOIRSA-N"
+ },
+ {
+  "CID": 176512241,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@@H]1O)CO)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO[C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "PNYXPXJLRKKYRP-SUZZGDJDSA-N"
+ },
+ {
+  "CID": 176512280,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@H](O[C@H]([C@@H]2O)O[C@@H]3[C@H]([C@@H](O[C@@H]([C@@H]3O)CO)O[C@H]4[C@H](O[C@H]([C@@H]([C@H]4O)O)O[C@@H]5[C@H](O[C@H]([C@@H]([C@H]5O)O)O)CO)CO)NC(=O)C)CO)O)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O[C@@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "KRHGPOJIWMFCQT-LAVWUYLPSA-N"
+ },
+ {
+  "CID": 176512684,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](OC1O)CO)OC2[C@@H]([C@H]([C@@H]([C@H](O2)CO)OC3[C@H]([C@H]([C@@H]([C@H](O3)COC4[C@H]([C@H]([C@@H]([C@H](O4)COC5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)OC6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)OC7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-YCZHBCIUSA-N"
+ },
+ {
+  "CID": 118423918,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)NC1[C@H]([C@@H](C(O[C@H]1O[C@H]2[C@@H](C(C(OC2CO)O)NC(=O)C)O)CO)O[C@H]3C([C@H]([C@@H](C(O3)CO[C@@H]4C([C@H]([C@@H](C(O4)CO[C@@H]5C([C@H]([C@@H](C(O5)CO)O)O)O)O)O[C@@H]6C(C([C@@H]([C@@H](O6)CO)O)O)O)O)O)O[C@@H]7C(C([C@@H]([C@@H](O7)CO)O)O)O)O)O",
+  "InChIKey": "XWWHPWNSSSAMOV-GRYKCSNKSA-N"
+ },
+ {
+  "CID": 123818582,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)NC1[C@H]([C@@H](C(O[C@H]1O)CO)O[C@H]2C([C@H]([C@@H](C(O2)CO)O[C@H]3C([C@H]([C@@H](C(O3)CO[C@@H]4C([C@H]([C@@H](C(O4)CO[C@@H]5C([C@H]([C@@H](C(O5)CO)O)O)O)O)O[C@@H]6C(C([C@@H]([C@@H](O6)CO)O)O)O)O)O)O[C@@H]7C(C([C@@H]([C@@H](O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "XWWHPWNSSSAMOV-NAGSLVPWSA-N"
+ },
+ {
+  "CID": 78052891,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)NC1C(C(C(OC1O)CO)OC2C(C(C(C(O2)CO)OC3C(C(C(C(O3)COC4C(C(C(C(O4)CO)O)OC5C(C(C(C(O5)CO)O)O)O)OC6C(C(C(O6)C(CO)O)O)O)O)OC7C(C(C(C(O7)CO)O)O)O)O)O)NC(=O)C)O",
+  "InChIKey": "JHWCKDMCLYBYMK-UHFFFAOYSA-N"
+ },
+ {
+  "CID": 101046697,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@H]([C@@H](O[C@@H]1O[C@@H]2[C@@H]([C@H](O[C@H]([C@@H]2O)O[C@H]3[C@H](OC([C@H]([C@@H]3O)O)O)CO)CO[C@@H]4C([C@@H]([C@@H]([C@H](O4)CO)O[C@@H]5[C@@H]([C@H]([C@@H]([C@@H](O5)CO)O)O)O)O[C@@]6([C@@H]([C@H]([C@@H](CO6)O)O)O)CO)NC(=O)C)O)CO)O)O[C@@H]7[C@@H]([C@H]([C@@H]([C@@H](O7)CO)O)O)O",
+  "InChIKey": "HGPKMLYLCZFUTC-KIRJRVQVSA-N"
+ },
+ {
+  "CID": 122203948,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "C([C@@H]1[C@H]([C@@H]([C@@H]([C@H](O1)OCC(CO[C@@H]2[C@H]([C@H]([C@@H]([C@H](O2)CO)O)O)O)NC(=O)/C=C\\C(=O)NC(CO[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O[C@H]4[C@@H]([C@H]([C@H]([C@H](O4)CO)O)O)O)O)O)CO[C@H]5[C@@H]([C@H]([C@@H]([C@H](O5)CO)O[C@H]6[C@@H]([C@H]([C@H]([C@H](O6)CO)O)O)O)O)O)O)O)O)O",
+  "InChIKey": "BPDDUHUUSMQYMG-PPTQEDRUSA-N"
+ },
+ {
+  "CID": 131864308,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]([C@@H](CO)O)[C@@H]([C@H](C=O)NC(=O)C)O)CO)O[C@H]2[C@H]([C@H]([C@@H]([C@H](O2)CO[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO[C@@H]4[C@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O)O)O)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O",
+  "InChIKey": "KIAGZJJOMMNKBW-IBZCPBEHSA-N"
+ },
+ {
+  "CID": 132554608,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@@H]([C@H](O[C@@H]2O[C@H]3[C@@H]([C@H](O[C@H]([C@H]3O)O[C@@H]4[C@H](OC([C@@H]([C@H]4O)NC(=O)C)O)CO)C(C5[C@H]([C@@]([C@@H]([C@H](O5)C([C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)([C@@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O)O)O)O)CO)O)O)CO)O)O",
+  "InChIKey": "QYEKTJBYUPFYOB-YRRQEFJYSA-N"
+ },
+ {
+  "CID": 146037157,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H](C([C@H](O[C@@H]1OC[C@@H]2[C@H]([C@@H]([C@@H]([C@H](O2)OC[C@@H]3C([C@@H]([C@@H]([C@@H](O3)O[C@@H]4[C@H](O[C@@H](C([C@H]4O)NC(=O)C)O)CO)O)O[C@@H]5[C@H]([C@H]([C@@H]([C@H](O5)CO)O)O[C@@H]6[C@H]([C@H]([C@@H]([C@H](O6)CO)O)O)O)O)O)O)O)O)CO)O[C@H]7[C@H]([C@H]([C@@H]([C@H](O7)CO)O)O)O)O",
+  "InChIKey": "XCINGYKKJJFVEG-MKGYADJLSA-N"
+ },
+ {
+  "CID": 177596561,
+  "MolecularFormula": "C46H78N2O36",
+  "SMILES": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1O[C@H]2[C@H]([C@H](O[C@H]([C@@H]2O)O[C@@H]3[C@H](OC([C@@H]([C@H]3O)O)O)CO)CO[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O[C@H]5[C@@H]([C@H]([C@H]([C@H](O5)CO)O)O)O)O[C@]6([C@@H]([C@H]([C@H](CO6)O)O)O)CO)NC(=O)C)O)CO)O)O[C@H]7[C@@H]([C@H]([C@H]([C@H](O7)CO)O)O)O",
+  "InChIKey": "HGPKMLYLCZFUTC-PAOZYNCASA-N"
+ }
+]

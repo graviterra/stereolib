@@ -1,0 +1,75 @@
+# A sphere-two isotope decision can require arbitrarily distant constitutional information
+
+A single carbon-13 label can decide a ligand comparison two bonds from the focus even when the constitutional ordering of those two-bond paths requires information arbitrarily far away. Conditional on a tie under the constitutional rules, sphere two is the earliest possible for this phenomenon. There are also examples with constitutionally distinct molecules of the same formula and a decision in sphere three.
+
+## The sphere-two construction
+
+At carbon W take F, Cl and the carbon neighbours U and V. Join each of U and V directly to each of two carbons A and B. Add two internally disjoint paths of length n ≥ 2 bonds, with new methylenes at all internal vertices. In arrangement I these paths join U to A and V to B. In II they join U to B and V to A. Give A an explicit carbon-13 label and leave the other carbons at natural isotopic composition. Hydrogen completes the valences. The unmarked constitution admits the simultaneous exchanges U ↔ V and A ↔ B in each arrangement. The U and V arms consequently tie through the constitutional rules, including comparisons of ring duplicates.
+
+**Ordering the three carbon children of U.** The children reached directly at A and B both give (C,C,H) on expansion. The first methylene on the extra path gives (C,H,H), also when n = 2. It thus comes third. To compare A and B by atomic number, follow their two respective onward carbon branches. One goes directly to V and one enters a long path. If the latter path ends at U, it returns to a visited carbon at sphere n + 2 measured from W. If it ends at V, this occurrence of V is real: the path W–U–A (or B) and the intervening methylenes have never visited V. Both terminal and real occurrences present carbon in sphere n + 2. Only the real occurrence has children in sphere n + 3.
+
+Here is why this difference decides the entire ordered comparison. Until a path has traversed one of the added chains from end to end, its internal vertices form a string of methylenes with matching hydrogen branches. The two short-core continuations correspond by interchanging A and B while fixing W,U,V and treating the long chains as separate outward strings at their four ends. All earlier repeats on the short core then agree, including returns to W and U. The only traversal finishing as early as sphere n + 2 starts immediately at the A or B being compared. Every other traversal starts at least one sphere later. One finishing at sphere n + 3 still presents the same atomic number on each side, even if one arrival is a duplicate. The first mismatch is therefore the single additional list of carbon children at the earlier real V (its remaining neighbours are W, A and B). Sorting children within parent groups preserves this strict increase. This argument covers the short alternative path through V as well as the direct long branch. The first constitutional difference between the sibling branches is precisely sphere n + 3 from W, or sphere n + 2 if the sibling itself is counted as sphere one.
+
+The two children being compared are siblings. IUPAC prescribes exhaustive Rule 1 ranking among such peers and retention of that precedence under subsequent rules. In the pinned implementation the shallow pass ties because each arm has one enriched child. The deep pass orders the children by their full constitutional priorities and then compares their masses in that order. [Blue Book P-92.1.5(d) and P-92.1.6(d)](https://iupac.qmul.ac.uk/BlueBook/P9.html) · [Pinned SequenceRule implementation](https://github.com/SiMolecule/centres/blob/aaed608ee1d917fcd5f72964d9ca6227bd790804/core/src/main/java/com/simolecule/centres/rules/SequenceRule.java)
+
+In the U arm the higher-ranked junction is therefore the one whose long path ends at V. In the V arm it is the junction whose long path ends at U. In I the ordered first junctions are B and A, respectively, so V wins by mass. In II they are A and B, so U wins. Both arms reach the unique mark once in sphere two. For the exocyclic form replace W–F and W–Cl by W=D with F and Cl at D. No U or V arm can reach D before returning to W as a terminal duplicate. With U and Cl on the same side the descriptors are *E* in I and *Z* in II. These arrangements describe the same marked constitution upon exchanging the unmapped U and V. The comparison fixes the identity of the two carriers, and therefore their relation to the specified geometry.
+
+**Exact distinguishing radius.** At step *k* along a chain from its U/V end, the distance from W is min(1 + *k*, 2 + *n* − *k*), since any path to its interior must enter through one of the two ends. The maximum over integer *k* is ⌊(*n* + 3)/2⌋. Below that radius an interior vertex or an endpoint is absent on each long chain. Any remaining portions match by attachment and distance, preserving the marked core and frame. At that radius the entire heavy-atom graph is visible and each extra chain can be traced from its named endpoint. Hence this is the exact threshold for distinguishing the two induced neighbourhoods with fixed carriers. For *n* = 32 the marked graphs agree through radius 16, differ at 17, and first differ in their junction comparison at digraph sphere 35. Conditional on a tie under the constitutional rules, a mass difference in sphere one would compare U and V themselves. That decision would use only their isotope labels. Sphere two is thus the earliest mass difference whose direction can depend on arbitrarily remote ordering.
+
+## A same-formula pair of constitutional isomers
+
+At a tetrahedral carbon, the first unequal isotope comparison can occur three bonds away even when the constitutional information that orders its parents lies arbitrarily far away. The construction below gives, for each radius, two saturated molecules of the same formula and cycle rank two. Their marked neighbourhoods agree atom for atom within that radius. The senior carbon arm at the common focus is opposite in the two molecules.
+
+## The molecular pair
+
+Give carbon W the four neighbours F, Cl, U and V. Add the two paths
+
+    U — P — A — Q — V
+    U — R — B — S — V
+
+All letters in the diagram denote carbon. Give each of the four linkers P, Q, R and S one pendant chain. Fix an integer d ≥ 2. Each pendant begins with d − 1 methylenes, followed by the group listed below. Its first group atom is therefore d bonds from its linker. Fill all remaining valences with ordinary hydrogen. In both molecules A alone carries an explicit carbon-13 mass label. All other carbons have natural isotopic composition in the comparison.
+
+| Linkers | Molecule I | Molecule II |
+|---|---|---|
+| P and S | methoxy (–O–CH₃) | ethyl (–CH₂–CH₃) |
+| Q and R | methyl (–CH₃) | hydroxy (–OH) |
+
+One methoxy and one methyl together have the same composition as one ethyl and one hydroxy. Thus the molecules have the same formula. They are constitutional isomers, since I has two ether oxygens and II has two hydroxyl oxygens. In each, the core consists of three internally disjoint U–V paths, one passing through W. The pendant trees preserve its cycle rank of two.
+
+## Which arm is senior?
+
+With isotope masses ignored, exchange U with V, A with B, P with S and Q with R. This preserves the constitution and all duplicate origins in the two rooted arms. The arms therefore tie through the constitutional rules. The mass comparison uses the established ordering of children in groups according to the precedence of their parents. [IUPAC Blue Book, P-92.1.5 and P-92.3](https://iupac.qmul.ac.uk/BlueBook/P9.html)
+
+First determine the constitutional order of the two linker children at U, and likewise at V. Compare two sibling occurrences starting at their linker and excluding the edge just taken from the arm root. In the common uncapped framework the two continuations match by exchanging the A and B paths. At any depth less than d the outward trees agree under this correspondence, including any ring returns. At depth d, the straight pendant continuation at each starting linker reaches its own first group atom. No other group atom can yet appear, since reaching one requires first travelling to a different linker and then taking its d-bond pendant. Thus the first unequal atomic number is oxygen against carbon, in favour of the oxygen-bearing group. More explicitly, inside the pendant each methylene has a unique onward heavy atom. Its position among hydrogen siblings is fixed. If children of the linker require sorting, the continuing core branch and pendant branch have the same earlier constitutional profiles on the two sides. Raising the pendant's first unequal atomic number strictly raises the sorted comparison even in a tied group. This also shows that a remote group cannot change an earlier unequal sphere.
+
+In I the senior linker is P at U and S at V. The corresponding continuations into the core go to A and B, respectively. At each linker the core and pendant children are both carbon, but their relative constitutional order is the same in the two arms by the symmetry just proved. Hence the first mismatched masses in the senior parent group are carbon-13 at A against carbon-12 at B. The junior parent group has the opposite mass comparison and comes later. **U wins in molecule I.** In II the senior linkers are R at U and Q at V. Their core children are B and A, respectively, so **V wins in molecule II**. In both molecules each arm reaches A by exactly one path at sphere three, and neither arm encounters the isotope earlier. The proof needs no specified hands elsewhere in the graph.
+
+## A bound on any local test
+
+The group atoms first occur at distance d + 2 from W. For any prescribed radius r, choosing d + 2 > r makes the two rooted, isotope-marked radius-r neighbourhoods identical under the displayed atom correspondence, including the identities of the competing arms. Taking d + 2 > r + 1 also keeps incident valences and neighbouring element types identical at the boundary if the local representation stores them. Any test using only such a neighbourhood gives the same answer on both inputs, although the correct winners differ. At fixed mapped tetrahedral hand, F and Cl occupy the same two leading ranks, so the arm exchange also reverses W's uppercase descriptor. This is a construction for the sequence rules on specified connection tables. The third sphere locates the first mass difference **after** constitutional parent order has been determined.
+
+The same construction applies at an alkene end. Replace W–F and W–Cl by an exocyclic W=D bond, with F and Cl bonded to D. A path from W through U or V can reach D only by returning to W, where it terminates at a duplicate. The opened U and V arms therefore retain the same constitutional ordering and isotope comparison. With U and Cl on the same side, I gives *Z* and II gives *E*. At both geometries the unequal mass entries lie in sphere three, while the two linker children at either arm root first differ constitutionally at sphere d + 2 measured from W.
+
+For historical context, Marshall and Lewellyn isolated the equal-bridge alkene geometries and discussed the limitation of ordinary alkene letters for their identical bridges. The present construction concerns the ordering of isotope-bearing paths at a tetrahedral carbon. [Marshall and Lewellyn, 1977, footnote 8](https://www.chm.bris.ac.uk/sillymolecules/between.pdf#page=2)
+
+## Reading molecular records and reproducing the comparisons
+
+The [polycyclic reader](../../tools/polycyclic_alkene_priority.py) now ranks ligands through the isotope rule at a tetrahedral carbon or a specified noncumulative C=C. At a double bond, it reports the winning physical neighbour, rule and first unequal sphere at each independently rooted end. An unassigned geometry can still have a strict ligand order. The supported elements are neutral fixed-valence H, C, N, O, F, divalent S, Cl, Br and I with localized single, double or triple bonds.
+
+Each real occurrence carries the isotope weight of its physical atom. Each duplicate uses its element's natural-composition entry in the pinned table. When the full constitutional trees tie, earlier child orders align equal elements. Subtracting the common natural weight therefore preserves every relevant mass comparison, and ordinary terminals of each element can still share storage. A labelled terminal with nonzero offset retains its own real state. Children with equal local element and closure marks can differ in their complete constitutional orders. The isotope stage keeps those orders, refines tied siblings by their mass comparisons, and retains both the shallow and deep comparisons of each child list. The mass table treats natural F and fluorine-19 as equal and uses the integer mass number for a nuclide absent from the table. A surviving tie can require stereochemical rules beyond mass. [Pinned Rule 2](https://github.com/SiMolecule/centres/blob/aaed608ee1d917fcd5f72964d9ca6227bd790804/core/src/main/java/com/simolecule/centres/rules/Rule2.java) · [Pinned isotope data](https://github.com/SiMolecule/centres/blob/aaed608ee1d917fcd5f72964d9ca6227bd790804/core/src/main/java/com/simolecule/centres/Isotope.java)
+
+The molecular replay checks the two middle-bond pairings for *n* = 2 through 12 and 32 at fixed R/S and E/Z frames, including their first unequal spheres and the exact neighbourhood threshold. The ether/alcohol pair was checked at *d* = 2, 4 and 13 under both natural carbon and explicit carbon-12 backgrounds. A separate 24-cyclobutane chain on each arm needs an isotope decision at sphere 73. The compressed input to the comparison has 340 states representing 805,306,328 unfolded occurrences. These are computational model structures. General proofs of the stated families are given above.
+
+From the extracted archive, use Python 3.11, RDKit 2025.09.6, assertions enabled, and Java 17. Set CP to compiled Centres commit aaed608ee1d917fcd5f72964d9ca6227bd790804 and Guava 13.0.
+
+```sh
+python3 validation/ring-chronology/check_polycyclic_isotope_priority.py
+python3 validation/ring-chronology/check_isotope_rule_oracle.py > queries.tsv
+mkdir -p tmp/classes
+javac --release 17 -cp "$CP" -d tmp/classes validation/ring-chronology/{CentresProbe,SharedIsotopePriorities,IsotopeStageOracle}.java
+java -cp "tmp/classes:$CP" IsotopeStageOracle < queries.tsv
+```
+
+The saved panel has 3,429 physical comparisons across 576 inputs. All pre-mass and post-mass signs agreed with stock Centres. Of these, 528 first separated under the isotope rule. The panel includes both new pairings, mirrored isotope distributions, labelled hydrogens, fused and bridged arms, halogens and multiple bonds. The Java comparison checks signs. The separate molecular replay checks R/S, E/Z and deciding spheres. Manuscript (unpublished) · Replay archive (unpublished)
+
+The succeeding [ring-polyene study](ring-alkene-geometry-words.md) extends the molecular reader to supported auxiliary alkene geometries when the isotope comparison ties. The linked isotope replay preserves the reader used for the mass comparisons above.

@@ -1,0 +1,14 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 59469669,
+        "MolecularFormula": "C8H16",
+        "SMILES": "CC[C@H]1CC[C@@H]1CC",
+        "InChIKey": "SXWCZDYKTCYCIC-YUMQZZPRSA-N",
+        "IUPACName": "trans-(1S,2S)-1,2-diethylcyclobutane",
+        "Title": "trans-(1S,2S)-1,2-diethylcyclobutane"
+      }
+    ]
+  }
+}

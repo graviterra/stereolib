@@ -1,0 +1,13 @@
+{
+  "atoms": {
+    "A": [0, 0, 0], "B": [2, 0, 0],
+    "UA": [0, 2, 0], "UB": [2, 2, 0],
+    "EA": [-1, -1, 2], "TA": [-2, 0, 4],
+    "EB": [3, -1, -2], "TB": [4, 0, -4],
+    "HA": [-1, -1, -2], "HB": [3, -1, 2]
+  },
+  "single_bonds": [["A","B"],["A","UA"],["A","EA"],["EA","TA"],["B","UB"],["B","EB"],["EB","TB"],["A","HA"],["B","HB"]],
+  "closure_bond": ["UA","UB"],
+  "open_priority_order": {"A":["B","EA","UA","HA"],"B":["A","EB","UB","HB"]},
+  "closed_priority_order": {"A":["B","UA","EA","HA"],"B":["A","UB","EB","HB"]}
+}

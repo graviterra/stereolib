@@ -1,0 +1,1076 @@
+{
+ "counts": {
+  "defined": 4483,
+  "collapsed groups": 60,
+  "positive": 66,
+  "total": 129,
+  "wrong records": 60,
+  "wrong sites": 74,
+  "correct exact prediction": 118,
+  "tp sites": 69,
+  "fp sites": 11,
+  "fn sites": 5,
+  "no mixed, clean": 63,
+  "intact mixed groups": 6
+ },
+ "records": {
+  "70698382": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   },
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "71297616": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   },
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "5288963": [],
+  "91846289": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "5288356": [],
+  "91845824": [],
+  "91849820": [],
+  "91850001": [],
+  "91850443": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91853178": [
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91855307": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91859405": [],
+  "156618458": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "134780149": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "S",
+    "parsed": "R"
+   },
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "S",
+    "parsed": "R"
+   }
+  ],
+  "91855811": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91860305": [],
+  "24820129": [
+   {
+    "path": [
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "56836389": [],
+  "71297617": [],
+  "71297618": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "71297621": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91847604": [],
+  "91847623": [],
+  "91848119": [],
+  "91848153": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     6
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91848424": [],
+  "91848909": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91849076": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91849541": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91849846": [],
+  "91849992": [],
+  "91850447": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   },
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91850448": [
+   {
+    "path": [
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91850904": [],
+  "91850908": [
+   {
+    "path": [
+     4,
+     4,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   },
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91850916": [
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91850917": [
+   {
+    "path": [
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   },
+   {
+    "path": [
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91851813": [],
+  "91851836": [
+   {
+    "path": [
+     4,
+     3,
+     4,
+     3,
+     3
+    ],
+    "locant": 1,
+    "source": "S",
+    "parsed": "R"
+   }
+  ],
+  "91853173": [
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91853597": [],
+  "91853598": [],
+  "91853606": [],
+  "91853693": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   },
+   {
+    "path": [
+     4,
+     4,
+     6,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91853971": [],
+  "91854055": [
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91854056": [],
+  "91854058": [],
+  "91854059": [],
+  "91854480": [],
+  "91854921": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91855240": [],
+  "91855356": [],
+  "91855365": [],
+  "91855790": [],
+  "91855806": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91856245": [],
+  "91856711": [
+   {
+    "path": [
+     4,
+     3,
+     4,
+     3,
+     3
+    ],
+    "locant": 1,
+    "source": "S",
+    "parsed": "R"
+   }
+  ],
+  "91856715": [],
+  "91857167": [],
+  "91857174": [],
+  "91857603": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   },
+   {
+    "path": [
+     4,
+     4,
+     6,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91857615": [],
+  "91858050": [
+   {
+    "path": [
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91858302": [],
+  "91858366": [
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "S",
+    "parsed": "R"
+   }
+  ],
+  "91858497": [
+   {
+    "path": [
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91858505": [
+   {
+    "path": [
+     4,
+     4,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   },
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91858938": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   },
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91859411": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91860289": [],
+  "91860740": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91860742": [],
+  "91860743": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "91861622": [],
+  "91861631": [],
+  "91862494": [],
+  "91862872": [],
+  "101591430": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   },
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "102333313": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   },
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "146017204": [],
+  "146672812": [],
+  "156618345": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "156618355": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "156618400": [],
+  "156618456": [],
+  "156618512": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "156618513": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "156618524": [
+   {
+    "path": [
+     4,
+     4,
+     2,
+     2,
+     2
+    ],
+    "locant": 1,
+    "source": "S",
+    "parsed": "R"
+   }
+  ],
+  "156618526": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "156618529": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     6
+    ],
+    "locant": 1,
+    "source": "S",
+    "parsed": "R"
+   }
+  ],
+  "156618530": [],
+  "156618543": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "156618544": [],
+  "156618550": [],
+  "156618556": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "156618570": [],
+  "156618663": [],
+  "156618669": [],
+  "156618673": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "156618706": [
+   {
+    "path": [
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "156618707": [
+   {
+    "path": [
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "156618729": [
+   {
+    "path": [
+     4,
+     3,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   },
+   {
+    "path": [
+     4,
+     3,
+     6,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "156619132": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "156619133": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "156619134": [],
+  "168356450": [],
+  "168356626": [],
+  "168357560": [],
+  "168358389": [],
+  "168360514": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "168361483": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2
+    ],
+    "locant": 1,
+    "source": "S",
+    "parsed": "R"
+   }
+  ],
+  "168362502": [],
+  "168363543": [],
+  "168364946": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "S",
+    "parsed": "R"
+   },
+   {
+    "path": [
+     4,
+     4,
+     6,
+     3
+    ],
+    "locant": 1,
+    "source": "S",
+    "parsed": "R"
+   }
+  ],
+  "168367853": [],
+  "168369668": [],
+  "168371315": [],
+  "168373179": [],
+  "168373892": [],
+  "168376101": [],
+  "168376452": [
+   {
+    "path": [
+     4,
+     4,
+     3,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "171123420": [],
+  "171125874": [],
+  "171126167": [],
+  "171126543": [
+   {
+    "path": [
+     4,
+     4,
+     2,
+     2,
+     2
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "176512067": [],
+  "176512241": [
+   {
+    "path": [
+     4,
+     4,
+     3
+    ],
+    "locant": 1,
+    "source": "R",
+    "parsed": "S"
+   }
+  ],
+  "176512280": []
+ },
+ "collisions": [
+  {
+   "cids": [
+    91858366,
+    91859405
+   ],
+   "path": [
+    4,
+    4,
+    6,
+    3
+   ],
+   "inchikeys": [
+    "XWWHPWNSSSAMOV-JVHROFENSA-N",
+    "XWWHPWNSSSAMOV-ZRJXWEMWSA-N"
+   ],
+   "parsed_inchikey": "XWWHPWNSSSAMOV-ZRJXWEMWSA-N",
+   "name_length": 457,
+   "sha256": "556575d0065249fb5c4f955c3190b34fa53b3056545e54d757c4e3a70786ccbf"
+  },
+  {
+   "cids": [
+    91848153,
+    91862872
+   ],
+   "path": [
+    4,
+    4,
+    3,
+    6
+   ],
+   "inchikeys": [
+    "GAYSHPXYVYZPRH-JSOZQZMCSA-N",
+    "GAYSHPXYVYZPRH-HQZBGSNBSA-N"
+   ],
+   "parsed_inchikey": "GAYSHPXYVYZPRH-HQZBGSNBSA-N",
+   "name_length": 457,
+   "sha256": "181058a99d9f9cf758c5dd50eaab1a96aff6220b4f448e6337d7761204d8f1a1"
+  },
+  {
+   "cids": [
+    91854055,
+    91858938
+   ],
+   "path": [
+    4,
+    4,
+    3
+   ],
+   "inchikeys": [
+    "XWWHPWNSSSAMOV-BJVZRVBPSA-N",
+    "XWWHPWNSSSAMOV-LIEBSNBRSA-N"
+   ],
+   "parsed_inchikey": "XWWHPWNSSSAMOV-CUEJGXGASA-N",
+   "name_length": 457,
+   "sha256": "4de4612eb2fe79db61a4f7f89ae416db54507bdd0ddb3e4812cb4674846b08c7"
+  },
+  {
+   "cids": [
+    101591430,
+    156619132
+   ],
+   "path": [
+    4,
+    4,
+    6,
+    3
+   ],
+   "inchikeys": [
+    "XWWHPWNSSSAMOV-RJZAXQANSA-N",
+    "XWWHPWNSSSAMOV-QPPKKLGPSA-N"
+   ],
+   "parsed_inchikey": "XWWHPWNSSSAMOV-BWBFKCRZSA-N",
+   "name_length": 457,
+   "sha256": "c9cbd76dc69b63d6e3374e36edc8b2c01c6667bae072224ea3282030a9538ffa"
+  }
+ ]
+}

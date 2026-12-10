@@ -1,0 +1,14 @@
+{
+  "constitution": "Nine identical carbon sites with pendant pair (H,B7) in this order. B0=H and B(k+1)=(H,Bk,Bk).",
+  "solver": "CaDiCaL 2.1.3",
+  "arguments": ["--plain", "--lrat", "--no-binary"],
+  "compressor": "GNU gzip 1.14 -n -9",
+  "variables": 892,
+  "original_clauses": 3538,
+  "rup_additions": 14291,
+  "deleted_clauses": 10556,
+  "empty_clause_id": 17829,
+  "cnf_sha256": "7a4ee10e57318fc8d0bc8efddf92fbcf1af4e32ea53d6e2944d42326ccfbbc43",
+  "proof_sha256": "44f5e3cb665db5c6b964b96f01195793caa9f42599baf222e0bad98fbb2a46ef",
+  "gzip_sha256": "7f1614bd46fbfc97e18dad222ed517c7cbd6829da781153922600213eed3aec6"
+}

@@ -1,0 +1,436 @@
+{
+ "70698382": {
+  "offsets": [
+   112,
+   290
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "71297616": {
+  "offsets": [
+   109,
+   287
+  ],
+  "diagnostic_name": "N-[(3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H](C(O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91846289": {
+  "offsets": [
+   149
+  ],
+  "diagnostic_name": "N-[(2S,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-3-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91850443": {
+  "offsets": [
+   129
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91853178": {
+  "offsets": [
+   150
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5S,6R)-6-[[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,4,5-trihydroxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91855307": {
+  "offsets": [
+   91
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156618458": {
+  "offsets": [
+   111
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "134780149": {
+  "offsets": [
+   112,
+   290
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2R,3S,4S,5R,6S)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2S,3R,4R,5R,6S)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2R,3R,4R,5R,6S)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2S,3R,4R,5R,6S)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@@H]1[C@H](O[C@H]([C@@H]([C@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@@H]1O[C@H]([C@@H]([C@H]([C@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@@H]1O[C@H]([C@@H]([C@H]([C@H]1O)O)O)CO)O)CO[C@@H]1O[C@H]([C@@H]([C@H]([C@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91855811": {
+  "offsets": [
+   266
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-2-[[(2R,3R,4R,5R,6S)-5-acetamido-6-[(2R,3R,4S,5S,6R)-2-[(2R,3R,4R,5R,6S)-4,5-dihydroxy-2-(hydroxymethyl)-6-[(2R,3S,4R,5R,6R)-4,5,6-trihydroxy-2-(hydroxymethyl)oxan-3-yl]oxyoxan-3-yl]oxy-3,5-dihydroxy-6-(hydroxymethyl)oxan-4-yl]oxy-3-hydroxy-4-[(2R,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]methoxy]-4-hydroxy-6-(hydroxymethyl)-5-[(2S,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@@H]1[C@H]([C@H]([C@H](O[C@H]1O[C@@H]1[C@H]([C@H](O[C@@H]([C@@H]1O)CO)O[C@H]1[C@H](O[C@H]([C@@H]([C@H]1O)O)O[C@@H]1[C@H](O[C@H]([C@@H]([C@H]1O)O)O)CO)CO)O)CO[C@@H]1O[C@@H]([C@H]([C@@H]([C@H]1NC(C)=O)O)O[C@@H]1O[C@@H]([C@@H]([C@@H]([C@H]1O)O)O)CO)CO)O)O[C@@H]1O[C@@H]([C@@H]([C@@H]([C@H]1O)O)O)CO"
+ },
+ "24820129": {
+  "offsets": [
+   222
+  ],
+  "diagnostic_name": "N-[(2S,3R,4R,5S,6R)-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-3-[(2S,3R,4R,5S,6R)-3-acetamido-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxyoxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O)CO)O[C@@H]1[C@H](O[C@@H]([C@H]([C@@H]1O)O)CO)O[C@@H]1[C@@H]([C@@H](O[C@@H]([C@H]1O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O[C@H]1[C@@H]([C@H]([C@H](O[C@@H]1CO)O)NC(C)=O)O)O"
+ },
+ "71297618": {
+  "offsets": [
+   146
+  ],
+  "diagnostic_name": "N-[(3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-3-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H](C(O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "71297621": {
+  "offsets": [
+   126
+  ],
+  "diagnostic_name": "N-[(3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H](C(O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91848153": {
+  "offsets": [
+   270
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-6-(hydroxymethyl)-4-[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91848909": {
+  "offsets": [
+   77
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5R,6R)-3,5-dihydroxy-6-(hydroxymethyl)-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-6-(hydroxymethyl)-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxymethyl]-3,5-dihydroxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91849076": {
+  "offsets": [
+   111
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91849541": {
+  "offsets": [
+   77
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4R,5S,6R)-3,4-dihydroxy-6-(hydroxymethyl)-5-[(2S,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-6-[[(2S,3S,4R,5S,6R)-3,4-dihydroxy-6-(hydroxymethyl)-5-[(2S,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxymethyl]-3,5-dihydroxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O[C@@H]1O[C@@H]([C@@H]([C@@H]([C@H]1O)O)O)CO)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O[C@@H]1O[C@@H]([C@@H]([C@@H]([C@H]1O)O)O)CO)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91850447": {
+  "offsets": [
+   112,
+   290
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2R,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91850448": {
+  "offsets": [
+   222
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-3-[(2S,3R,4R,5S,6R)-3-acetamido-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxyoxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O)CO)O[C@@H]1[C@H](O[C@@H]([C@H]([C@@H]1O)O)CO)O[C@@H]1[C@@H]([C@@H](O[C@@H]([C@H]1O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O)O"
+ },
+ "91850908": {
+  "offsets": [
+   112,
+   290
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5S,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-4,5-dihydroxy-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91850916": {
+  "offsets": [
+   112
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91850917": {
+  "offsets": [
+   154,
+   328
+  ],
+  "diagnostic_name": "N-[(3R,4R,5S,6R)-5-[(2S,3S,4R,5R,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3-hydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O)CO)O[C@H]1[C@@H]([C@@H]([C@@H](O[C@@H]1CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O[C@H]1[C@@H]([C@H](C(O[C@@H]1CO)O)NC(C)=O)O)O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO"
+ },
+ "91851836": {
+  "offsets": [
+   91
+  ],
+  "diagnostic_name": "N-[(2S,3R,4R,5S,6R)-5-[(2S,3R,4R,5R,6R)-3-acetamido-4-[(2S,3R,4S,5S,6R)-3,5-dihydroxy-4-[(2S,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2R,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-5-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2-[(2R,3R,4S,5S,6S)-3,5-dihydroxy-2-(hydroxymethyl)-6-[(2R,3S,4R,5R,6S)-4,5,6-trihydroxy-2-(hydroxymethyl)oxan-3-yl]oxyoxan-4-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@@H]([C@@H]([C@H]1O)O[C@@H]1O[C@@H]([C@@H]([C@@H]([C@H]1O)O)O)CO)O)CO[C@@H]1O[C@@H]([C@@H]([C@@H]([C@H]1O)O)O)CO)O)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O[C@H]1[C@@H]([C@H](O[C@H]([C@H]1O)O[C@@H]1[C@H](O[C@@H]([C@@H]([C@H]1O)O)O)CO)CO)O)NC(C)=O)O"
+ },
+ "91853173": {
+  "offsets": [
+   147
+  ],
+  "diagnostic_name": "N-[(3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5S,6R)-6-[[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,4,5-trihydroxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H](C(O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91853693": {
+  "offsets": [
+   109,
+   287
+  ],
+  "diagnostic_name": "N-[(3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4S,5S,6R)-4,5-dihydroxy-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H](C(O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91854055": {
+  "offsets": [
+   112
+  ],
+  "diagnostic_name": "N-[(2S,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91854921": {
+  "offsets": [
+   150
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-6-(hydroxymethyl)-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxymethyl]-3,4,5-trihydroxyoxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91855806": {
+  "offsets": [
+   149
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-3-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91856711": {
+  "offsets": [
+   91
+  ],
+  "diagnostic_name": "N-[(2S,3R,4R,5S,6R)-5-[(2S,3R,4R,5R,6R)-3-acetamido-4-[(2S,3R,4S,5S,6R)-3,5-dihydroxy-4-[(2S,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2R,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-5-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2-[(2R,3R,4S,5S,6S)-3,5-dihydroxy-2-(hydroxymethyl)-6-[(2R,3S,4R,5R,6R)-4,5,6-trihydroxy-2-(hydroxymethyl)oxan-3-yl]oxyoxan-4-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@@H]([C@@H]([C@H]1O)O[C@@H]1O[C@@H]([C@@H]([C@@H]([C@H]1O)O)O)CO)O)CO[C@@H]1O[C@@H]([C@@H]([C@@H]([C@H]1O)O)O)CO)O)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O[C@H]1[C@@H]([C@H](O[C@H]([C@H]1O)O[C@@H]1[C@H](O[C@H]([C@@H]([C@H]1O)O)O)CO)CO)O)NC(C)=O)O"
+ },
+ "91857603": {
+  "offsets": [
+   112,
+   290
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4S,5S,6R)-4,5-dihydroxy-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91858050": {
+  "offsets": [
+   219
+  ],
+  "diagnostic_name": "N-[(3R,4R,5S,6R)-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-3-[(2S,3R,4R,5S,6R)-3-acetamido-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxyoxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O)CO)O[C@@H]1[C@H](O[C@@H]([C@H]([C@@H]1O)O)CO)O[C@@H]1[C@@H]([C@@H](O[C@@H]([C@H]1O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O[C@H]1[C@@H]([C@H](C(O[C@@H]1CO)O)NC(C)=O)O)O"
+ },
+ "91858366": {
+  "offsets": [
+   112
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91858497": {
+  "offsets": [
+   219
+  ],
+  "diagnostic_name": "N-[(3R,4R,5S,6R)-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5R,6R)-4-[(2S,3R,4R,5S,6R)-3-acetamido-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-3,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxyoxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O)CO)O[C@@H]1[C@@H]([C@H](O[C@@H]([C@H]1O)CO)O[C@@H]1[C@@H]([C@@H](O[C@@H]([C@H]1O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O[C@H]1[C@@H]([C@H](C(O[C@@H]1CO)O)NC(C)=O)O)O)O"
+ },
+ "91858505": {
+  "offsets": [
+   109,
+   287
+  ],
+  "diagnostic_name": "N-[(3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5S,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-4,5-dihydroxy-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H](C(O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91858938": {
+  "offsets": [
+   112,
+   290
+  ],
+  "diagnostic_name": "N-[(2S,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91859411": {
+  "offsets": [
+   74
+  ],
+  "diagnostic_name": "N-[(3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4R,5S,6R)-3,4-dihydroxy-6-(hydroxymethyl)-5-[(2S,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-6-[[(2S,3S,4R,5S,6R)-3,4-dihydroxy-6-(hydroxymethyl)-5-[(2S,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxymethyl]-3,5-dihydroxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O[C@@H]1O[C@@H]([C@@H]([C@@H]([C@H]1O)O)O)CO)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O[C@@H]1O[C@@H]([C@@H]([C@@H]([C@H]1O)O)O)CO)CO)CO)O[C@H]1[C@@H]([C@H](C(O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91860740": {
+  "offsets": [
+   108
+  ],
+  "diagnostic_name": "N-[(3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H](C(O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "91860743": {
+  "offsets": [
+   129
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2S,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "101591430": {
+  "offsets": [
+   112,
+   290
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2R,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "102333313": {
+  "offsets": [
+   112,
+   290
+  ],
+  "diagnostic_name": "N-[(2S,3R,4R,5S,6R)-5-[(2R,3R,4R,5S,6R)-3-acetamido-5-[(2R,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@H](O[C@@H]([C@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156618345": {
+  "offsets": [
+   77
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxymethyl]-3,5-dihydroxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156618355": {
+  "offsets": [
+   149
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2R,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-3-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156618512": {
+  "offsets": [
+   129
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5R,6R)-3,5-dihydroxy-6-(hydroxymethyl)-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156618513": {
+  "offsets": [
+   132
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,4,5-trihydroxyoxan-2-yl]oxy-3,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156618524": {
+  "offsets": [
+   149
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5S,6R)-3-[(2S,3S,4S,5S,6R)-3-[(2S,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-4,5-dihydroxy-6-[[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)O)CO)O)O)CO[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156618526": {
+  "offsets": [
+   290
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-6-(hydroxymethyl)-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxyoxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156618529": {
+  "offsets": [
+   270
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-6-(hydroxymethyl)-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156618543": {
+  "offsets": [
+   149
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2R,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-3-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-3,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156618556": {
+  "offsets": [
+   129
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-3,5-dihydroxy-6-[[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)CO[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156618673": {
+  "offsets": [
+   129
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2R,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156618706": {
+  "offsets": [
+   67
+  ],
+  "diagnostic_name": "N-[(2S,3R,4R,5R,6R)-2-[(2R,3R,4S,5S,6S)-5-acetamido-6-hydroxy-4-[(2R,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2-[[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-3-yl]oxy-5-[(2S,3R,4R,5S,6R)-3,5-dihydroxy-4-[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H]([C@H]([C@H](O[C@@H]1O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O[C@@H]1O[C@@H]([C@@H]([C@@H]([C@H]1NC(C)=O)O)O[C@@H]1O[C@@H]([C@@H]([C@H]([C@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)CO)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO"
+ },
+ "156618707": {
+  "offsets": [
+   67
+  ],
+  "diagnostic_name": "N-[(2S,3S,4S,5R,6S)-2-[(2R,3R,4S,5R,6R)-5-acetamido-6-hydroxy-4-[(2R,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2-[[(2R,3S,4R,5S,6S)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-3-yl]oxy-5-[(2S,3R,4R,5S,6R)-3,5-dihydroxy-4-[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@@H]1[C@@H]([C@H]([C@H](O[C@H]1O)CO[C@@H]1O[C@H]([C@H]([C@H]([C@@H]1O)O)O)CO)O[C@@H]1O[C@H]([C@@H]([C@H]([C@@H]1NC(C)=O)O)O[C@@H]1O[C@@H]([C@@H]([C@H]([C@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO)CO)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@H]1O)O)O)CO"
+ },
+ "156618729": {
+  "offsets": [
+   112,
+   290
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-4-[(2R,3S,4S,5R,6R)-6-[[(2S,3S,4S,5S,6R)-4,5-dihydroxy-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-5-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156619132": {
+  "offsets": [
+   290
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2R,3S,4S,5R,6R)-6-[[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "156619133": {
+  "offsets": [
+   129
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2R,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-3,5-dihydroxy-6-[[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)CO[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "168360514": {
+  "offsets": [
+   287
+  ],
+  "diagnostic_name": "N-[(3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2S,3S,4R,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4R,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H](C(O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "168361483": {
+  "offsets": [
+   129
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2R,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-3,5-dihydroxy-6-[[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)CO[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "168364946": {
+  "offsets": [
+   112,
+   290
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-6-[[(2R,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]-3,5-dihydroxy-4-[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "168376452": {
+  "offsets": [
+   111
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-4-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-3,5-dihydroxy-6-[[(2S,3S,4R,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "171126543": {
+  "offsets": [
+   149
+  ],
+  "diagnostic_name": "N-[(2R,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5S,6R)-3-[(2R,3S,4S,5S,6R)-3-[(2R,3S,4S,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-3-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyoxan-2-yl]oxy-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-4,5-dihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)O)CO)O)O)CO)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@@H](O[C@@H]1CO)O)NC(C)=O)O"
+ },
+ "176512241": {
+  "offsets": [
+   91
+  ],
+  "diagnostic_name": "N-[(2S,3R,4R,5S,6R)-5-[(2S,3R,4R,5S,6R)-3-acetamido-5-[(2S,3S,4S,5R,6R)-3,5-dihydroxy-4-[(2R,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-[[(2S,3S,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxymethyl]oxan-2-yl]oxymethyl]oxan-2-yl]oxy-4-hydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-2,4-dihydroxy-6-(hydroxymethyl)oxan-3-yl]acetamide",
+  "parsed_smiles": "C(C)(=O)N[C@H]1[C@@H](O[C@@H]([C@H]([C@@H]1O)O[C@@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO[C@H]1O[C@@H]([C@H]([C@@H]([C@@H]1O)O)O)CO)CO)O[C@H]1[C@@H]([C@H]([C@H](O[C@@H]1CO)O)NC(C)=O)O"
+ }
+}

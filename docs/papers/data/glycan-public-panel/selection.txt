@@ -1,0 +1,13 @@
+Panel selected 2026-12-09 before querying these PubChem records or running OPSIN.
+Scope: eight named human milk oligosaccharides outside the earlier Glc(k)Man9 series.
+Preselected exact PubChem name queries, in order:
+2'-fucosyllactose
+3-fucosyllactose
+3'-sialyllactose
+6'-sialyllactose
+lacto-N-tetraose
+lacto-N-neotetraose
+lacto-N-fucopentaose I
+lacto-N-fucopentaose II
+Include every query. No replacement for unresolved names or parser failures.
+Compare full isomeric graphs, with separate outcomes for constitution, specified/unspecified stereo and assigned orientation. No prediction of error count. This is a local selection record without an independent timestamp.

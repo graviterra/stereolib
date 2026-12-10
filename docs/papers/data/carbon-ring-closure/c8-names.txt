@@ -1,0 +1,3 @@
+(3R,4R)-3,4-dimethylhexane
+(1S,2S)-1,2-diethylcyclobutane
+trans-(1S,2S)-1,2-diethylcyclobutane

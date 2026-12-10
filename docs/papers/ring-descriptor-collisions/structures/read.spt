@@ -1,0 +1,17 @@
+set autobond false
+load "octagon-a.mol"
+calculate chirality
+print "CHECK octagon-a " + {atomno=1}.chirality + {atomno=2}.chirality + {atomno=3}.chirality + {atomno=4}.chirality + {atomno=5}.chirality + {atomno=6}.chirality + {atomno=7}.chirality + {atomno=8}.chirality
+load "octagon-b.mol"
+calculate chirality
+print "CHECK octagon-b " + {atomno=1}.chirality + {atomno=2}.chirality + {atomno=3}.chirality + {atomno=4}.chirality + {atomno=5}.chirality + {atomno=6}.chirality + {atomno=7}.chirality + {atomno=8}.chirality
+load "block-a.mol"
+calculate chirality
+print "CHECK block-a " + {atomno=1}.chirality + {atomno=2}.chirality + {atomno=3}.chirality + {atomno=4}.chirality + {atomno=5}.chirality + {atomno=6}.chirality + {atomno=7}.chirality + {atomno=8}.chirality + {atomno=9}.chirality + {atomno=10}.chirality + {atomno=11}.chirality + {atomno=12}.chirality + {atomno=13}.chirality + {atomno=14}.chirality + {atomno=15}.chirality + {atomno=16}.chirality + {atomno=17}.chirality + {atomno=18}.chirality + {atomno=19}.chirality + {atomno=20}.chirality + {atomno=21}.chirality + {atomno=22}.chirality + {atomno=23}.chirality + {atomno=24}.chirality
+load "block-b.mol"
+calculate chirality
+print "CHECK block-b " + {atomno=1}.chirality + {atomno=2}.chirality + {atomno=3}.chirality + {atomno=4}.chirality + {atomno=5}.chirality + {atomno=6}.chirality + {atomno=7}.chirality + {atomno=8}.chirality + {atomno=9}.chirality + {atomno=10}.chirality + {atomno=11}.chirality + {atomno=12}.chirality + {atomno=13}.chirality + {atomno=14}.chirality + {atomno=15}.chirality + {atomno=16}.chirality + {atomno=17}.chirality + {atomno=18}.chirality + {atomno=19}.chirality + {atomno=20}.chirality + {atomno=21}.chirality + {atomno=22}.chirality + {atomno=23}.chirality + {atomno=24}.chirality
+load "joined-ab.mol"
+calculate chirality
+print "CHECK joined-ab " + {atomno=1}.chirality + {atomno=2}.chirality + {atomno=3}.chirality + {atomno=4}.chirality + {atomno=5}.chirality + {atomno=6}.chirality + {atomno=7}.chirality + {atomno=8}.chirality + {atomno=9}.chirality + {atomno=10}.chirality + {atomno=11}.chirality + {atomno=12}.chirality + {atomno=13}.chirality + {atomno=14}.chirality + {atomno=15}.chirality + {atomno=16}.chirality + {atomno=17}.chirality + {atomno=18}.chirality + {atomno=19}.chirality + {atomno=20}.chirality + {atomno=21}.chirality + {atomno=22}.chirality + {atomno=23}.chirality + {atomno=24}.chirality + {atomno=25}.chirality + {atomno=26}.chirality + {atomno=27}.chirality + {atomno=28}.chirality + {atomno=29}.chirality + {atomno=30}.chirality + {atomno=31}.chirality + {atomno=32}.chirality + {atomno=33}.chirality + {atomno=34}.chirality + {atomno=35}.chirality + {atomno=36}.chirality + {atomno=37}.chirality + {atomno=38}.chirality + {atomno=39}.chirality + {atomno=40}.chirality + {atomno=41}.chirality + {atomno=42}.chirality + {atomno=43}.chirality + {atomno=44}.chirality + {atomno=45}.chirality + {atomno=46}.chirality + {atomno=47}.chirality + {atomno=48}.chirality
+print "FINISHED"
