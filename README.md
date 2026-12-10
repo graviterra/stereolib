@@ -419,12 +419,14 @@ How much geometry can you recover from a list of stereochemical descriptors? In 
 
 Other studies examine how a nested ligand comparison can change an alkene assignment, how to distinguish mirror configurations of a seven-site cage under straight-bond motion, and how two distinct glycan structures can share a computed systematic name. [Branched ligand priorities](docs/papers/fork-class-priority.md) · [Seven-site cage](docs/papers/strict-seven-site-cage.md) · [Glycan structures and names](docs/papers/glycan-name-collisions/README.md)
 
+For each end of a ring alkene, the endpoint reader can encode a strict atomic-number comparison in an acyclic molecule with one tetrahedral centre. In a census of 226 isotope-labelled hydrocarbon skeletons, this gave a deciding sphere and senior carrier for 332 of 452 ends. In the other 120, the unlabelled carriers could exchange and direct isotope substitution distinguished them. The table records which test decided each end. [Endpoint readings](docs/papers/data/alkene-endpoint-comparisons/tree.tsv) · [Reader](tools/alkene_rule1a_reporter.py) · [Molecular replay](validation/ring-chronology/check_alkene_tree_reporters.py) · [Lean proof of the direct isotope bound](TetraStereo/Combinatorics/AlkeneIsotopeCover.lean)
+
 ## Working with the source
 
 Sources live in [OneCenter](TetraStereo/OneCenter) (models, algorithms, proofs),
 [Engine](TetraStereo/Engine), [Certificate](TetraStereo/Certificate),
 [Examples](TetraStereo/Examples) and [UniversalProof](TetraStereo/UniversalProof). The
-[module inventory](source-modules.json) records 4,870 maintained Lean modules, or 4,871 source
+[module inventory](source-modules.json) records 4,876 maintained Lean modules, or 4,877 source
 files with the umbrella. A module count is
 not a theorem count, and the words "complete" or
 "universal" in a name do not override the hypotheses of its declarations.

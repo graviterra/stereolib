@@ -72,6 +72,8 @@ The generator below reproduces both complete tables. Each row gives the two eigh
 
 A separate replay replaces the exocyclic double bond with a tetrahedral carbon. Each of 96 configured inputs has four presentations, obtained by reversing the atom numbering, the order of tetrahedral records, or both. The molecular graph and the physical local hands are carried through each change. For 22 inputs, pinned Centres 1.0 gives both R and S across the four presentations. In one four-membered ring with methyl and H at the focus (`original.4.Me-H.0.1`), reversing just the record order changes its answer from S to R. The project reader gives S throughout that example and RDKit 2025.09.6 gives R throughout. The experiment establishes sensitivity to presentation in Centres. It leaves the chemical assignment of the disputed example open. [All 384 readings](data/branched-fork-transport/readings.tsv) · [Structures, permutations and replay](../../validation/ring-chronology/check_tetrahedral_fork_transport.py)
 
+The extended replay adds spacer and ring-exchange controls. It checks 36 exact ties and records 560 presentations, including the original panel. The extended table also records the sphere of the deciding comparison. [Extended readings](data/branched-fork-transport/extended-readings.tsv)
+
 ## Reproduction
 
 Set CP to the compiled stock Centres revision and Guava, as in the preceding study. Use Python with RDKit 2025.09.6 for molecular replays. The profile recurrence uses only the Python standard library. [Stock Centres revision](https://github.com/SiMolecule/centres/tree/aaed608ee1d917fcd5f72964d9ca6227bd790804)
@@ -86,7 +88,7 @@ python3 validation/ring-chronology/check_class_profile_ring_forks.py --export-ce
 javac --release 17 -cp "$CP" -d tmp/classes validation/ring-chronology/{CentresProbe,MixedRingOrderOracle}.java
 java -cp "tmp/classes:$CP" MixedRingOrderOracle < tmp/flags.tsv
 python3 validation/ring-chronology/check_tetrahedral_fork_transport.py tmp/fork-transport --classpath "tmp/classes:$CP"
-cmp tmp/fork-transport/readings.tsv docs/papers/data/branched-fork-transport/readings.tsv
+cmp tmp/fork-transport/readings.tsv docs/papers/data/branched-fork-transport/extended-readings.tsv
 java -cp "tmp/classes:$CP" MixedRingOrderOracle < tmp/fork-transport/stock.tsv
 ```
 

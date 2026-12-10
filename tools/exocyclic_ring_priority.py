@@ -7,6 +7,7 @@ from itertools import combinations, permutations
 from alkene_occurrence_priority import directed_components, retained_tree
 from mixed_ring_priority import CCW, CW, HALO_H, compare_donor_pairs
 from rdkit import Chem
+from reference_donor_order import prefix_pair_word
 
 SINGLE = Chem.BondType.SINGLE
 DOUBLE = Chem.BondType.DOUBLE
@@ -223,37 +224,17 @@ def _ordered_auxiliary_rows(
 
 def _prefix_like_pairs(pair, children, depths, prior_sign, classes, hands, refs):
     """Rank tied sibling subtrees against one reference, retaining Rules 1–4a."""
-    order = {}
-    like = {}
-
-    def compare(a, b):
-        queue = deque([(a, b)])
-        while queue:
-            x, y = queue.popleft()
-            if like[x] != like[y]:
-                return (1 if like[x] else -1), depths[x]
-            queue.extend(zip(order[x], order[y], strict=True))
-        return 0, None
-
-    for top, ref in zip(pair, refs, strict=True):
-        pending = [top]
-        nodes = []
-        while pending:
-            node = pending.pop()
-            nodes.append(node)
-            pending.extend(children[node])
-        for node in reversed(nodes):
-            if classes[node] == 2 and node not in hands:
-                return None
-            like[node] = classes[node] == 2 and hands[node] == ref
-
-            def compare_children(a, b, parent=node):
-                return prior_sign(parent, a, b) or compare(a, b)[0]
-
-            order[node] = sorted(
-                children[node], key=cmp_to_key(compare_children), reverse=True
-            )
-    return compare(*pair)
+    readings = [
+        prefix_pair_word(top, children, prior_sign, classes, hands, ref)
+        for top, ref in zip(pair, refs, strict=True)
+    ]
+    if any(reading is None for reading in readings):
+        return None
+    (left, nodes), (right, _) = readings
+    for a, b, node in zip(left, right, nodes, strict=True):
+        if a != b:
+            return (1 if a else -1), depths[node]
+    return 0, None
 
 
 def _ring_donors(mol, z, adj, root, partner, first, second, sites):
@@ -520,6 +501,8 @@ def compare_retained_ring_donors(
     limit,
     limit_error,
     rank_components,
+    *,
+    core_mode="consensus",
 ):
     """Compare two ring directions, retaining the full root for auxiliary hands.
 
@@ -548,7 +531,8 @@ def compare_retained_ring_donors(
         # A single-bonded focus has no alternative core duplication convention.
         # Assign the occurrence hands and sort tied junctions on its full tree.
         result = evaluate(prefix=True)
-        return result if result[0] == "4b" else (None, 0, None, result[3])
+        # An exact ring exchange fixes both exterior branches pointwise.
+        return result if result[0] in ("4b", "tie") else (None, 0, None, result[3])
 
     result = evaluate()
     _, forks, nested, _, _ = certified
@@ -563,6 +547,9 @@ def compare_retained_ring_donors(
     # A determinate legacy comparison can still have sorted descendants
     # without the earlier rules. Recompute every flat-fork Rule 4b decision
     # with the complete prefix, including the hands used as auxiliary labels.
+    if core_mode in ("full", "suppressed"):
+        selected = evaluate(prefix=True, core_partner=partner if core_mode == "full" else None)
+        return selected if selected[0] == "4b" else (None, 0, None, selected[3])
     first = evaluate(prefix=True)
     if first[0] != "4b":
         return None, 0, None, first[3]

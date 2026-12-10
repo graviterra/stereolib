@@ -10,15 +10,21 @@ from dataclasses import asdict, dataclass
 from itertools import combinations
 
 from alkene_occurrence_priority import reporters, retained_observations
+from branched_cage_priority import CageComparison, compare_cage_trees
+from core_copy_priority import compare_physical_exchange, compare_single_donors
 from exocyclic_ring_priority import compare_retained_ring_donors
 from mixed_ring_priority import ring_donor_comparison
-from monocyclic_alkene_priority import DOUBLE, SINGLE, ST, VALENCE
+from monocyclic_alkene_priority import DOUBLE, SINGLE, ST, VALENCE as MONOCYCLIC_VALENCE
+from signed_arm_exchange import find_signed_arm_exchange, supported_axis_drawing
 from rdkit import Chem
+
+VALENCE = {**MONOCYCLIC_VALENCE, 5: 3}
 
 # Isotope.java at Centres aaed608. Key zero is the natural-composition weight.
 # Rule2.java uses the integer mass number for explicit isotopes absent here.
 _WEIGHTS = {
     1: {0: 1.007941, 1: 1.007825, 2: 2.014102},
+    5: {0: 10.811028, 10: 10.012937, 11: 11.009305},
     6: {0: 12.010736, 12: 12.000000, 13: 13.003355},
     7: {0: 14.006703, 14: 14.003074, 15: 15.000109},
     8: {0: 15.999405, 16: 15.994915, 17: 16.999132, 18: 17.999161},
@@ -85,14 +91,20 @@ def _blocks(adj):
     return block
 
 
-def _graph(mol):
+def _graph(mol, *, allow_trigonal_boron=False):
     if mol is None or not mol.GetNumAtoms() or len(Chem.GetMolFrags(mol)) != 1:
         raise ValueError("Expected one connected molecule")
     m = Chem.Mol(mol)
     if any(
+        a.GetAtomicNum() == 5 and a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED
+        for a in m.GetAtoms()
+    ):
+        # Sanitization can clear a local tag on a trigonal boron.
+        raise ValueError("Unsupported stereochemical tag on boron")
+    if any(
         a.HasQuery()
         or a.GetIsAromatic()
-        or a.GetAtomicNum() not in VALENCE
+        or a.GetAtomicNum() not in (VALENCE if allow_trigonal_boron else MONOCYCLIC_VALENCE)
         or a.GetFormalCharge()
         or a.GetNumRadicalElectrons()
         for a in m.GetAtoms()
@@ -126,6 +138,12 @@ def _graph(mol):
         for i, ns in enumerate(adj)
     ):
         raise ValueError("Unsupported fixed neutral valence")
+    if any(
+        a.GetAtomicNum() == 5
+        and (a.GetDegree() != 3 or a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED)
+        for a in m.GetAtoms()
+    ):
+        raise ValueError("Expected untagged three-coordinate boron with single bonds")
     return m, z, adj, extra
 
 
@@ -409,17 +427,58 @@ class End:
     rule: str | None
     sphere: int | None
     states: int
-    unfolded_occurrences: int
+    unfolded_occurrences: int | None
     retained_occurrences: int = 0
+    physical_exchange_atoms: int = 0
+    signed_exchange: tuple[int, ...] | None = None
+    cage_comparison: CageComparison | None = None
+    bridge_lengths: tuple[int, int] | None = None
 
 
 @dataclass(frozen=True)
 class Reading:
     ends: tuple[End, End]
     descriptor: str | None
+    cage_profiles_cis_trans_to_cl: tuple[str, str] | None = None
 
 
-def read(mol, max_states=100_000, *, bond_index=None):
+def _unequal_bridge_lengths(mol, axis):
+    """Trace the two carbon bridges between the hubs of a bicyclo[a.b.0] monoalkene."""
+    x, y = axis
+    if mol.GetNumBonds() - mol.GetNumAtoms() != 1:
+        return None
+    if not supported_axis_drawing(mol, mol.GetBondBetweenAtoms(x, y)):
+        return None
+    carbons = 0
+    for atom in mol.GetAtoms():
+        if atom.GetAtomicNum() not in (1, 6) or atom.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED:
+            return None
+        carbons += atom.GetAtomicNum() == 6
+    lengths = ({}, {})
+    seen = set()
+    for neighbor in mol.GetAtomWithIdx(x).GetNeighbors():
+        first = neighbor.GetIdx()
+        if first == y:
+            continue
+        prev, cur, count = x, first, 0
+        while cur != y:
+            atom = mol.GetAtomWithIdx(cur)
+            if cur == x or cur in seen or atom.GetAtomicNum() != 6:
+                return None
+            seen.add(cur)
+            onward = [a.GetIdx() for a in atom.GetNeighbors() if a.GetIdx() != prev and a.GetAtomicNum() == 6]
+            if len(onward) != 1:
+                return None
+            prev, cur = cur, onward[0]
+            count += 1
+        lengths[0][first] = lengths[1][prev] = count
+    if len(seen) + 2 != carbons or len(set(lengths[0].values())) != 2:
+        return None
+    return lengths
+
+
+def read(mol, max_states=100_000, *, bond_index=None, core_copies="consensus",
+         cage_order="consensus"):
     """Rank the two arms at each endpoint and interpret the supplied carrier geometry.
 
     Rule 2 reads isotope masses after the complete Rule 1 comparison ties.
@@ -428,11 +487,33 @@ def read(mol, max_states=100_000, *, bond_index=None):
     Matched exocyclic ring arms can decide by Rule 4b or Rule 5. Exactly one
     Rule 5 end gives seqCis/seqTrans. A None descriptor can indicate missing
     geometry or unresolved priority.
-    All physical IDs follow RDKit after explicit H expansion.
+    For mirror-related ligands with distinct nearest Rule 1a donor sites of
+    uniform hand on each ray, and for admitted flat-fork Rule 4b wins,
+    core_copies selects full or suppressed focus-bond copies.
+    The default consensus requires both calculations to agree.
+    A verified cyclic arm exchange can also compare ordinary donor hands
+    that reverse on ring closure. When their relative parity and the first
+    deciding occurrence are certified, physical_exchange_atoms gives the
+    explicit atom count and unfolded_occurrences is None.
+    A signed_exchange gives a replayable atom permutation proving an exact tie.
+    On uniform branched cage trees, cage_order selects grouped or pooled Rule
+    4b readings. Consensus needs agreement on the senior arm. cage_comparison
+    reports both signs in input ligand order and their separate donor spheres.
+    cage_profiles_cis_trans_to_cl records the two signed ligand classes in
+    physical carrier order, including a specified pairing with an unresolved CIP label.
+    On unequal unsubstituted methylene bridges, bridge_lengths gives the two
+    carbon counts in local ligand order. The state budget bounds the number
+    of physical atoms scanned (including explicit H); states is this count per
+    end, and unfolded_occurrences is None. Smaller budgets use the usual
+    bounded occurrence comparison. All physical IDs follow RDKit after H expansion.
     """
+    if core_copies not in ("consensus", "full", "suppressed"):
+        raise ValueError("Expected consensus, full or suppressed for core_copies")
+    if cage_order not in ("consensus", "grouped", "pooled"):
+        raise ValueError("Expected consensus, grouped or pooled for cage_order")
     if type(max_states) is not int or max_states < 1:
         raise ValueError("Expected a positive per-endpoint state budget")
-    m, z, adj, extra = _graph(mol)
+    m, z, adj, extra = _graph(mol, allow_trigonal_boron=True)
     eligible = [
         b
         for b in m.GetBonds()
@@ -455,18 +536,72 @@ def read(mol, max_states=100_000, *, bond_index=None):
     blocks = _blocks(adj)
     offsets = _isotope_offsets(m)
     sites = reporters(m, z, adj, bond.GetIdx(), protected=axis)
+    has_boron = 5 in z
+    bridges = _unequal_bridge_lengths(m, axis) if len(z) <= max_states and len(extra) == 2 else None
     ends = []
     for k, v in enumerate(axis):
         starts = tuple(i for i in adj[v] if i != axis[1 - k])
+        if bridges is not None:
+            lengths = tuple(bridges[k][i] for i in starts)
+            shorter = min(lengths)
+            # Sphere b+1 reaches the opposite hub on the shorter bridge.
+            # In sphere b+2 its carbon continuations beat the methylene C,H,H.
+            ends.append(End(v, starts, starts[lengths.index(shorter)], "1a", shorter + 2,
+                            len(z), None, bridge_lengths=lengths))
+            continue
+        exchange = compare_physical_exchange(m, z, adj, v, axis[1 - k], starts, max_states)
+        if exchange is not None:
+            rule, sign, sphere = exchange
+            senior = starts[0] if sign > 0 else starts[1] if sign < 0 else None
+            ends.append(
+                End(v, starts, senior, rule, sphere, len(z), None, physical_exchange_atoms=len(z))
+            )
+            continue
+        # A verified exchange proves equality before auxiliary descriptors are
+        # needed. Preserve the earlier physical comparators and their evidence.
+        can_exchange = len(z) <= max_states and z[starts[0]] == z[starts[1]]
+        if has_boron and can_exchange:
+            cages = compare_cage_trees(m, z, adj, v, axis[1 - k], starts)
+            if cages is not None and cages.profiles[0] != cages.profiles[1]:
+                rule, sign, sphere = cages.decision(cage_order)
+                senior = starts[0] if sign > 0 else starts[1] if sign < 0 else None
+                ends.append(End(v, starts, senior, rule, sphere, len(z), None,
+                                cage_comparison=cages))
+                continue
+            image = find_signed_arm_exchange(m, v, axis[1 - k], starts)
+            if image is not None:
+                ends.append(End(v, starts, None, "tie", None, len(z), None,
+                                physical_exchange_atoms=len(z), signed_exchange=image,
+                                cage_comparison=cages))
+                continue
+            if cages is not None:
+                ends.append(End(v, starts, None, "tie", None, len(z), None,
+                                cage_comparison=cages))
+                continue
         focus = _Focus(z, adj, blocks, extra, v, starts, max_states, offsets, sites)
         rule, sign, sphere = focus.compare(0, 1)
         retained = focus.retained_size
         if not sign:
-            rule, sign, sphere, donor_size = compare_retained_ring_donors(
-                m, z, adj, extra, offsets, v, axis[1 - k], starts,
-                sites, max_states, StateLimitError, _compare
+            result = compare_single_donors(
+                m, z, adj, extra, offsets, v, axis[1 - k], starts, max_states,
+                StateLimitError, _compare, core_copies,
             )
+            if result is None:
+                result = compare_retained_ring_donors(
+                    m, z, adj, extra, offsets, v, axis[1 - k], starts,
+                    sites, max_states, StateLimitError, _compare, core_mode=core_copies,
+                )
+            rule, sign, sphere, donor_size = result
             retained = max(retained, donor_size)
+            if (not has_boron and can_exchange and rule is None and not retained
+                    and m.GetRingInfo().NumRings()
+                    and any(a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED
+                            for a in m.GetAtoms())):
+                image = find_signed_arm_exchange(m, v, axis[1 - k], starts)
+                if image is not None:
+                    ends.append(End(v, starts, None, "tie", None, len(focus.edges),
+                                    focus.size, retained, len(z), image))
+                    continue
         ends.append(
             End(
                 v,
@@ -480,6 +615,7 @@ def read(mol, max_states=100_000, *, bond_index=None):
             )
         )
     desc = None
+    paired_profiles = None
     stereo = bond.GetStereo()
     if stereo in (ST.STEREOCIS, ST.STEREOTRANS, ST.STEREOE, ST.STEREOZ):
         carriers = tuple(bond.GetStereoAtoms())
@@ -487,8 +623,15 @@ def read(mol, max_states=100_000, *, bond_index=None):
             c not in e.ligands for c, e in zip(carriers, ends, strict=True)
         ):
             raise ValueError("Bad double-bond geometry carrier")
+        same = stereo in (ST.STEREOCIS, ST.STEREOZ)
+        for k, end in enumerate(ends):
+            if end.cage_comparison is not None:
+                index = end.ligands.index(carriers[k])
+                if same != (z[carriers[1 - k]] == 17):
+                    index = 1 - index
+                words = end.cage_comparison.profiles
+                paired_profiles = (words[index], words[1 - index])
         if all(e.senior is not None for e in ends):
-            same = stereo in (ST.STEREOCIS, ST.STEREOZ)
             desc = (
                 "Z"
                 if same
@@ -500,7 +643,7 @@ def read(mol, max_states=100_000, *, bond_index=None):
                 desc = "seqCis" if desc == "Z" else "seqTrans"
     elif stereo not in (ST.STEREONONE, ST.STEREOANY):
         raise ValueError("Unsupported double-bond stereochemistry")
-    return Reading(tuple(ends), desc)
+    return Reading(tuple(ends), desc, paired_profiles)
 
 
 @dataclass(frozen=True)
@@ -524,7 +667,9 @@ def read_tetrahedral(mol, atom, max_states=100_000):
     carbon ring bearing flat ordinary forks can use Rule 4b with
     distinct, constitutionally achiral alkyl or haloalkyl focus branches or
     terminal H/halogens. An H/F focus with adjacent CH(CH(F)Cl) sites reports
-    a certified reflection tie as ring_rule="tie", priority=None.
+    a certified reflection tie as ring_rule="tie", priority=None. Certain
+    saturated flat-fork rings with distinct achiral exterior ligands also
+    admit a Rule 4b comparison or an exact ring-exchange tie.
     """
     if type(atom) is not int or mol is None or not 0 <= atom < mol.GetNumAtoms():
         raise ValueError("Expected an input atom index")
@@ -600,21 +745,106 @@ def read_tetrahedral(mol, atom, max_states=100_000):
     )
 
 
+def read_smiles(smiles, max_states=100_000, *, bond_index=None, core_copies="consensus",
+                cage_order="consensus"):
+    """Read a drawn alkene, retaining explicit cage-arm pairing from SMILES slashes."""
+    mol = Chem.MolFromSmiles(smiles)
+    options = dict(bond_index=bond_index, core_copies=core_copies, cage_order=cage_order)
+    result = read(mol, max_states, **options)
+    if not any(mark in smiles for mark in ("/", "\\")):
+        return result
+    endpoints = tuple(e.atom for e in result.ends)
+    axis = mol.GetBondBetweenAtoms(*endpoints)
+    if not any(e.cage_comparison or e.bridge_lengths for e in result.ends):
+        # The bounded occurrence comparison may finish below the physical
+        # certificate's budget. Recognize the same drawing independently of
+        # the ranking route, without allocating any new occurrence states.
+        if axis.GetStereo() != ST.STEREONONE or _unequal_bridge_lengths(mol, endpoints) is None:
+            return result
+    # Legacy SMILES stereo cleanup can erase both carrier slashes on these
+    # matched arms or on small cyclic alkenes. Recover only the selected axis geometry,
+    # keeping the ordinary parser's atom numbering and local configurations.
+    drawn = Chem.MolFromSmiles(smiles, sanitize=False)
+    Chem.SanitizeMol(drawn)
+    axes = [b for b in drawn.GetBonds() if b.GetBondType() == DOUBLE]
+    if len(axes) != 1 or not supported_axis_drawing(drawn, axes[0]):
+        raise ValueError("Inconsistent or unsupported bond directions on cage alkene")
+    if axis.GetStereo() != ST.STEREONONE:
+        return result
+    Chem.SetBondStereoFromDirections(drawn)
+    drawn = Chem.RemoveHs(drawn)
+
+    def indexed_graph(m):
+        atoms = [(a.GetAtomicNum(), a.GetIsotope()) for a in m.GetAtoms()]
+        bonds = [(b.GetBeginAtomIdx(), b.GetEndAtomIdx(), b.GetBondType()) for b in m.GetBonds()]
+        return atoms, bonds
+
+    if indexed_graph(mol) != indexed_graph(drawn):
+        return result
+    source = drawn.GetBondWithIdx(axis.GetIdx())
+    if source.GetStereo() not in (ST.STEREOCIS, ST.STEREOTRANS, ST.STEREOE, ST.STEREOZ):
+        return result
+    axis.SetStereoAtoms(*source.GetStereoAtoms())
+    axis.SetStereo(source.GetStereo())
+    return read(mol, max_states, **options)
+
+
+def read_pairing_smiles(smiles, max_states=100_000, *, bond_index=None):
+    """Compare both formal pairings of a marked C=C with all other input frames fixed.
+
+    Read slash directions before stereogenicity cleanup. Bond indices refer
+    to the literal SMILES graph, including any separately written hydrogen.
+    """
+    from alkene_pairing_action import analyze_pairing
+
+    params = Chem.SmilesParserParams()
+    params.allowCXSMILES = False
+    params.parseName = False
+    params.sanitize = False
+    params.removeHs = False
+    mol = Chem.MolFromSmiles(smiles, params)
+    if mol is None:
+        raise ValueError("Invalid directional SMILES")
+    # Analyze the literal tags. The graph admission step checks them before
+    # sanitization (which can erase a tag, e.g. on trigonal boron).
+    Chem.SetBondStereoFromDirections(mol)
+    if bond_index is None:
+        axes = [b.GetIdx() for b in mol.GetBonds() if b.GetBondType() == DOUBLE and all(
+            a.GetAtomicNum() == 6 and all(other.GetIdx() == b.GetIdx() or other.GetBondType() == SINGLE
+                                          for other in a.GetBonds())
+            for a in (b.GetBeginAtom(), b.GetEndAtom()))]
+        if len(axes) != 1:
+            raise ValueError("Select one ordinary carbon double bond with --bond")
+        bond_index = axes[0]
+    return analyze_pairing(mol, bond_index, max_states=max_states)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("smiles")
     p.add_argument("--max-states", type=int, default=100_000)
+    p.add_argument("--cage-order", choices=("consensus", "grouped", "pooled"),
+                   default="consensus", help="Rule 4b branch ordering for uniform cage trees")
+    p.add_argument("--pairing-orbits", action="store_true",
+                   help="compare the two formal alkene pairings by signed graph symmetry")
+    p.add_argument("--core-copies", choices=("consensus", "full", "suppressed"), default="consensus",
+                   help="focus-bond convention for supported alkene donor comparisons")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--bond", type=int, help="index of the target carbon double bond")
     mode.add_argument("--atom", type=int, help="index of a tetrahedral carbon")
     args = p.parse_args()
     try:
-        m = Chem.MolFromSmiles(args.smiles)
-        result = (
-            read(m, args.max_states, bond_index=args.bond)
-            if args.atom is None
-            else read_tetrahedral(m, args.atom, args.max_states)
-        )
+        if args.atom is not None and (args.core_copies != "consensus" or args.cage_order != "consensus"):
+            p.error("--core-copies and --cage-order apply to alkene comparisons")
+        if args.pairing_orbits:
+            if args.atom is not None or args.core_copies != "consensus" or args.cage_order != "consensus":
+                p.error("--pairing-orbits compares alkene geometry independently of CIP options")
+            result = read_pairing_smiles(args.smiles, args.max_states, bond_index=args.bond)
+        elif args.atom is None:
+            result = read_smiles(args.smiles, args.max_states, bond_index=args.bond,
+                                 core_copies=args.core_copies, cage_order=args.cage_order)
+        else:
+            result = read_tetrahedral(Chem.MolFromSmiles(args.smiles), args.atom, args.max_states)
     except ValueError as exc:
         p.error(str(exc))
     print(json.dumps(asdict(result), indent=2))

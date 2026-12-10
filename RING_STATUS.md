@@ -812,8 +812,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,870 maintained Lean modules.
-The original umbrella brings the package total to 4,871 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,876 maintained Lean modules.
+The original umbrella brings the package total to 4,877 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.
