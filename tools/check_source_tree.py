@@ -38,6 +38,10 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'tools/ring_torsion_signs.py',
+    'validation/ring-chronology/check_ring_torsion_signs.py',
+    'validation/ring-chronology/check_puckering_mirror_motion.py',
+    'validation/ring-chronology/check_crystal_ring_torsions.py',
     'docs/papers/data/shared-ring-junctions/alkene/census.tsv',
     'docs/papers/data/shared-ring-junctions/alkene/coordinates.sdf',
     'docs/papers/data/shared-ring-junctions/alkene/coordinates.tsv',

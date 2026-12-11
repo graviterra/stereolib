@@ -40,6 +40,7 @@
     "TetraStereo.Combinatorics.ForkPriorityBlocks",
     "TetraStereo.Combinatorics.IsotopePriorityCycle",
     "TetraStereo.Combinatorics.LateIsotopeFork",
+    "TetraStereo.Combinatorics.MirrorMotionChart",
     "TetraStereo.Combinatorics.MultipleBondRootTransport",
     "TetraStereo.Combinatorics.PendantIsotopeRow",
     "TetraStereo.Combinatorics.PolycyclicDonorWords",

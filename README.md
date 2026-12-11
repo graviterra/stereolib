@@ -18,6 +18,12 @@ Both parts matter. A ring cannot pass from a knotted embedding to an unknotted o
 
 A five-ring example shows why the choice of what to encode matters. Observing opposite hands at **adjacent** junctions or at **nonadjacent** junctions records different site information. Both observations allow exactly the same six completed stereoisomers in the local-frame model. A code for possible completions can therefore merge these records. A code for the observed sites must distinguish them. [Five-ring derivation and replay](RING_STATUS.md#testing-an-encoding-against-allowed-motions)
 
+## Which bends can coexist in a ring?
+
+Start with a strictly convex planar ring and keep every bond length fixed. Give each consecutive group of four atoms a sign according to which side of the first three atoms the fourth occupies, with zero for coplanarity. **A nonplanar pattern occurs arbitrarily close to the starting ring exactly when its nonzero signs change at least four times around the ring.** Count the last-to-first transition. Every prescribed zero can stay exactly zero. For a six-membered ring with no zero bends, that admits **32 of the 64** possible sign patterns. [Proof, fixed-length example and replay](RING_STATUS.md#ring-bends-at-fixed-bond-lengths)
+
+A separate five-carbon model shows what one isotope changes. With five perimeter bonds and two diagonals held at fixed lengths, every path from a chiral shape to its mirror passes through an achiral shape. Mark one of the two exchangeable outer carbons with an isotope and the **same path, at exactly the same coordinates**, stays chiral throughout. The mark removes the exchange that once superimposed the intermediate shape on its mirror. [Exact motion and symmetry check](validation/ring-chronology/check_puckering_mirror_motion.py)
+
 ## Predicting isotope placement before synthesis
 
 **In a computed C₂₄H₄₀ cage, placing one ¹³C at either of two constitutionally equivalent carbon sites gives E at one site and Z at the other.** All 64 atomic coordinates stay fixed. Even with the isotope retained, the labelled products have identical connectivity. The fixed geometry makes the two sites diastereotopic. [Molecular graph, coordinates and assignments](docs/papers/crosslinked-alkene-equal-arrivals.md)
