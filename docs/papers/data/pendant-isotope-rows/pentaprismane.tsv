@@ -1,0 +1,4 @@
+lower_4_hydrogen	lower	upper	senior_at_lower_0	rule	sphere	phase	backward_atom	forward_atom
+0	SSSRR	SSRRS	forward	2	2	recursive sort	3	2
+1	SSSRR	SSRRS	forward	2	2	shallow sort	14	11
+2	RSSRR	SSRRS	backward	2	2	shallow sort	14	11

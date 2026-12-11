@@ -21,6 +21,31 @@ exactly the columns satisfying 2j = a (mod p) retain the rail tie. Every
 other vertex has three distinct carbon-carrier orbits and a hydrogen.
 These are local graph-orbit distinctions for a specified isotope pattern.
 
+For the regular outward-H geometry, a tied column has an improper mirror
+exchanging its two rail ports. Through Rule 4c this preserves the comparison:
+R/S hands invert together, like/unlike comparisons persist, and r/s values
+persist. At n>=5 Rule 1a already gives rail > rung at the fresh focus and
+parent > continuing rail > rung > H at either retained rail entry. These
+orders are witnessed within five bonds of the corresponding comparison
+focus. The retained entry uses the SAME original tree redirected by one
+edge; six bonds of original growth suffice. At that depth, n>=7 has the
+same rooted atom-labelled occurrence tree as the infinite ladder: a path
+cannot travel n columns and return to a congruent vertex. Only ancestor
+collisions within one path produce return duplicates. Different paths
+are separate occurrences. Direct finite checks close n=5 and n=6. See
+validation/ring-chronology/check_prism_entry_priorities.py for the rows.
+
+Write h for the hand of [back rail, forward rail, rung, H] on one layer;
+rotational symmetry of the uncoloured coordinates makes it constant. The
+forward entry has hand h and the backward entry has the opposite hand. If
+h=R, the forward entry wins at Rule 5 and interchanging the two rails gives
+S at the root. If h=S, the backward entry wins and the root already reads S.
+The single mirror-sensitive pair gives lowercase s for every tied site.
+At n=3 the fresh rung precedes both rails (an even shift) and the retained
+entry instead orders parent > rung > continuation > H (one swap). Reversing
+the senior rail therefore gives r. None of these strict Rule 1a inequalities
+depends on the isotope word. Isotopes select which rail pairs retain a tie.
+
 If d = gcd(p,2) divides a, the congruence has d*n/p tied columns; otherwise
 there are none. Zero marks leave every column tied. One mark leaves its own
 column tied. Two marks suffice in every admitted size: mark top column 0 and
@@ -44,6 +69,14 @@ class PrismSites:
     @property
     def strict_sites(self):
         return 2 * len(self.strict_columns)
+
+    @property
+    def lowercase_descriptor(self):
+        """Rule 5 letter shared by both sites in every tied column, if present."""
+        if not self.tied_columns:
+            return None
+        n = len(self.tied_columns) + len(self.strict_columns)
+        return "r" if n == 3 else "s"
 
 
 def _check_size(n):

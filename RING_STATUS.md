@@ -2,6 +2,24 @@
 
 The public tetrahedral evaluator has a recursive source characterization. Independent chemical correctness for every ring in the intended domain remains open. This page records the domains, molecular witnesses and verification history. [Project overview](README.md) · [Evaluator and replay guide](docs/ring-evaluator.md)
 
+## When six child descriptors give opposite alkene assignments
+
+Two computed alkenes have identical auxiliary descriptors at all six children of their branched arms. In one structure the left fork reads *r* and the right reads *R*. In the other the forks read *R* and *r*. The arm with the ordinary stereogenic fork takes priority under Rule 4a. That switch gives **E in the first structure and Z in the second**. Reflection preserves each alkene assignment. The coordinate table gives the four readings under the names beginning with `same-auxiliaries`. [Endpoint readings](docs/papers/data/tied-child-ring/parent-3d/endpoints.tsv) · [Coordinates](docs/papers/data/tied-child-ring/parent-3d/coordinates.sdf) · [Coordinate replay](validation/ring-chronology/check_tied_parent_coordinates.py)
+
+Across four related ring templates, the comparison covers **4,495 distinct canonical SMILES** at a fixed alkene face. The two sorting procedures differ in how they order children whose priorities were established earlier. The rank test checks all 4,495 observations under each procedure. The finite result characterizes these templates. A general chemical justification for choosing a procedure remains open. [Rank table](docs/papers/data/tied-child-ring/ranks.tsv) · [Lean theorem](TetraStereo/Combinatorics/EndpointRankSeparation.lean) · [Two sorting procedures](tools/centres_rule4a_inheritance.py)
+
+To reproduce the rank check from the deposited observations, run this command from the repository root with Python 3.11+ and RDKit 2025.09.6.
+
+```sh
+python3 validation/ring-chronology/check_endpoint_rank_separation.py --observations docs/papers/data/tied-child-ring/orbits --table /tmp/stereolib-endpoint-ranks.tsv
+```
+
+The coordinate replay uses a JDK, NumPy, RDKit and three pinned Java inputs plus the original sorter source. The driver checks the supplied files before comparing the two sorting procedures. [Centres 1.0](https://github.com/SiMolecule/centres/releases/download/1.0/centres.jar) · [Sorter source](https://github.com/SiMolecule/centres/blob/aaed608ee1d917fcd5f72964d9ca6227bd790804/core/src/main/java/com/simolecule/centres/rules/Sort.java) · [Jmol 14.29.17](https://repo.maven.apache.org/maven2/net/sourceforge/jmol/jmol/14.29.17/jmol-14.29.17.jar) · [Jmol sources](https://repo.maven.apache.org/maven2/net/sourceforge/jmol/jmol/14.29.17/jmol-14.29.17-sources.jar)
+
+A separate coordinate panel compares Jmol, RDKit and pinned Centres 1.0 across 81 structures. In six cases Jmol and Centres assign opposite E/Z descriptors. The deposited table identifies each molecule and its readings. [81-structure census](docs/papers/data/unmarked-fork-order/census.tsv) · [Atom readings](docs/papers/data/unmarked-fork-order/atoms.tsv)
+
+Related coordinate and isotope studies are available with their input structures and comparison tables. [Isotope placements on carbon cages](docs/papers/data/carbon-isotope-cages) · [Prism isotope masses](docs/papers/data/prism-isotope-masses) · [Isotopes on side chains](docs/papers/data/pendant-isotope-rows) · [Late isotope decisions](docs/papers/data/late-isotope-forks) · [Endocyclic alkene controls](docs/papers/data/endocyclic-fork-controls) · [Three-child ring census](docs/papers/data/three-child-ring/census.tsv)
+
 ## When isotope comparisons give a cycle
 
 A computed tetrahedral carbon carries four arms that differ in isotope content. Permuting the branches in its SMILES and adjusting the tetrahedral token preserves the configured molecule. In the connected carbon-13 example (`four-pyridyl-C13` in the table), pinned CDK/Centres 1.0 gives R for 12 presentations and S for 12. RDKit 2025.09.6 gives S for all 24. A three-arm control exposes the underlying pairwise comparisons directly. A outranks B, B outranks C and C outranks A. A Lean theorem rules out a transitive order with these three signs. A second theorem classifies the insertion sort on all 64 strict orientations of four ligands. These observations establish a problem with the pinned assignment procedure. An independent chemical justification is still needed to choose a general mass convention for duplicate atoms. [All input SMILES and readings](docs/papers/data/isotope-priority-cycle/serializations.tsv) · [Pairwise comparisons](docs/papers/data/isotope-priority-cycle/cycles.tsv) · [Cycle theorem](TetraStereo/Combinatorics/IsotopePriorityCycle.lean) · [Four-ligand theorem](TetraStereo/Combinatorics/TetrahedralPriorityTournament.lean)
@@ -832,8 +850,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,881 maintained Lean modules.
-The original umbrella brings the package total to 4,882 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,887 maintained Lean modules.
+The original umbrella brings the package total to 4,888 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

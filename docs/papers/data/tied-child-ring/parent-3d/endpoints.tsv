@@ -1,0 +1,13 @@
+name	descriptor	left_priority	cosine_left	cosine_right	nonbonded_min_A	Jmol	Jmol_branched_rule	Jmol_CH_rule	carrier_L	fork_L	carrier_R	fork_R
+same-auxiliaries-pseudo-left	E	-1	0.999205	-0.999017	1.752078	E	4a	1a	R	r	S	R
+same-auxiliaries-pseudo-left-reflected	E	-1	0.999205	-0.999017	1.752078	E	4a	1a	S	r	R	S
+same-auxiliaries-pseudo-right	Z	1	0.999367	-0.999247	1.794494	Z	4a	1a	R	R	S	r
+same-auxiliaries-pseudo-right-reflected	Z	1	0.999367	-0.999247	1.794494	Z	4a	1a	S	S	R	r
+same-auxiliaries-invert-forks	E	-1	0.999598	-0.999149	1.788055	E	4a	1a	R	s	S	S
+same-auxiliaries-invert-forks-reflected	E	-1	0.999598	-0.999149	1.788055	E	4a	1a	S	s	R	R
+same-auxiliaries-reverse-alkene	Z	-1	-0.998680	0.999282	1.863105	Z	4a	1a	R	r	S	R
+same-auxiliaries-reverse-alkene-reflected	Z	-1	-0.998680	0.999282	1.863105	Z	4a	1a	S	r	R	S
+singleton-exposed	Z	1	0.999476	-0.998989	1.679796	Z	4a	1a	R	Unknown	S	Unknown
+singleton-exposed-reflected	Z	1	0.999476	-0.998989	1.679796	Z	4a	1a	S	Unknown	R	Unknown
+singleton-preempted	E	-1	0.999653	-0.998877	1.723443	E	4a	1a	R	Unknown	S	S
+singleton-preempted-reflected	E	-1	0.999653	-0.998877	1.723443	E	4a	1a	S	Unknown	R	R

@@ -1,0 +1,327 @@
+{
+  "carbon_indices": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      2
+    ]
+  ],
+  "group_order": 24,
+  "placements_by_carbon_13_count": [
+    {
+      "carbon_13_count": 0,
+      "indexed_placements": 1,
+      "all_strict_chiral": 0,
+      "all_strict_achiral": 0
+    },
+    {
+      "carbon_13_count": 1,
+      "indexed_placements": 12,
+      "all_strict_chiral": 0,
+      "all_strict_achiral": 0
+    },
+    {
+      "carbon_13_count": 2,
+      "indexed_placements": 66,
+      "all_strict_chiral": 36,
+      "all_strict_achiral": 0
+    },
+    {
+      "carbon_13_count": 3,
+      "indexed_placements": 220,
+      "all_strict_chiral": 176,
+      "all_strict_achiral": 0
+    },
+    {
+      "carbon_13_count": 4,
+      "indexed_placements": 495,
+      "all_strict_chiral": 408,
+      "all_strict_achiral": 6
+    },
+    {
+      "carbon_13_count": 5,
+      "indexed_placements": 792,
+      "all_strict_chiral": 672,
+      "all_strict_achiral": 0
+    },
+    {
+      "carbon_13_count": 6,
+      "indexed_placements": 924,
+      "all_strict_chiral": 832,
+      "all_strict_achiral": 0
+    },
+    {
+      "carbon_13_count": 7,
+      "indexed_placements": 792,
+      "all_strict_chiral": 672,
+      "all_strict_achiral": 0
+    },
+    {
+      "carbon_13_count": 8,
+      "indexed_placements": 495,
+      "all_strict_chiral": 408,
+      "all_strict_achiral": 6
+    },
+    {
+      "carbon_13_count": 9,
+      "indexed_placements": 220,
+      "all_strict_chiral": 176,
+      "all_strict_achiral": 0
+    },
+    {
+      "carbon_13_count": 10,
+      "indexed_placements": 66,
+      "all_strict_chiral": 36,
+      "all_strict_achiral": 0
+    },
+    {
+      "carbon_13_count": 11,
+      "indexed_placements": 12,
+      "all_strict_chiral": 0,
+      "all_strict_achiral": 0
+    },
+    {
+      "carbon_13_count": 12,
+      "indexed_placements": 1,
+      "all_strict_chiral": 0,
+      "all_strict_achiral": 0
+    }
+  ],
+  "distribution": [
+    {
+      "carbon_13_count": 0,
+      "strict_sites": 0,
+      "achiral": true,
+      "indexed_placements": 1
+    },
+    {
+      "carbon_13_count": 1,
+      "strict_sites": 10,
+      "achiral": true,
+      "indexed_placements": 12
+    },
+    {
+      "carbon_13_count": 2,
+      "strict_sites": 8,
+      "achiral": true,
+      "indexed_placements": 6
+    },
+    {
+      "carbon_13_count": 2,
+      "strict_sites": 10,
+      "achiral": true,
+      "indexed_placements": 24
+    },
+    {
+      "carbon_13_count": 2,
+      "strict_sites": 12,
+      "achiral": false,
+      "indexed_placements": 36
+    },
+    {
+      "carbon_13_count": 3,
+      "strict_sites": 6,
+      "achiral": true,
+      "indexed_placements": 8
+    },
+    {
+      "carbon_13_count": 3,
+      "strict_sites": 10,
+      "achiral": true,
+      "indexed_placements": 36
+    },
+    {
+      "carbon_13_count": 3,
+      "strict_sites": 12,
+      "achiral": false,
+      "indexed_placements": 176
+    },
+    {
+      "carbon_13_count": 4,
+      "strict_sites": 8,
+      "achiral": true,
+      "indexed_placements": 9
+    },
+    {
+      "carbon_13_count": 4,
+      "strict_sites": 10,
+      "achiral": true,
+      "indexed_placements": 72
+    },
+    {
+      "carbon_13_count": 4,
+      "strict_sites": 12,
+      "achiral": false,
+      "indexed_placements": 408
+    },
+    {
+      "carbon_13_count": 4,
+      "strict_sites": 12,
+      "achiral": true,
+      "indexed_placements": 6
+    },
+    {
+      "carbon_13_count": 5,
+      "strict_sites": 10,
+      "achiral": true,
+      "indexed_placements": 120
+    },
+    {
+      "carbon_13_count": 5,
+      "strict_sites": 12,
+      "achiral": false,
+      "indexed_placements": 672
+    },
+    {
+      "carbon_13_count": 6,
+      "strict_sites": 6,
+      "achiral": true,
+      "indexed_placements": 8
+    },
+    {
+      "carbon_13_count": 6,
+      "strict_sites": 8,
+      "achiral": true,
+      "indexed_placements": 12
+    },
+    {
+      "carbon_13_count": 6,
+      "strict_sites": 10,
+      "achiral": true,
+      "indexed_placements": 72
+    },
+    {
+      "carbon_13_count": 6,
+      "strict_sites": 12,
+      "achiral": false,
+      "indexed_placements": 832
+    },
+    {
+      "carbon_13_count": 7,
+      "strict_sites": 10,
+      "achiral": true,
+      "indexed_placements": 120
+    },
+    {
+      "carbon_13_count": 7,
+      "strict_sites": 12,
+      "achiral": false,
+      "indexed_placements": 672
+    },
+    {
+      "carbon_13_count": 8,
+      "strict_sites": 8,
+      "achiral": true,
+      "indexed_placements": 9
+    },
+    {
+      "carbon_13_count": 8,
+      "strict_sites": 10,
+      "achiral": true,
+      "indexed_placements": 72
+    },
+    {
+      "carbon_13_count": 8,
+      "strict_sites": 12,
+      "achiral": false,
+      "indexed_placements": 408
+    },
+    {
+      "carbon_13_count": 8,
+      "strict_sites": 12,
+      "achiral": true,
+      "indexed_placements": 6
+    },
+    {
+      "carbon_13_count": 9,
+      "strict_sites": 6,
+      "achiral": true,
+      "indexed_placements": 8
+    },
+    {
+      "carbon_13_count": 9,
+      "strict_sites": 10,
+      "achiral": true,
+      "indexed_placements": 36
+    },
+    {
+      "carbon_13_count": 9,
+      "strict_sites": 12,
+      "achiral": false,
+      "indexed_placements": 176
+    },
+    {
+      "carbon_13_count": 10,
+      "strict_sites": 8,
+      "achiral": true,
+      "indexed_placements": 6
+    },
+    {
+      "carbon_13_count": 10,
+      "strict_sites": 10,
+      "achiral": true,
+      "indexed_placements": 24
+    },
+    {
+      "carbon_13_count": 10,
+      "strict_sites": 12,
+      "achiral": false,
+      "indexed_placements": 36
+    },
+    {
+      "carbon_13_count": 11,
+      "strict_sites": 10,
+      "achiral": true,
+      "indexed_placements": 12
+    },
+    {
+      "carbon_13_count": 12,
+      "strict_sites": 0,
+      "achiral": true,
+      "indexed_placements": 1
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+name	nonbonded_min	nonbonded_atoms	heavy_nonbonded_min	heavy_nonbonded_atoms	close_sub_1A	closest_CC_bond	longest_CC_bond	CC_double	left_dihedral_deg	right_dihedral_deg
+ring8-flip0-swap0-C	1.862	100/106	2.560	1/29	0	1.447	1.669	1.332	-1.58	-176.84
+ring8-flip1-swap0-C	1.741	108/131	2.582	1/27	0	1.459	1.672	1.353	176.85	1.54
+ring9-flip0-swap0-C	1.842	58/116	2.814	2/32	0	1.457	1.694	1.357	-2.02	177.40
+ring9-flip1-swap0-C	1.793	114/137	2.708	1/28	0	1.474	1.670	1.349	177.42	1.97
+ring10-flip0-swap0-C	1.791	61/92	2.918	16/19	0	1.485	1.675	1.361	-2.08	177.91
+ring10-flip1-swap0-C	1.865	111/121	2.906	44/46	0	1.490	1.678	1.363	-177.89	2.06
+three-classes-ring8-flip0-swap0-C	1.934	73/116	2.577	1/37	0	1.447	1.659	1.337	-1.41	-176.69
+three-classes-ring8-flip1-swap0-C	1.915	140/171	2.526	1/35	0	1.447	1.696	1.337	176.77	1.51
+three-classes-ring9-flip0-swap0-C	1.808	78/105	2.830	1/39	0	1.460	1.731	1.359	-2.09	177.49
+three-classes-ring9-flip1-swap0-C	1.731	74/104	2.809	27/30	0	1.479	1.732	1.351	177.65	2.06
+three-classes-ring10-flip0-swap0-C	1.911	76/154	2.865	68/71	0	1.481	1.743	1.361	-2.01	177.77
+three-classes-ring10-flip1-swap0-C	1.864	76/77	2.837	48/51	0	1.487	1.707	1.362	-177.73	-1.89

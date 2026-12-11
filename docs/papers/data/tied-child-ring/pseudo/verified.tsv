@@ -1,0 +1,17 @@
+model	rdkit	jmol	branched_rule	other_rule	stock_internal	stock_branched_prefix	stock_other_prefix	stock_carrier_fork_aux_L_R	candidate_internal	candidate_branched_prefix	candidate_other_prefix	candidate_carrier_fork_aux_L_R
+1110_1110-f0-m0	E	E	4b	1a	E	0,0,0,0,0,-1	1	R,S,S,S	E	0,0,0,0,0,-1	1	R,S,S,S
+1110_1110-f0-m1	E	E	4b	1a	E	0,0,0,0,0,-1	1	S,R,R,R	E	0,0,0,0,0,-1	1	S,R,R,R
+1110_1110-f1-m0	Z	Z	4b	1a	Z	0,0,0,0,0,-1	1	R,S,S,S	Z	0,0,0,0,0,-1	1	R,S,S,S
+1110_1110-f1-m1	Z	Z	4b	1a	Z	0,0,0,0,0,-1	1	S,R,R,R	Z	0,0,0,0,0,-1	1	S,R,R,R
+1110_1111-f0-m0	z	z	5	1a	seqCis	0,0,0,0,0,0,0,2	1	R,S,S,R	seqCis	0,0,0,0,0,0,0,2	1	R,S,S,R
+1110_1111-f0-m1	e	e	5	1a	seqTrans	0,0,0,0,0,0,0,-2	1	S,R,R,S	seqTrans	0,0,0,0,0,0,0,-2	1	S,R,R,S
+1110_1111-f1-m0	e	e	5	1a	seqTrans	0,0,0,0,0,0,0,2	1	R,S,S,R	seqTrans	0,0,0,0,0,0,0,2	1	R,S,S,R
+1110_1111-f1-m1	z	z	5	1a	seqCis	0,0,0,0,0,0,0,-2	1	S,R,R,S	seqCis	0,0,0,0,0,0,0,-2	1	S,R,R,S
+1111_1110-f0-m0	z	z	5	1a	seqCis	0,0,0,0,0,0,0,2	1	R,R,S,S	seqCis	0,0,0,0,0,0,0,2	1	R,R,S,S
+1111_1110-f0-m1	e	e	5	1a	seqTrans	0,0,0,0,0,0,0,-2	1	S,S,R,R	seqTrans	0,0,0,0,0,0,0,-2	1	S,S,R,R
+1111_1110-f1-m0	e	e	5	1a	seqTrans	0,0,0,0,0,0,0,2	1	R,R,S,S	seqTrans	0,0,0,0,0,0,0,2	1	R,R,S,S
+1111_1110-f1-m1	z	z	5	1a	seqCis	0,0,0,0,0,0,0,-2	1	S,S,R,R	seqCis	0,0,0,0,0,0,0,-2	1	S,S,R,R
+1111_1111-f0-m0	Z	Z	4b	1a	Z	0,0,0,0,0,1	1	R,R,S,R	Z	0,0,0,0,0,1	1	R,R,S,R
+1111_1111-f0-m1	Z	Z	4b	1a	Z	0,0,0,0,0,1	1	S,S,R,S	Z	0,0,0,0,0,1	1	S,S,R,S
+1111_1111-f1-m0	E	E	4b	1a	E	0,0,0,0,0,1	1	R,R,S,R	E	0,0,0,0,0,1	1	R,R,S,R
+1111_1111-f1-m1	E	E	4b	1a	E	0,0,0,0,0,1	1	S,S,R,S	E	0,0,0,0,0,1	1	S,S,R,S
