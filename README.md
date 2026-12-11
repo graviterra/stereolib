@@ -4,6 +4,20 @@ Stereolib studies how molecular structure and geometry determine stereochemical 
 
 **Proof status.** Lean establishes the whole descriptor report for a restricted acyclic domain and proves results for specified ring procedures and families. A proof of chemical correctness for every ring in the intended domain remains open. [Proof scope and open questions](RING_STATUS.md) · [Public evaluator guide](docs/ring-evaluator.md)
 
+## When does an encoding preserve a configuration?
+
+**Two realizations have the same configuration in a chosen motion model if one can move continuously to the other after a single permitted relabelling of the whole molecule.** For a constitution $G$, let $X_G$ contain its allowed labelled geometries. Its path components group geometries connected by allowed motion. Relabellings that preserve the chemistry and the motion model then act on those components, giving
+
+$$
+\mathcal C(G) = \pi_0(X_G) / \operatorname{Aut}_{\mathrm{allowed}}(G).
+$$
+
+Both parts matter. A ring cannot pass from a knotted embedding to an unknotted one while its strands stay disjoint. In a rigid tetrahedral model of dichlorofluoromethane, exchanging the two indistinguishable chlorines identifies the mirror drawings. Use ³⁵Cl at one site and ³⁷Cl at the other, and the drawings have distinct configurations. RDKit reads them as **R** and **S**. [Examples and replay](RING_STATUS.md#testing-an-encoding-against-allowed-motions)
+
+**This gives an exact test for information loss.** On a fixed finite constitution, compare “same configuration” with “same code.” A disagreement gives two geometries that the encoding incorrectly merges or separates. When the model, relabellings and code equality have effective descriptions by real polynomial constraints with algebraic coefficients, this question is decidable over **every allowed realization**, with no bound on ring count. Lean proves the connectivity and relabelling step. The general decision argument uses classical real algebraic geometry. Choosing which motions preserve configuration is the chemical input. [Argument and scope](RING_STATUS.md#testing-an-encoding-against-allowed-motions) · [Lean proof](TetraStereo/Combinatorics/ConfigurationSpaceCells.lean) · [Basu, Pollack and Roy](https://doi.org/10.1007/3-540-33099-2)
+
+A five-ring example shows why the choice of what to encode matters. Observing opposite hands at **adjacent** junctions or at **nonadjacent** junctions records different site information. Both observations allow exactly the same six completed stereoisomers in the local-frame model. A code for possible completions can therefore merge these records. A code for the observed sites must distinguish them. [Five-ring derivation and replay](RING_STATUS.md#testing-an-encoding-against-allowed-motions)
+
 ## Predicting isotope placement before synthesis
 
 **In a computed C₂₄H₄₀ cage, placing one ¹³C at either of two constitutionally equivalent carbon sites gives E at one site and Z at the other.** All 64 atomic coordinates stay fixed. Even with the isotope retained, the labelled products have identical connectivity. The fixed geometry makes the two sites diastereotopic. [Molecular graph, coordinates and assignments](docs/papers/crosslinked-alkene-equal-arrivals.md)

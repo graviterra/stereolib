@@ -2,6 +2,28 @@
 
 The public tetrahedral evaluator has a recursive source characterization. Independent chemical correctness for every ring in the intended domain remains open. This page records the domains, molecular witnesses and verification history. [Project overview](README.md) · [Evaluator and replay guide](docs/ring-evaluator.md)
 
+## Testing an encoding against allowed motions
+
+Fix the constitution, its isotope and bond labels, and the space of allowed labelled realizations. Suppose the allowed motions are the continuous paths in that space. A permitted relabelling of all atoms must preserve the model in both directions. Two states then represent the same configuration if there is a path from the first to one permitted relabelling of the second. The same atom correspondence applies to every observed site. A rigid tetrahedron, a flexible ring with collision constraints and a molecule with an imposed energy bound can have different sets of allowed paths. The model must express the intended chemistry before its configuration classes can be used to judge a descriptor.
+
+**What Lean proves.** Partition the allowed space into finitely many nonempty connected cells. Join two cells if one contains an allowed point in the closure of the other. Reachability in that graph is equivalent to membership in the same connected component. In a locally path-connected space, applying this test to the permitted relabellings of the target decides the path question once the cell graph and relabellings are supplied. The contact must be an allowed geometry. For instance, two opposite tetrahedral hands can both approach a planar geometry that their model excludes. [Cell and relabelling theorems](TetraStereo/Combinatorics/ConfigurationSpaceCells.lean)
+
+**How this tests every realization.** For a finite constitution with a realization space defined by polynomial equations and inequalities over the real algebraic numbers, classical algorithms give the connected cells and decide their contacts. Boolean combinations and real quantifiers are allowed. For algebraically specified endpoints, test each of the finitely many effectively computable permitted relabellings. For a family with parameters, require an effective semialgebraic description of the relabelling action as well. Decompose with the parameters first and test contacts within each fixed parameter value, so a path obeys the same constraints throughout. [Basu, Pollack and Roy, *Algorithms in Real Algebraic Geometry*](https://doi.org/10.1007/3-540-33099-2)
+
+If equality of two codes is also effectively semialgebraic, search for either type of disagreement. Two distinct configurations with equal codes witness lost information. One configuration with unequal codes witnesses dependence on the choice of representative. An empty disagreement set establishes exact agreement for every realization and parameter in that constitutional model. This is a decision result in principle. The project supplies the Lean reduction and selected molecular replays. General chemical correctness of CIP ring assignments and experimental interconversion rates remain open questions outside this test.
+
+**Chlorine isotope control.** In RDKit 2025.09.6, the carbon in both `F[C@H](Cl)Cl` and `F[C@@H](Cl)Cl` is unassigned. For `F[C@H]([35Cl])[37Cl]` the carbon reads R, and reversing its tag gives S. The isotope labels remove the chlorine exchange from the permitted relabellings.
+
+**What a partial observation tells us.** On a five-ring spiro skeleton, observe one positive and one negative local hand. Recording them at adjacent sites is distinct from recording them two sites apart under every symmetry of the skeleton. Yet each observation allows the same six of the eight complete configurations. The two excluded configurations have the same hand at every site. In any other pattern, some adjacent pair has opposite hands. The same holds for pairs two sites apart because the diagonals also form a connected five-cycle. Across 36 constitutions the replay checked 1,416 complete and 1,715 partial inputs, repeated each after atom renumbering, and found 471 distinct records of site constraints and 470 distinct sets of completions. These counts concern configurations of the specified local frames under molecular graph symmetries. [Independent atom-map replay](validation/ring-chronology/check_spiro_canonical_orbits.py) · [Reader](tools/spiro_chain_parity.py) · [Lean results for shared rings](TetraStereo/Combinatorics/AnchoredRingExchange.lean)
+
+Run the spiro replay from the repository root with RDKit 2025.09.6 and NumPy installed.
+
+```sh
+python3 validation/ring-chronology/check_spiro_canonical_orbits.py
+```
+
+The shared-junction study also deposits coordinate and ligand-comparison controls for ring alkenes, closed spiro rings and a crystallographic scaffold. [Structures and readings](docs/papers/data/shared-ring-junctions) · [Crystal replay and source](validation/ring-chronology/check_crystal_spiro_parity.py)
+
 ## When six child descriptors give opposite alkene assignments
 
 Two computed alkenes have identical auxiliary descriptors at all six children of their branched arms. In one structure the left fork reads *r* and the right reads *R*. In the other the forks read *R* and *r*. The arm with the ordinary stereogenic fork takes priority under Rule 4a. That switch gives **E in the first structure and Z in the second**. Reflection preserves each alkene assignment. The coordinate table gives the four readings under the names beginning with `same-auxiliaries`. [Endpoint readings](docs/papers/data/tied-child-ring/parent-3d/endpoints.tsv) · [Coordinates](docs/papers/data/tied-child-ring/parent-3d/coordinates.sdf) · [Coordinate replay](validation/ring-chronology/check_tied_parent_coordinates.py)
@@ -850,8 +872,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,887 maintained Lean modules.
-The original umbrella brings the package total to 4,888 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,889 maintained Lean modules.
+The original umbrella brings the package total to 4,890 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.
