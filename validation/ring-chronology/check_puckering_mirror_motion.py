@@ -142,6 +142,8 @@ def check_achirality(u, v, pts, edges):
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("This validation requires Python assertions. Run without -O.")
     u, v, r = symbols("u v r", real=True)
     a, b = Rational(1, 3), Rational(1, 2)
     pts = frame(u, v)

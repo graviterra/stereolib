@@ -1,0 +1,15 @@
+case	residues	heavy_atoms	shift	permutation_order	image_of_each_residue_zero_based
+cycle-DLDL-bare	4	44	1	4	1,2,3,0
+cycle-DLDL-bare	4	44	3	4	3,0,1,2
+cycle-DLDLDLDL-bare	8	88	1	8	1,2,3,4,5,6,7,0
+cycle-DLDLDLDL-bare	8	88	3	8	3,4,5,6,7,0,1,2
+cycle-DLDLDLDL-bare	8	88	5	8	5,6,7,0,1,2,3,4
+cycle-DLDLDLDL-bare	8	88	7	8	7,0,1,2,3,4,5,6
+cycle-DLDLDLDLDLDLDLDL-bare	16	176	1	16	1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0
+cycle-DLDLDLDLDLDLDLDL-bare	16	176	3	16	3,4,5,6,7,8,9,10,11,12,13,14,15,0,1,2
+cycle-DLDLDLDLDLDLDLDL-bare	16	176	5	16	5,6,7,8,9,10,11,12,13,14,15,0,1,2,3,4
+cycle-DLDLDLDLDLDLDLDL-bare	16	176	7	16	7,8,9,10,11,12,13,14,15,0,1,2,3,4,5,6
+cycle-DLDLDLDLDLDLDLDL-bare	16	176	9	16	9,10,11,12,13,14,15,0,1,2,3,4,5,6,7,8
+cycle-DLDLDLDLDLDLDLDL-bare	16	176	11	16	11,12,13,14,15,0,1,2,3,4,5,6,7,8,9,10
+cycle-DLDLDLDLDLDLDLDL-bare	16	176	13	16	13,14,15,0,1,2,3,4,5,6,7,8,9,10,11,12
+cycle-DLDLDLDLDLDLDLDL-bare	16	176	15	16	15,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14

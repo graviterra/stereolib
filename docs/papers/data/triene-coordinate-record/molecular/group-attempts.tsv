@@ -1,0 +1,19 @@
+group	case	wire detail	groups read	word
+OR	raw CXSMILES endpoints	o1:1,5,9	0	EEZ
+OR	raw CXSMILES endpoints	o1:1,2,5,6,9,10	0	EEZ
+OR	raw V3000 collection	STEREL1 ATOMS=(6 2 3 6 7 10 11)	0	EEZ
+OR	raw V3000 collection	STEBREL1 BONDS=(3 2 6 10)	0	EEZ
+OR	bond-member API via SMILES	group omitted	0	EEZ
+OR	bond-member API via CXSMILES	group omitted	0	EEZ
+OR	bond-member API via V2000	group omitted	0	EEZ
+OR	bond-member API via V3000	MDLV30/STEREL1 ATOMS=(0)	0	EEZ
+OR	default mol writer	promoted to V3000, empty atom list	0	EEZ
+AND	raw CXSMILES endpoints	&1:1,5,9	0	EEZ
+AND	raw CXSMILES endpoints	&1:1,2,5,6,9,10	0	EEZ
+AND	raw V3000 collection	STERAC1 ATOMS=(6 2 3 6 7 10 11)	0	EEZ
+AND	raw V3000 collection	STEBRAC1 BONDS=(3 2 6 10)	0	EEZ
+AND	bond-member API via SMILES	group omitted	0	EEZ
+AND	bond-member API via CXSMILES	group omitted	0	EEZ
+AND	bond-member API via V2000	group omitted	0	EEZ
+AND	bond-member API via V3000	MDLV30/STERAC1 ATOMS=(0)	0	EEZ
+AND	default mol writer	promoted to V3000, empty atom list	0	EEZ

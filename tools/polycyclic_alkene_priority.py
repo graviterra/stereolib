@@ -262,7 +262,7 @@ def _rank(values):
     return [table[v] for v in values]
 
 
-def _compare(labels, marks, edges, tops, height, masses=None, observations=None):
+def _compare(labels, marks, edges, tops, height, masses=None, observations=None, *, atomic_only=False):
     # A zero state pads all outgoing rows to width three. Its label and mark are zero.
     n = len(edges)
     arity = 3
@@ -310,6 +310,8 @@ def _compare(labels, marks, edges, tops, height, masses=None, observations=None)
     atoms, choice = stage(z)
     if choice:
         return "1a", *choice
+    if atomic_only:
+        return None, 0, None
     shallow = list(zip(z, mark))
     origins, choice = stage(mark, atoms, shallow)
     if choice:

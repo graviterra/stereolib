@@ -3,8 +3,9 @@
 
 Position i reads det(P[i+1]-P[i], P[i+2]-P[i], P[i+3]-P[i]) with cyclic
 indices. Use '+' or '-' for strict signs and '0' for exact coplanarity.
-The edge lines must be in projective general position (automatic for strictly
-convex polygons). The lift fixes the projection. Its spatial edge lengths are induced.
+Every consecutive projected triple must be noncollinear. The lift fixes the
+projection and induces spatial edge lengths. Local prescribed-length existence
+requires a separate regularity argument for singular edge-line arrangements.
 """
 
 import argparse
@@ -43,6 +44,19 @@ def _homogeneous(point):
     return (int(x * w), int(y * w), w)
 
 
+def read_polygon(path):
+    """Read JSON coordinate pairs without coercing containers or booleans to coordinates."""
+    points = json.loads(path.read_text(), parse_float=Fraction)
+    if not isinstance(points, list) or not all(
+        isinstance(point, list) and len(point) == 2
+        and all(isinstance(value, (int, str, Fraction)) and not isinstance(value, bool)
+                for value in point)
+        for point in points
+    ):
+        raise ValueError("expected a JSON array of [x,y] pairs with finite rational coordinates")
+    return points
+
+
 def _runs(word):
     """Return cyclic runs of occupied positions after deleting zeroes."""
     if set(word) - set("+-0"):
@@ -68,7 +82,7 @@ def _sign(value):
 
 
 class Ring:
-    """Simple cyclic rational polygon with every three edge lines independent."""
+    """Simple cyclic rational polygon with a nonzero turn at every vertex."""
 
     def __init__(self, polygon):
         self.points = tuple(_homogeneous(p) for p in polygon)
@@ -89,15 +103,21 @@ class Ring:
             side == orientation for i, row in enumerate(sides) for j, side in enumerate(row)
             if j not in ((i + 1) % n, (i + 2) % n))
         if not self.convex:
-            if any(_det(*triple) == 0 for triple in combinations(self.lines, 3)):
-                raise ValueError("each three edge lines must be independent in projective coordinates")
-            # General position excludes a third edge line through any vertex.
+            if any(row[i] == 0 for i, row in enumerate(sides)):
+                raise ValueError("every consecutive projected triple must be noncollinear")
+            xy = [(Fraction(x, w), Fraction(y, w)) for x, y, w in self.points]
             for i, j in combinations(range(n), 2):
                 if j - i in (1, n - 1):
                     continue
-                if (sides[i][(j + 1) % n] * sides[i][(j + 2) % n] < 0 and
-                        sides[j][(i + 1) % n] * sides[j][(i + 2) % n] < 0):
-                    raise ValueError("nonadjacent edges cross")
+                a, b = (i + 1) % n, (i + 2) % n
+                c, d = (j + 1) % n, (j + 2) % n
+                if sides[i][c] * sides[i][d] > 0 or sides[j][a] * sides[j][b] > 0:
+                    continue
+                # Includes endpoint contacts and collinear overlaps.
+                if all(max(min(xy[a][k], xy[b][k]), min(xy[c][k], xy[d][k])) <=
+                       min(max(xy[a][k], xy[b][k]), max(xy[c][k], xy[d][k])) for k in (0, 1)):
+                    raise ValueError("nonadjacent edges meet")
+        self.uniform = self.convex or all(_det(*triple) != 0 for triple in combinations(self.lines, 3))
         self.turn_products = [row[i] * row[(i + 3) % n] for i, row in enumerate(sides)]
 
     def _relation(self, indices):
@@ -105,18 +125,47 @@ class Ring:
         lines = [self.lines[i] for i in indices]
         return [(-1)**j * _det(*(lines[:j] + lines[j + 1:])) for j in range(4)]
 
-    def heights(self, word):
-        """Return rational heights (first three zero), or None for an impossible word."""
-        n = len(self.points)
-        if len(word) != n:
-            raise ValueError("the word needs one sign per ring position")
-        runs = _runs(word)
-        if not runs:
-            return [Fraction(0)] * n
-        # A volume is the jump times two oriented projected triangle areas.
-        target = [factor * {"+": 1, "-": -1, "0": 0}[sign]
-                  for sign, factor in zip(word, self.turn_products)]
-        occupied = [i for i, value in enumerate(target) if value]
+    def _minimal_relation(self, indices):
+        """Return a full-support dependence only for a minimal dependent subset."""
+        if len(indices) == 4:
+            relation = self._relation(indices)
+        elif len(indices) == 3:
+            a, b, c = (self.lines[i] for i in indices)
+            ab = _cross(a, b)
+            if not any(ab) or _dot(ab, c) != 0:
+                return None
+            k = next(k for k, v in enumerate(ab) if v)
+            relation = [_cross(b, c)[k], _cross(c, a)[k], ab[k]]
+        else:
+            a, b = (self.lines[i] for i in indices)
+            if any(_cross(a, b)):
+                return None
+            k = next(k for k, v in enumerate(a) if v)
+            relation = [b[k], -a[k]]
+        return relation if all(relation) else None
+
+    def _covered_jumps(self, target, occupied):
+        # The extreme rays of the sign-compatible dependence cone are the
+        # conformal minimal dependences. Their sum must cover the whole support.
+        jumps = [0] * len(target)
+        missing = set(occupied)
+        for size in (2, 3, 4):
+            for indices in combinations(occupied, size):
+                if missing.isdisjoint(indices):
+                    continue
+                relation = self._minimal_relation(indices)
+                if relation is None:
+                    continue
+                direction = _sign(relation[0]) * target[indices[0]]
+                if all(direction * _sign(v) == target[i] for i, v in zip(indices, relation)):
+                    for i, v in zip(indices, relation):
+                        jumps[i] += direction * v
+                    missing.difference_update(indices)
+                    if not missing:
+                        return jumps
+        return None
+
+    def _uniform_jumps(self, target, occupied, runs):
         if self.convex:
             if len(runs) < 4:
                 return None
@@ -138,7 +187,7 @@ class Ring:
         a, b, c = (self.lines[i] for i in seed[:3])
         determinant = _det(a, b, c)
         corrections = [_det(residual, b, c), _det(a, residual, c), _det(a, b, residual)]
-        jumps = [0] * n
+        jumps = [0] * len(target)
         for i in extra:
             jumps[i] = abs(determinant) * target[i]
         for i, correction in zip(seed, corrections):
@@ -147,6 +196,24 @@ class Ring:
         scale = 1 + max(abs(jumps[i]) // abs(v) for i, v in zip(seed, relation))
         for i, v in zip(seed, relation):
             jumps[i] += scale * direction * v
+        return jumps
+
+    def heights(self, word):
+        """Return rational heights (first three zero), or None for an impossible word."""
+        n = len(self.points)
+        if len(word) != n:
+            raise ValueError("the word needs one sign per ring position")
+        runs = _runs(word)
+        if not runs:
+            return [Fraction(0)] * n
+        # A volume is the jump times two oriented projected triangle areas.
+        target = [factor * {"+": 1, "-": -1, "0": 0}[sign]
+                  for sign, factor in zip(word, self.turn_products)]
+        occupied = [i for i, value in enumerate(target) if value]
+        jumps = (self._uniform_jumps(target, occupied, runs) if self.uniform
+                 else self._covered_jumps(target, occupied))
+        if jumps is None:
+            return None
         divisor = gcd(*jumps)
         jumps = [v // divisor for v in jumps]
 
@@ -166,8 +233,7 @@ def main():
     parser.add_argument("--polygon", type=Path, help='JSON array of [x,y] pairs, e.g. [1,"2/3"]')
     args = parser.parse_args()
     try:
-        points = (json.loads(args.polygon.read_text(), parse_float=Fraction)
-                  if args.polygon else rational_polygon(len(args.word)))
+        points = read_polygon(args.polygon) if args.polygon else rational_polygon(len(args.word))
         ring = Ring(points)
         heights = ring.heights(args.word)
     except (OSError, ValueError, ZeroDivisionError, TypeError) as error:

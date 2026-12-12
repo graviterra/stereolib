@@ -2,6 +2,39 @@
 
 The public tetrahedral evaluator has a recursive source characterization. Independent chemical correctness for every ring in the intended domain remains open. This page records the domains, molecular witnesses and verification history. [Project overview](README.md) · [Evaluator and replay guide](docs/ring-evaluator.md)
 
+## Isotope patterns on cubane
+
+In the rigid cubane model each vertex carries a five-carbon arm. Ten carbon-13 labels occupy four distances along the arms, distributed as four, two, two and two. To test for chirality, compare the labelled cage and its mirror under all 24 proper rotations of the cube. Each of the four ways of keeping three distances admits a matching rotation. The four distances together admit none. The 16 rows below the header in the comparison table cover every subset, including the unlabelled control. The theorem concerns the labelled rigid skeleton. [Comparison table](docs/papers/data/cubane-isotope-chirality/isotope-projections.tsv) · [Coordinates and structures](docs/papers/data/cubane-isotope-chirality) · [Lean proof](TetraStereo/Combinatorics/RigidCubaneRegistration.lean) · [Molecular replay](validation/ring-chronology/check_cubane_isotope_chirality.py)
+
+## Cyclic sugar names and mirror symmetry
+
+For a two-residue cycle, each residue can accept a glycosidic bond at one of four positions and has five specified local hands. That gives 128 choices per residue. Exchanging the two residues identifies reversed listings, leaving 128 × 129 / 2 = **8,256** unordered pairs with repetition. All generated substitutive names are distinct. Both the project reader and OPSIN 2.10.0 recover the input stereochemical graphs. The enumeration includes 64 self-mirror cases and 4,096 enantiomer pairs. This tests graph recovery within the stated family. Preferred IUPAC name selection is a separate question. [Names and structures, compressed TSV](docs/papers/data/cyclic-glucan-names/all-cyclic-disaccharides.tsv.gz) · [Writer](tools/name_cyclic_aldose.py) · [Reader](tools/read_cyclic_polyol_name.py) · [Exhaustive replay](validation/ring-chronology/check_all_cyclic_disaccharide_names.py)
+
+On longer alternating D/L glucan rings, the smallest number of repetitions needed for a mirror correspondence to return every site to its starting position can grow without bound. The molecular examples include rings of 4, 8 and 16 residues. [Mapping records](docs/papers/data/glycan-mirror-registration/macrocycle-mirror-mappings.tsv) · [Lean proof](TetraStereo/Combinatorics/CyclicMirrorPeriod.lean)
+
+## What a triene observation preserves
+
+An observation can permit several geometries of a triene. To answer a later question about several sites, all its conditions must hold in the same geometry. The registered coordinate record contains 20 poses with four distinct E/Z patterns. The replay compares 729 joint observations and tests the effect of reordering the poses. The synthetic crystallographic records also show how allowing separate choices for the two carbons of a tether changes the possible assignments. [Coordinate record](docs/papers/data/triene-coordinate-record/registered-poses.json) · [Pose and disorder records](docs/papers/data/triene-observation-design) · [Common-realization proof](TetraStereo/Combinatorics/CommonRealization.lean) · [Coordinate replay](validation/ring-chronology/check_triene_coordinate_record.py) · [Disorder replay](validation/ring-chronology/check_triene_cif_disorder.py)
+
+Related tests ask whether multiple observations can be matched by one rotation or reversal of a ring, how far local comparisons must extend, and how the correspondence carries the hands of two metals connected by three bridges. [Cyclic alignment reader](tools/cyclic_feature_registration.py) · [Polyene comparisons](docs/papers/data/registration-distance) · [Coordination structures and measurements](validation/ring-chronology/dinuclear-helicate-structures/README.md)
+
+## Rule 1a comparisons on ring alkenes
+
+Lean proves that two canonical sphere comparisons which agree through the first strict decision give the same priority at that decision. The molecular theorem specifies how the atomic numbers, bond orders and duplicate entries supply the matching rows. The experimental alkene reader compares priorities from fresh endpoints. The research includes structures that test how the first return around a ring changes a comparison. [Rule 1a theorem](TetraStereo/Engine/RingRule1aWindow.lean) · [Molecular conditions](TetraStereo/Engine/RingChemicalPriorityWindow.lean) · [Reader](tools/fresh_alkene_assignment.py) · [Ring examples](docs/papers/data/programmed-ring-returns)
+
+### Replaying the December 12 results
+
+Use Python 3.12 with RDKit 2025.09.6 and NumPy. The crystallographic disorder replay also needs Gemmi 0.7.4. The full sugar enumeration takes the OPSIN 2.10.0 command-line JAR supplied via `OPSIN_JAR`. The following commands run from the repository root.
+
+```sh
+python3 validation/ring-chronology/check_cubane_isotope_chirality.py
+python3 validation/ring-chronology/check_cyclic_aldose_reader.py
+python3 validation/ring-chronology/check_all_cyclic_disaccharide_names.py --opsin-jar "$OPSIN_JAR"
+python3 validation/ring-chronology/check_triene_coordinate_record.py
+python3 validation/ring-chronology/check_triene_cif_disorder.py --read-dir docs/papers/data/triene-observation-design
+python3 validation/ring-chronology/check_fresh_alkene_assignment.py
+```
+
 ## Ring bends at fixed bond lengths
 
 Fix a strictly convex planar polygon and read each group of four successive vertices in the same cyclic direction. Use the sign of their oriented volume, with zero for four coplanar sites. A nonzero word occurs in every neighbourhood of this polygon, with the original side lengths, exactly when deleting its zeros leaves at least four cyclic changes of sign. The planar polygon supplies the all-zero word. Four free bends with all other bends zero admit just the two alternating patterns. Five free bends admit ten strict patterns and six admit 32. These are counts of signed records for specified sites.
@@ -12,7 +45,7 @@ The normalized edge functions correspond to the cyclically ordered vertices of t
 
 **Why the original lengths can be kept.** The same three coefficients can be solved for smoothly as the planar projection varies near its starting position. The resulting heights therefore vary smoothly and retain all prescribed zeros. Scale those heights by a small positive parameter. At scale zero, the squared side lengths have independent derivatives in the planar coordinates. A dependence would require scalar multiples of the two incident edge vectors to balance at each vertex, where those vectors are nonparallel. The implicit function theorem now lets the projection vary to keep every spatial side length exactly fixed. For sufficiently small positive scales the strict signs persist, and convexity of the projection keeps the ring embedded. The executable constructs rational witnesses at fixed projection. The length-preserving conclusion uses this mathematical argument.
 
-For an explicit check, start with the planar pentagon whose successive vertices are $(0,0),(2,-1),(4,0),(4,2),(0,2)$. Rotate only the second vertex about the line through the first and third. Its coordinates become $(2,(t^2-1)/(1+t^2),-2t/(1+t^2))$. All five side lengths stay fixed. In cyclic order the five oriented determinants are $(-q,q,0,-q,q)$ with $q=16t/(1+t^2)$. For small positive $t$, the pentagon realizes four sign changes and one exact zero.
+For an explicit check, start with the planar pentagon whose successive vertices are (0, 0), (2, −1), (4, 0), (4, 2) and (0, 2). Rotate only the second vertex about the line through the first and third. Its coordinates become (2, (t² − 1)/(1 + t²), −2t/(1 + t²)). All five side lengths stay fixed. In cyclic order the five oriented determinants are (−q, q, 0, −q, q) with q = 16t/(1 + t²). For small positive t, the pentagon realizes four sign changes and one exact zero.
 
 **What the checks cover.** The rational replay checked 29,403 word/projection combinations on polygons with four through eight vertices, including nonconvex controls, and reconstructed 9,609 exact witnesses. The crystallographic replay reads four sign changes in the fructofuranose ring of sucrose, six in its glucopyranose ring, and six in each of seven glucose rings of β-cyclodextrin. [Exact sign census](validation/ring-chronology/check_ring_torsion_signs.py) · [Crystal readings and sources](validation/ring-chronology/check_crystal_ring_torsions.py)
 
@@ -888,8 +921,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,890 maintained Lean modules.
-The original umbrella brings the package total to 4,891 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,915 maintained Lean modules.
+The original umbrella brings the package total to 4,916 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

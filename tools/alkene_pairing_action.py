@@ -134,12 +134,16 @@ def _check_records(mol, focus_index):
 
 
 class _Graph:
-    def __init__(self, mol, bond_index):
+    def __init__(self, mol, bond_index, *, keep_all_frames=False):
         # Local import allows the priority reader to call this independent oracle.
         from polycyclic_alkene_priority import _graph
 
-        if mol is None or type(bond_index) is not int or not 0 <= bond_index < mol.GetNumBonds():
+        if mol is None or (not keep_all_frames and (
+            type(bond_index) is not int or not 0 <= bond_index < mol.GetNumBonds()
+        )):
             raise ValueError("Expected the index of a carbon double bond")
+        if keep_all_frames:
+            bond_index = None
         _check_records(mol, bond_index)
         m, z, neighbors, _ = _graph(mol, allow_trigonal_boron=True)
         for atom in mol.GetAtoms():

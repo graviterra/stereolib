@@ -18,10 +18,15 @@ statistical confidence limits for the refined structure.
 """
 
 import argparse
+import sys
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+from projected_bond_lifts import lifts
 
 
 SUCROSE = {
@@ -67,7 +72,7 @@ def check_cif(path):
         assert [v.split("(")[0] for label in labels for v in sites[label][2:5]] == coordinates.split()
 
 
-def report(name, labels, points, error, expected_changes):
+def report(name, labels, points, error, expected_word):
     n = len(points)
     edges = np.roll(points, -1, axis=0) - points
     assert all(1.30 < length < 1.65 for length in np.linalg.norm(edges, axis=1))
@@ -90,20 +95,37 @@ def report(name, labels, points, error, expected_changes):
             supports.append(support)
     word = "".join("+" if x > 0 else "-" for x in dets)
     changes = sum(a != b for a, b in zip(word, word[1:] + word[:1]))
-    assert changes == expected_changes
+    assert word == expected_word, (name, word, expected_word)
     print(f"{name:16s} {labels:25s} {word:6s} {changes} "
           f"{min(map(abs, dets)):.5f} {min(supports):.5f}")
 
 
+def check_sucrose_depths(name, coordinates, first_sign):
+    xyz = [tuple(Fraction(str(x)) for x in row) for row in coordinates]
+    xy = [row[:2] for row in xyz]
+    measured = tuple(z - xyz[0][2] for _, _, z in xyz)
+    bonds = []
+    for i, point in enumerate(xyz):
+        j = (i + 1) % len(xyz)
+        bonds.append((i, j, sum((a - b)**2 for a, b in zip(point, xyz[j]))))
+    assert set(lifts(xy, bonds)) == {measured, tuple(-z for z in measured)}
+    reading = {"sites": [0, 1, 2, 3], "sign": first_sign}
+    assert list(lifts(xy, bonds, [reading])) == [measured]
+    print(f"{name}: two exact depth assignments, first quartet selects the published depths relative to the ring oxygen.")
+
+
 def main():
+    if not __debug__:
+        raise SystemExit("This validation requires Python assertions. Run without -O.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cif", type=Path)
     args = parser.parse_args()
     if args.cif:
         check_cif(args.cif)
     print("ring             sites                     word   changes min|det|/Å³ min support/Å²")
-    for name, (labels, points) in SUCROSE.items():
-        report(name, labels, np.array(points), np.sqrt(3)*0.00005, len(points) - len(points) % 2)
+    for name, expected in (("fructofuranose", "-+-++"), ("glucopyranose", "+-+-+-")):
+        labels, points = SUCROSE[name]
+        report(name, labels, np.array(points), np.sqrt(3)*0.00005, expected)
     beta = np.deg2rad(110.630)
     cell = np.array([[20.8353, 0, 0], [0, 9.93970, 0],
                      [15.2043*np.cos(beta), 0, 15.2043*np.sin(beta)]])
@@ -112,7 +134,9 @@ def main():
         fractional = np.array(line.split(), dtype=float).reshape(6, 3)
         # Finest lower bounds on printed precision per axis: 5, 4, 5 decimals.
         error = .000005*20.8353 + .00005*9.93970 + .000005*15.2043
-        report(f"cyclodextrin {k+1}", " ".join(ring_labels(k)), fractional @ cell, error, 6)
+        report(f"cyclodextrin {k+1}", " ".join(ring_labels(k)), fractional @ cell, error, "+-+-+-")
+    for name, sign in (("fructofuranose", "-"), ("glucopyranose", "+")):
+        check_sucrose_depths(name, SUCROSE[name][1], sign)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ Stereolib studies how molecular structure and geometry determine stereochemical 
 
 ## Status
 
-**As of December 10, 2026, chemical correctness for every ring in the intended IUPAC domain remains open.** The project has a whole-report proof for a restricted acyclic domain, a recursive characterization of the public tetrahedral ring evaluator, and complete geometric classifications for specific ring models.
+**As of December 12, 2026, chemical correctness for every ring in the intended IUPAC domain remains open.** The project has a whole-report proof for a restricted acyclic domain, a recursive characterization of the public tetrahedral ring evaluator, and complete geometric classifications for specific ring models.
 
 | Question | Current result |
 | --- | --- |
@@ -12,15 +12,20 @@ Stereolib studies how molecular structure and geometry determine stereochemical 
 | When can an encoding be checked for information loss? | For a fixed finite constitution, if the allowed geometries, relabellings and code equality are effectively described by real polynomial constraints with algebraic coefficients, equivalence can be tested across every allowed realization and parameter value. Lean proves the connectivity and relabelling reduction. The general decision argument uses classical real algebraic geometry. [Decision argument and assumptions](RING_STATUS.md#testing-an-encoding-against-allowed-motions) |
 | Which ring motions are classified? | There is a complete straight-edge motion test for every simple graph on six labelled sites when lengths and angles may vary and no local hands are imposed. With side lengths fixed instead, a separate theorem gives every bend-sign pattern attainable near a strictly convex planar ring of any size, including prescribed zero bends. [Six-site classification](docs/papers/six-vertex-subgraphs.md) · [Fixed-length theorem and checks](RING_STATUS.md#ring-bends-at-fixed-bond-lengths) |
 | Can isotope placement change the chirality of a motion? | In a triangulated five-carbon model, every path from an unmarked chiral shape to its mirror crosses an achiral shape. Marking one outer carbon keeps the exhibited path chiral throughout, with identical coordinates at every point. [Symbolic verification](validation/ring-chronology/check_puckering_mirror_motion.py) |
+| Can a name recover the ring structure? | In the family of reciprocal O-linked aldohexopyranose pairs, all **8,256** fully specified stereochemical graphs have distinct generated names. The project reader and OPSIN recovered each graph. [Naming method and evidence](RING_STATUS.md#cyclic-sugar-names-and-mirror-symmetry) |
 | What do the molecular replays establish? | On 36 spiro constitutions, 3,131 full and partial drawings gave 471 distinct records of observed sites and hands but only 470 distinct sets of possible completions. In a separate 621-record cage study, all 621 observations could be recovered from the original Standard InChIs, including 117 that the ordinary InChI-to-SMILES conversion failed to preserve with RDKit 2025.09.6 and newer stereo perception. [Spiro replay](validation/ring-chronology/check_spiro_canonical_orbits.py) · [Cage conversion study](docs/papers/partial-ring-stereochemistry.md) |
+
+## When do isotope labels make a cage chiral?
+
+In a rigid model of cubane with eight five-carbon arms, **ten ¹³C labels together distinguish the cage from its mirror**. Group the labels by their distance along the arms. Removing any one of the four groups restores a mirror symmetry. Every three groups can be matched to the mirror, but each match needs a different exchange of sites. With all four present, no single exchange works for the whole cage. [Isotope patterns and structures](RING_STATUS.md#isotope-patterns-on-cubane) · [Lean proof](TetraStereo/Combinatorics/RigidCubaneRegistration.lean)
 
 ## When does an encoding preserve a configuration?
 
-**Two realizations have the same configuration in a chosen motion model if one can move continuously to the other after a single permitted relabelling of the whole molecule.** For a constitution $G$, let $X_G$ contain its allowed labelled geometries. Its path components group geometries connected by allowed motion. Relabellings that preserve the chemistry and the motion model then act on those components, giving
+**Two realizations have the same configuration in a chosen motion model if one can move continuously to the other after a single permitted relabelling of the whole molecule.** For a constitution <i>G</i>, let <i>X</i><sub>G</sub> be the space of allowed labelled geometries.
 
-$$
-\mathcal C(G) = \pi_0(X_G) / \operatorname{Aut}_{\mathrm{allowed}}(G).
-$$
+> **𝒞(G) = π₀(X<sub>G</sub>) / Aut<sub>allowed</sub>(G)**
+
+Here π₀ groups geometries joined by an allowed motion. The quotient identifies groups related by a permitted exchange of atoms. Each exchange must preserve the chemical labels and the motion constraints.
 
 Both parts matter. A ring cannot pass from a knotted embedding to an unknotted one while its strands stay disjoint. In a rigid tetrahedral model of dichlorofluoromethane, exchanging the two indistinguishable chlorines identifies the mirror drawings. Use ³⁵Cl at one site and ³⁷Cl at the other, and the drawings have distinct configurations. RDKit reads them as **R** and **S**. [Examples and replay](RING_STATUS.md#testing-an-encoding-against-allowed-motions)
 

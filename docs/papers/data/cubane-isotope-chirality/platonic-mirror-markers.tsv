@@ -1,0 +1,6 @@
+solid	vertices	proper_rotations	proper_orbits	both_achiral	scalar_only_achiral	physical_only_achiral	neither_achiral
+tetrahedron	4	12	2	0	0	2	0
+cube	8	24	14	0	6	4	4
+octahedron	6	24	5	1	2	2	0
+dodecahedron	20	60	114	0	6	16	92
+icosahedron	12	60	22	0	6	8	8
