@@ -2,6 +2,18 @@
 
 The public tetrahedral evaluator has a recursive source characterization. Independent chemical correctness for every ring in the intended domain remains open. This page records the domains, molecular witnesses and verification history. [Project overview](README.md) · [Evaluator and replay guide](docs/ring-evaluator.md)
 
+[Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
+
+## Reconstructing populations under one ring correspondence
+
+When a set of independent draws shares one unknown rotation or reversal, how many draws must the exact joint probability table cover to identify a population? For rational weights the sharp worst-case bounds are **10** across all sizes, **8** for odd sizes and **4** for odd prime powers. A competing population can have real weights. These are identification bounds given exact probabilities. The [research note](docs/research-notes/dihedral-populations-note.pdf) gives the full mathematical argument. [Lean](TetraStereo/Combinatorics/DihedralPhase.lean) checks conditional phase identities used in it.
+
+In two synthetic nine-site models, all 382 three-draw patterns agree in probability and 3,834 of 7,241 four-draw patterns differ. The replay checks 94 poses under 18 carbon maps. A separate pair on 1,050 positions agrees through nine draws and separates at ten. [Examples](docs/papers/data/dihedral-populations/examples/) · [Comparison tool](tools/stereo_orbit_law.py) · [Exact replay](validation/ring-chronology/check_dihedral_population.py)
+
+## Encoding E/Z assignments with independent groups
+
+Two 108-carbon ring records allow the same 16 indexed assignments. With at most three settings per independent group the least probable assignment has probability at most 1/27. Two four-state groups can give every assignment probability 1/16. The construction assumes independent choices of positions and specified flanking carbon comparisons. The synthetic coordinates make no claim about measured occupancies or stability. [Mathematical note](docs/research-notes/tetrahedral-tethers-note.pdf) · [Lean sampling result](TetraStereo/Combinatorics/TernarySampling.lean) · [Assembly proof](TetraStereo/Combinatorics/StereoAssembly.lean) · [Solver](tools/stereo_assembly.py) · [Compiled examples](docs/papers/data/tetrahedral-tethers/compiled/records.tsv)
+
 ## Isotope patterns on cubane
 
 In the rigid cubane model each vertex carries a five-carbon arm. Ten carbon-13 labels occupy four distances along the arms, distributed as four, two, two and two. To test for chirality, compare the labelled cage and its mirror under all 24 proper rotations of the cube. Each of the four ways of keeping three distances admits a matching rotation. The four distances together admit none. The 16 rows below the header in the comparison table cover every subset, including the unlabelled control. The theorem concerns the labelled rigid skeleton. [Comparison table](docs/papers/data/cubane-isotope-chirality/isotope-projections.tsv) · [Coordinates and structures](docs/papers/data/cubane-isotope-chirality) · [Lean proof](TetraStereo/Combinatorics/RigidCubaneRegistration.lean) · [Molecular replay](validation/ring-chronology/check_cubane_isotope_chirality.py)
@@ -921,8 +933,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,915 maintained Lean modules.
-The original umbrella brings the package total to 4,916 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,919 maintained Lean modules.
+The original umbrella brings the package total to 4,920 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

@@ -12,7 +12,14 @@ from math import acos, cos, degrees, dist, pi, sin, sqrt
 from pathlib import Path
 
 import gemmi
-from check_triene_cif_disorder import H, archive_cif, decoded, header, site_row
+from check_triene_cif_disorder import (
+    H,
+    archive_cif,
+    decoded,
+    header,
+    identifier,
+    site_row,
+)
 from check_triene_stereo_formats import annotated
 from rdkit import Chem
 from rdkit.Chem import AllChem
@@ -100,10 +107,17 @@ def angle(a, center, b) -> float:
 
 def site_membership(block):
     """Identify each alternate site by its chemical atom and Cartesian position."""
-    table = block.find("_atom_site_", [
-        "chemical_conn_number", "fract_x", "fract_y", "fract_z",
-        "disorder_assembly", "disorder_group",
-    ])
+    table = block.find(
+        "_atom_site_",
+        [
+            "chemical_conn_number",
+            "fract_x",
+            "fract_y",
+            "fract_z",
+            "disorder_assembly",
+            "disorder_group",
+        ],
+    )
     cell = gemmi.make_small_structure_from_block(block).cell
     membership = {}
     for atom, x, y, z, assembly, group in table:
@@ -111,7 +125,10 @@ def site_membership(block):
         key = (int(atom) - 1, (p.x, p.y, p.z))
         # In these two controls, all alternate positions of one atom differ.
         assert key not in membership
-        membership[key] = (assembly, group)
+        membership[key] = (
+            identifier(assembly, fixed=True),
+            identifier(group, fixed=True),
+        )
     return membership
 
 
@@ -132,12 +149,12 @@ def check_registered_pose(points, word, membership, relaxed):
         # Group names have local scope. This pair of methylenes belongs to
         # one tether and occupies the same group within that assembly.
         assert selected[right] == selected[following_left]
-        assert selected[right][0] == f"T{i+1}"
+        assert selected[right][0] == f"T{i + 1}"
         # Every C=C axis here is horizontal, and each tilted normal has
         # positive z. Read the two flank signs against their own vinyl atoms.
-        left_delta = points[left][2] - points[left+1][2]
-        right_delta = points[right][2] - points[right-1][2]
-        next_delta = points[following_left][2] - points[following_left+1][2]
+        left_delta = points[left][2] - points[left + 1][2]
+        right_delta = points[right][2] - points[right - 1][2]
+        next_delta = points[following_left][2] - points[following_left + 1][2]
         assert right_delta * next_delta < 0
         assert word[i] == ("E" if left_delta * right_delta < 0 else "Z")
 
@@ -149,7 +166,9 @@ def check(block, relaxed: bool) -> None:
         check_registered_pose(points, word, membership, relaxed)
     assert Counter(word for _, word in rows) == {w: 1 if relaxed else 2 for w in ODD}
     table = list(block.find("_atom_site_", ["disorder_assembly", "disorder_group"]))
-    groups = Counter((r[0], r[1]) for r in table)
+    groups = Counter(
+        (identifier(r[0], fixed=True), identifier(r[1], fixed=True)) for r in table
+    )
     if relaxed:
         assert groups == {("P", str(i)): 12 for i in range(1, 5)}
     else:

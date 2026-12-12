@@ -96,12 +96,14 @@ def read_rdkit(path):
     records = []
     for mol in Chem.SDMolSupplier(str(path), removeHs=False):
         assert mol is not None and all(
-            a.GetAtomicNum() == 6
+            not a.HasQuery()
+            and a.GetAtomicNum() == 6
             and a.GetIsotope() == 0
             and a.GetFormalCharge() == 0
             and a.GetNumRadicalElectrons() == 0
             for a in mol.GetAtoms()
         )
+        assert not any(b.HasQuery() for b in mol.GetBonds())
         neighbours = [
             [(b.GetOtherAtomIdx(i), int(b.GetBondTypeAsDouble())) for b in a.GetBonds()]
             for i, a in enumerate(mol.GetAtoms())
@@ -173,6 +175,11 @@ def read_babel(path):
 
 
 def verify(path, reader):
+    assert all(
+        line == "M  END"
+        for line in path.read_text(encoding="ascii").splitlines()
+        if line.startswith("M  ")
+    )
     library, rows = reader(path)
     truth = {
         steps: "".join("E" if a == b else "Z" for a, b in zip(steps[::2], steps[1::2]))

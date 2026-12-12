@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="362" viewBox="0 0 1040 362" role="img" aria-labelledby="title desc">
+  <title id="title">Two ring populations first differ on four draws</title>
+  <desc id="desc">One ordered sample from the nine-site model. Compare all possible sequences up to one common rotation or reversal. The numbers of patterns with unequal probabilities are zero out of 2, 21 and 382, then 3834 out of 7241.</desc>
+  <rect width="1040" height="362" rx="16" fill="#102736"/>
+  <rect x="781" y="10" width="249" height="342" rx="12" fill="#1c4050"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-weight="bold">
+    <text x="520" y="40" font-size="24" fill="#ffffff">One sequence of four draws from a nine-site ring</text>
+    <g transform="translate(131 149)">
+      <circle r="75" stroke="#87b9c2" stroke-width="3.5" fill="none"/>
+      <g transform="translate(0.00 -75.00)"><circle r="16" fill="#ffbf65" stroke="#ffbf65" stroke-width="1.5"/><text y="7" font-size="20" fill="#102736">E</text></g>
+      <g transform="translate(48.21 -57.45)"><circle r="16" fill="#ffbf65" stroke="#ffbf65" stroke-width="1.5"/><text y="7" font-size="20" fill="#102736">E</text></g>
+      <g transform="translate(73.86 -13.02)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(64.95 37.50)"><circle r="16" fill="#ffbf65" stroke="#ffbf65" stroke-width="1.5"/><text y="7" font-size="20" fill="#102736">E</text></g>
+      <g transform="translate(25.65 70.48)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-25.65 70.48)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-64.95 37.50)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-73.86 -13.02)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-48.21 -57.45)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <text y="10" fill="#ffffff" font-size="32">1</text>
+    </g>
+    <text x="131" y="336" font-size="29" fill="#e0f3f5">0 of 2</text>
+    <g transform="translate(389 149)">
+      <circle r="75" stroke="#87b9c2" stroke-width="3.5" fill="none"/>
+      <g transform="translate(0.00 -75.00)"><circle r="16" fill="#ffbf65" stroke="#ffbf65" stroke-width="1.5"/><text y="7" font-size="20" fill="#102736">E</text></g>
+      <g transform="translate(48.21 -57.45)"><circle r="16" fill="#ffbf65" stroke="#ffbf65" stroke-width="1.5"/><text y="7" font-size="20" fill="#102736">E</text></g>
+      <g transform="translate(73.86 -13.02)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(64.95 37.50)"><circle r="16" fill="#ffbf65" stroke="#ffbf65" stroke-width="1.5"/><text y="7" font-size="20" fill="#102736">E</text></g>
+      <g transform="translate(25.65 70.48)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-25.65 70.48)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-64.95 37.50)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-73.86 -13.02)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-48.21 -57.45)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <text y="10" fill="#ffffff" font-size="32">2</text>
+    </g>
+    <text x="389" y="336" font-size="29" fill="#e0f3f5">0 of 21</text>
+    <g transform="translate(647 149)">
+      <circle r="75" stroke="#87b9c2" stroke-width="3.5" fill="none"/>
+      <g transform="translate(0.00 -75.00)"><circle r="16" fill="#ffbf65" stroke="#ffbf65" stroke-width="1.5"/><text y="7" font-size="20" fill="#102736">E</text></g>
+      <g transform="translate(48.21 -57.45)"><circle r="16" fill="#ffbf65" stroke="#ffbf65" stroke-width="1.5"/><text y="7" font-size="20" fill="#102736">E</text></g>
+      <g transform="translate(73.86 -13.02)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(64.95 37.50)"><circle r="16" fill="#ffbf65" stroke="#ffbf65" stroke-width="1.5"/><text y="7" font-size="20" fill="#102736">E</text></g>
+      <g transform="translate(25.65 70.48)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-25.65 70.48)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-64.95 37.50)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-73.86 -13.02)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-48.21 -57.45)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <text y="10" fill="#ffffff" font-size="32">3</text>
+    </g>
+    <text x="647" y="336" font-size="29" fill="#e0f3f5">0 of 382</text>
+    <g transform="translate(905 149)">
+      <circle r="75" stroke="#87b9c2" stroke-width="3.5" fill="none"/>
+      <g transform="translate(0.00 -75.00)"><circle r="16" fill="#ffbf65" stroke="#ffbf65" stroke-width="1.5"/><text y="7" font-size="20" fill="#102736">E</text></g>
+      <g transform="translate(48.21 -57.45)"><circle r="16" fill="#ffbf65" stroke="#ffbf65" stroke-width="1.5"/><text y="7" font-size="20" fill="#102736">E</text></g>
+      <g transform="translate(73.86 -13.02)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(64.95 37.50)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(25.65 70.48)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-25.65 70.48)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-64.95 37.50)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <g transform="translate(-73.86 -13.02)"><circle r="16" fill="#ffbf65" stroke="#ffbf65" stroke-width="1.5"/><text y="7" font-size="20" fill="#102736">E</text></g>
+      <g transform="translate(-48.21 -57.45)"><circle r="16" fill="#164453" stroke="#c2efec" stroke-width="1.5"/><text y="7" font-size="20" fill="#c2efec">Z</text></g>
+      <text y="10" fill="#ffffff" font-size="32">4</text>
+    </g>
+    <text x="905" y="336" font-size="29" fill="#ffbf65">3,834 of 7,241</text>
+    <path d="M259 149h19m-7 -7 7 7 -7 7 M517 149h19m-7 -7 7 7 -7 7 M775 149h19m-7 -7 7 7 -7 7" stroke="#97c5ce" stroke-width="3" fill="none"/>
+    <text x="520" y="287" font-size="22" fill="#a9d6d9">Patterns with different probabilities after 1, 2, 3 or 4 draws</text>
+  </g>
+</svg>

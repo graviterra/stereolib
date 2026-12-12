@@ -36,13 +36,16 @@ def projection(n):
     return xy
 
 
-def header(n, mode):
-    cell = 12 * n
+def header(n, mode, *, stride=4):
+    assert stride >= 4 and stride % 2 == 0
+    size = stride * n
+    cell = 3 * size
+    first = stride // 2 - 1
     lines = [
         f"data_polyene_{n}_{mode}",
         "# Synthetic coordinate model. Cell and occupancies are illustrative.",
         "_audit_creation_method 'Calculated idealized coordinates'",
-        f"_chemical_formula_sum 'C{4 * n} H{6 * n}'",
+        f"_chemical_formula_sum 'C{size} H{2 * (size - n)}'",
         "_space_group_name_H-M_alt 'P 1'",
         "_space_group_symop_operation_xyz x,y,z",
         *(f"_cell_length_{axis} {cell}" for axis in "abc"),
@@ -55,8 +58,8 @@ def header(n, mode):
         "_chemical_conn_atom_type_symbol",
         "_chemical_conn_atom_NH",
     ]
-    for i in range(4 * n):
-        lines.append(f"{i + 1} C {1 if i % 4 in (1, 2) else 2}")
+    for i in range(size):
+        lines.append(f"{i + 1} C {1 if i % stride in (first, first + 1) else 2}")
     lines.extend(
         [
             "loop_",
@@ -65,9 +68,9 @@ def header(n, mode):
             "_chemical_conn_bond_type",
         ]
     )
-    for i in range(4 * n):
+    for i in range(size):
         lines.append(
-            f"{i + 1} {(i + 1) % (4 * n) + 1} {'doub' if i % 4 == 1 else 'sing'}"
+            f"{i + 1} {(i + 1) % size + 1} {'doub' if i % stride == first else 'sing'}"
         )
     lines.extend(
         [
@@ -88,7 +91,7 @@ def header(n, mode):
 
 def site_row(i, label, xyz, cell, occupancy, assembly, group):
     point = " ".join(f"{0.5 + v / cell:.10f}" for v in xyz)
-    return f"{label} C {i + 1} {point} {occupancy:g} {assembly} {group}"
+    return f"{label} C {i + 1} {point} {occupancy:.12g} {assembly} {group}"
 
 
 def cif_text(n, mode):
@@ -136,17 +139,22 @@ def archive_cif(poses):
     return "\n".join(lines) + "\n"
 
 
-def chemistry(block):
+def chemistry(block, *, stride=4):
     atom_rows = block.find("_chemical_conn_atom_", ["number", "type_symbol", "NH"])
     atoms = {int(number): (element, int(h)) for number, element, h in atom_rows}
     size = len(atom_rows)
-    assert size >= 12 and size % 4 == 0
-    assert atoms == {i + 1: ("C", 1 if i % 4 in (1, 2) else 2) for i in range(size)}, (
-        "wrong registered atom table"
-    )
+    assert stride >= 4 and stride % 2 == 0
+    assert size >= 2 * stride and size % stride == 0
+    first = stride // 2 - 1
+    assert atoms == {
+        i + 1: ("C", 1 if i % stride in (first, first + 1) else 2) for i in range(size)
+    }, "wrong registered atom table"
     bond_rows = block.find("_chemical_conn_bond_", ["atom_1", "atom_2", "type"])
     expected_bonds = {
-        (frozenset((i + 1, (i + 1) % size + 1)), "doub" if i % 4 == 1 else "sing")
+        (
+            frozenset((i + 1, (i + 1) % size + 1)),
+            "doub" if i % stride == first else "sing",
+        )
         for i in range(size)
     }
     assert (
@@ -154,9 +162,11 @@ def chemistry(block):
         and {(frozenset((int(i), int(j))), order) for i, j, order in bond_rows}
         == expected_bonds
     ), "wrong registered bond table"
-    for element, number in block.find(
-        "_atom_site_", ["type_symbol", "chemical_conn_number"]
-    ):
+    site_rows = block.find(
+        "_atom_site_", ["label", "type_symbol", "chemical_conn_number"]
+    )
+    assert len(site_rows) >= size, "missing atom-site registration"
+    for _, element, number in site_rows:
         assert element == atoms[int(number)][0], (
             "site element disagrees with connectivity"
         )
@@ -176,6 +186,15 @@ def chemistry(block):
         graph.GetAtomWithIdx(i - 1).GetTotalNumHs() == h for i, (_, h) in atoms.items()
     )
     return graph
+
+
+def identifier(token, *, fixed=False):
+    """Unquote a CIF identifier. Only a bare period can indicate a fixed site."""
+    if fixed and token == ".":
+        return token
+    name = gemmi.cif.as_string(token)
+    assert name not in ("", ".", "?"), "unresolved CIF identifier"
+    return name
 
 
 def coordinate_choices(block, synchronize_group_ids=False):
@@ -210,6 +229,9 @@ def coordinate_choices(block, synchronize_group_ids=False):
         ],
     )
     for label, number, x, y, z, occ, assembly, group in table:
+        label = identifier(label)
+        assembly = identifier(assembly, fixed=True)
+        group = identifier(group, fixed=True)
         assert label not in labels
         labels.add(label)
         point = cell.orthogonalize(gemmi.Fractional(float(x), float(y), float(z)))
@@ -239,10 +261,10 @@ def coordinate_choices(block, synchronize_group_ids=False):
         yield coords
 
 
-def decoded(block, angle_tolerance=1e-5, *, synchronize_group_ids=False):
-    graph = chemistry(block)
+def decoded(block, angle_tolerance=1e-5, *, synchronize_group_ids=False, stride=4):
+    graph = chemistry(block, stride=stride)
     size = graph.GetNumAtoms()
-    assert size % 4 == 0 and graph.GetNumBonds() == size
+    assert graph.GetNumBonds() == size
     for coords in coordinate_choices(block, synchronize_group_ids):
         assert set(coords) == set(range(size))
         mol = Chem.Mol(graph)
@@ -254,7 +276,7 @@ def decoded(block, angle_tolerance=1e-5, *, synchronize_group_ids=False):
         Chem.AssignStereochemistryFrom3D(mol)
         rdCIPLabeler.AssignCIPLabels(mol)
         letters = []
-        for i in range(1, size, 4):
+        for i in range(stride // 2 - 1, size, stride):
             bond = mol.GetBondBetweenAtoms(i, i + 1)
             assert bond.GetBondType() == Chem.BondType.DOUBLE
             angle = abs(rdMolTransforms.GetDihedralDeg(conf, i - 1, i, i + 1, i + 2))

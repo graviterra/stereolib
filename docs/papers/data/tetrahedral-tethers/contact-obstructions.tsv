@@ -1,0 +1,6 @@
+alkenes	min_HH_4plus_A	Z_endpoint_a	Z_endpoint_b	accepted_poses	accepted_indexed_words	minimum_width	accepted_patterns_one_site_shorter	excluded_pattern
+10	1.550	2	5	576	448	4	960	?ZZZZ?????
+11	1.427	6	10	1152	896	5	5280	?????ZEZZZ?
+12	1.439	2	9	2304	1792	6	25344	EZ??????ZZZZ
+14	1.437	5	13	9216	7168	7	192192	EZZEZ???????ZZ
+16	1.458	3	13	36864	28672	7	512512	EEZ?????????ZZZZ

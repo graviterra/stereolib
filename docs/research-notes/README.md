@@ -1,0 +1,53 @@
+# Research notes
+
+Start with a question. Each PDF develops one result and its assumptions. The linked reports and replays show how to check the examples. These are working research notes. A written proof, a Lean theorem and a molecular calculation supply different kinds of evidence.
+
+[Project home](../../README.md) · [Full proof status](../../RING_STATUS.md) · [All molecular reports](../papers/) · [Evaluator guide](../ring-evaluator.md)
+
+## What can a mixture tell us?
+
+**[Two ring populations agree on every triple. Four draws tell them apart.](ring-populations.md)** Follow a nine-site example from coordinate files to exact probabilities, then see why ten draws suffice for rational populations at every ring size.
+
+- [How many observations must share one atom map? (PDF)](dihedral-populations-note.pdf) gives the sharp bounds of 10, 8 and 4 under rotation and reversal, with examples attaining each. [Comparison tool](../../tools/stereo_orbit_law.py)
+- [Which E/Z assignments can one ring record encode? (PDF)](tetrahedral-tethers-note.pdf) shows how two models can allow exactly the same 16 assignments while only one can sample them uniformly. [Construction and replay](ring-populations.md#same-possible-words-different-probabilities)
+- [Distances measured on the same molecule (PDF)](stereo-populations-note.pdf) compares mixtures with disjoint sets of configurations and asks what joint measurements recover.
+- [Observations at a metal centre (PDF)](coordination-observation-note.pdf) exhibits distinct mixtures that agree on every donor pair’s trans fraction.
+
+## When do all observations fit one structure?
+
+- [A common realization (PDF)](common-realization-note.pdf) asks when several observations have a single molecular witness. [Lean proof](../../TetraStereo/Combinatorics/CommonRealization.lean)
+- [Triene parity (PDF)](triene-observation-design-note.pdf) uses two binary choices to impose a joint condition on three double bonds. [Pose records](../papers/data/triene-observation-design/)
+- [Alkene geometry from projections (PDF)](projected-alkene-note.pdf) derives which E/Z words can survive ring closure. [Symmetry and depth (PDF)](polyene-symmetry-depth-note.pdf) asks when a single record describes the entire set.
+- [Shared ring junctions (PDF)](shared-junctions-note.pdf) follows a decision along two ring paths. In a related [spiro study](../../RING_STATUS.md#testing-an-encoding-against-allowed-motions), 471 records reduced to 470 sets of possible completions.
+- [Partial cage records](../papers/partial-ring-stereochemistry.md) recover 621 observations from Standard InChI. [Directional SMILES](../papers/cyclic-directional-smiles.md) explains when explicit hydrogen is essential.
+- [Alkene circuits](../papers/alkene-circuit-parity.md) and [networks of paired subunits](../papers/alkene-network-switching.md) track distinctions shared by several double bonds.
+
+## Which atoms must correspond?
+
+- [Cyclic registration (PDF)](cyclic-registration-note.pdf) gives a 48-carbon ring where every three of four features can be matched, yet no one map matches all four. [How far must a joint reading extend? (PDF)](registration-distance-note.pdf) studies the distance between the sites being compared.
+- [Coupled stereogenic units (PDF)](common-frame-transport-note.pdf) follows one atom correspondence across linked metal centres. [Structure files](../../validation/ring-chronology/dinuclear-helicate-structures/README.md)
+- [Mirror symmetry in branched glycans (PDF)](glycan-mirror.pdf) tests which exchanges match a sugar to its mirror. [Cyclic sugar names (PDF)](cyclic-glucan-names.pdf) accompanies the [8,256-graph naming test](../../RING_STATUS.md#cyclic-sugar-names-and-mirror-symmetry). See also [four database name collisions](../papers/glycan-name-collisions/).
+- [Cubane isotope patterns (PDF)](cubane-isotope-chirality-note.pdf) shows how four groups of labels distinguish a mirror even when any three admit a match. [Coordinates and comparisons](../papers/data/cubane-isotope-chirality/)
+
+## Which shapes can move into each other?
+
+- [Configuration spaces](../../RING_STATUS.md#testing-an-encoding-against-allowed-motions) combine continuous motion with one permitted atom exchange. [Lean reduction](../../TetraStereo/Combinatorics/ConfigurationSpaceCells.lean)
+- [Signed bends and mirror motion (PDF)](puckering-note.pdf) proves the four-sign-change criterion near a strictly convex planar ring with fixed lengths. [Exact examples](../../RING_STATUS.md#ring-bends-at-fixed-bond-lengths)
+- [Six-site classification](../papers/six-vertex-subgraphs.md) covers all simple graphs on six labelled vertices in the straight-edge model. See the [unknotted chiral cage](../papers/six-vertex-cage-colours.md), [28-component certificate](../papers/six-vertex-28-certificate.md) and [seven-site limit](../papers/heptagon-motion.md).
+- [Removing side chains](../papers/tetrahedral-ring-core.md) reduces motion tests with local hands. The [diether study](../papers/straight-bond-ring-configurations.md) finds 36 classes among 48 deposited structures and 46 after including reflections. [Short-ring classifier](../papers/short-ring-motion-names.md)
+- [Whitehead links](../papers/alkene-whitehead-stereochemistry.md) distinguish embeddings at fixed E or fixed Z. [Betweenanenes](../papers/betweenanene-bridge-stereochemistry.md) and [isotope placements](../papers/betweenanene-isotope-patterns.md) connect the model to experimental examples.
+
+## When can one isotope change a descriptor?
+
+- [Two equivalent carbon sites](../papers/crosslinked-alkene-equal-arrivals.md) give opposite E/Z assignments at fixed coordinates. The report includes the placement rule for a family of cages.
+- [A cycle in isotope priority (PDF)](isotope-priority-note.pdf) traces a software disagreement across 24 equivalent SMILES. [Reproduction](../../RING_STATUS.md#when-isotope-comparisons-give-a-cycle)
+- [Isotope placement in carbon cages (PDF)](isotope-cage-note.pdf) derives the prism comparison. It cites a companion draft for background. [Pentaprismane (PDF)](prism-mass-note.pdf) isolates a single substitution, and [carbon and hydrogen together (PDF)](joint-isotope-note.pdf) shows what adding deuterium changes.
+- [Isotope transfer at Rule 4a (PDF)](late-isotope-note.pdf) examines why different implementations disagree at a later stage of the comparison.
+
+## How are the two ends of a double bond ranked?
+
+- [Fresh comparisons at both ends (PDF)](first-return-correction-note.pdf) explains why the root matters. [Octylcyclooctene example](../papers/octylcyclooctene-root-assignment.md)
+- [Equivalent alkene sites (PDF)](alkene-orbit-note.pdf) tests whether assignments respect atom exchanges. [Programmed ring priorities (PDF)](programmable-ring-priorities-note.pdf) uses symmetry to check reported E/Z patterns.
+- [An unmarked fork (PDF)](unmarked-fork-note.pdf), [three children (PDF)](three-child-rule4a-note.pdf) and [identical child labels (PDF)](tied-child-rule4a-note.pdf) isolate how recursive auxiliary comparisons affect the final descriptor. [Molecular replays](../../RING_STATUS.md#when-six-child-descriptors-give-opposite-alkene-assignments)
+
+For the remaining chemical questions, see [the evaluator’s domain and open obligations](../../RING_STATUS.md#domain-and-remaining-work). The geometric examples and synthetic populations do not establish experimental stability or universal IUPAC correctness.
