@@ -16,6 +16,14 @@ In the [contact example](docs/papers/data/atom-distances/reports/contact.json), 
 
 [ContactMajority](TetraStereo/Combinatorics/ContactMajority.lean) and [ContactHull](TetraStereo/Combinatorics/ContactHull.lean) add 17 kernel-only checks for finite binary models. The first gives an exact observation criterion under pairwise constraints. The second determines every parity equation that holds across the surviving states. The [five-site example](docs/research-notes/atom-distances.md#why-must-a-fixed-plan-cover-all-five-sites) illustrates the distinction between cutting the state count in half and fixing a parity. These two modules are available directly in the repository, separately from the ten-module distance study.
 
+### Choosing measurements on a chain of bridged rings
+
+The [heavy-atom regression](validation/ring-chronology/check_diamond_threshold_chain.py) tests a labelled chain of twelve-membered rings on the diamond lattice. Each active site has two possible placements of chlorine and fluorine. At a 240 pm cutoff for atoms separated by at least three bonds, the only forbidden combination is a 1 immediately followed by a 0. The 27-site test therefore leaves 28 strings of zeros followed by ones, including the two constant strings.
+
+For these 28 strings, **14 fixed distances or four adaptively chosen distances** suffice and both bounds are sharp. Each distance depends on at most two sites, and every site must be covered to distinguish consecutive positions of the transition. A fluorine at the earlier site and a chlorine at the later site give a distance that reads both bits. Pair neighbouring sites and reuse one site for the last pair to obtain a fixed plan. Each pair can distinguish at most three intervals of transition positions. Choosing the two sites to divide the remaining interval as evenly as possible gives the adaptive bound, since three readings separate at most 27 possibilities. [ThresholdReads](TetraStereo/Combinatorics/ThresholdReads.lean) proves the abstract bounds.
+
+Run `python3 -B validation/ring-chronology/check_diamond_threshold_chain.py` to check the integer geometry for 2 through 10 sites and 27 sites. Add `--rdkit` for 124 coordinate readbacks at 2 through 6 sites. This model fixes the carbon skeleton and omits hydrogens from the contact test. The calculation makes no claim of chemical stability.
+
 ## Recovery from a single view
 
 [What can one view of a ring determine?](docs/research-notes/all-views.md) gives the connectivity criterion under generic placement hypotheses and an exact test for exceptional directions. For a fixed connected placement with nonzero bonds, at most two extra weighted centroid distances separate all compatible geometries across all views, allowing global reversal and translation in depth. The weights may use the input placement.

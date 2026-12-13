@@ -1347,6 +1347,7 @@ AUXILIARY_FILES = {
     'validation/ring-chronology/check_diamond_logic.py',
     'validation/ring-chronology/check_diamond_molecules.py',
     'validation/ring-chronology/check_diamond_route.py',
+    'validation/ring-chronology/check_diamond_threshold_chain.py',
     'validation/ring-chronology/check_exact_cover.py',
     'validation/ring-chronology/check_flexible_molecules.py',
     'validation/ring-chronology/check_flexible_rings.py',
