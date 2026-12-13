@@ -253,8 +253,8 @@ class Embedding:
     tick: int
     weights: list
 
-    def coordinates(self, signs):
-        """One compatible carbon lift, including pendant carbons."""
+    def integers(self, signs):
+        """Rounded xyz triples on the projection's original integer grid."""
         if len(signs) != len(self.weights) or any(s not in (-1, 1) for s in signs):
             raise ValueError("one sign per arm required")
         prefix = [0]
@@ -262,13 +262,17 @@ class Embedding:
             prefix.append(prefix[-1] + w * s * self.tick)
         if prefix[-1]:
             raise ValueError("the arm signs do not close")
-        grid = self.drawing["units_per_angstrom"]
         return [
-            (x / grid, y / grid, (prefix[ref] + z * signs[arm]) / grid)
+            (x, y, prefix[ref] + z * signs[arm])
             for (x, y), (ref, arm, z) in zip(
                 self.drawing["xy"], self.local, strict=True
             )
         ]
+
+    def coordinates(self, signs):
+        """Floating-point approximation for visualization or chemistry readback."""
+        grid = self.drawing["units_per_angstrom"]
+        return [tuple(v / grid for v in p) for p in self.integers(signs)]
 
 
 def render(parts, weights):

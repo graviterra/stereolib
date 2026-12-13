@@ -3,7 +3,9 @@
 Input uses centres (methyl-bearing CH count), cores (lengths of double
 bond runs) and words. Centres come first. A run of odd length reads Z/E,
 even length M/P. Repeated words encode multiplicities. A projection
-cannot distinguish a word from its mirror, so counts must match.
+cannot distinguish a word from its mirror, so counts must match. For
+pure E/Z, each listed copy requests a pair of mirror lifts. Otherwise
+each copy requests one lift of the indicated word.
 
 The result describes the traversal for the geometric constructor. It is
 never supplied to the projection reader.
@@ -39,11 +41,11 @@ def validate(data):
         or type(words) is not list
     ):
         raise ValueError("expected at least one site and an array of words")
-    letters = alphabet(h, cores)
+    if any(type(w) is not str or len(w) != h + len(cores) for w in words):
+        raise ValueError("wrong length for a mixed word")
+    letters = alphabet(h, cores) if words else []
     if any(
-        type(w) is not str
-        or len(w) != len(letters)
-        or any(x not in options for x, options in zip(w, letters, strict=True))
+        any(x not in options for x, options in zip(w, letters, strict=True))
         for w in words
     ):
         raise ValueError("each word must give one valid letter for each site")
@@ -105,10 +107,36 @@ def layout(h, cores, capacity):
     return upper + [c, s, c] + lower + [c, s, c]
 
 
-def design(data, capacity=0):
+def carbon_count(h, cores, capacity):
+    """Count without expanding repeats or allocating coordinates."""
+    upper = 1 + h + h // 2 + int(h > 0) + len(cores)
+    pitch = 8 + 6 * (upper + h) + 10 * len(cores) + sum(cores)
+    short = (-pitch) % 6
+    lower = (pitch - 5 * short) // 6
+    upper += max(0, 2 - lower)
+    lower = max(2, lower)
+    pad = max(0, (capacity - (upper + lower + short + 6) + 1) // 2)
+    return (
+        10
+        + 9 * h
+        + 8 * (upper + lower + 2 * pad + 2)
+        + 4 * 9
+        + 7 * short
+        + 13 * len(cores)
+        + sum(cores)
+    )
+
+
+def design(data, capacity=0, *, max_carbons=None):
     h, cores, words = validate(data)
     if type(capacity) is not int or capacity < 0:
         raise ValueError("nonnegative selector capacity expected")
+    if max_carbons is not None:
+        count = len(words) if not h and all(k % 2 for k in cores) else len(words) // 2
+        if carbon_count(h, cores, max(count, capacity)) > max_carbons:
+            raise ValueError(
+                "layout exceeds the requested carbon budget, raise --max-carbons if appropriate"
+            )
     letters = alphabet(h, cores)
     first = next((i for i, p in enumerate(letters) if p != "ZE"), None)
     reps = sorted(w for w in words if first is None or w[first] == letters[first][0])
@@ -158,8 +186,14 @@ def arguments(description):
         default=0,
         help="reserve at least this many row positions",
     )
+    parser.add_argument(
+        "--max-carbons",
+        type=int,
+        default=50000,
+        help="limit expansion of compact CLI problems (default 50000)",
+    )
     args = parser.parse_args()
-    return design(read_json(args.input), args.capacity)
+    return design(read_json(args.input), args.capacity, max_carbons=args.max_carbons)
 
 
 if __name__ == "__main__":
