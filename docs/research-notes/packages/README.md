@@ -1,0 +1,75 @@
+# Research packages
+
+Download a ZIP for the study you want to reproduce. Each contains the matching note, a replay guide, study files and a SHA-256 manifest. Some experiments also need external software or datasets named in the guide. Lean checks require the [bounded build procedure](../../../BUILDING.md) in a compatible checkout.
+
+[Browse the notes](../README.md) · [Download all checksums](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/SHA256SUMS) · [Research scope](../../../RING_STATUS.md)
+
+Extract each archive into a separate directory, open its README or START-HERE file and run `sha256sum -c SHA256SUMS` from that directory. Keep the downloaded list of ZIP checksums outside the extracted directories.
+
+These public editions preserve the study data and replay inputs. The guides point to the standalone notes. Local workstation paths in build logs have been abbreviated. The triene format check includes the calibration test from the revised note. The two isotope-transfer downloads cover complementary experiments.
+
+## Geometry
+
+| Study and PDF | Download | Guide |
+| --- | --- | --- |
+| [How many ring shapes do 256 configurations need?](../flex-note.pdf) | [ZIP · 849 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-flex.zip) | `README.md` |
+| [Exact staggering and the two missing configurations](../diamond-note.pdf) | [ZIP · 1.1 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/diamond-transport.zip) | `README.md` |
+| [When two rings have the same triangles](../fiber-note.pdf) | [ZIP · 1.4 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/shape-fiber.zip) | `README.md` |
+| [Signed bends and mirror motion](../puckering-note.pdf) | [ZIP · 154 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/puckering-evidence.zip) | `START-HERE.md` |
+| [Shared ring junctions and configuration spaces](../shared-junctions-note.pdf) | [ZIP · 428 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/shared-junctions.zip) | `START-HERE.md` |
+
+## Symmetry
+
+| Study and PDF | Download | Guide |
+| --- | --- | --- |
+| [Seven sites for a mirror, eight for a pair](../intrinsic-signs-note.pdf) · [The hardest pair of branched ligands](../intrinsic-forks-note.pdf) | [ZIP · 323 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/intrinsic-signs.zip) | `README.md` |
+| [Counting exact covers with one atom map](../twin-branches-note.pdf) | [ZIP · 370 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/twin-branches.zip) | `README.md` |
+| [Which atom maps matter in a population?](../finite-actions-note.pdf) | [ZIP · 778 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/finite-actions.zip) | `README.md` |
+| [Joint orientation from a marked carbon ring](../ternary-rings-note.pdf) | [ZIP · 18.4 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ternary-rings.zip) | `README.md` |
+| [Exact cover in a carbon skeleton](../composite-rings-note.pdf) | [ZIP · 382 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/composite-rings.zip) | `README.md` |
+| [Exact cover when every site can move](../moving-sites-note.pdf) | [ZIP · 532 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/moving-sites.zip) | `README.md` |
+
+## Populations
+
+| Study and PDF | Download | Guide |
+| --- | --- | --- |
+| [How many observations must share one atom map?](../dihedral-populations-note.pdf) | [ZIP · 266 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/dihedral-populations.zip) | `README.md` |
+| [Which E/Z assignments can one ring record encode?](../tetrahedral-tethers-note.pdf) · [Two binary tethers encode triene parity](../triene-observation-design-note.pdf) | [ZIP · 1.1 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/tetrahedral-tethers.zip) | `README.md` |
+| [Measuring distances on the same molecule](../stereo-populations-note.pdf) | [ZIP · 222 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/stereo-population.zip) | `README.md` |
+| [What a stereochemical observation preserves](../coordination-observation-note.pdf) | [ZIP · 364 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/coordination-observations.zip) | `README.md` |
+| [Can a chemical record retain a joint E/Z constraint?](../common-realization-note.pdf) | [ZIP · 140 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/triene-round-trip.zip) | `README.md` |
+| [Reading alkene stereochemistry from ring closure](../projected-alkene-note.pdf) | [ZIP · 70 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/projected-alkenes.zip) | `README.md` |
+| [When one record describes every compatible ring](../polyene-symmetry-depth-note.pdf) | [ZIP · 159 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/polyene-symmetry-depth.zip) | `README.md` |
+
+## Registration
+
+| Study and PDF | Download | Guide |
+| --- | --- | --- |
+| [Which features distinguish two cyclic records?](../cyclic-registration-note.pdf) | [ZIP · 96 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-registration.zip) | `README.md` |
+| [How far must a joint reading extend?](../registration-distance-note.pdf) | [ZIP · 70 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/registration-distance.zip) | `README.md` |
+| [One atom correspondence for coupled stereogenic units](../common-frame-transport-note.pdf) | [ZIP · 207 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/common-frame-transport.zip) | `README.md` |
+| [Which branched glycans match their mirror?](../glycan-mirror.pdf) | [ZIP · 83 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/glycan-mirror.zip) | `README.md` |
+| [Naming cyclic sugars from their graphs](../cyclic-glucan-names.pdf) | [ZIP · 301 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/cyclic-glucan-names.zip) | `README.md` |
+
+## Isotopes
+
+| Study and PDF | Download | Guide |
+| --- | --- | --- |
+| [How many isotope patterns make a cubane model chiral?](../cubane-isotope-chirality-note.pdf) | [ZIP · 158 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/cubane-chirality.zip) | `README.md` |
+| [A cycle in isotope priority](../isotope-priority-note.pdf) | [ZIP · 305 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/isotope-priority-cycle.zip) | `START-HERE.md` |
+| [Ligand priority in labelled carbon cages](../isotope-cage-note.pdf) | [ZIP · 605 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/isotope-cages.zip) | `START-HERE.md` |
+| [One isotope reverses a pentaprismane descriptor](../prism-mass-note.pdf) | [ZIP · 158 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/prism-masses.zip) | `START-HERE.md` |
+| [Carbon and hydrogen labels together](../joint-isotope-note.pdf) | [ZIP · 217 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/joint-isotopes.zip) | `START-HERE.md` |
+| [Isotope transfer at Rule 4a, tetrahedral examples](../late-isotope-note.pdf) | [ZIP · 323 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/late-isotope-transfer.zip) | `START-HERE.md` |
+| [Isotope transfer at Rule 4a, ring alkene controls](../late-isotope-note.pdf) | [ZIP · 180 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/endocyclic-rule4a.zip) | `START-HERE.md` |
+
+## Priority
+
+| Study and PDF | Download | Guide |
+| --- | --- | --- |
+| [Fresh comparisons at both alkene ends](../first-return-correction-note.pdf) | [ZIP · 264 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/fresh-alkene-correction.zip) | `README.md` |
+| [When equivalent sites receive different letters](../alkene-orbit-note.pdf) | [ZIP · 2.8 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/alkene-orbit.zip) | `README.md` |
+| [When symmetry rules out a reported E/Z assignment](../programmable-ring-priorities-note.pdf) | [ZIP · 172 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/programmed-ring-returns.zip) | `README.md` |
+| [How auxiliary order changes a ring alkene descriptor](../unmarked-fork-note.pdf) | [ZIP · 1.0 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/unmarked-rule4a.zip) | `START-HERE.md` |
+| [Two ordinary chiral units against one](../three-child-rule4a-note.pdf) | [ZIP · 301 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/three-child-rule4a.zip) | `START-HERE.md` |
+| [Identical child labels, opposite assignments](../tied-child-rule4a-note.pdf) | [ZIP · 687 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/tied-child-rule4a.zip) | `START-HERE.md` |

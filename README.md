@@ -2,7 +2,7 @@
 
 **How much of a molecule’s shape survives when we write it down?** Stereolib studies what stereochemical labels tell us, what they leave out and how to recover missing distinctions. Explore the evidence through molecular structures, reproducible calculations and Lean 4 proofs.
 
-[**Research notes**](docs/research-notes/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
+[**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
 ## Two ring shapes cover all 256 configurations
 

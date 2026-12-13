@@ -2,7 +2,11 @@
 
 Start with a question. Each PDF develops one result and its assumptions. The linked reports and replays show how to check the examples. These are working research notes. A written proof, a Lean theorem and a molecular calculation supply different kinds of evidence.
 
-[Project home](../../README.md) · [Full proof status](../../RING_STATUS.md) · [All molecular reports](../papers/) · [Evaluator guide](../ring-evaluator.md)
+[**Download research packages**](packages/) · [Project home](../../README.md) · [Full proof status](../../RING_STATUS.md) · [All molecular reports](../papers/) · [Evaluator guide](../ring-evaluator.md)
+
+## When do identical measurements hide a different ring?
+
+[When two rings have the same triangles (PDF)](fiber-note.pdf) exhibits configurations with matching indexed R/S assignments and matching inventories of element-labelled triangles. Four-carbon distances reveal the difference. The [replay package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/shape-fiber.zip) includes molecular records, a decoder and a listening example using musical intervals.
 
 ## How many configurations can share a ring shape?
 
