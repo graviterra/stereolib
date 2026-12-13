@@ -1,0 +1,1 @@
+{"width":4,"constraints":[{"columns":[0,1,2],"allowed":["000","011","101","110"]},{"columns":[2,3],"allowed":["00","11"]},{"columns":[0,3],"allowed":["01","10"]}]}

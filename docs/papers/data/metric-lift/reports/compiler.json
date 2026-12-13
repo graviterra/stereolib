@@ -1,0 +1,90 @@
+{
+  "common": {
+    "columns": null,
+    "max_arm_bits": 22,
+    "signings": 4,
+    "sites": 12,
+    "width": 4,
+    "words": 2
+  },
+  "dominoes": {
+    "columns": null,
+    "max_arm_bits": 15,
+    "signings": 68,
+    "sites": 15,
+    "width": 15,
+    "words": 34
+  },
+  "duplicates": {
+    "columns": null,
+    "max_arm_bits": 5,
+    "signings": 24,
+    "sites": 6,
+    "width": 6,
+    "words": 12
+  },
+  "empty": {
+    "columns": null,
+    "max_arm_bits": 3,
+    "signings": 2,
+    "sites": 2,
+    "width": 0,
+    "words": 1
+  },
+  "no": {
+    "columns": null,
+    "max_arm_bits": 5,
+    "signings": 0,
+    "sites": 3,
+    "width": 3,
+    "words": 0
+  },
+  "notes": {
+    "columns": null,
+    "max_arm_bits": 3,
+    "signings": 8,
+    "sites": 3,
+    "width": 3,
+    "words": 4
+  },
+  "overlap": {
+    "columns": null,
+    "max_arm_bits": 8,
+    "signings": 64,
+    "sites": 8,
+    "width": 8,
+    "words": 16
+  },
+  "population": {
+    "columns": null,
+    "max_arm_bits": 16,
+    "signings": 14,
+    "sites": 10,
+    "width": 3,
+    "words": 4
+  },
+  "rectangle": {
+    "columns": 3,
+    "max_arm_bits": 29,
+    "signings": 24,
+    "sites": 16,
+    "width": 4,
+    "words": 12
+  },
+  "triene": {
+    "columns": null,
+    "max_arm_bits": 12,
+    "signings": 8,
+    "sites": 7,
+    "width": 3,
+    "words": 4
+  },
+  "yes": {
+    "columns": null,
+    "max_arm_bits": 11,
+    "signings": 2,
+    "sites": 5,
+    "width": 5,
+    "words": 1
+  }
+}

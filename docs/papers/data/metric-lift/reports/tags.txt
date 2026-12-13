@@ -1,0 +1,2 @@
+h=1, d=4, p=25, masks=16, closed=6, forbidden tag subsets=15
+h=2, d=8, p=49, masks=256, closed=36, forbidden tag subsets=255

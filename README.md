@@ -4,6 +4,18 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 39 research notes**](https://www.graviterra.org/stereolib-research)
+
+## One drawing admits 63 of 64 E/Z patterns
+
+Take a drawing of a 72-carbon ring. The six double bonds are numbered. **Choose any five E/Z letters and the ring can close.** Choose Z at all six and the ends miss each other in depth. Reading just the projected carbon positions gives 412 candidate sign assignments across 63 patterns. Separate geometric checks establish which patterns occur.
+
+The broader result is that one ideal projected ring can encode **any finite set of indexed E/Z patterns**. Even the number of depth-reversed pairs per pattern can be prescribed. The construction can use extra double bonds forced to Z. It assumes fixed atom correspondence and ideal geometry, and can require very high coordinate precision.
+
+A second study finds sharp bounds for a different measurement. In a symmetric family of saturated rings, **six atoms** suffice to reveal a distinguishable mirror and **eight** to recover a single template. One pair agrees through seven atoms, even with its indexed R/S letters supplied.
+
+[**What the two results mean**](docs/research-notes/projected-rings.md) · [Projection proof (PDF)](docs/research-notes/lift-note.pdf) · [Oriented shapes (PDF)](docs/research-notes/orient-note.pdf) · [Experimental mixed R/S, E/Z and M/P replay](docs/research-notes/projected-rings.md#experimental-extension-to-mixed-descriptors)
+
 ## Two ring shapes cover all 256 configurations
 
 Start with the 18-carbon ring shown below. At each of the eight marked sites, a methyl group and a hydrogen can trade places. That gives 256 configurations. How many can fit the same ring shape?
@@ -58,6 +70,8 @@ Two partial observations of a C₄₆H₇₆ cage each permit **20 of its 40 con
 | Recovery from the original Standard InChI | **621 of 621** |
 
 The distinction survives in the original identifier. The recovery tool uses it while leaving unknown sites unspecified. Newer perception preserved all 40 fully specified configurations in this test.
+
+[**Try the conversion in your browser**](https://www.graviterra.org/stereolib-compare). Of 117 changed identifiers, 81 still allow exactly the original configurations. Each of the other 36 allows twice as many. [Verify the counts](validation/ring-chronology/check_partial_cage_exchange.py).
 
 [**Compare the two records**](docs/papers/data/alkene-theta/partial-exchange.tsv) · [Method, controls and replay](docs/papers/partial-ring-stereochemistry.md)
 

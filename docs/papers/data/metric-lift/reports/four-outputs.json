@@ -1,0 +1,25 @@
+{
+  "by_max_output_magnitude": [
+    2,
+    0,
+    254,
+    464,
+    5640,
+    13868,
+    23772,
+    15440,
+    4784,
+    1216,
+    8,
+    88
+  ],
+  "labeled": 65536,
+  "maximal_cost_masks": [
+    855,
+    6017,
+    7128
+  ],
+  "orbits": 402,
+  "representative_signings": 13230,
+  "representative_words": 3216
+}

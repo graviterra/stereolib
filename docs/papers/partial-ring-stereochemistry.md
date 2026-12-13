@@ -34,6 +34,17 @@ We allowed three states at each of the seven sites, two configurations or unspec
 
 These results qualify our earlier finding of a canonical SMILES collision for four computed geometries. Newer RDKit perception preserves all 40 complete records on this skeleton. It also reads **all 621 repaired strings** with ordinary SMILES operations. The failure in the example above can occur earlier, on the route from the full InChI. A consumer retaining only the lossy intermediate cannot recover it by changing settings afterwards. The two perception modes are documented by [RDKit](https://www.rdkit.org/docs/RDKit_Book.html#stereochemistry). Our counts refer to the pinned versions and routes in the table.
 
+### Which changes admit additional configurations?
+
+[Explore the records side by side](https://www.graviterra.org/stereolib-compare). For each of the 621 original InChIs, compare the set of complete graph configurations before conversion and after reading back the ordinary SMILES. The [replay](../../validation/ring-chronology/check_partial_cage_exchange.py) also regenerates the identifier immediately after import. In this experiment every observed loss was present at that point.
+
+| RDKit perception | Unchanged identifier | Changed identifier, same possible configurations | More possibilities |
+| --- | ---: | ---: | ---: |
+| Newer | 504 | 81 | 36 |
+| Legacy | 270 | 81 | 270 |
+
+All 81 changes with unchanged completion sets erase a single specified spoke. For all 36 strict enlargements under newer perception, B and C were specified and A was open. Erasing the two frames doubles the number of allowed configurations in each case. The four bridgehead settings survive. This distinction between lost record detail and additional compatible configurations is specific to the studied cage and conversion routes.
+
 The recovery tool imports the skeleton and retained tetrahedral information. On the cage it tries the compatible patterns of specified, unspecified and reversed alkene frames. On a fully specified circuit of equal path pairs it needs only two candidates, one per circuit parity, regardless of the number of alkenes. It accepts exactly one molecular configuration class that regenerates the **entire original Standard InChI**. It then writes ordinary directional SMILES, reads the local bonds before stereo cleanup, and checks the class and full identifier again. The tool uses no substitute isotopes or coordinates for this inverse. It does not invert a hashed InChIKey. [Implementation](../../tools/ring_alkene_exchange.py) · [Fully specified controls](../../validation/ring-chronology/check_ring_alkene_exchange.py)
 
 ## The experimental control

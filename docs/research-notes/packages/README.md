@@ -12,6 +12,8 @@ These public editions preserve the study data and replay inputs. The guides poin
 
 | Study and PDF | Download | Guide |
 | --- | --- | --- |
+| [One drawing, sixty-three E/Z words](../lift-note.pdf) | [ZIP · 1.8 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/metric-lift.zip) | `README.md` |
+| [Three notes, four configurations](../orient-note.pdf) | [ZIP · 621 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/oriented-fiber.zip) | `README.md` |
 | [How many ring shapes do 256 configurations need?](../flex-note.pdf) | [ZIP · 849 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-flex.zip) | `README.md` |
 | [Exact staggering and the two missing configurations](../diamond-note.pdf) | [ZIP · 1.1 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/diamond-transport.zip) | `README.md` |
 | [When two rings have the same triangles](../fiber-note.pdf) | [ZIP · 1.4 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/shape-fiber.zip) | `README.md` |

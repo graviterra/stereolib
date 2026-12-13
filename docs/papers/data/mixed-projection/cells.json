@@ -1,0 +1,13 @@
+{
+  "templates": 7,
+  "blocks": 10,
+  "joins": 20,
+  "lower_1e4_angstrom_CC_CH_HH_projectedCC": [
+    35125,
+    24411,
+    20237,
+    19135
+  ],
+  "min_abs_nonflat_unit_slope_1e6": 20176,
+  "max_rise_denominator": 1000000000000
+}

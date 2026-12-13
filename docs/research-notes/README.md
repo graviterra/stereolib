@@ -4,6 +4,13 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 [**Download research packages**](packages/) · [Project home](../../README.md) · [Full proof status](../../RING_STATUS.md) · [All molecular reports](../papers/) · [Evaluator guide](../ring-evaluator.md)
 
+## What can you recover from a drawing?
+
+**[One drawing, 63 E/Z patterns](projected-rings.md)** shows why every five-site assignment can work while one six-site combination fails. It includes Python replays and a separate experimental example mixing R/S, E/Z and M/P.
+
+- [One drawing, sixty-three E/Z words (PDF)](lift-note.pdf) proves a general construction for prescribed patterns and their multiplicities under depth reversal.
+- [Three notes, four configurations (PDF)](orient-note.pdf) connects methyl distances to constraints on a whole mixture and gives sharp six- and eight-atom bounds in a symmetric ring family.
+
 ## When do identical measurements hide a different ring?
 
 [When two rings have the same triangles (PDF)](fiber-note.pdf) exhibits configurations with matching indexed R/S assignments and matching inventories of element-labelled triangles. Four-carbon distances reveal the difference. The [replay package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/shape-fiber.zip) includes molecular records, a decoder and a listening example using musical intervals.

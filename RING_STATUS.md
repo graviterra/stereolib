@@ -4,6 +4,10 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
 
+## Projected rings and orientation-sensitive measurements
+
+A single ideal projection of a 72-carbon ring with six double bonds permits all but the all-Z pattern. The general construction realizes prescribed finite lists of indexed E/Z patterns and depth-reversed multiplicities with additional Z sites. In a separate symmetric model of saturated rings, the sharp order for mirror detection is six and the single-template reconstruction order is eight. Both results combine written proofs and finite computations. The mixed R/S, E/Z and M/P reader is experimental. [Scope, witnesses and replay](docs/research-notes/projected-rings.md)
+
 ## Common ring shapes and stereochemical constraints
 
 For the studied octamethylcyclooctadecane, the exactly staggered diamond-lattice enumeration gives 1,088 indexed carbon placements and 254 assignments. The missing pair passes every seven-site projection. With free torsions at ideal lengths and angles, one backbone fits at most 192 assignments, and a certified backbone together with its reflection fits all 256. This bound assumes the stated nonbonded clearances and an H–H cutoff from 188.8 to 200.5 pm. Allowing a different shape per configuration gives witnesses above 212 pm. [Proof, model and replays](docs/research-notes/ring-shapes.md) · [Coordinates and names](docs/papers/data/ring-flex/chemistry/molecules/)

@@ -1,0 +1,26 @@
+{
+  "arms": {
+    "count": 102,
+    "max_contraction_plus_correction_ratio_1e9": 71278,
+    "max_move_1e6_A": 2993,
+    "min_abs_step_z_1e9": 823076
+  },
+  "fourth-Z": {
+    "drawings": 256,
+    "max_drift_1e12": 21059679,
+    "signings": 5456,
+    "words": 1024
+  },
+  "native": {
+    "drawings": 200,
+    "max_drift_1e12": 15708260,
+    "signings": 2464,
+    "words": 720
+  },
+  "one-hole": {
+    "drawings": 1,
+    "max_drift_1e12": 31847810,
+    "signings": 412,
+    "words": 63
+  }
+}

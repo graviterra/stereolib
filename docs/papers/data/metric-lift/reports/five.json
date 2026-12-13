@@ -1,0 +1,1 @@
+{"matrix_orbits": 36, "nodes_by_dimension": {"1": 120480, "2": 28722, "3": 3927, "4": 576, "5": 36}, "normalized_matrices": 2048, "primitive_rays": 19, "rays_by_missing_count": {"2": 2, "3": 10, "4": 1, "5": 2, "6": 4}, "single_missing_word_possible": false, "two_missing_word_distances": [1, 2, 3, 4]}

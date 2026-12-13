@@ -61,6 +61,8 @@ def check(legacy):
     assert len(stock) == (270 if legacy else 1011), len(stock)
     comp = {o: completions(*o) for o in records}
     assert len(set(comp.values())) == 540
+    by_inchi = {inchi: state for state, values in records.items() for inchi in values}
+    same_set = enlarged = 0
     verified = set()
     imported_strings = defaultdict(set)
     stock_inchi_success = repaired_smiles_success = 0
@@ -70,13 +72,34 @@ def check(legacy):
         assert result.configuration == canonical(LENGTHS, h, b)
         assert Chem.MolToInchi(literal_molecule(result.smiles)) == inchi
         verified.add(result.smiles)
-        ordinary = Chem.MolToSmiles(Chem.MolFromInchi(inchi))
+        imported = Chem.MolFromInchi(inchi)
+        at_import = Chem.MolToInchi(imported)
+        ordinary = Chem.MolToSmiles(imported)
         imported_strings[ordinary].add((h, b))
-        stock_inchi_success += Chem.MolToInchi(Chem.MolFromSmiles(ordinary)) == inchi
+        returned = Chem.MolToInchi(Chem.MolFromSmiles(ordinary))
+        assert returned == at_import
+        if returned == inchi:
+            stock_inchi_success += 1
+        else:
+            # Compare whole graph classes, without fixing arbitrary hub numbers.
+            before, after = comp[h, b], comp[by_inchi[returned]]
+            assert by_inchi[returned] == (h, (-1,) * 3)
+            assert before <= after
+            if before == after:
+                assert b.count(-1) == 2
+                same_set += 1
+            else:
+                if not legacy:
+                    assert b[0] == -1 and b.count(-1) == 1
+                    assert len(after) == 2 * len(before)
+                enlarged += 1
         reread = Chem.MolToSmiles(Chem.MolFromSmiles(result.smiles))
         repaired_smiles_success += Chem.MolToInchi(Chem.MolFromSmiles(reread)) == inchi
     assert len(verified) == 621
     assert stock_inchi_success == len(imported_strings) == (270 if legacy else 504)
+    assert (same_set, enlarged) == (81, 270 if legacy else 36)
+    print(f"legacy={legacy}: {stock_inchi_success} unchanged identifiers, "
+          f"{same_set} changed with equal completion sets, {enlarged} with larger sets")
     assert repaired_smiles_success == (270 if legacy else 621)
     if not legacy:
         disjoint = sum(any(comp[a].isdisjoint(comp[b]) for a, b in combinations(group, 2))
