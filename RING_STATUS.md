@@ -4,6 +4,27 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
 
+## When parity forgets ring closure
+
+[The 32-site study](docs/research-notes/entropy-note.pdf) compares two different ideal projections of the same 384-carbon ring. For each projection, take the real span of its **actual depth-sign solutions**, admit every integer point in that span, and add each pair modulo two. The two sets of actual readings agree. This relaxed test gives very different answers.
+
+| Projection | Distinct E/Z reports | Reports passing the relaxed test | Extra reports |
+| --- | ---: | ---: | ---: |
+| [Character](docs/papers/data/direct-entropy/reports/clean.json) | 32 | 32 | 0 |
+| [One-hot](docs/papers/data/direct-entropy/reports/large.json) | 32 | 8,192 | 8,160 |
+
+The [synchronization replay](validation/ring-chronology/check_synchronized_projection.py) examines all 2,048 normalized candidates per drawing and checks the 256 translates of the 32 reports on the second. A [third projection](validation/ring-chronology/check_table_projection.py) has 39 reports. Each of RDKit 2025.09.6 and 2026.09.3 reads back all 103 coordinate witnesses. This is a test of ideal geometry with high precision. Physical accessibility remains open.
+
+The [table compiler](tools/table_ring_closure.py) accepts explicit lists of desired reports. The [table tests](validation/ring-chronology/check_table_closure.py) include 2,618 exhaustive cases and 150 seeded nonaffine examples. An unsuccessful search cannot establish impossibility. [Saturation checks](validation/ring-chronology/check_shadow_closure.py) · [Finite coverage tests](validation/ring-chronology/check_ternary_threshold.py) · [Reports](docs/papers/data/direct-entropy/reports/)
+
+| Lean module | Kernel-only checks | Scope |
+| --- | ---: | --- |
+| [ContactShadow](TetraStereo/Combinatorics/ContactShadow.lean) | 12 | Reduction of rational spaces, dimensions, normal equations and index divisibility |
+| [ContactBranch](TetraStereo/Combinatorics/ContactBranch.lean) | 12 | Weighted selection, indicators and transition tables |
+| [ContactSynchronize](TetraStereo/Combinatorics/ContactSynchronize.lean) | 11 | Sign routing, uniqueness, products and integer parity |
+
+These 35 checks cover local steps. The quotient theorem, global constructions, probability estimates and coordinate calculations have separate evidence. [Build records](docs/papers/data/direct-entropy/checks/) · [Reproduction package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-entropy.zip)
+
 ## Two drawings and one flexible reading
 
 [One flexible choice saves six readings](docs/research-notes/last-reading.md) compares two specified high-precision projections of the same 384-carbon ring. With shared numbering, exact readings and an unknown choice of drawing, a fixed set needs 16 sites to recover the indexed report. A plan with just one adaptive choice needs ten. These are sharp worst-case counts. The [Python checker](validation/ring-chronology/check_last_reading.py) verifies both signed equations, all 4,960 triples, all 766 distinct reports and every branch of the adaptive rule. The lower bounds are mathematical arguments. This comparison has no Lean certificate.
@@ -1017,8 +1038,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 5,006 maintained Lean modules.
-The original umbrella brings the package total to 5,007 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 5,009 maintained Lean modules.
+The original umbrella brings the package total to 5,010 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

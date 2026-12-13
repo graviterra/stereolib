@@ -4,7 +4,15 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 50 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 51 research notes**](https://www.graviterra.org/stereolib-research)
+
+## When a shortcut admits 8,160 extra answers
+
+Two ideal drawings of the same ring allow **exactly the same 32 strings** of E and Z. Each letter describes one of the ring’s 32 double bonds. In this model, a string fits if the bonds can join up in space. What happens if we relax that requirement and check only whether certain sums are even or odd?
+
+The parity test accepts 32 strings on one drawing and **8,192** on the other. One false answer starts with EZE repeated four times and ends with twenty Zs. Those Zs force the first three letters to agree. EZE fails immediately.
+
+[Read the explanation](docs/research-notes/entropy-note.pdf) · [See the two checks](RING_STATUS.md#when-parity-forgets-ring-closure) · [Download the study](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-entropy.zip)
 
 ## One flexible choice saves six readings
 

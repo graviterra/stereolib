@@ -4,6 +4,10 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 [**Download research packages**](packages/) · [Project home](../../README.md) · [Full proof status](../../RING_STATUS.md) · [All molecular reports](../papers/) · [Evaluator guide](../ring-evaluator.md)
 
+## When can a parity test accept an impossible report?
+
+**[When parity forgets ring closure](entropy-note.pdf)** Two drawings of one 384-carbon ring allow the same 32 E/Z strings. A check using integer sums modulo two accepts exactly 32 on the first and 8,192 on the second. [Why the extra answers appear](../../RING_STATUS.md#when-parity-forgets-ring-closure) · [Reproduce all 103 coordinate records](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-entropy.zip)
+
 ## What if the source drawing is missing?
 
 **[One flexible choice saves six readings](last-note.pdf)** For two registered 32-site drawings there are 766 possible reports. A fixed plan needs 16 readings. Choosing just the last site after seeing nine letters brings that down to ten. [Try it](https://www.graviterra.org/stereolib#sl-last) · [Proof and data](last-reading.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/last-reading.zip)

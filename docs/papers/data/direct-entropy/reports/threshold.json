@@ -1,0 +1,57 @@
+{
+  "triple_success_maxima": [
+    "7/8",
+    "3/4",
+    "5/8",
+    "9/16",
+    "1/2"
+  ],
+  "fiber_square_maxima": {
+    "3": [
+      25,
+      13,
+      7
+    ],
+    "4": [
+      65,
+      35,
+      19,
+      11
+    ]
+  },
+  "alpha3_alpha4_beta": [
+    0.064215026,
+    0.135142095,
+    0.135614381
+  ],
+  "independent_triples": 420,
+  "external_directions_histogram": {
+    "15": 16,
+    "14": 105,
+    "12": 560,
+    "8": 1260
+  },
+  "coverage": [
+    {
+      "n": 7,
+      "k": 4,
+      "minimum_dimension": 5
+    },
+    {
+      "n": 9,
+      "k": 5,
+      "minimum_dimension": 6
+    },
+    {
+      "n": 10,
+      "k": 6,
+      "minimum_dimension": 6
+    }
+  ],
+  "multiplicity": {
+    "systems": 2860,
+    "affine": 873,
+    "word_pairs": 143904,
+    "both_fibers_nontrivial": 4
+  }
+}

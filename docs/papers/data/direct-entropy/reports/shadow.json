@@ -1,0 +1,36 @@
+{
+  "seven": {
+    "sites": 7,
+    "words": 2,
+    "binary_rank": 7,
+    "rational_rank": 8,
+    "word_rank": 1,
+    "projected_saturation_rank": 2,
+    "signings": 16,
+    "added_mask": "0001110"
+  },
+  "repetition_branch": {
+    "sites": 7,
+    "words": 2,
+    "binary_rank": 2,
+    "rational_rank": 2,
+    "word_rank": 1,
+    "projected_saturation_rank": 1
+  },
+  "cluster": {
+    "sites": 32,
+    "words": 39,
+    "binary_rank": 26,
+    "rational_rank": 26,
+    "word_rank": 7,
+    "projected_saturation_rank": 7
+  },
+  "paired_representatives": {
+    "sites": 32,
+    "words": 512,
+    "binary_rank": 12,
+    "rational_rank": 12,
+    "word_rank": 9,
+    "projected_saturation_rank": 9
+  }
+}

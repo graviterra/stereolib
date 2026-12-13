@@ -1,0 +1,21 @@
+{
+  "exhaustive_tables": 2618,
+  "random_nonaffine_tables": 150,
+  "span": {
+    "sites": 12,
+    "words": 15,
+    "attempt": 2
+  },
+  "clusters": 4,
+  "chain": {
+    "sites": 160,
+    "words": 187,
+    "triples": 13
+  },
+  "transitions": [
+    4,
+    16,
+    64
+  ],
+  "invalid_inputs": 14
+}
