@@ -21,6 +21,7 @@ TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.p
 ASSET_FILES = {'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
+    'assets/intervals.wav': '40df8266f275fdb039a1052b6b49b545c9218e03b751d6df57fce375b5aa4b0d',
     'docs/research-notes/mix-note.pdf': '342a140c6f9f27fcad25329cee7241ff40a4df7db31e2142372ff2a6a02eea67',
     'docs/research-notes/packages/common-parity.zip': '296b1b967d6f5780d5171e1406c4ee0d67228b57fd4df5e23bc8efbe88124d4d',
     'docs/papers/data/mixed-projection/switch/music/music-0.sdf.gz': 'f7d569f149e3b6a7d99e5b1f324b8d7d483d9b962c23ed81b7a8e65b12ea1a9c',

@@ -4,15 +4,30 @@ Play C, C♯, E, F♯. Then play C, C♯, E♭, G. The two chords sound differen
 
 Place the twelve pitch classes on a clock, starting with C at zero. Measure the shorter distance between each pair of notes. Each chord contains every distance from one to six exactly once. Even if you slide the first pattern around the clock or read it backwards, it never lands on the second. These are the all-interval tetrachords [4-Z15 and 4-Z29 in the Forte catalogue](https://musictheory.pugetsound.edu/mt21c/ListsOfSetClasses.html). The Z in those names is a music-theory convention, unrelated to an alkene descriptor.
 
-[Play the chords](https://www.graviterra.org/stereolib#sl-music) · [Ring study](fiber-note.pdf) · [Detailed argument, recorded audio and data](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/shape-fiber.zip)
+[Listen and try the tests](https://www.graviterra.org/stereolib#sl-music) · [Ring study](fiber-note.pdf) · [Detailed argument, recorded audio and data](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/shape-fiber.zip)
 
 **The source of ambiguity at one scale becomes the instrument of resolution at another.**
+
+## Listen to all four examples
+
+[Complete recording, 20 seconds, WAV](https://raw.githubusercontent.com/graviterra/stereolib/main/assets/intervals.wav) · [Interactive score](https://www.graviterra.org/stereolib#sl-music)
+
+| Time | What you hear |
+| --- | --- |
+| 0–4 s | Chord A, C C♯ E F♯, first note by note and then together |
+| 4–8 s | Chord B, C C♯ E♭ G, played the same way |
+| 8–14 s | Pattern 1, two six-note layers interleaved on a 24-step octave |
+| 14–20 s | Pattern 2, the same layers with one shifted by four semitones |
+
+The fixed layer is C, E, F, G, A♭, A. The moving layer is C, D, E, F, G, A raised by a quarter tone. The two patterns share eight of their twelve pitches. All 253 counts for triples agree, counting the starts where marks occur at offsets 0, *i* and *j* for each 1 ≤ *i* < *j* ≤ 23. This is pair 4 in the table below.
 
 ## Turn the ambiguous shapes into measuring tools
 
 Imagine a ring of 24 sites. Each site is marked or empty. Count every pattern of up to three marked positions as you go clockwise around the ring. Even with those counts, six pairs of patterns remain indistinguishable after rotations and reversals are factored out.
 
 Now lay a four-hole stencil on the ring. For the first chord, punch holes at positions 0, 1, 4 and 6. For the second, use 0, 1, 3 and 7. Slide each stencil around the ring and count placements with all four holes marked, adding the counts in both directions. Keep the same integer offsets on the larger circle. Each step now spans half as much of a turn.
+
+For the two patterns in the recording, number the 24 positions clockwise from zero. A fits twice in each. B fits just once in pattern 1, clockwise from 8. In pattern 2 it fits clockwise from 16 and counterclockwise from 17. We are comparing positions on a circle. The four pitches need not sound simultaneously.
 
 | Absolute difference in counts | Pair 1 | Pair 2 | Pair 3 | Pair 4 | Pair 5 | Pair 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
