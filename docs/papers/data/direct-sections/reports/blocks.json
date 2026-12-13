@@ -1,0 +1,88 @@
+{
+  "eight": {
+    "ternary_points": 13,
+    "integer_point": [
+      3,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "twelve": {
+    "sign_points": 16,
+    "rank": 8,
+    "integer_point": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3,
+      2,
+      2,
+      2,
+      1
+    ]
+  },
+  "released_multiplicities": {
+    "8": {
+      "1": 97,
+      "2": 29,
+      "3": 2
+    },
+    "9": {
+      "1": 194,
+      "2": 58,
+      "3": 4
+    },
+    "10": {
+      "1": 388,
+      "2": 116,
+      "3": 8
+    },
+    "11": {
+      "1": 1010,
+      "2": 14
+    },
+    "12": {
+      "1": 2035,
+      "2": 13
+    },
+    "13": {
+      "1": 4082,
+      "2": 14
+    }
+  },
+  "multiple_spaces": 21,
+  "examples": {
+    "linked": {
+      "sites": 17,
+      "sign_rank": 23,
+      "word_rank": 15,
+      "projected_saturation_rank": 16
+    },
+    "dependent": {
+      "sites": 28,
+      "sign_rank": 40,
+      "word_rank": 25,
+      "projected_saturation_rank": 27
+    },
+    "fixed": {
+      "sites": 22,
+      "sign_rank": 28,
+      "word_rank": 17,
+      "projected_saturation_rank": 18
+    }
+  },
+  "invalid_inputs": 22,
+  "cli": {
+    "sites": 800,
+    "encoding": "hex"
+  }
+}

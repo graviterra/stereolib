@@ -1,0 +1,51 @@
+{
+  "words": 128,
+  "signings_up_to_reversal": 161,
+  "six_letter_plans_tested": 10584,
+  "successful_plans": 111,
+  "successful_omissions": 14,
+  "omit": [
+    2,
+    7
+  ],
+  "compare_first_arms": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "example": [
+    {
+      "first_signs": "+-+-++++",
+      "matches": [
+        false,
+        false
+      ]
+    },
+    {
+      "first_signs": "+-+++--+",
+      "matches": [
+        false,
+        true
+      ]
+    },
+    {
+      "first_signs": "++-+-+--",
+      "matches": [
+        true,
+        true
+      ]
+    }
+  ],
+  "subdivision_sizes": {
+    "8": 161,
+    "9": 322,
+    "10": 644,
+    "11": 1288,
+    "12": 2576
+  }
+}

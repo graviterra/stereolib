@@ -4,6 +4,30 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
 
+## Eight questions for 161 depth assignments
+
+[Interactive demonstration](https://www.graviterra.org/stereolib#sl-readings) · [Two-page argument](docs/research-notes/readings-note.pdf) · [Eight-question replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/depth-readings.zip) · [Parity on the original ring](docs/research-notes/direct-note.pdf) · [Geometry replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-sections.zip)
+
+Two indexed drawings of a 96-carbon ring have the same 128 E/Z reports. Every one has an even number of E letters across **all eight sites**. This condition determines the last letter from any seven. On the second drawing the integer parity test accepts the impossible report `EZEZZZZE` and every other odd report.
+
+| Drawing | Depth patterns up to reversal | Reports with 1 / 2 / 3 patterns | Reports passing the integer test |
+| --- | ---: | ---: | ---: |
+| [First](docs/papers/data/direct-sections/reports/exact.json) | 128 | 128 / 0 / 0 | 128 |
+| [Second](docs/papers/data/direct-sections/reports/full.json) | 161 | 97 / 29 / 2 | 256 |
+
+[Coordinate replay](validation/ring-chronology/check_parity_projection.py) examines all 65,536 sign choices per drawing. RDKit 2025.09.6 and 2026.09.3 each read back all 289 coordinate records. [Model data](docs/papers/data/direct-sections/examples/) · [All reports](docs/papers/data/direct-sections/reports/)
+
+For the second drawing, keep letters 1, 3, 4, 5, 6 and 8. Compare the first depth signs at sites 1 and 2, then at 1 and 4. These eight answers determine the entire depth pattern, counting overall reversal once. The [independent enumeration](validation/ring-chronology/check_depth_readings.py) finds [111 successful plans](docs/papers/data/depth-readings/summary.json) among 10,584 choices of six letters and two distinct first-arm comparisons. No seven binary questions can distinguish 161 patterns. Subdivision of site 8 extends this optimal plan to a specific family of sign systems at all lengths from eight onward. The replay checks that extension through 12 sites.
+
+The written study proves that for disjoint blocks of length at least eight, any subspace of the block parity checks can survive the integer test without adding sites. It also gives existence results for overlapping checks and complementary reports. [Block compiler](tools/parity_ring_closure.py) · [Checks](validation/ring-chronology/check_parity_ring.py) · [Block examples](docs/papers/data/direct-sections/examples/blocks/)
+
+| Lean module | Kernel-only checks | Scope |
+| --- | ---: | --- |
+| [ContactEight](TetraStereo/Combinatorics/ContactEight.lean) | 10 | Eight-coordinate kernel, 13 ternary points, odd integer witness and span |
+| [ContactTurnParity](TetraStereo/Combinatorics/ContactTurnParity.lean) | 12 | Ten-coordinate construction and local sign products |
+
+These [22 checks](docs/papers/data/direct-sections/checks/) cover local algebra. The classification arguments and the eight-question result use written proofs and finite calculations. The counts describe ideal depth assignments under fixed indexing. Stability and experimental measurement of the signs remain open.
+
 ## Which parity checks survive ring closure?
 
 [Eight-site example](docs/research-notes/parity-test.md) · [Classification](docs/research-notes/full-note.pdf) · [Reproduction package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/full-shadow.zip)
@@ -1055,8 +1079,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 5,013 maintained Lean modules.
-The original umbrella brings the package total to 5,014 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 5,015 maintained Lean modules.
+The original umbrella brings the package total to 5,016 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

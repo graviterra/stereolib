@@ -1,0 +1,44 @@
+{
+  "sites": 8,
+  "lengths": [
+    8
+  ],
+  "parity": "0",
+  "release_basis": [],
+  "word_rank": 7,
+  "projected_saturation_rank": 7,
+  "coefficients": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      16,
+      32
+    ],
+    [
+      32,
+      64
+    ],
+    [
+      64,
+      128
+    ],
+    [
+      128,
+      1
+    ]
+  ]
+}

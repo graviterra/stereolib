@@ -4,7 +4,13 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 [**Download research packages**](packages/) · [Project home](../../README.md) · [Full proof status](../../RING_STATUS.md) · [All molecular reports](../papers/) · [Evaluator guide](../ring-evaluator.md)
 
+## Can six E/Z letters and two comparisons reveal the whole pattern?
+
+**[Eight questions for 161 depth assignments](readings-note.pdf)** Three patterns share all eight letters. Keeping six and comparing depth signs twice identifies every pattern on this drawing. [Try the example](https://www.graviterra.org/stereolib#sl-readings) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/depth-readings.zip)
+
 ## When can a parity test accept an impossible report?
+
+**[Parity on the original ring](direct-note.pdf)** Any seven letters determine the eighth. An integer test can lose that rule, even when every site participates. The note also studies which checks can be kept without adding sites. [Evidence and scope](../../RING_STATUS.md#eight-questions-for-161-depth-assignments) · [Replay 289 coordinate records](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-sections.zip)
 
 **[Which parity checks survive ring closure?](full-note.pdf)** Two drawings permit the same 128 strings. On one drawing a shortcut admits all 256. The general theorem classifies the checks that can survive when extra independent sites are allowed. [Try the eight letters](https://www.graviterra.org/stereolib#sl-parity) · [How it works](parity-test.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/full-shadow.zip)
 

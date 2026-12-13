@@ -4,7 +4,24 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 52 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 54 research notes**](https://www.graviterra.org/stereolib-research)
+
+## Can six letters tell us more than eight?
+
+On one flat drawing of a 96-carbon ring, **three different depth patterns give exactly the same eight letters**. A plus or minus records which way the first arm of each double bond points. We count a pattern and its complete reversal once.
+
+| E/Z letters | First signs, sites 1–8 | Compare 1 and 2 | Compare 1 and 4 |
+| --- | --- | --- | --- |
+| `EZZZZZEZ` | `+-+-++++` | Opposite | Opposite |
+| `EZZZZZEZ` | `+-+++--+` | Opposite | Same |
+| `EZZZZZEZ` | `++-+-+--` | Same | Same |
+| `EEZZZZZZ` | `+++-+-+-` | Same | Opposite |
+
+Hide letters 2 and 7. Now all four rows fit **`E?ZZZZ?Z`**. Use the two questions you saved to compare the signs. Each answer pair picks out a different row and recovers both missing letters.
+
+The same plan distinguishes **all 161 patterns** in this ideal drawing. Eight yes-or-no answers are optimal because seven can distinguish at most 128 possibilities. The comparisons assume access to the model’s depth signs.
+
+[**Try the four rows**](https://www.graviterra.org/stereolib#sl-readings) · [Two-page proof](docs/research-notes/readings-note.pdf) · [Check all 10,584 plans](validation/ring-chronology/check_depth_readings.py) · [Ring geometry and general results](docs/research-notes/direct-note.pdf)
 
 ## Can a ring pass a test and still fail to close?
 

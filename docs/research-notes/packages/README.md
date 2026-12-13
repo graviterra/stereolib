@@ -12,6 +12,8 @@ These public editions preserve the study data and replay inputs. The guides poin
 
 | Study and PDF | Download | Guide |
 | --- | --- | --- |
+| [Eight questions for 161 depth assignments](../readings-note.pdf) | [ZIP · 72 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/depth-readings.zip) | `README.md` |
+| [Parity on the original ring](../direct-note.pdf) | [ZIP · 2.3 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-sections.zip) | `README.md` |
 | [Which parity checks survive ring closure?](../full-note.pdf) | [ZIP · 2.3 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/full-shadow.zip) | `README.md` |
 | [When parity forgets ring closure](../entropy-note.pdf) | [ZIP · 2.3 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-entropy.zip) | `README.md` |
 | [One flexible choice saves six readings](../last-note.pdf) | [ZIP · 43 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/last-reading.zip) | `README.md` |
