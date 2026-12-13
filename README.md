@@ -4,7 +4,20 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 43 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 45 research notes**](https://www.graviterra.org/stereolib-research)
+
+## Can a ring correct a copying error?
+
+On a drawing of a 276-carbon ring, any seven of its 23 double bonds can carry any combination of E and Z. Read all 23 together and **only one complete report in 2,048 fits**. The requirement that the ring close turns the allowed reports into an error-correcting code.
+
+| Try the same 23 letters on two drawings | Closest allowed reports |
+| --- | --- |
+| 23 sites | **One** answer changes letters 0, 4 and 18 |
+| 24 sites, with Z appended | **Six** answers tie at four changes each |
+
+On the first drawing, up to three copying errors can always be corrected if the site numbering is known. These are ideal mathematical models with high-precision coordinates. The [two studies](docs/research-notes/ring-codes.md) distinguish the written proof, the Lean results and the 3D replays.
+
+[**Try changing the letters**](https://www.graviterra.org/stereolib#sl-repair) · [Perfect codes on a single ring](docs/research-notes/flow-note.pdf) · [What pairwise tests miss](docs/research-notes/code-note.pdf) · [Inspect the proofs](docs/research-notes/ring-codes.md#what-lean-verifies)
 
 ## One distance distinguishes 16,777,216 shapes
 

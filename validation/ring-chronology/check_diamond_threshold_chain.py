@@ -179,6 +179,8 @@ def readback(n):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run with assertions enabled.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--rdkit", action="store_true", help="also check V3000 coordinate readback"

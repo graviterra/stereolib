@@ -1,0 +1,79 @@
+{
+  "cuts_per_case": 63,
+  "capacities": {
+    "0": {
+      "min_forced_crossings": [
+        3,
+        9,
+        14
+      ],
+      "max_demand": [
+        2,
+        4,
+        5
+      ]
+    },
+    "1": {
+      "min_forced_crossings": [
+        3,
+        9,
+        14
+      ],
+      "max_demand": [
+        2,
+        3,
+        4
+      ]
+    },
+    "2": {
+      "min_forced_crossings": [
+        2,
+        9,
+        13
+      ],
+      "max_demand": [
+        2,
+        3,
+        4
+      ]
+    },
+    "3": {
+      "min_forced_crossings": [
+        2,
+        8,
+        12
+      ],
+      "max_demand": [
+        2,
+        3,
+        4
+      ]
+    },
+    "4-Q": {
+      "min_forced_at_demand_two": 1,
+      "max_demand": 2
+    },
+    "4-AB": {
+      "min_forced_at_demand_two": 1,
+      "max_demand": 2
+    },
+    "5-Q": {
+      "min_forced_at_demand_two": 1,
+      "max_demand": 2
+    },
+    "5-AB": {
+      "min_forced_at_demand_two": 1,
+      "max_demand": 2
+    },
+    "6-Q": {
+      "min_forced_at_demand_two": 1,
+      "max_demand": 2
+    },
+    "6-AB": {
+      "min_forced_at_demand_two": 1,
+      "max_demand": 2
+    }
+  },
+  "construction_replays": 896,
+  "eight_site_sign_tables": 3
+}

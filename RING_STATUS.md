@@ -4,6 +4,12 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
 
+## Ring closure and error correction
+
+A [23-site projection](docs/research-notes/ring-codes.md) admits exactly the 4,096 assignments of a binary Golay code. Every reported word has one allowed assignment within three changes. On the extended 24-site design, a report at distance four has six nearest assignments. The [reader](tools/ring_word_repair.py) returns every tie. Recovery assumes the right drawing and numbering and an appropriate error bound.
+
+The [pairwise study](docs/research-notes/code-note.pdf) includes 59 kernel-only checks across seven modules. The [perfect-code study](docs/research-notes/flow-note.pdf) adds 64 across ten modules. See the [module list and proof scope](docs/research-notes/ring-codes.md#what-lean-verifies). The [repair replay](docs/papers/data/flow-closure/reports/repairs.json) covers 6,176 syndromes and 15,031 repairs. Both Golay tables were replayed in full from 3D coordinates. The 31-site Hamming example has 312 coordinate replays out of 67,108,864 assignments. The ideal geometry, required precision and interpretation of a transcription error are explicit hypotheses.
+
 ## Ordinary distances and relative hands
 
 [What a distance says about stereochemistry](docs/research-notes/atom-distances.md) studies two distinct problems. With a labelled projection, graph cuts determine which relative orientations agree between every pair of generic reconstructions. Without a projection, an exact distance can identify all the reflection choices on a path of rigid pieces under the shared-triangle hypotheses.
@@ -975,8 +981,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,962 maintained Lean modules.
-The original umbrella brings the package total to 4,963 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,977 maintained Lean modules.
+The original umbrella brings the package total to 4,978 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

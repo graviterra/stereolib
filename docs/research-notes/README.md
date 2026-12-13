@@ -4,6 +4,12 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 [**Download research packages**](packages/) · [Project home](../../README.md) · [Full proof status](../../RING_STATUS.md) · [All molecular reports](../papers/) · [Evaluator guide](../ring-evaluator.md)
 
+## Can a ring correct a copying error?
+
+**[Perfect codes on a single ring](flow-note.pdf)** A projected ring with 23 double bonds admits 4,096 assignments. Each of the 8,388,608 possible reports is within three changes of exactly one allowed assignment. [Try the decoder](https://www.graviterra.org/stereolib#sl-repair) · [Explore all three designs](ring-codes.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/flow-closure.zip)
+
+**[What can one ring closure enforce?](code-note.pdf)** Two drawings of an 84-carbon ring agree on every pairwise test of the letters. One allows eight complete assignments, the other sixteen. [Explore the two drawings](ring-codes.md#what-can-pairwise-checks-miss) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/contact-code.zip)
+
 ## How much can one distance reveal?
 
 **[When should a measurement change the next question?](adaptive-note.pdf)** For a five-carbon ring with 16 possible shapes, choosing a second atom pair after the first reading identifies every shape. Choosing both pairs in advance yields at most 12 different answers. Use the two-page guide to follow one shape through the measurements. [Choose the second distance](https://www.graviterra.org/stereolib#sl-contact) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip)

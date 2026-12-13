@@ -1,0 +1,131 @@
+{
+  "column_order": [
+    1,
+    2,
+    4,
+    3,
+    6,
+    7,
+    5
+  ],
+  "scores": [
+    23,
+    27,
+    137,
+    96,
+    40,
+    19,
+    52
+  ],
+  "simplex": {
+    "coefficients": [
+      [
+        168,
+        97
+      ],
+      [
+        59,
+        -328
+      ],
+      [
+        -345,
+        262
+      ],
+      [
+        -320,
+        -253
+      ],
+      [
+        192,
+        110
+      ],
+      [
+        118,
+        2
+      ],
+      [
+        1,
+        237
+      ]
+    ],
+    "signs_per_word": {
+      "EEEZZEZ": 2,
+      "EEZZEZE": 2,
+      "EZEEEZZ": 2,
+      "EZZEZEE": 2,
+      "ZEEEZZE": 2,
+      "ZEZEEEZ": 2,
+      "ZZEZEEE": 2,
+      "ZZZZZZZ": 2
+    },
+    "max_contraction_ratio_below_millionths": 1,
+    "clearance_lower_1e-4_A_CC_CH_HH": [
+      40941,
+      24995,
+      20677
+    ],
+    "axis_and_join_drift_units": 36942468,
+    "rank": 3,
+    "minimum_arity": 3
+  },
+  "hamming": {
+    "coefficients": [
+      [
+        40,
+        -48
+      ],
+      [
+        -93,
+        -127
+      ],
+      [
+        33,
+        49
+      ],
+      [
+        -29,
+        141
+      ],
+      [
+        -52,
+        94
+      ],
+      [
+        -46,
+        -20
+      ],
+      [
+        147,
+        -89
+      ]
+    ],
+    "signs_per_word": {
+      "EEEEEEE": 2,
+      "EEEZZEZ": 4,
+      "EEZEZZZ": 4,
+      "EEZZEZE": 4,
+      "EZEEEZZ": 4,
+      "EZEZZZE": 4,
+      "EZZEZEE": 4,
+      "EZZZEEZ": 4,
+      "ZEEEZZE": 4,
+      "ZEEZEZZ": 4,
+      "ZEZEEEZ": 4,
+      "ZEZZZEE": 4,
+      "ZZEEZEZ": 4,
+      "ZZEZEEE": 4,
+      "ZZZEEZE": 4,
+      "ZZZZZZZ": 2
+    },
+    "max_contraction_ratio_below_millionths": 1,
+    "clearance_lower_1e-4_A_CC_CH_HH": [
+      40968,
+      25019,
+      20715
+    ],
+    "axis_and_join_drift_units": 36942468,
+    "rank": 4,
+    "minimum_arity": 3
+  },
+  "rdkit": "2025.09.6"
+}

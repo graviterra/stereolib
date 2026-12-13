@@ -1,0 +1,53 @@
+{
+  "sizes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    27
+  ],
+  "residue_points": 20,
+  "patch_pairs": {
+    "I": 102,
+    "II": 311,
+    "IR": 131,
+    "L": 132,
+    "LI": 347,
+    "LR": 147,
+    "R": 11
+  },
+  "cutoff_pm": 225,
+  "failing_three_d2": 125100,
+  "minimum_passing_three_d2": 170323,
+  "admissible_reading_gap_above_pm": 218,
+  "full_reading_gap_above_pm": 66,
+  "rdkit": "2025.09.6",
+  "coordinate_readbacks": {
+    "2": 4,
+    "3": 8,
+    "4": 16,
+    "5": 32,
+    "6": 64
+  },
+  "active_labels": {
+    "0": "R",
+    "1": "S"
+  },
+  "reconstructed": {
+    "anchored": 128,
+    "survivors": {
+      "000000": 2,
+      "000001": 2,
+      "000011": 2,
+      "000111": 2,
+      "001111": 2,
+      "011111": 2,
+      "111111": 2
+    }
+  }
+}

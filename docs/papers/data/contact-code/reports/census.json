@@ -1,0 +1,84 @@
+{
+  "three_bits": {
+    "arity_0_lower_0": 8,
+    "arity_1_lower_1": 157,
+    "arity_2_lower_1": 80,
+    "arity_2_lower_2": 10
+  },
+  "by_width_and_arity": {
+    "1": {
+      "0": 1,
+      "1": 1
+    },
+    "2": {
+      "0": 1,
+      "1": 4
+    },
+    "3": {
+      "0": 1,
+      "1": 14,
+      "2": 1
+    },
+    "4": {
+      "0": 1,
+      "1": 51,
+      "2": 15
+    },
+    "5": {
+      "0": 1,
+      "1": 202,
+      "2": 171
+    },
+    "6": {
+      "0": 1,
+      "1": 876,
+      "2": 1948
+    },
+    "7": {
+      "0": 1,
+      "1": 4139,
+      "2": 25012,
+      "3": 60
+    }
+  },
+  "obstructions_by_rank": {
+    "3": 30,
+    "4": 30
+  },
+  "padded_31": 20,
+  "simplex": {
+    "2": {
+      "sites": 3,
+      "words": 4,
+      "max_bits": 3
+    },
+    "3": {
+      "sites": 7,
+      "words": 8,
+      "max_bits": 9
+    },
+    "4": {
+      "sites": 15,
+      "words": 16,
+      "max_bits": 69
+    },
+    "5": {
+      "sites": 31,
+      "words": 32,
+      "max_bits": 209
+    },
+    "6": {
+      "sites": 63,
+      "words": 64,
+      "max_bits": 557
+    }
+  },
+  "regular": {
+    "sites": 114,
+    "dimension": 59,
+    "minimum_distance": 8,
+    "arity_at_least": 5,
+    "partial_sums_at_least": 36028797018963968,
+    "coefficient_at_least": 316042079113720
+  }
+}

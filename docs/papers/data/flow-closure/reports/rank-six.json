@@ -1,0 +1,21 @@
+{
+  "covered_sets": 1326,
+  "extensions": 20185,
+  "ordered_bases": 1325,
+  "load_three_nonsink_counts": {
+    "0": 664,
+    "1": 2939,
+    "2": 2433,
+    "3": 617
+  },
+  "simple_replay_max_loads": {
+    "0": 1,
+    "1": 6,
+    "2": 20,
+    "3": 287,
+    "4": 2336
+  },
+  "exceptional_replays": 17,
+  "repeated_replays": 58,
+  "chain_patterns": 36
+}

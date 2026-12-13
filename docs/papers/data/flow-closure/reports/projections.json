@@ -1,0 +1,202 @@
+{
+  "minimum_forced_edges": {
+    "6": {
+      "1": 2,
+      "2": 6,
+      "3": 7
+    },
+    "7": {
+      "1": 3,
+      "2": 9,
+      "3": 14
+    },
+    "8": {
+      "1": 3,
+      "2": 11,
+      "3": 20,
+      "4": 24
+    },
+    "9": {
+      "1": 4,
+      "2": 16,
+      "3": 30,
+      "4": 40
+    },
+    "10": {
+      "1": 4,
+      "2": 19,
+      "3": 40,
+      "4": 57,
+      "5": 62
+    },
+    "11": {
+      "1": 5,
+      "2": 25,
+      "3": 54,
+      "4": 80,
+      "5": 95
+    },
+    "12": {
+      "1": 5,
+      "2": 29,
+      "3": 66,
+      "4": 103,
+      "5": 130,
+      "6": 138
+    }
+  },
+  "affine_samples": {
+    "Euler": 140,
+    "balanced": 4
+  },
+  "ranks_and_lengths": {
+    "5": [
+      31,
+      139
+    ],
+    "6": [
+      63,
+      165
+    ],
+    "7": [
+      127,
+      207
+    ],
+    "8": [
+      255,
+      271
+    ],
+    "9": [
+      511,
+      364
+    ],
+    "10": [
+      1023,
+      494
+    ]
+  },
+  "permutations": {
+    "23": 40,
+    "24": 40
+  },
+  "sharp_load": {
+    "rank": 6,
+    "length": 32,
+    "maximum_load": 4
+  },
+  "hidden_bases": {
+    "7": 6,
+    "8": 6,
+    "9": 6,
+    "10": 6
+  },
+  "example": {
+    "sites": 31,
+    "dimension": 26,
+    "words": 67108864,
+    "dual_minimum": 16,
+    "weight_three_words": 155,
+    "max_abs_coefficient": 2097119,
+    "projection": {
+      "sites": 31,
+      "carbons": 372,
+      "hydrogens": 682,
+      "interval_scale": 1461501637330902918203684832716283019655932542976,
+      "rise_ticks_per_angstrom": 100000000000,
+      "xy_units_per_angstrom": 1000000000000000000000000000000,
+      "xy_error_units": 1,
+      "box_radius_denominator": 100000000000000000000000000000000000,
+      "max_contraction_ratio_below_trillionths": 125,
+      "first_xy": [
+        -4539253116662053106158866381693,
+        3368547332624827309345772245165
+      ],
+      "first_recovered_coefficients": [
+        63,
+        -1
+      ],
+      "recovered_pairs": 31,
+      "axis_and_join_drift_units": 166900232131006967,
+      "arm_error_units": 6917,
+      "total_error_units": 166900232131013884,
+      "units_per_tick": 10000000000000000000,
+      "centre_translation_bound_ticks": 38204970,
+      "clearance_lower_1e-4_A_CC_CH_HH": [
+        41000,
+        25033,
+        20734
+      ],
+      "witnesses": 312,
+      "first_word": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+      "coordinate_readbacks": 312
+    }
+  },
+  "golay": [
+    {
+      "sites": 23,
+      "carbons": 276,
+      "hydrogens": 506,
+      "interval_scale": 1461501637330902918203684832716283019655932542976,
+      "rise_ticks_per_angstrom": 1000000000000000,
+      "xy_units_per_angstrom": 100000000000000000000000000000000000,
+      "xy_error_units": 1,
+      "box_radius_denominator": 10000000000000000000000000000000000000000,
+      "max_contraction_ratio_below_trillionths": 12788217,
+      "first_xy": [
+        -451134776549273214849596897212709335,
+        340551548533773468508866883600600623
+      ],
+      "first_recovered_coefficients": [
+        -3524996312,
+        -3448467512
+      ],
+      "recovered_pairs": 23,
+      "axis_and_join_drift_units": 39496137631044274988,
+      "arm_error_units": 4712,
+      "total_error_units": 39496137631044279700,
+      "units_per_tick": 100000000000000000000,
+      "centre_translation_bound_ticks": 60623216308,
+      "clearance_lower_1e-4_A_CC_CH_HH": [
+        41003,
+        25036,
+        20738
+      ],
+      "witnesses": 4096,
+      "first_word": "EEEEEEEEEEEEEEEEEEEEEEE",
+      "coordinate_readbacks": 4096
+    },
+    {
+      "sites": 24,
+      "carbons": 288,
+      "hydrogens": 528,
+      "interval_scale": 1461501637330902918203684832716283019655932542976,
+      "rise_ticks_per_angstrom": 1000000000000000,
+      "xy_units_per_angstrom": 100000000000000000000000000000000000,
+      "xy_error_units": 1,
+      "box_radius_denominator": 10000000000000000000000000000000000000000,
+      "max_contraction_ratio_below_trillionths": 12678741,
+      "first_xy": [
+        -451600585908259724557843031696413129,
+        339945438573349905492178914247561019
+      ],
+      "first_recovered_coefficients": [
+        -3524996312,
+        -3448467512
+      ],
+      "recovered_pairs": 24,
+      "axis_and_join_drift_units": 40636730139415623524,
+      "arm_error_units": 4884,
+      "total_error_units": 40636730139415628408,
+      "units_per_tick": 100000000000000000000,
+      "centre_translation_bound_ticks": 555486195528,
+      "clearance_lower_1e-4_A_CC_CH_HH": [
+        40998,
+        25031,
+        20733
+      ],
+      "witnesses": 4096,
+      "first_word": "EEEEEEEEEEEEEEEEEEEEEEEE",
+      "coordinate_readbacks": 4096
+    }
+  ]
+}
