@@ -10,6 +10,8 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 **[What can one ring closure enforce?](code-note.pdf)** Two drawings of an 84-carbon ring agree on every pairwise test of the letters. One allows eight complete assignments, the other sixteen. [Explore the two drawings](ring-codes.md#what-can-pairwise-checks-miss) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/contact-code.zip)
 
+**[How many sites does a parity rule need?](span-note.pdf)** A report fits every three-site test on a 64-site ring. Four letters together rule it out. Seven independent bits determine all 64 letters, with no extra double bonds needed. [Work through the example](ring-codes.md#an-impossible-report) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/affine-span.zip)
+
 ## How much can one distance reveal?
 
 **[When should a measurement change the next question?](adaptive-note.pdf)** For a five-carbon ring with 16 possible shapes, choosing a second atom pair after the first reading identifies every shape. Choosing both pairs in advance yields at most 12 different answers. Use the two-page guide to follow one shape through the measurements. [Choose the second distance](https://www.graviterra.org/stereolib#sl-contact) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip)

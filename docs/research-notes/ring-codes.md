@@ -59,11 +59,47 @@ Start smaller. Two projections of an 84-carbon ring have seven double bonds each
 
 Even with arbitrarily many hidden binary switches subject to restrictions on one or two switches at a time, reading each letter as the parity of at most two switches cannot reproduce either table. Three suffice. The [certificate](../papers/data/contact-code/examples/fano/fano.json) and [finite search](../../tools/contact_codes.py) address that particular class of models.
 
+## An impossible report
+
+**Can every three-site test pass when no full solution exists?** In the [64-site drawing](../papers/data/affine-span/examples/virtual/64-projection.json), report E at positions 0 and 1, and Z everywhere else. As in the decoder, numbering begins at zero. For each of the 41,664 triples of positions, at least one of the [128 allowed assignments](../papers/data/affine-span/examples/virtual/lifts.json) matches those three letters. Different triples can use different assignments.
+
+Now read positions **0, 2, 5 and 9** together. These four sites always carry an even number of E letters. The report reads E, Z, Z, Z there. Hide any one of the four and 16 complete assignments match the other three. Keep all four and the count drops to zero. [Try hiding a letter](https://www.graviterra.org/stereolib#sl-four).
+
+To check this directly, run the following Python from the repository root with assertions enabled.
+
+```python
+import json
+from itertools import combinations
+from pathlib import Path
+
+path = Path("docs/papers/data/affine-span/examples/virtual/lifts.json")
+words = list(json.loads(path.read_text()))
+report = "EE" + "Z" * 62
+assert len(words) == 128 and report not in words
+
+def matches(sites):
+    return sum(all(word[i] == report[i] for i in sites) for word in words)
+
+assert all(matches(t) for t in combinations(range(64), 3))
+four = (0, 2, 5, 9)
+assert all(matches(t) == 16 for t in combinations(four, 3))
+assert matches(four) == 0
+assert all(sum(word[i] == "E" for i in four) % 2 == 0 for word in words)
+```
+
+### How many sites does a check need?
+
+Seven independent bits determine the 64 letters. This requires 57 independent parity checks. Three-letter tests supply only 46. They leave **262,144** reports, of which **128** fit the drawing. The [study](span-note.pdf) shows how to use three temporary variables to supply the missing constraints and then remove those variables. All 64 sites remain and no extra double bonds are needed. The coordinate replay covers [every assignment](../papers/data/affine-span/reports/virtual.json).
+
+The [other example in this study](../papers/data/affine-span/reports/feedback.json) has 23 sites. It allows 256 reports and every pair of sites admits all four letter combinations. The 23-site **Golay drawing** in the decoder has a different projection and 4,096 reports. Matching a length alone cannot identify a drawing.
+
+The general result concerns tables specified by parity equations. Express each site as a sum of selected independent bits modulo two, possibly inverting the result. Call each selection a label. When at least half of all labels occur, counting the empty selection once, the written construction realizes the table with exactly the requested sites. Whether every such table admits this construction without additional sites remains open. The note treats the global induction, finite geometry inputs and Fourier estimates separately from the Lean proofs.
+
 ## What Lean verifies
 
-The two notes contain written geometric and combinatorial arguments. The broader construction covers every binary affine perfect code of length at least two and every nonempty binary affine table on two through thirteen positions. An affine table is a set of patterns specified by parity equations. The construction uses exactly the specified number of double bonds. The [finite certificates](../papers/data/flow-closure/reports/rank-six.json), geometric reduction and classification of perfect codes contribute separately.
+The pairwise and perfect-code notes contain written geometric and combinatorial arguments. The broader construction covers every binary affine perfect code of length at least two and every nonempty binary affine table on two through thirteen positions. An affine table is a set of patterns specified by parity equations. The construction uses exactly the specified number of double bonds. The [finite certificates](../papers/data/flow-closure/reports/rank-six.json), geometric reduction and classification of perfect codes contribute separately.
 
-The following modules contain 123 `assert_kernel_only` checks. The replay packages include the matching logs and source hashes. No general chemical naming or synthesis claim follows from these results.
+The following 27 modules contain 172 `assert_kernel_only` checks. The replay packages include the matching logs and source hashes. No general chemical naming or synthesis claim follows from these results.
 
 ### [Perfect codes on a single ring](flow-note.pdf)
 
@@ -92,4 +128,19 @@ The following modules contain 123 `assert_kernel_only` checks. The replay packag
 | [ContactSelector](../../TetraStereo/Combinatorics/ContactSelector.lean) | 9 | Sign selection for a binary design with the stated row, column and overlap counts |
 | [ContactCut](../../TetraStereo/Combinatorics/ContactCut.lean) | 10 | Injectivity across a split, parity capacity and the syndrome precision bound |
 
-[**Perfect-code package**](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/flow-closure.zip) · [**Pairwise contact package**](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/contact-code.zip) · [Full project status](../../RING_STATUS.md)
+### [How many sites does a parity rule need?](span-note.pdf)
+
+| Lean module | Checks | Scope |
+| --- | ---: | --- |
+| [ContactSpan](../../TetraStereo/Combinatorics/ContactSpan.lean) | 4 | One functional, selection of lifts and integer coefficients preserving finite zero patterns |
+| [ContactXor](../../TetraStereo/Combinatorics/ContactXor.lean) | 8 | Signed parity rows, disjoint balancing, Hall representatives and sparse checks |
+| [ContactDense](../../TetraStereo/Combinatorics/ContactDense.lean) | 4 | Unique additive extension from equal pair sums above half |
+| [ContactCells](../../TetraStereo/Combinatorics/ContactCells.lean) | 4 | Four shifts and extension from the populated quotient cells under propagation hypotheses |
+| [ContactTetrad](../../TetraStereo/Combinatorics/ContactTetrad.lean) | 5 | Four-point obstruction, cell capacity and same-side failures |
+| [ContactWalk](../../TetraStereo/Combinatorics/ContactWalk.lean) | 4 | Independent directions, increment checks and load at most four |
+| [ContactVirtual](../../TetraStereo/Combinatorics/ContactVirtual.lean) | 5 | Elimination of labels defined by physical sites and realization of the projected support |
+| [ContactBridge](../../TetraStereo/Combinatorics/ContactBridge.lean) | 5 | Propagation to the exceptional disconnected fibre and additive lifting given the quotient data |
+| [ContactSection](../../TetraStereo/Combinatorics/ContactSection.lean) | 4 | Uniform evaluation and linear sections avoiding fewer forbidden pairs than the kernel size |
+| [ContactTriangular](../../TetraStereo/Combinatorics/ContactTriangular.lean) | 6 | Successive virtual substitutions and projected support under a strict level order |
+
+[**Parity rule package**](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/affine-span.zip) · [**Perfect-code package**](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/flow-closure.zip) · [**Pairwise contact package**](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/contact-code.zip) · [Full project status](../../RING_STATUS.md)

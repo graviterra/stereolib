@@ -1,0 +1,10 @@
+{
+  "forced_partition_corrections": 10,
+  "cut_size_inequalities": 16544,
+  "maximum_triple_assignment_order": 36,
+  "nonpartition_cuts": 8052,
+  "sampled_signings": 38,
+  "all_64_site_syndromes": 128,
+  "exceptional_block_signings": 162,
+  "complete_sign_tables": 6
+}

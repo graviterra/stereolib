@@ -1,0 +1,13 @@
+{
+  "all_spanning_sets_through_rank_four": {
+    "above_half": 16453,
+    "exact_half": 6448
+  },
+  "sharp_cardinalities": 69,
+  "random": {
+    "trials": 200,
+    "witnesses": 19840,
+    "nested_definitions": 1
+  },
+  "complete_sign_supports": 264
+}

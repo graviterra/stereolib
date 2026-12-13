@@ -4,7 +4,7 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 45 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 46 research notes**](https://www.graviterra.org/stereolib-research)
 
 ## Can a ring correct a copying error?
 
@@ -15,7 +15,9 @@ On a drawing of a 276-carbon ring, any seven of its 23 double bonds can carry an
 | 23 sites | **One** answer changes letters 0, 4 and 18 |
 | 24 sites, with Z appended | **Six** answers tie at four changes each |
 
-On the first drawing, up to three copying errors can always be corrected if the site numbering is known. These are ideal mathematical models with high-precision coordinates. The [two studies](docs/research-notes/ring-codes.md) distinguish the written proof, the Lean results and the 3D replays.
+On the first drawing, up to three copying errors can always be corrected if the site numbering is known. These are ideal mathematical models with high-precision coordinates. The [three studies](docs/research-notes/ring-codes.md) distinguish the written proof, the Lean results and the 3D replays.
+
+**A report can pass every three-site test and still be impossible.** In a [64-site example](docs/research-notes/ring-codes.md#an-impossible-report), all 41,664 triples agree with some allowed assignment. Four letters together expose the contradiction. [Try hiding one letter](https://www.graviterra.org/stereolib#sl-four) · [How many sites does a parity rule need?](docs/research-notes/span-note.pdf)
 
 [**Try changing the letters**](https://www.graviterra.org/stereolib#sl-repair) · [Perfect codes on a single ring](docs/research-notes/flow-note.pdf) · [What pairwise tests miss](docs/research-notes/code-note.pdf) · [Inspect the proofs](docs/research-notes/ring-codes.md#what-lean-verifies)
 

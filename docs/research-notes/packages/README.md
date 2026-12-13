@@ -12,6 +12,7 @@ These public editions preserve the study data and replay inputs. The guides poin
 
 | Study and PDF | Download | Guide |
 | --- | --- | --- |
+| [How many sites does a parity rule need?](../span-note.pdf) | [ZIP · 5.0 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/affine-span.zip) | `README.md` |
 | [Perfect codes on a single ring](../flow-note.pdf) | [ZIP · 37.5 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/flow-closure.zip) | `README.md` |
 | [What can one ring closure enforce?](../code-note.pdf) | [ZIP · 462 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/contact-code.zip) | `README.md` |
 | [What a distance says about stereochemistry](../atom-note.pdf) · [Worked example](../adaptive-note.pdf) | [ZIP · 1.1 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip) | `README.md` |
