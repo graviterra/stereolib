@@ -27,6 +27,8 @@ On the first drawing, up to three copying errors can always be corrected if the 
 
 **A report can pass every three-site test and still be impossible.** In a [64-site example](docs/research-notes/ring-codes.md#an-impossible-report), all 41,664 triples agree with some allowed assignment. Four letters together expose the contradiction. [Try hiding one letter](https://www.graviterra.org/stereolib#sl-four) · [How many sites does a parity rule need?](docs/research-notes/span-note.pdf)
 
+**What does a single E or Z leave out?** Two equal depth signs give Z whether both point up or both point down. Keeping that distinction can change which whole-ring reports fit. [Try the seven-site test](https://www.graviterra.org/stereolib#sl-signs) · [See the checked equations](docs/research-notes/second-sign.md)
+
 [**Try changing the letters**](https://www.graviterra.org/stereolib#sl-repair) · [Perfect codes on a single ring](docs/research-notes/flow-note.pdf) · [What pairwise tests miss](docs/research-notes/code-note.pdf) · [Inspect the proofs](docs/research-notes/ring-codes.md#what-lean-verifies)
 
 ## One distance distinguishes 16,777,216 shapes

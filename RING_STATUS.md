@@ -10,6 +10,8 @@ The [32-site study](docs/research-notes/ring-windows.md) checks the 256 reported
 
 Eight related [Lean modules](docs/research-notes/ring-windows.md#what-lean-checks) contain 55 kernel-only checks. They cover graph cuts, support rigidity and construction results including reduction to one equation under the dictionary, pivot, disjointness and anchor hypotheses. The finite reading counts and geometry have separate evidence.
 
+[ContactEleven](TetraStereo/Combinatorics/ContactEleven.lean) adds eight kernel-only checks for [two half-difference equations](docs/research-notes/second-sign.md). The seven-site equation allows 15 reports, the eleven-site equation 14. Each includes all eight requested reports. A separate direct enumeration checks a seven-site construction using both signs that admits exactly eight.
+
 ## Ring closure and error correction
 
 A [23-site projection](docs/research-notes/ring-codes.md) admits exactly the 4,096 assignments of a binary Golay code. Every reported word has one allowed assignment within three changes. On the extended 24-site design, a report at distance four has six nearest assignments. The [reader](tools/ring_word_repair.py) returns every tie. Recovery assumes the right drawing and numbering and an appropriate error bound.
@@ -989,8 +991,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,995 maintained Lean modules.
-The original umbrella brings the package total to 4,996 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,996 maintained Lean modules.
+The original umbrella brings the package total to 4,997 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

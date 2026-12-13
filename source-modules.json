@@ -45,6 +45,7 @@
     "TetraStereo.Combinatorics.ContactCut",
     "TetraStereo.Combinatorics.ContactDense",
     "TetraStereo.Combinatorics.ContactDictionary",
+    "TetraStereo.Combinatorics.ContactEleven",
     "TetraStereo.Combinatorics.ContactEuler",
     "TetraStereo.Combinatorics.ContactExchange",
     "TetraStereo.Combinatorics.ContactFeedback",

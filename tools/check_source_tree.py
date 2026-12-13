@@ -154,6 +154,10 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'docs/papers/data/sparse-frontier/checks/eleven-verified.txt',
+    'docs/papers/data/sparse-frontier/reports/signs.json',
+    'docs/research-notes/second-sign.md',
+    'validation/ring-chronology/check_sign_readings.py',
     'docs/papers/data/ring-windows/reports/windows.json',
     'docs/papers/data/sparse-frontier/examples/cube/32-projection.json',
     'docs/papers/data/sparse-frontier/examples/cube/compiled.json',

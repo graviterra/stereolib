@@ -8,6 +8,8 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 **[When eight readings tell us more than 21](window-note.pdf)** Three starting sites let eight consecutive letters identify all 32. If you have to accept any known starting position, 22 letters guarantee recovery. The study also gives the sharp lengths for one, two and three copying errors. [Try it](https://www.graviterra.org/stereolib#sl-window) · [Proof and data](ring-windows.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-windows.zip)
 
+**[What a second sign can encode](second-sign.md)** Keeping only the difference between two depth signs preserves every individual letter. One such equation accepts 15 reports for seven sites. Keeping both signs allows an equation that accepts just the intended eight. [Try seven letters](https://www.graviterra.org/stereolib#sl-signs) · [Lean proof](../../TetraStereo/Combinatorics/ContactEleven.lean)
+
 ## Can a ring correct a copying error?
 
 **[Perfect codes on a single ring](flow-note.pdf)** A projected ring with 23 double bonds admits 4,096 assignments. Each of the 8,388,608 possible reports is within three changes of exactly one allowed assignment. [Try the decoder](https://www.graviterra.org/stereolib#sl-repair) · [Explore all three designs](ring-codes.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/flow-closure.zip)

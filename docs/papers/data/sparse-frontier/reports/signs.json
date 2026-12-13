@@ -1,0 +1,95 @@
+{
+  "seven": {
+    "weights": [
+      1,
+      5,
+      6,
+      25,
+      26,
+      30,
+      31
+    ],
+    "both_signs": [
+      [
+        168,
+        97
+      ],
+      [
+        59,
+        -328
+      ],
+      [
+        -320,
+        -253
+      ],
+      [
+        -345,
+        262
+      ],
+      [
+        1,
+        237
+      ],
+      [
+        192,
+        110
+      ],
+      [
+        118,
+        2
+      ]
+    ],
+    "target": [
+      "EEZEZZE",
+      "EEZZEEZ",
+      "EZEEZEZ",
+      "EZEZEZE",
+      "ZEEEEZZ",
+      "ZEEZZEE",
+      "ZZZEEEE",
+      "ZZZZZZZ"
+    ],
+    "additional": [
+      "EEEEEEE",
+      "EEEZZZZ",
+      "EZZEEZZ",
+      "EZZZZEE",
+      "ZEZEZEZ",
+      "ZEZZEZE",
+      "ZZEEZZE"
+    ]
+  },
+  "eleven": {
+    "weights": [
+      -19500,
+      16246,
+      3224,
+      -12521,
+      1,
+      5,
+      25,
+      125,
+      625,
+      3125,
+      15625
+    ],
+    "target": [
+      "EEZEZZEEZZE",
+      "EEZZEEZEZEZ",
+      "EZEEZEZZEEZ",
+      "EZEZEZEZEZE",
+      "ZEEEEZZEEZZ",
+      "ZEEZZEEEEEE",
+      "ZZZEEEEZZEE",
+      "ZZZZZZZZZZZ"
+    ],
+    "additional": [
+      "EEEZZEEZZZZ",
+      "EZZZZZZEEEE",
+      "ZEZEZZEZEEZ",
+      "ZEZZEEZZEZE",
+      "ZZEEZEZEZZE",
+      "ZZEZEZEEZEZ"
+    ]
+  }
+}
