@@ -21,6 +21,9 @@ TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.p
 ASSET_FILES = {'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
+    'docs/papers/data/mixed-projection/switch/full.sdf.gz': '21203fa47eb4cd3538122450cd61055d9e379754d7a0437bfa99a6a330b16cb4',
+    'docs/papers/data/mixed-projection/switch/mixed.sdf.gz': '5b2c11af97bdc24e212bc57625d46dba65199cea0488da5991edc21c4fdd1bed',
+    'docs/papers/data/mixed-projection/switch/series.sdf.gz': '8dd048f08e5be3649bb778d15b76c2111b960863ad986618f78d11f86585591e',
     'docs/research-notes/lift-note.pdf': '7554a609cab045cd63d3442abff1f2d0070b8ea8424fffb8cac4fc4962aef042',
     'docs/research-notes/orient-note.pdf': '39401df1484889527890229bbc1fbbf2c832d266a8adfc0ac113b7bc7dcccb96',
     'docs/research-notes/packages/metric-lift.zip': 'ef8d664244ef702731a79550334f658b34997004f71703038c9aff641ad1dff3',
@@ -131,6 +134,8 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'docs/papers/data/mixed-projection/switch/readings.json',
+    'validation/ring-chronology/check_mixed_ring_chemistry.py',
     'docs/papers/data/mixed-projection/switch/carbon-xy.json',
     'docs/papers/data/mixed-projection/switch/even-xy.json',
     'docs/papers/data/mixed-projection/switch/odd-xy.json',

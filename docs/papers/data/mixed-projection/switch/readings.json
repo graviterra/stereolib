@@ -1,0 +1,39 @@
+{
+  "mixed": {
+    "carbons": 380,
+    "words": [
+      "SRZPEM",
+      "SSEMEP",
+      "RREPEM",
+      "RSZMEP"
+    ]
+  },
+  "full": {
+    "carbons": 280,
+    "words": [
+      "SEME",
+      "SZME",
+      "SEPE",
+      "SZPE",
+      "SEMZ",
+      "SZMZ",
+      "SEPZ",
+      "SZPZ",
+      "RZMZ",
+      "REMZ",
+      "RZPZ",
+      "REPZ",
+      "RZME",
+      "REME",
+      "RZPE",
+      "REPE"
+    ]
+  },
+  "series": {
+    "carbons": 1215,
+    "words": [
+      "SRSZPEMZPEMZPEMZPEM",
+      "RSRZMEPZMEPZMEPZMEP"
+    ]
+  }
+}

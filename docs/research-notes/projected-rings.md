@@ -76,4 +76,20 @@ python3 -B tools/mixed_ring_projection.py "$m/even-xy.json"
 python3 -B tools/mixed_ring_projection.py "$m/odd-xy.json"
 ```
 
-The [earlier 380-carbon drawing](../papers/data/mixed-projection/carbon-xy.json) remains available. The revised generator uses a different scale and template. Both drawings return the same four strings and counts.
+A [second 380-carbon drawing](../papers/data/mixed-projection/carbon-xy.json) uses a different scale and template. Both drawings return the same four strings and counts.
+
+### Reading the labels from three-dimensional coordinates
+
+The [V3000 replay](../../validation/ring-chronology/check_mixed_ring_chemistry.py) writes and reads 22 structures without supplying stereo labels to the assignment routines. RDKit 2025.09.6 reads tetrahedral centres and isolated double bonds. The replay uses the signed terminal dihedral for longer double-bond runs. The [results](../papers/data/mixed-projection/switch/readings.json) cover [four 380-carbon structures](../papers/data/mixed-projection/switch/mixed.sdf.gz), [sixteen 280-carbon structures](../papers/data/mixed-projection/switch/full.sdf.gz) and [two 1,215-carbon structures](../papers/data/mixed-projection/switch/series.sdf.gz). The exported SDF records include the computed reading for comparison. Their rounded coordinates are for testing 3D readback. Use the integer-grid JSON files for the projection tests.
+
+With NumPy, RDKit and python-flint installed, run from the repository root.
+
+```sh
+m=docs/papers/data/mixed-projection/switch
+out=$(mktemp -d)
+python3 -B validation/ring-chronology/check_mixed_ring_chemistry.py "$out" > "$out/readings.json"
+cmp "$out/readings.json" "$m/readings.json"
+for name in mixed full series; do
+  gzip -cd "$m/$name.sdf.gz" | cmp - "$out/$name.sdf"
+done
+```
