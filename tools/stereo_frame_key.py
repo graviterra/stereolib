@@ -14,9 +14,12 @@ import re
 from itertools import permutations
 
 import igraph
+from coordination_frames import (
+    coordination_kind,
+    decode_coordination_frame,
+    proper_site_permutations,
+)
 from rdkit import Chem
-
-from coordination_frames import coordination_kind, decode_coordination_frame, proper_site_permutations
 
 CT = Chem.ChiralType
 BT = Chem.BondType
@@ -91,7 +94,7 @@ def _check_ring_bonds(text):
             raise ValueError(f"conflicting ring-closure bond annotations for ring {number}")
 
 
-def _parse(text):
+def _parse(text, *, stated_tetrahedra=False):
     if not isinstance(text, str) or not text or any(c.isspace() for c in text) or "|" in text:
         raise ValueError("expected one ordinary SMILES string")
     if not Chem.GetAllowNontetrahedralChirality():
@@ -132,6 +135,19 @@ def _parse(text):
         parsed = mol.GetBondBetweenAtoms(bond.GetBeginAtomIdx(), bond.GetEndAtomIdx())
         if (bond.GetBondType() == BT.DATIVE) != (parsed.GetBondType() == BT.DATIVE):
             raise ValueError("sanitization changes a coordination bond; specify the dative bond explicitly")
+    if stated_tetrahedra:
+        # Compare the supplied local configurations even if a perception
+        # step treats some of them as redundant. Require the original port
+        # order and an ordinary four-coordinate domain for each copied tag.
+        for before, after in zip(raw.GetAtoms(), mol.GetAtoms(), strict=True):
+            tag = before.GetChiralTag()
+            if tag not in TETRA:
+                continue
+            if (after.GetTotalDegree() != 4
+                    or [a.GetIdx() for a in before.GetNeighbors()]
+                    != [a.GetIdx() for a in after.GetNeighbors()]):
+                raise ValueError("cannot transport the stated tetrahedral ports")
+            after.SetChiralTag(tag)
     # Refuse unsupported or discarded atom annotations rather than treating
     # an unread specification as an unassigned atom.
     atom_marks = re.findall(r"@@|@[A-Z]{2}\d*|@", text)
@@ -195,9 +211,9 @@ def _axis_frame(graph, bond, owner):
     graph.frame(owner, "DB", tuple(ports), AXIS)
 
 
-def molecular_key(smiles):
-    """Return the full comparable record; no hashing or CIP assignment."""
-    mol = _parse(smiles)
+def molecular_key(smiles, *, stated_tetrahedra=False):
+    """Compare full records. Optionally retain stated four-port tetrahedral tags."""
+    mol = _parse(smiles, stated_tetrahedra=stated_tetrahedra)
     graph = _FrameGraph()
     for atom in mol.GetAtoms():
         if atom.GetAtomicNum() == 0 or atom.HasQuery():

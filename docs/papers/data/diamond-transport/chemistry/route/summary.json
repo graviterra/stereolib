@@ -1,0 +1,76 @@
+{
+  "all_words_at_two_lengths": {
+    "k4": 16,
+    "k5": 32
+  },
+  "examples": {
+    "cage-0": {
+      "carbons": 92685,
+      "cc_bonds": 92700,
+      "different_parent_hh_min_angstrom2": "106968/30000",
+      "edges": 45,
+      "hubs": 30,
+      "hydrogens": 185340,
+      "length": 2060,
+      "min_pairs": 660,
+      "word": "001100010000000001110101100000"
+    },
+    "cage-1": {
+      "carbons": 92685,
+      "cc_bonds": 92700,
+      "different_parent_hh_min_angstrom2": "106968/30000",
+      "edges": 45,
+      "hubs": 30,
+      "hydrogens": 185340,
+      "length": 2060,
+      "min_pairs": 660,
+      "word": "001100010000000011011001000100"
+    },
+    "k4": {
+      "carbons": 2062,
+      "cc_bonds": 2064,
+      "different_parent_hh_min_angstrom2": "106968/30000",
+      "edges": 6,
+      "hubs": 4,
+      "hydrogens": 4120,
+      "length": 344,
+      "min_pairs": 88,
+      "word": "0101"
+    },
+    "k5": {
+      "carbons": 4395,
+      "cc_bonds": 4400,
+      "different_parent_hh_min_angstrom2": "106968/30000",
+      "edges": 10,
+      "hubs": 5,
+      "hydrogens": 8780,
+      "length": 440,
+      "min_pairs": 170,
+      "word": "10101"
+    },
+    "one-edge": {
+      "carbons": 189,
+      "cc_bonds": 188,
+      "different_parent_hh_min_angstrom2": "106968/30000",
+      "edges": 1,
+      "hubs": 2,
+      "hydrogens": 380,
+      "length": 188,
+      "min_pairs": 12,
+      "word": "--"
+    },
+    "triangle": {
+      "carbons": 780,
+      "cc_bonds": 780,
+      "different_parent_hh_min_angstrom2": "106968/30000",
+      "edges": 3,
+      "hubs": 3,
+      "hydrogens": 1560,
+      "length": 260,
+      "min_pairs": 33,
+      "word": "---"
+    }
+  },
+  "ordered_slot_pairs": 16,
+  "shuffled_graphs": 48
+}

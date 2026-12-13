@@ -1,0 +1,807 @@
+{
+  "counts": {
+    "empty": {
+      "count": 2,
+      "cover": [
+        0
+      ],
+      "peak_states": 1,
+      "rings": 1,
+      "variables": 2
+    },
+    "ladder101": {
+      "count": 927372692193078999176,
+      "cover": [
+        0,
+        4,
+        5,
+        10,
+        11,
+        16,
+        17,
+        22,
+        23,
+        28,
+        29,
+        34,
+        35,
+        40,
+        41,
+        46,
+        47,
+        52,
+        53,
+        58,
+        59,
+        64,
+        65,
+        70,
+        71,
+        76,
+        77,
+        82,
+        83,
+        88,
+        89,
+        94,
+        95,
+        100,
+        101,
+        106,
+        107,
+        112,
+        113,
+        118,
+        119,
+        124,
+        125,
+        130,
+        131,
+        136,
+        137,
+        142,
+        143,
+        148,
+        149,
+        154,
+        155,
+        160,
+        161,
+        166,
+        167,
+        172,
+        173,
+        178,
+        179,
+        184,
+        185,
+        190,
+        191,
+        196,
+        197,
+        202,
+        203,
+        208,
+        209,
+        214,
+        215,
+        220,
+        221,
+        226,
+        227,
+        232,
+        233,
+        238,
+        239,
+        244,
+        245,
+        250,
+        251,
+        256,
+        257,
+        262,
+        263,
+        268,
+        269,
+        274,
+        275,
+        280,
+        281,
+        286,
+        287,
+        292,
+        293,
+        298,
+        299
+      ],
+      "peak_states": 7,
+      "rings": 1802,
+      "variables": 702
+    },
+    "late": {
+      "count": 1,
+      "cover": [
+        3,
+        4
+      ],
+      "peak_states": 10,
+      "rings": 42,
+      "variables": 15
+    },
+    "membership": {
+      "count": 2,
+      "cover": [
+        0,
+        1
+      ],
+      "peak_states": 7,
+      "rings": 23,
+      "variables": 10
+    },
+    "multiple": {
+      "count": 3,
+      "cover": [
+        0,
+        1
+      ],
+      "peak_states": 15,
+      "rings": 54,
+      "variables": 19
+    },
+    "no": {
+      "count": 0,
+      "cover": null,
+      "peak_states": 10,
+      "rings": 42,
+      "variables": 15
+    },
+    "same-no": {
+      "count": 0,
+      "cover": null,
+      "peak_states": 7,
+      "rings": 33,
+      "variables": 12
+    },
+    "same-yes": {
+      "count": 1,
+      "cover": [
+        0,
+        1,
+        2
+      ],
+      "peak_states": 3,
+      "rings": 33,
+      "variables": 12
+    },
+    "sizes": {
+      "count": 3,
+      "cover": [
+        0,
+        1
+      ],
+      "peak_states": 8,
+      "rings": 23,
+      "variables": 11
+    },
+    "yes": {
+      "count": 1,
+      "cover": [
+        3,
+        4
+      ],
+      "peak_states": 10,
+      "rings": 42,
+      "variables": 15
+    }
+  },
+  "individual": {
+    "before_reflection": 128,
+    "bounds_in_thousandths_pm": {
+      "CC": 251480,
+      "CH": 216304,
+      "HH": 212019
+    },
+    "root_boxes": 128,
+    "words": 256
+  },
+  "junction": {
+    "cases": [
+      {
+        "degree": 1,
+        "hh_equal_at_zero": 0,
+        "pairs": {
+          "CC": 15,
+          "CH": 90,
+          "HH": 96
+        }
+      },
+      {
+        "degree": 2,
+        "hh_equal_at_zero": 1,
+        "pairs": {
+          "CC": 66,
+          "CH": 312,
+          "HH": 312
+        }
+      },
+      {
+        "degree": 3,
+        "hh_equal_at_zero": 4,
+        "pairs": {
+          "CC": 153,
+          "CH": 666,
+          "HH": 648
+        }
+      },
+      {
+        "degree": 4,
+        "hh_equal_at_zero": 8,
+        "pairs": {
+          "CC": 276,
+          "CH": 1152,
+          "HH": 1104
+        }
+      }
+    ],
+    "direction_min_coefficient": 3881509038208,
+    "levels": 6,
+    "minima": {
+      "CC": {
+        "endpoint_squared_pm2": "189728/3",
+        "positive_coefficient": 1503360000000000
+      },
+      "CH": {
+        "endpoint_squared_pm2": "140363/3",
+        "positive_coefficient": 819072000000000
+      },
+      "HH": {
+        "endpoint_squared_pm2": "6975515704904/170595729",
+        "positive_coefficient": 18172975104000000,
+        "quadratic_bound_min_nonconstant_coefficient": 536241988222656
+      }
+    },
+    "twist_denominators": [
+      25,
+      48
+    ]
+  },
+  "orders": 100,
+  "pair": {
+    "cc_pm": 251,
+    "ch_pm": 216,
+    "covered_ray_boxes": 1414,
+    "hh_pm": "188.8",
+    "loss_per_shortening_pm2": 4905,
+    "max_depth": 8,
+    "ray_boxes": 1885,
+    "rotor_boxes": 362167,
+    "short_contact_boxes": 266165
+  },
+  "random_covers": 256,
+  "shared": {
+    "before_reflection": 192,
+    "bounds_in_thousandths_pm": {
+      "CC": 251480,
+      "CH": 216304,
+      "HH": 200599
+    },
+    "root_boxes": 1,
+    "words": 256
+  },
+  "six": {
+    "gate": {
+      "minimum_attained_by": [
+        "0010",
+        "0100",
+        "0110",
+        "1001",
+        "1011",
+        "1101"
+      ],
+      "minimum_hh_squared_pm2": "7906898944/169209",
+      "words": [
+        "0010",
+        "0100",
+        "0110",
+        "1001",
+        "1011",
+        "1101"
+      ]
+    },
+    "low": {
+      "minimum_attained_by": [
+        "0000",
+        "0001",
+        "0011",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1100",
+        "1110",
+        "1111"
+      ],
+      "minimum_hh_squared_pm2": "1189224/31",
+      "words": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ]
+    },
+    "nonchair_constant_word_exclusion": {
+      "cases": [
+        {
+          "depth": 7,
+          "leaves": 35,
+          "shift": 0,
+          "sign": 1
+        },
+        {
+          "depth": 6,
+          "leaves": 22,
+          "shift": 1,
+          "sign": 1
+        },
+        {
+          "depth": 5,
+          "leaves": 17,
+          "shift": 2,
+          "sign": 1
+        },
+        {
+          "depth": 6,
+          "leaves": 27,
+          "shift": 3,
+          "sign": 1
+        },
+        {
+          "depth": 6,
+          "leaves": 20,
+          "shift": 4,
+          "sign": 1
+        },
+        {
+          "depth": 6,
+          "leaves": 27,
+          "shift": 5,
+          "sign": 1
+        },
+        {
+          "depth": 5,
+          "leaves": 13,
+          "shift": 0,
+          "sign": -1
+        },
+        {
+          "depth": 6,
+          "leaves": 15,
+          "shift": 1,
+          "sign": -1
+        },
+        {
+          "depth": 6,
+          "leaves": 15,
+          "shift": 2,
+          "sign": -1
+        },
+        {
+          "depth": 4,
+          "leaves": 10,
+          "shift": 3,
+          "sign": -1
+        },
+        {
+          "depth": 6,
+          "leaves": 15,
+          "shift": 4,
+          "sign": -1
+        },
+        {
+          "depth": 6,
+          "leaves": 15,
+          "shift": 5,
+          "sign": -1
+        }
+      ],
+      "cutoff_pm": 212
+    }
+  },
+  "two_site": {
+    "cases": [
+      {
+        "arm_parameters": [
+          [
+            "-1/6",
+            "1/10",
+            "1/10"
+          ],
+          [
+            "1/6",
+            "-1/10",
+            "-1/10"
+          ]
+        ],
+        "family": "single",
+        "minimum_squared_pm2": {
+          "CC": "189728/3",
+          "CH": "140363/3",
+          "HH": "193336448/4563"
+        },
+        "pairs": {
+          "CC": 231,
+          "CH": 1012,
+          "HH": 1010
+        },
+        "scaled_projections": [
+          [
+            "2",
+            "70/39",
+            "6746/4017"
+          ],
+          [
+            "2",
+            "70/39",
+            "6746/4017"
+          ]
+        ],
+        "word": "00"
+      },
+      {
+        "arm_parameters": [
+          [
+            "-1/6",
+            "1/10",
+            "1/10"
+          ],
+          [
+            "-1/6",
+            "1/10",
+            "1/10"
+          ]
+        ],
+        "family": "single",
+        "minimum_squared_pm2": {
+          "CC": "189728/3",
+          "CH": "140363/3",
+          "HH": "1409414312/31827"
+        },
+        "pairs": {
+          "CC": 231,
+          "CH": 1012,
+          "HH": 1010
+        },
+        "scaled_projections": [
+          [
+            "2",
+            "70/39",
+            "6746/4017"
+          ],
+          [
+            "2",
+            "70/39",
+            "6746/4017"
+          ]
+        ],
+        "word": "01"
+      },
+      {
+        "arm_parameters": [
+          [
+            "1/6",
+            "-1/10",
+            "-1/10"
+          ],
+          [
+            "1/6",
+            "-1/10",
+            "-1/10"
+          ]
+        ],
+        "family": "single",
+        "minimum_squared_pm2": {
+          "CC": "189728/3",
+          "CH": "140363/3",
+          "HH": "1409414312/31827"
+        },
+        "pairs": {
+          "CC": 231,
+          "CH": 1012,
+          "HH": 1010
+        },
+        "scaled_projections": [
+          [
+            "2",
+            "70/39",
+            "6746/4017"
+          ],
+          [
+            "2",
+            "70/39",
+            "6746/4017"
+          ]
+        ],
+        "word": "10"
+      },
+      {
+        "arm_parameters": [
+          [
+            "1/6",
+            "-1/10",
+            "-1/10"
+          ],
+          [
+            "-1/6",
+            "1/10",
+            "1/10"
+          ]
+        ],
+        "family": "single",
+        "minimum_squared_pm2": {
+          "CC": "189728/3",
+          "CH": "140363/3",
+          "HH": "193336448/4563"
+        },
+        "pairs": {
+          "CC": 231,
+          "CH": 1012,
+          "HH": 1010
+        },
+        "scaled_projections": [
+          [
+            "2",
+            "70/39",
+            "6746/4017"
+          ],
+          [
+            "2",
+            "70/39",
+            "6746/4017"
+          ]
+        ],
+        "word": "11"
+      },
+      {
+        "arm_parameters": [
+          [
+            "-3/4",
+            "-2/11",
+            "0"
+          ],
+          [
+            "3/4",
+            "2/11",
+            "0"
+          ]
+        ],
+        "family": "omit_11",
+        "minimum_squared_pm2": {
+          "CC": "189728/3",
+          "CH": "140363/3",
+          "HH": "3851200551200/98120883"
+        },
+        "pairs": {
+          "CC": 231,
+          "CH": 1012,
+          "HH": 1010
+        },
+        "scaled_projections": [
+          [
+            "2",
+            "14/43",
+            "13710/5719"
+          ],
+          [
+            "2",
+            "14/43",
+            "13710/5719"
+          ]
+        ],
+        "word": "00"
+      },
+      {
+        "arm_parameters": [
+          [
+            "-3/4",
+            "-2/11",
+            "0"
+          ],
+          [
+            "3/4",
+            "2/11",
+            "-1/8"
+          ]
+        ],
+        "family": "omit_11",
+        "minimum_squared_pm2": {
+          "CC": "189728/3",
+          "CH": "140363/3",
+          "HH": "3851200551200/98120883"
+        },
+        "pairs": {
+          "CC": 231,
+          "CH": 1012,
+          "HH": 1010
+        },
+        "scaled_projections": [
+          [
+            "2",
+            "14/43",
+            "13710/5719"
+          ],
+          [
+            "2",
+            "14/43",
+            "13710/5719"
+          ]
+        ],
+        "word": "01"
+      },
+      {
+        "arm_parameters": [
+          [
+            "-3/4",
+            "-2/11",
+            "1/8"
+          ],
+          [
+            "3/4",
+            "2/11",
+            "0"
+          ]
+        ],
+        "family": "omit_11",
+        "minimum_squared_pm2": {
+          "CC": "189728/3",
+          "CH": "140363/3",
+          "HH": "3851200551200/98120883"
+        },
+        "pairs": {
+          "CC": 231,
+          "CH": 1012,
+          "HH": 1010
+        },
+        "scaled_projections": [
+          [
+            "2",
+            "14/43",
+            "13710/5719"
+          ],
+          [
+            "2",
+            "14/43",
+            "13710/5719"
+          ]
+        ],
+        "word": "10"
+      },
+      {
+        "arm_parameters": [
+          [
+            "-3/26",
+            "3/5",
+            "4/17"
+          ],
+          [
+            "-3/26",
+            "3/5",
+            "-1/20"
+          ]
+        ],
+        "family": "omit_10",
+        "minimum_squared_pm2": {
+          "CC": "189728/3",
+          "CH": "140363/3",
+          "HH": "7867843599400/199166227"
+        },
+        "pairs": {
+          "CC": 231,
+          "CH": 1012,
+          "HH": 1010
+        },
+        "scaled_projections": [
+          [
+            "2",
+            "1334/703",
+            "620/9139"
+          ],
+          [
+            "2",
+            "1334/703",
+            "620/9139"
+          ]
+        ],
+        "word": "00"
+      },
+      {
+        "arm_parameters": [
+          [
+            "-3/26",
+            "3/5",
+            "1/8"
+          ],
+          [
+            "-3/26",
+            "3/5",
+            "1/8"
+          ]
+        ],
+        "family": "omit_10",
+        "minimum_squared_pm2": {
+          "CC": "189728/3",
+          "CH": "140363/3",
+          "HH": "39302616/871"
+        },
+        "pairs": {
+          "CC": 231,
+          "CH": 1012,
+          "HH": 1010
+        },
+        "scaled_projections": [
+          [
+            "2",
+            "1334/703",
+            "620/9139"
+          ],
+          [
+            "2",
+            "1334/703",
+            "620/9139"
+          ]
+        ],
+        "word": "01"
+      },
+      {
+        "arm_parameters": [
+          [
+            "-3/26",
+            "3/5",
+            "-1/20"
+          ],
+          [
+            "-3/26",
+            "3/5",
+            "4/17"
+          ]
+        ],
+        "family": "omit_10",
+        "minimum_squared_pm2": {
+          "CC": "189728/3",
+          "CH": "140363/3",
+          "HH": "7867843599400/199166227"
+        },
+        "pairs": {
+          "CC": 231,
+          "CH": 1012,
+          "HH": 1010
+        },
+        "scaled_projections": [
+          [
+            "2",
+            "1334/703",
+            "620/9139"
+          ],
+          [
+            "2",
+            "1334/703",
+            "620/9139"
+          ]
+        ],
+        "word": "11"
+      }
+    ],
+    "levels_per_arm": 10
+  }
+}

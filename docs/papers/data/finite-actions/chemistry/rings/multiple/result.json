@@ -1,0 +1,34 @@
+{
+  "group_order": 2,
+  "generators_used": [
+    [
+      1,
+      0,
+      3,
+      2,
+      5,
+      4
+    ]
+  ],
+  "bits_per_block": 2,
+  "labels": [
+    0,
+    1,
+    0,
+    2,
+    0,
+    3
+  ],
+  "variable_bonds": 4,
+  "atoms": 30,
+  "bonds": 30,
+  "cycle_rank": 1,
+  "comparison": {
+    "map_count": 2,
+    "left_states": 3,
+    "right_states": 3,
+    "map": null,
+    "first_difference": 2,
+    "squared_tensor_distance": "4/81"
+  }
+}

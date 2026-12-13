@@ -1,0 +1,37 @@
+{
+  "height": 10,
+  "leaves": 1024,
+  "configured_sites": 2047,
+  "equivalent": false,
+  "first_difference": 11,
+  "squared_distances": {
+    "1": "0",
+    "2": "0",
+    "3": "0",
+    "4": "0",
+    "5": "0",
+    "6": "0",
+    "7": "0",
+    "8": "0",
+    "9": "0",
+    "10": "0",
+    "11": "4096"
+  },
+  "first_single_leaf_order": 11,
+  "leftmost_path_levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "path_means": [
+    "1",
+    "-1"
+  ]
+}

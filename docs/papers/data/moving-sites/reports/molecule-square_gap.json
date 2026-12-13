@@ -1,0 +1,43 @@
+{
+  "order": 8,
+  "site_orbits": [
+    {
+      "kind": "CH",
+      "first_site": 1,
+      "size": 4,
+      "stabilizer_order": 2,
+      "hand_reversible_at_site": false,
+      "allowed": true,
+      "allowed_at_degree_three": true
+    },
+    {
+      "kind": "CH",
+      "first_site": 5,
+      "size": 1,
+      "stabilizer_order": 8,
+      "hand_reversible_at_site": true,
+      "allowed": true,
+      "allowed_at_degree_three": true
+    },
+    {
+      "kind": "CH",
+      "first_site": 6,
+      "size": 1,
+      "stabilizer_order": 8,
+      "hand_reversible_at_site": true,
+      "allowed": true,
+      "allowed_at_degree_three": true
+    }
+  ],
+  "realizable": true,
+  "minimum_heavy_degree_cap": 3,
+  "minimum_quaternary_carbons": null,
+  "molecule": {
+    "heavy_atoms": 614,
+    "cycle_rank": 67,
+    "quaternary_carbons": 0,
+    "maximum_degree": 3,
+    "uncoloured_group_order": 8,
+    "signed_group_order": 8
+  }
+}

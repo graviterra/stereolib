@@ -1,0 +1,50 @@
+{
+  "s4-plain": {
+    "heavy_atoms": 18,
+    "cycle_rank": 7,
+    "quaternary_carbons": 2,
+    "maximum_degree": 4,
+    "uncoloured_group_order": 24,
+    "signed_group_order": 24,
+    "assignments": 16,
+    "classes": 5,
+    "self_mirror_classes": 1,
+    "mirror_pairs": 2
+  },
+  "s4-twist": {
+    "heavy_atoms": 4,
+    "cycle_rank": 3,
+    "quaternary_carbons": 0,
+    "maximum_degree": 3,
+    "uncoloured_group_order": 24,
+    "signed_group_order": 24,
+    "assignments": 16,
+    "classes": 3,
+    "self_mirror_classes": 3,
+    "mirror_pairs": 0
+  },
+  "s5-plain": {
+    "heavy_atoms": 80,
+    "cycle_rank": 41,
+    "quaternary_carbons": 10,
+    "maximum_degree": 4,
+    "uncoloured_group_order": 120,
+    "signed_group_order": 120,
+    "assignments": 32,
+    "classes": 6,
+    "self_mirror_classes": 0,
+    "mirror_pairs": 3
+  },
+  "s5-twist": {
+    "heavy_atoms": 45,
+    "cycle_rank": 16,
+    "quaternary_carbons": 0,
+    "maximum_degree": 3,
+    "uncoloured_group_order": 120,
+    "signed_group_order": 120,
+    "assignments": 32,
+    "classes": 3,
+    "self_mirror_classes": 3,
+    "mirror_pairs": 0
+  }
+}

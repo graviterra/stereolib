@@ -4,6 +4,28 @@
 
 [**Research notes**](docs/research-notes/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
+## Two ring shapes cover all 256 configurations
+
+Start with the 18-carbon ring shown below. At each of the eight marked sites, a methyl group and a hydrogen can trade places. That gives 256 configurations. How many can fit the same ring shape?
+
+[![The 18-carbon ring with eight methyl groups. A fixed ring shape fits 192 configurations. Its mirror fits another set of 192, with 128 shared and 64 unique to each.](assets/ring-shapes.svg)](docs/research-notes/ring-shapes.md)
+
+Two attachment sites have just one carbon between them. With ideal bond lengths, tetrahedral angles and the specified distance limits, **no fixed ring shape can fit all four combinations** at those two sites. That rules out 64 configurations at once. We found a shape that fits all remaining 192. Its mirror supplies the missing 64.
+
+**What changes when the ring can twist?** On an ideal diamond lattice with exact staggering, two configurations are impossible even though each subset of seven sites can be realized. Allowing the ring to twist restores both. The drawing above comes from one of them.
+
+RDKit distinguished all 256 configurations, and OPSIN recovered each structure from its name. These checks leave experimental stability open.
+
+[**See the two missing configurations**](docs/research-notes/ring-shapes.md#two-configurations-that-need-the-ring-to-twist) · [All 256 names](docs/papers/data/ring-flex/chemistry/molecules/names.tsv) · [Proof and coordinate checks](docs/research-notes/ring-shapes.md)
+
+## How many sites reveal a mirror image?
+
+In a constructed **720-site ring**, every comparison using products of up to six local signs gives the same average for the ring and its mirror. A particular set of seven sites separates them. Seven is the sharp limit for this mirror test under the specified ring rotations and reversals.
+
+Branching changes the answer. On a cyclohexane with a tree of substituents, the first difference needs **11 sites**. The same result holds when the tree is attached to bromine instead. The key is which branches can exchange places.
+
+[**How the test works**](docs/research-notes/symmetry-and-counting.md) · [720-site record](docs/papers/data/intrinsic-signs/chemistry/ring-720/record.smi) · [Branched-ligand proof (PDF)](docs/research-notes/intrinsic-forks-note.pdf)
+
 ## Two ring populations agree on every triple. Four draws tell them apart.
 
 Imagine drawing molecules from two collections of the same carbon ring. Each of its nine double bonds can have one of two arrangements, **E** or **Z**. The ring has no marked starting point. You can rotate or reverse the numbering, but the same choice must apply to every molecule in a draw sequence.
@@ -43,6 +65,7 @@ The distinction survives in the original identifier. The recovery tool uses it w
 
 | Question | Finding |
 | --- | --- |
+| [Can ring constraints count solutions to a logic problem?](docs/research-notes/symmetry-and-counting.md#when-a-stereochemical-comparison-counts-solutions) | Yes. Linked cyclohexane chair records encode exact cover while preserving the number of solutions. A 101-rung example has **927,372,692,193,078,999,176** solutions. |
 | [Can two records allow the same assignments but different probabilities?](docs/research-notes/ring-populations.md#same-possible-words-different-probabilities) | Both records allow **16** E/Z patterns. Only one can give all 16 equal probability under independent choices. |
 | [Can a label pattern hide its handedness?](RING_STATUS.md#isotope-patterns-on-cubane) | Any three of four isotope groups on a model cubane can match their mirror. All four together cannot. |
 | [How many shapes can share one E/Z label?](docs/papers/alkene-whitehead-stereochemistry.md) | One labelled skeleton admits at least **49** distinguishable polygonal embeddings at fixed E and another **49** at fixed Z. The count grows without bound across the family. |
@@ -55,7 +78,13 @@ The distinction survives in the original identifier. The recovery tool uses it w
 
 ## Try it yourself
 
-From a checkout, compare the two populations in the first figure using only Python’s standard library.
+From the repository root, verify that one ring shape fits 192 configurations and that adding its reflection gives all 256. The check uses Python’s standard library and takes its inputs from the deposited coordinates.
+
+```sh
+python3 tools/flexible_eighteen.py docs/papers/data/ring-flex/chemistry/eighteen.json
+```
+
+Look for `before_reflection` and `words` under `shared`. To compare the two nine-site populations, run
 
 ```sh
 d=docs/papers/data/dihedral-populations/examples

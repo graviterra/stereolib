@@ -1,0 +1,455 @@
+{
+  "three_sites": {
+    "groups": 98,
+    "proper_odd_index_inclusions": 55,
+    "by_odd_degree": {
+      "1": 33,
+      "impossible": 56,
+      "3": 9
+    }
+  },
+  "examples": {
+    "two_cubic_orbits": {
+      "problem": {
+        "sites": [
+          "CH",
+          "CH",
+          "CH",
+          "CH",
+          "CH"
+        ],
+        "generators": [
+          [
+            -1,
+            3,
+            -2,
+            5,
+            -4
+          ],
+          [
+            1,
+            4,
+            5,
+            2,
+            3
+          ]
+        ]
+      },
+      "result": {
+        "order": 8,
+        "mirror_obstruction": null,
+        "maximum_first_order": 3,
+        "odd_degree": 3,
+        "single_orbit_degree": null,
+        "unit_orbit_degree": null,
+        "orbit_values": [
+          {
+            "word": "+++++",
+            "value": 1
+          },
+          {
+            "word": "++++-",
+            "value": 1
+          },
+          {
+            "word": "+++--",
+            "value": 1
+          }
+        ],
+        "coefficients": [
+          {
+            "sites": [
+              1,
+              2,
+              3
+            ],
+            "coefficient": "1/2"
+          },
+          {
+            "sites": [
+              1,
+              2,
+              4
+            ],
+            "coefficient": "1/2"
+          },
+          {
+            "sites": [
+              1,
+              3,
+              5
+            ],
+            "coefficient": "-1/2"
+          },
+          {
+            "sites": [
+              1,
+              4,
+              5
+            ],
+            "coefficient": "1/2"
+          }
+        ]
+      }
+    },
+    "square_gap": {
+      "problem": {
+        "sites": [
+          "CH",
+          "CH",
+          "CH",
+          "CH",
+          "CH",
+          "CH"
+        ],
+        "generators": [
+          [
+            2,
+            3,
+            4,
+            1,
+            5,
+            -6
+          ],
+          [
+            3,
+            2,
+            1,
+            4,
+            -5,
+            -6
+          ]
+        ]
+      },
+      "result": {
+        "order": 8,
+        "mirror_obstruction": null,
+        "maximum_first_order": 3,
+        "odd_degree": 5,
+        "single_orbit_degree": null,
+        "unit_orbit_degree": null,
+        "orbit_values": [
+          {
+            "word": "++++++",
+            "value": 1
+          },
+          {
+            "word": "+++-++",
+            "value": 1
+          },
+          {
+            "word": "+++-+-",
+            "value": 1
+          },
+          {
+            "word": "++--++",
+            "value": 1
+          },
+          {
+            "word": "+-+-++",
+            "value": 1
+          }
+        ],
+        "coefficients": [
+          {
+            "sites": [
+              1
+            ],
+            "coefficient": "3/8"
+          },
+          {
+            "sites": [
+              2
+            ],
+            "coefficient": "3/8"
+          },
+          {
+            "sites": [
+              3
+            ],
+            "coefficient": "3/8"
+          },
+          {
+            "sites": [
+              4
+            ],
+            "coefficient": "3/8"
+          },
+          {
+            "sites": [
+              1,
+              2,
+              3
+            ],
+            "coefficient": "-1/8"
+          },
+          {
+            "sites": [
+              1,
+              2,
+              4
+            ],
+            "coefficient": "-1/8"
+          },
+          {
+            "sites": [
+              1,
+              2,
+              6
+            ],
+            "coefficient": "1/4"
+          },
+          {
+            "sites": [
+              1,
+              3,
+              4
+            ],
+            "coefficient": "-1/8"
+          },
+          {
+            "sites": [
+              1,
+              4,
+              6
+            ],
+            "coefficient": "-1/4"
+          },
+          {
+            "sites": [
+              1,
+              5,
+              6
+            ],
+            "coefficient": "1/8"
+          },
+          {
+            "sites": [
+              2,
+              3,
+              4
+            ],
+            "coefficient": "-1/8"
+          },
+          {
+            "sites": [
+              2,
+              3,
+              6
+            ],
+            "coefficient": "-1/4"
+          },
+          {
+            "sites": [
+              2,
+              5,
+              6
+            ],
+            "coefficient": "-1/8"
+          },
+          {
+            "sites": [
+              3,
+              4,
+              6
+            ],
+            "coefficient": "1/4"
+          },
+          {
+            "sites": [
+              3,
+              5,
+              6
+            ],
+            "coefficient": "1/8"
+          },
+          {
+            "sites": [
+              4,
+              5,
+              6
+            ],
+            "coefficient": "-1/8"
+          },
+          {
+            "sites": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ],
+            "coefficient": "-1/8"
+          },
+          {
+            "sites": [
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "coefficient": "1/8"
+          },
+          {
+            "sites": [
+              1,
+              3,
+              4,
+              5,
+              6
+            ],
+            "coefficient": "-1/8"
+          },
+          {
+            "sites": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "coefficient": "1/8"
+          }
+        ]
+      }
+    },
+    "mixed_gap": {
+      "problem": {
+        "sites": [
+          "CH",
+          "DB",
+          "DB",
+          "DB",
+          "DB"
+        ],
+        "generators": [
+          [
+            -1,
+            -3,
+            -2,
+            -4,
+            -5
+          ],
+          [
+            -1,
+            -2,
+            -3,
+            -5,
+            -4
+          ]
+        ]
+      },
+      "result": {
+        "order": 4,
+        "mirror_obstruction": null,
+        "maximum_first_order": 3,
+        "odd_degree": 4,
+        "single_orbit_degree": null,
+        "unit_orbit_degree": null,
+        "orbit_values": [
+          {
+            "word": "+++++",
+            "value": 1
+          },
+          {
+            "word": "++++-",
+            "value": 1
+          },
+          {
+            "word": "+++--",
+            "value": 1
+          },
+          {
+            "word": "++-++",
+            "value": 1
+          },
+          {
+            "word": "++-+-",
+            "value": 1
+          }
+        ],
+        "coefficients": [
+          {
+            "sites": [
+              1,
+              2
+            ],
+            "coefficient": "1/2"
+          },
+          {
+            "sites": [
+              1,
+              3
+            ],
+            "coefficient": "1/2"
+          },
+          {
+            "sites": [
+              1,
+              4
+            ],
+            "coefficient": "1/4"
+          },
+          {
+            "sites": [
+              1,
+              5
+            ],
+            "coefficient": "1/4"
+          },
+          {
+            "sites": [
+              1,
+              2,
+              4
+            ],
+            "coefficient": "1/4"
+          },
+          {
+            "sites": [
+              1,
+              2,
+              5
+            ],
+            "coefficient": "-1/4"
+          },
+          {
+            "sites": [
+              1,
+              3,
+              4
+            ],
+            "coefficient": "-1/4"
+          },
+          {
+            "sites": [
+              1,
+              3,
+              5
+            ],
+            "coefficient": "1/4"
+          },
+          {
+            "sites": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "coefficient": "-1/4"
+          },
+          {
+            "sites": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "coefficient": "-1/4"
+          }
+        ]
+      }
+    }
+  }
+}

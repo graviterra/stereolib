@@ -1,0 +1,46 @@
+{
+  "centers": 12,
+  "threshold": 7,
+  "count": 3,
+  "cover": [
+    4
+  ],
+  "minimum_odd": 7,
+  "minimum_count": 3,
+  "minimum_rows": [
+    0,
+    1,
+    2,
+    3,
+    9,
+    10,
+    11
+  ],
+  "molecular_readback": {
+    "sites": 12,
+    "kinds": {
+      "OH": 12
+    },
+    "site_permutations": false,
+    "fixed_site_rank": 9,
+    "cosets": 1,
+    "orientations": 512,
+    "affine_rank": 9,
+    "affine": true,
+    "mirror_matches": false,
+    "constant_odd_product_exists": true,
+    "first_odd_moment": 7,
+    "minimum_count": 3,
+    "minimum_sum_of_squares": "3",
+    "example": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "mean": "1"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "optional_sites": 5,
+  "reversal_generators": [
+    "0x3",
+    "0xd",
+    "0x13",
+    "0x15",
+    "0x18"
+  ],
+  "blocks": 12,
+  "classes": 16,
+  "records_per_population": 144,
+  "threshold": 12,
+  "first_01": 6,
+  "first_12": 12,
+  "shortest_odd_check": [
+    0,
+    1,
+    2
+  ],
+  "minimum_count": 1,
+  "cover": [
+    0,
+    1,
+    2
+  ],
+  "count": 1,
+  "tv_12_at_first": "78925/347892350976",
+  "tv_12_at_threshold": "78925/347892350976",
+  "filtered_tv_12_at_threshold": "1/10820843684757504"
+}

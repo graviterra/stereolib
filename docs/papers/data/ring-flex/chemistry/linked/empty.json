@@ -1,0 +1,37 @@
+{
+  "answer": {
+    "count": 2,
+    "cover": [
+      0
+    ],
+    "rings": 1,
+    "variables": 2,
+    "peak_states": 1
+  },
+  "fixed_bits": {
+    "1": 0
+  },
+  "four_sites": [
+    [
+      1,
+      -1,
+      2,
+      1
+    ]
+  ],
+  "admissible": [
+    "0010",
+    "0100",
+    "0110",
+    "1001",
+    "1011",
+    "1101"
+  ],
+  "witness_words": [
+    "0110"
+  ],
+  "bits": [
+    0,
+    1
+  ]
+}

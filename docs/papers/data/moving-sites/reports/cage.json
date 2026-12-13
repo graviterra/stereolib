@@ -1,0 +1,43 @@
+{
+  "one_part": {
+    "classes": 68,
+    "self_mirror": 0,
+    "mirror_pairs": 34
+  },
+  "half_classes_by_pfaffian": {
+    "-9": 3,
+    "-7": 4,
+    "-5": 4,
+    "-3": 8,
+    "-1": 15,
+    "1": 15,
+    "3": 8,
+    "5": 4,
+    "7": 4,
+    "9": 3
+  },
+  "both_parts": {
+    "classes": 746708,
+    "self_mirror": 820,
+    "mirror_pairs": 372944
+  },
+  "opposite_pfaffians": 166264832,
+  "opposite_and_cubic": 161515136,
+  "full_by_order": {
+    "self": {
+      "labelled": 1178496,
+      "classes": 820,
+      "example": "000100100000000011010111100000"
+    },
+    "3": {
+      "labelled": 1068992128,
+      "classes": 743408,
+      "example": "000100100000000111010100000000"
+    },
+    "5": {
+      "labelled": 3571200,
+      "classes": 2480,
+      "example": "010110010000000010101001100000"
+    }
+  }
+}

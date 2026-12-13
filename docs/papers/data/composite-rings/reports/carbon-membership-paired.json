@@ -1,0 +1,20 @@
+{
+  "sites": 16,
+  "threshold": 3,
+  "copies": 2,
+  "carbons": 831,
+  "rank": 6,
+  "minimum_odd": 3,
+  "minimum_count": 16,
+  "product": [
+    7,
+    9,
+    11
+  ],
+  "peak_states": 4,
+  "squared_distance_at_threshold": 64,
+  "count": 2,
+  "cover": [
+    2
+  ]
+}

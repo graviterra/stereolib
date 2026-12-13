@@ -1,0 +1,249 @@
+{
+  "rdkit": "2025.09.6",
+  "examples": {
+    "empty": {
+      "carbons": 8202429,
+      "sites": 6,
+      "sections": 3,
+      "fixed_site_rank": 0,
+      "equivalent_sections": true,
+      "minimum_odd": 1,
+      "minimum_products": 6,
+      "minimum_product_orbits": 2,
+      "example_in_section": [
+        1
+      ],
+      "peak_states": 2,
+      "hubs": 339,
+      "edges": 390,
+      "length": 21032,
+      "cc_bonds": 8202480,
+      "hydrogens": 16404756,
+      "threshold": 1,
+      "count": 2,
+      "cover": [],
+      "squared_distance_at_threshold": 24
+    },
+    "late": {
+      "carbons": 353672817,
+      "sites": 18,
+      "sections": 3,
+      "fixed_site_rank": 12,
+      "equivalent_sections": true,
+      "minimum_odd": 3,
+      "minimum_products": 3,
+      "minimum_product_orbits": 1,
+      "example_in_section": [
+        3,
+        4,
+        5
+      ],
+      "peak_states": 2,
+      "hubs": 2193,
+      "edges": 2592,
+      "length": 136448,
+      "cc_bonds": 353673216,
+      "hydrogens": 707344836,
+      "threshold": 3,
+      "count": 1,
+      "cover": [
+        3,
+        4
+      ],
+      "squared_distance_at_threshold": 12
+    },
+    "membership": {
+      "carbons": 136930605,
+      "sites": 24,
+      "sections": 3,
+      "fixed_site_rank": 18,
+      "equivalent_sections": true,
+      "minimum_odd": 3,
+      "minimum_products": 6,
+      "minimum_product_orbits": 2,
+      "example_in_section": [
+        3,
+        4,
+        5
+      ],
+      "peak_states": 2,
+      "hubs": 1395,
+      "edges": 1590,
+      "length": 86120,
+      "cc_bonds": 136930800,
+      "hydrogens": 273860820,
+      "threshold": 3,
+      "count": 2,
+      "cover": [
+        2
+      ],
+      "squared_distance_at_threshold": 24
+    },
+    "multiple": {
+      "carbons": 311797794,
+      "sites": 21,
+      "sections": 3,
+      "fixed_site_rank": 12,
+      "equivalent_sections": true,
+      "minimum_odd": 3,
+      "minimum_products": 9,
+      "minimum_product_orbits": 3,
+      "example_in_section": [
+        4,
+        5,
+        6
+      ],
+      "peak_states": 4,
+      "hubs": 2064,
+      "edges": 2430,
+      "length": 128312,
+      "cc_bonds": 311798160,
+      "hydrogens": 623594856,
+      "threshold": 3,
+      "count": 3,
+      "cover": [
+        4,
+        5
+      ],
+      "squared_distance_at_threshold": 36
+    },
+    "no": {
+      "carbons": 303974037,
+      "sites": 18,
+      "sections": 3,
+      "fixed_site_rank": 15,
+      "equivalent_sections": true,
+      "minimum_odd": 5,
+      "minimum_products": 3,
+      "minimum_product_orbits": 1,
+      "example_in_section": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "peak_states": 1,
+      "hubs": 2037,
+      "edges": 2400,
+      "length": 126656,
+      "cc_bonds": 303974400,
+      "hydrogens": 607947348,
+      "threshold": 3,
+      "count": 0,
+      "cover": null,
+      "squared_distance_at_threshold": 0
+    },
+    "same-no": {
+      "carbons": 469383141,
+      "sites": 15,
+      "sections": 3,
+      "fixed_site_rank": 12,
+      "equivalent_sections": true,
+      "minimum_odd": 5,
+      "minimum_products": 3,
+      "minimum_product_orbits": 1,
+      "example_in_section": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "peak_states": 1,
+      "hubs": 2520,
+      "edges": 2991,
+      "length": 156932,
+      "cc_bonds": 469383612,
+      "hydrogens": 938765340,
+      "threshold": 3,
+      "count": 0,
+      "cover": null,
+      "squared_distance_at_threshold": 0
+    },
+    "same-yes": {
+      "carbons": 240069927,
+      "sites": 15,
+      "sections": 3,
+      "fixed_site_rank": 12,
+      "equivalent_sections": true,
+      "minimum_odd": 3,
+      "minimum_products": 3,
+      "minimum_product_orbits": 1,
+      "example_in_section": [
+        0,
+        1,
+        2
+      ],
+      "peak_states": 1,
+      "hubs": 1818,
+      "edges": 2127,
+      "length": 112868,
+      "cc_bonds": 240070236,
+      "hydrogens": 480139236,
+      "threshold": 3,
+      "count": 1,
+      "cover": [
+        0,
+        1,
+        2
+      ],
+      "squared_distance_at_threshold": 12
+    },
+    "sizes": {
+      "carbons": 113989758,
+      "sites": 24,
+      "sections": 3,
+      "fixed_site_rank": 15,
+      "equivalent_sections": true,
+      "minimum_odd": 3,
+      "minimum_products": 9,
+      "minimum_product_orbits": 3,
+      "example_in_section": [
+        5,
+        6,
+        7
+      ],
+      "peak_states": 4,
+      "hubs": 1275,
+      "edges": 1449,
+      "length": 78668,
+      "cc_bonds": 113989932,
+      "hydrogens": 227979168,
+      "threshold": 3,
+      "count": 3,
+      "cover": [
+        4
+      ],
+      "squared_distance_at_threshold": 36
+    },
+    "yes": {
+      "carbons": 258035385,
+      "sites": 18,
+      "sections": 3,
+      "fixed_site_rank": 15,
+      "equivalent_sections": true,
+      "minimum_odd": 3,
+      "minimum_products": 3,
+      "minimum_product_orbits": 1,
+      "example_in_section": [
+        3,
+        4,
+        5
+      ],
+      "peak_states": 1,
+      "hubs": 1881,
+      "edges": 2208,
+      "length": 116864,
+      "cc_bonds": 258035712,
+      "hydrogens": 516070116,
+      "threshold": 3,
+      "count": 1,
+      "cover": [
+        3,
+        4
+      ],
+      "squared_distance_at_threshold": 12
+    }
+  }
+}

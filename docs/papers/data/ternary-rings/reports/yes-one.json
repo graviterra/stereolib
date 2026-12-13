@@ -1,0 +1,73 @@
+{
+  "sites": 9,
+  "classes": 9,
+  "records_per_population": 81,
+  "pinned": [
+    0
+  ],
+  "threshold": 6,
+  "first_01": 6,
+  "first_12": 6,
+  "cover": [
+    3,
+    4
+  ],
+  "count": 1,
+  "tv_01_at_threshold": "20480/387420489",
+  "tv_12_at_threshold": "20480/387420489",
+  "normalized_01": "256/6561",
+  "normalized_12": "256/6561",
+  "minimum_certificate": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      8,
+      1
+    ]
+  ],
+  "certificate_12": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      8,
+      1
+    ]
+  ],
+  "peak_states": 1
+}

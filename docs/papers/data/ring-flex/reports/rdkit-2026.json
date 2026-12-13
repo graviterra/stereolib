@@ -1,0 +1,66 @@
+{
+  "first_difference": {
+    "decided": 43194,
+    "rings": 8174,
+    "tied": 1858
+  },
+  "individual": {
+    "cip": 2048,
+    "default_tags": 2048,
+    "distinct_canonical": 256,
+    "junctions": 2048,
+    "records": 256
+  },
+  "names": {
+    "direction": 1,
+    "locants": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      11,
+      12,
+      16
+    ],
+    "names": 256,
+    "opsin_2.10.0_matches": 256,
+    "origin": 15
+  },
+  "plans": {
+    "K4": {
+      "carbons": 31,
+      "descriptors": 64,
+      "words": 16
+    },
+    "K5": {
+      "carbons": 70,
+      "descriptors": 160,
+      "words": 32
+    },
+    "mixed": {
+      "carbons": 34,
+      "descriptors": 8,
+      "words": 4
+    },
+    "theta": {
+      "carbons": 11,
+      "descriptors": 8,
+      "words": 4
+    }
+  },
+  "rdkit": "2026.09.3",
+  "shared": {
+    "cip": 2048,
+    "default_tags": 2048,
+    "distinct_canonical": 256,
+    "junctions": 2048,
+    "records": 256
+  },
+  "six": {
+    "default_tags": 64,
+    "distinct_canonical": 10,
+    "junctions": 64,
+    "records": 16
+  }
+}

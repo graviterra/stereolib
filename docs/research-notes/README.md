@@ -4,6 +4,22 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 [Project home](../../README.md) · [Full proof status](../../RING_STATUS.md) · [All molecular reports](../papers/) · [Evaluator guide](../ring-evaluator.md)
 
+## How many configurations can share a ring shape?
+
+**[Two shapes cover 256 configurations](ring-shapes.md)** walks through the 18-carbon example, the two assignments lost under exact staggering and the coordinate and name checks.
+
+- [Flexible rings (PDF)](flex-note.pdf) proves a sharp maximum of 192 configurations on one backbone under explicit distance constraints. [Names and molecular records](../papers/data/ring-flex/chemistry/molecules/)
+- [Diamond-lattice rings (PDF)](diamond-note.pdf) finds two eight-site obstructions that no seven-site test detects. Linked chair records can also encode an arbitrary exact-cover problem. [Enumeration](../papers/data/diamond-transport/chemistry/logic/ring18.json)
+
+## How many signs reveal a difference?
+
+**[Symmetry and counting](symmetry-and-counting.md)** explains how to compare several sites under the same atom correspondence. It includes examples, exact counts and replay commands for the following studies.
+
+- [Seven sites for a mirror, eight for a pair (PDF)](intrinsic-signs-note.pdf) gives sharp bounds on products of signs under ring symmetries. [The hardest pair of branched ligands (PDF)](intrinsic-forks-note.pdf) explains an 11-site mirror test via the Thue–Morse sequence.
+- [Twin branches (PDF)](twin-branches-note.pdf) connects a difference in population probabilities to the exact number of covers. [Finite actions (PDF)](finite-actions-note.pdf) shows how to discard irrelevant atom maps.
+- [Marked carbon rings (PDF)](ternary-rings-note.pdf) keeps the molecular files identical and varies which frame reversals are permitted. That changes the first distinction from 12 draws to 16.
+- [Carbon skeletons (PDF)](composite-rings-note.pdf) realizes binary constraints on exchanges at fixed sites. [Moving sites (PDF)](moving-sites-note.pdf) extends the counting construction to graphs on which every measured site can move.
+
 ## What can a mixture tell us?
 
 **[Two ring populations agree on every triple. Four draws tell them apart.](ring-populations.md)** Follow a nine-site example from coordinate files to exact probabilities, then see why ten draws suffice for rational populations at every ring size.

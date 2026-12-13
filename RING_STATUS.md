@@ -4,6 +4,18 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
 
+## Common ring shapes and stereochemical constraints
+
+For the studied octamethylcyclooctadecane, the exactly staggered diamond-lattice enumeration gives 1,088 indexed carbon placements and 254 assignments. The missing pair passes every seven-site projection. With free torsions at ideal lengths and angles, one backbone fits at most 192 assignments, and a certified backbone together with its reflection fits all 256. This bound assumes the stated nonbonded clearances and an H–H cutoff from 188.8 to 200.5 pm. Allowing a different shape per configuration gives witnesses above 212 pm. [Proof, model and replays](docs/research-notes/ring-shapes.md) · [Coordinates and names](docs/papers/data/ring-flex/chemistry/molecules/)
+
+Lean proves the [conditional reduction to a covering problem](TetraStereo/Combinatorics/BackboneCapacity.lean) and [logic of linked chairs](TetraStereo/Combinatorics/DiamondChairLogic.lean). The geometric exclusions and finite searches have separate written and executable arguments. The molecular replay checks 2,048 CIP assignments per 256-record collection and parses 256 names with OPSIN. These computations do not establish a general naming theorem.
+
+## Correlations, mirrors and exact cover
+
+For a single binary configuration under the specified dihedral action, distinguishing it from its mirror can require seven signs in a product averaged over common registrations. Two general configurations can require eight. The [ring proof](docs/research-notes/intrinsic-signs-note.pdf) and [branched example](docs/research-notes/intrinsic-forks-note.pdf) describe different symmetry groups. [OddCorrelation.lean](TetraStereo/Combinatorics/OddCorrelation.lean) checks conditional algebraic steps.
+
+Separate constructions recover the number of indexed exact covers from shared atom correspondences, from products of local signs, and from linked chair assignments. A 101-rung ladder gives the same count by all the checked carbon and chair routes. These statements concern specified records, with physical realization addressed separately in the geometric studies. [Examples, proofs and replay](docs/research-notes/symmetry-and-counting.md)
+
 ## Reconstructing populations under one ring correspondence
 
 When a set of independent draws shares one unknown rotation or reversal, how many draws must the exact joint probability table cover to identify a population? For rational weights the sharp worst-case bounds are **10** across all sizes, **8** for odd sizes and **4** for odd prime powers. A competing population can have real weights. These are identification bounds given exact probabilities. The [research note](docs/research-notes/dihedral-populations-note.pdf) gives the full mathematical argument. [Lean](TetraStereo/Combinatorics/DihedralPhase.lean) checks conditional phase identities used in it.
@@ -933,8 +945,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,919 maintained Lean modules.
-The original umbrella brings the package total to 4,920 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,944 maintained Lean modules.
+The original umbrella brings the package total to 4,945 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

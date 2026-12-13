@@ -1,0 +1,22 @@
+[
+  [
+    "00",
+    "RR",
+    "CCCCCCCC[C@@](CCCCCC)(CCCCCCC)CC[C@H](CCCC)CCCCC"
+  ],
+  [
+    "01",
+    "RS",
+    "CCCCCCCC[C@](CCCCCC)(CCCCCCC)CC[C@H](CCCC)CCCCC"
+  ],
+  [
+    "10",
+    "SR",
+    "CCCCCCCC[C@@](CCCCCC)(CCCCCCC)CC[C@@H](CCCC)CCCCC"
+  ],
+  [
+    "11",
+    "SS",
+    "CCCCCCCC[C@](CCCCCC)(CCCCCCC)CC[C@@H](CCCC)CCCCC"
+  ]
+]

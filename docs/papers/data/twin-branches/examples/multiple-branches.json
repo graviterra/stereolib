@@ -1,0 +1,95 @@
+{
+  "first_difference": 6,
+  "swaps": null,
+  "certificate": [
+    {
+      "active": [
+        0,
+        1,
+        6
+      ],
+      "parity": [
+        0,
+        1,
+        6
+      ]
+    },
+    {
+      "active": [
+        2,
+        6,
+        7
+      ],
+      "parity": [
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "active": [
+        3,
+        7,
+        8
+      ],
+      "parity": [
+        3,
+        7,
+        8
+      ]
+    },
+    {
+      "active": [
+        4,
+        5,
+        8
+      ],
+      "parity": [
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "active": [
+        0,
+        1,
+        4
+      ],
+      "parity": [
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "active": [
+        2,
+        3,
+        5
+      ],
+      "parity": [
+        2,
+        3,
+        5
+      ]
+    }
+  ],
+  "threshold": 6,
+  "odd_cover": [
+    4,
+    5
+  ],
+  "cover": [
+    4,
+    5
+  ],
+  "count": 3,
+  "expanded_size": 6,
+  "minimum_witnesses": 3,
+  "peak_states": 4,
+  "tv_at_threshold": "27/12500",
+  "species": 10,
+  "sites": 9,
+  "mass": 40
+}

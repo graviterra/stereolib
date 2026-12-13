@@ -1,0 +1,21 @@
+{
+  "first_difference": null,
+  "swaps": [
+    1,
+    2,
+    3,
+    7
+  ],
+  "certificate": [],
+  "threshold": 6,
+  "odd_cover": null,
+  "cover": null,
+  "count": 0,
+  "expanded_size": 6,
+  "minimum_witnesses": 0,
+  "peak_states": 0,
+  "tv_at_threshold": "0",
+  "species": 7,
+  "sites": 9,
+  "mass": 28
+}

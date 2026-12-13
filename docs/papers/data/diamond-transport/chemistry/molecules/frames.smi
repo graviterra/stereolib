@@ -1,0 +1,14 @@
+[C@@H]1(C)C[C@@H]2CCCC[C@H]2CC1	box-C11
+C1C[C@@H]2C[C@@H]3C[C@@H]4CC[C@@H]5[C@H]6[C@H]4[C@H]4[C@H]3[C@H]3[C@H]2[C@@H](C1)C[C@@H]1[C@@H]3[C@@H]2[C@@H]4[C@@H]3[C@@H]6[C@H](CC5)CC[C@H]3C[C@H]2CC1	box-C35
+[C@H]12C[C@]34C[C@]56C[C@@H]7[C@@H]8[C@@]9%10[C@H]5[C@@]5%11[C@H]3[C@@]3(C1)C[C@H]1[C@@H]5[C@H]5[C@@H]9[C@H]9C[C@@H]8[C@H]8C[C@@H]7[C@H]7[C@@H]6[C@H]6[C@@H]4[C@@H](C2)[C@@H]3[C@@H]2[C@@]%116[C@@H]3[C@@]%107[C@H]8[C@H]9C[C@]53C[C@H]12	box-C42
+[C@H]12C[C@]34C[C@]56C[C@@H]7[C@@H]8[C@@]9%10[C@H]5[C@@]5%11[C@H]3[C@@]3%12[C@H]1[C@H]1C[C@@]%13%14[C@@H]3[C@@]3%15[C@@H]5[C@@]5%16[C@@H]9[C@@]9%17[C@H]%18[C@@H]8[C@@]8%19[C@H]%20[C@@H]7[C@@]7%21[C@@H]6[C@@]6%22[C@@H]4[C@@]4%23[C@@H]2[C@H]2[C@@H]1[C@]1%24[C@@]%124[C@]4%12[C@@]%116[C@]6%11[C@@]%107[C@@]87[C@@]98[C@@]9%10[C@]56[C@@]56[C@]34[C@@]3([C@H]%131)[C@H]1[C@@H](C%14)[C@@H]%15[C@H]4[C@@H]%16[C@H]%13[C@@H]%17[C@H]%14C[C@@H]%18[C@H]%15[C@@H]%19[C@H]%16C[C@@H]%20[C@H]%17[C@@H]%21[C@H]%18[C@@H]%22[C@H]%19[C@@H]%23[C@@H](C2)[C@@H]%24[C@@H]2[C@@]%12%19[C@@H]%12[C@@]%11%18[C@@H]%11[C@@]7%17[C@H]%16[C@@H]7[C@@]8%15[C@H]%14[C@@H]8[C@]%139[C@@H]9[C@]45[C@H]1[C@@H]1[C@H]([C@H]32)[C@@]6%12[C@@H]2[C@@]%10%11[C@H]7[C@H]8C[C@]92C1	box-C101
+[C@H]12C[C@@H]3C[C@H](C1)C[C@H](C2)C3	cells-empty
+C1[C@@H]2C[C@@H]3[C@@H]4[C@H]1[C@@H]1[C@H](C2)[C@H]3C[C@H](C4)C1	cells-1
+C1[C@@H]2[C@H]3C[C@H]4C[C@@H]2[C@H]2[C@H]5[C@@H]1[C@H]1[C@@H]3[C@]2(C4)C[C@H](C1)C5	cells-12
+C1[C@@H]2C[C@@H]3[C@@H]4[C@]15C[C@H]1[C@H]6[C@@H]4[C@]47[C@@H]([C@H]5[C@H](C2)[C@H]3C4)[C@@H]1C[C@@H](C6)C7	cells-121
+C1[C@@H]2[C@H]3[C@@H]4C[C@@H]5C[C@]36[C@@H]3[C@H]1[C@@H]1[C@@H]7[C@H]2C[C@H]4[C@@H]([C@]67C[C@H](C3)C1)C5	cells-123
+C1[C@H]2[C@@H]3[C@H]4C[C@H]5C[C@@]36[C@H]3[C@@H]1[C@H]1[C@H]7[C@@H]2C[C@@H]4[C@H]([C@@]67C[C@@H](C3)C1)C5	cells-123-mirror
+C1[C@@H]2C[C@@]34[C@@H]5[C@]16C[C@H]1C[C@@]57C[C@@H](C3)C[C@H]3[C@@H]4[C@@H](C2)[C@@H]6[C@@H](C1)[C@@H]73	cells-Y
+C1[C@@H]2[C@H]3[C@@H]4C[C@@H]5[C@@H]6[C@]37[C@@H]3[C@H]1[C@@H]1[C@@H]8[C@H]2C[C@H]4[C@H]2[C@]78[C@@H]([C@H](C3)C1)[C@@H](C6)C[C@@H]52	cells-1231
+C1[C@@H]2[C@@]34C[C@H]5C[C@H]6[C@@H]3[C@H]3C[C@@H]2[C@H]2[C@H]7[C@@H]1[C@H]1[C@@]48[C@@H](C5)[C@@H]6C[C@@H]3[C@]82C[C@H](C1)C7	cells-1234
+C1[C@@H]2[C@H]3[C@@H]4C[C@@H]5[C@@H]6[C@]37[C@@H]3[C@H]1[C@@H]1[C@@H]8[C@H]2C[C@H]4[C@H]2[C@]78[C@H]4[C@H]([C@@H]3C[C@@H]6[C@H]4C[C@@H]52)C1	cells-12312

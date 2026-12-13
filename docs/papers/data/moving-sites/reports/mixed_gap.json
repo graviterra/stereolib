@@ -1,0 +1,110 @@
+{
+  "order": 4,
+  "mirror_obstruction": null,
+  "maximum_first_order": 3,
+  "odd_degree": 4,
+  "single_orbit_degree": null,
+  "unit_orbit_degree": null,
+  "orbit_values": [
+    {
+      "word": "+++++",
+      "value": 1
+    },
+    {
+      "word": "++++-",
+      "value": 1
+    },
+    {
+      "word": "+++--",
+      "value": 1
+    },
+    {
+      "word": "++-++",
+      "value": 1
+    },
+    {
+      "word": "++-+-",
+      "value": 1
+    }
+  ],
+  "coefficients": [
+    {
+      "sites": [
+        1,
+        2
+      ],
+      "coefficient": "1/2"
+    },
+    {
+      "sites": [
+        1,
+        3
+      ],
+      "coefficient": "1/2"
+    },
+    {
+      "sites": [
+        1,
+        4
+      ],
+      "coefficient": "1/4"
+    },
+    {
+      "sites": [
+        1,
+        5
+      ],
+      "coefficient": "1/4"
+    },
+    {
+      "sites": [
+        1,
+        2,
+        4
+      ],
+      "coefficient": "1/4"
+    },
+    {
+      "sites": [
+        1,
+        2,
+        5
+      ],
+      "coefficient": "-1/4"
+    },
+    {
+      "sites": [
+        1,
+        3,
+        4
+      ],
+      "coefficient": "-1/4"
+    },
+    {
+      "sites": [
+        1,
+        3,
+        5
+      ],
+      "coefficient": "1/4"
+    },
+    {
+      "sites": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "coefficient": "-1/4"
+    },
+    {
+      "sites": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "coefficient": "-1/4"
+    }
+  ]
+}

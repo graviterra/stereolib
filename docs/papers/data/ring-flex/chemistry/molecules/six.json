@@ -1,0 +1,290 @@
+{
+  "0000": {
+    "smiles": "[C@H]1(C)[C@@H](C)[C@@H](C)[C@@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "0001": {
+    "smiles": "[C@H]1(C)[C@@H](C)[C@@H](C)[C@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "0010": {
+    "smiles": "[C@H]1(C)[C@@H](C)[C@H](C)[C@@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "0011": {
+    "smiles": "[C@H]1(C)[C@@H](C)[C@H](C)[C@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "0100": {
+    "smiles": "[C@H]1(C)[C@H](C)[C@@H](C)[C@@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "0101": {
+    "smiles": "[C@H]1(C)[C@H](C)[C@@H](C)[C@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "0110": {
+    "smiles": "[C@H]1(C)[C@H](C)[C@H](C)[C@@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "0111": {
+    "smiles": "[C@H]1(C)[C@H](C)[C@H](C)[C@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "1000": {
+    "smiles": "[C@@H]1(C)[C@@H](C)[C@@H](C)[C@@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "1001": {
+    "smiles": "[C@@H]1(C)[C@@H](C)[C@@H](C)[C@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "1010": {
+    "smiles": "[C@@H]1(C)[C@@H](C)[C@H](C)[C@@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "1011": {
+    "smiles": "[C@@H]1(C)[C@@H](C)[C@H](C)[C@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "1100": {
+    "smiles": "[C@@H]1(C)[C@H](C)[C@@H](C)[C@@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "1101": {
+    "smiles": "[C@@H]1(C)[C@H](C)[C@@H](C)[C@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "1110": {
+    "smiles": "[C@@H]1(C)[C@H](C)[C@H](C)[C@@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  },
+  "1111": {
+    "smiles": "[C@@H]1(C)[C@H](C)[C@H](C)[C@H](C)CC1",
+    "smiles_to_carbon": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      5
+    ],
+    "junctions": 4,
+    "default_smiles_tags": 4,
+    "default_smiles_dropped_sites": []
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "random": 256,
+  "examples": {
+    "empty": {
+      "count": 2,
+      "rings": 1,
+      "variables": 2,
+      "peak_states": 1
+    },
+    "ladder101": {
+      "count": 927372692193078999176,
+      "rings": 1802,
+      "variables": 702,
+      "peak_states": 7
+    },
+    "late": {
+      "count": 1,
+      "rings": 42,
+      "variables": 15,
+      "peak_states": 10
+    },
+    "membership": {
+      "count": 2,
+      "rings": 23,
+      "variables": 10,
+      "peak_states": 7
+    },
+    "multiple": {
+      "count": 3,
+      "rings": 54,
+      "variables": 19,
+      "peak_states": 15
+    },
+    "no": {
+      "count": 0,
+      "rings": 42,
+      "variables": 15,
+      "peak_states": 10
+    },
+    "same-no": {
+      "count": 0,
+      "rings": 33,
+      "variables": 12,
+      "peak_states": 7
+    },
+    "same-yes": {
+      "count": 1,
+      "rings": 33,
+      "variables": 12,
+      "peak_states": 3
+    },
+    "sizes": {
+      "count": 3,
+      "rings": 23,
+      "variables": 11,
+      "peak_states": 8
+    },
+    "yes": {
+      "count": 1,
+      "rings": 42,
+      "variables": 15,
+      "peak_states": 10
+    }
+  },
+  "gates": [
+    {
+      "n": 6,
+      "sites": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "backbones": 2,
+      "placements": 18,
+      "words": 14,
+      "missing": [
+        "0000",
+        "1111"
+      ],
+      "graph_symmetries": 2
+    },
+    {
+      "n": 18,
+      "sites": [
+        0,
+        3,
+        4,
+        7,
+        8,
+        12,
+        15,
+        16
+      ],
+      "backbones": 384,
+      "placements": 1088,
+      "words": 254,
+      "missing": [
+        "00000110",
+        "11111001"
+      ],
+      "graph_symmetries": 1
+    }
+  ]
+}
