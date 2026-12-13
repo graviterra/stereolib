@@ -4,6 +4,8 @@ Take a 72-carbon ring with six double bonds, numbered in a fixed order. The obse
 
 [Projection study (PDF)](lift-note.pdf) · [Carbon positions](../papers/data/metric-lift/examples/projections/one-hole-18446744073709551614.json) · [Full counts](../papers/data/metric-lift/reports/hex.json) · [Projection study ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/metric-lift.zip)
 
+[When does every viewing direction determine a ring?](all-views.md) The chair and boat example fixes all bond lengths and incident angles and asks how much depth one image can hide.
+
 ## Why six matters
 
 A known bond length and its projected length constrain the magnitude of the missing depth step. The possible signs of successive steps are linked by the bond angles. Going once around the ring, the signed steps must sum to zero. This one equation couples choices that look independent in the drawing.

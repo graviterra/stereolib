@@ -6,6 +6,8 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 ## What can you recover from a drawing?
 
+**[What can one view of a ring determine?](all-views.md)** An ideal chair and a boat share one labelled drawing. Tilt the view to separate them, see which measurements work in every direction and explore how a branched sugar can require 38 readings or only three. [Interactive view](https://www.graviterra.org/stereolib#sl-view) · [PDF](view-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/all-views.zip)
+
 **[Three methylenes and the stereochemistry of a whole ring](mix-note.pdf)** asks how much a small change in a drawing can hide. Two projections agree on every three-site reading and share no four-site configuration. [Coordinates and replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/common-parity.zip) · [Music and measurement](music-and-rings.md)
 
 **[One drawing, 63 E/Z patterns](projected-rings.md)** shows why every five-site assignment can work while one six-site combination fails. It includes Python replays and a construction mixing R/S, E/Z and M/P.

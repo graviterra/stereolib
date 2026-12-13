@@ -18,9 +18,11 @@ ROOT_FILES = {
     'lakefile.lean', 'lake-manifest.json', 'lean-toolchain', 'source-modules.json',
 }
 TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.py'}
-ASSET_FILES = {'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
+ASSET_FILES = {'assets/chair-and-boat.svg', 'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
+    'docs/research-notes/view-note.pdf': 'b0a0b5eb01587313805d0cd16e9aed2f42fbefb3b693435aa53db8f2891d8350',
+    'docs/research-notes/packages/all-views.zip': 'd35d084da65c995f039800f63cb8e43eb40a276d2deb5c6a0969944fc8c0a3fd',
     'assets/intervals.wav': '40df8266f275fdb039a1052b6b49b545c9218e03b751d6df57fce375b5aa4b0d',
     'docs/research-notes/mix-note.pdf': '342a140c6f9f27fcad25329cee7241ff40a4df7db31e2142372ff2a6a02eea67',
     'docs/research-notes/packages/common-parity.zip': '296b1b967d6f5780d5171e1406c4ee0d67228b57fd4df5e23bc8efbe88124d4d',
@@ -36,7 +38,7 @@ BINARY_EVIDENCE = {
     'docs/research-notes/packages/metric-lift.zip': 'ef8d664244ef702731a79550334f658b34997004f71703038c9aff641ad1dff3',
     'docs/research-notes/packages/oriented-fiber.zip': 'c53dd7f2a06f83fe85925f737170380d8b6ac9afd571b66c84b8a1e208fc5e05',
     'docs/research-notes/fiber-note.pdf': 'a4a960224828f94b15f1a347c3931175ddbe176371b344b57039a30a3ce78724',
-    'docs/research-notes/packages/SHA256SUMS': '860af9d3847693d02994d75441b4db0e774f29e13c96901d5365532621d0682e',
+    'docs/research-notes/packages/SHA256SUMS': '55f068fc095403eac5745334ffe10ebfc6c71551ef80701d237026d7075257dc',
     'docs/research-notes/packages/alkene-orbit.zip': '23d678d766acc942297bf6c68888ea33af0c49032495fe30903c4b9fb8a75f68',
     'docs/research-notes/packages/common-frame-transport.zip': '53daae686c26e7b9286766d03e03f7651556a940eb2a1bd7cbbfd575727c6ccf',
     'docs/research-notes/packages/composite-rings.zip': '1c6fb41862010e426493de8c65df9aafd9e4881a2d26e8332906907aecdac5f1',
@@ -141,6 +143,26 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'docs/papers/data/all-views/examples/directions/chair.json',
+    'docs/papers/data/all-views/examples/directions/four-hands.json',
+    'docs/papers/data/all-views/examples/directions/octagon.json',
+    'docs/papers/data/all-views/examples/links/branched-12.json',
+    'docs/papers/data/all-views/examples/links/cyclodextrin-host.json',
+    'docs/papers/data/all-views/examples/links/linear-12.json',
+    'docs/papers/data/all-views/examples/links/reference-7.json',
+    'docs/papers/data/all-views/examples/seven.json',
+    'docs/papers/data/all-views/reports/centroids.json',
+    'docs/papers/data/all-views/reports/graphs.json',
+    'docs/papers/data/all-views/reports/molecules.json',
+    'docs/papers/data/all-views/reports/panels.json',
+    'docs/research-notes/all-views.md',
+    'tools/glycan_view_panels.py',
+    'tools/stereo_all_views.py',
+    'tools/view_centroid_distances.py',
+    'validation/ring-chronology/check_all_view_cuts.py',
+    'validation/ring-chronology/check_all_view_molecules.py',
+    'validation/ring-chronology/check_glycan_view_panels.py',
+    'validation/ring-chronology/check_view_centroid_distances.py',
     'docs/papers/data/mixed-projection/switch/cells.json',
     'docs/papers/data/mixed-projection/switch/centres.txt',
     'docs/papers/data/mixed-projection/switch/music/mixtures.txt',

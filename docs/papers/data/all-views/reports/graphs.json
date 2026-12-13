@@ -1,0 +1,264 @@
+{
+  "explicit": {
+    "chair": {
+      "vertices": 6,
+      "general_position": false,
+      "bonds": 6,
+      "sites": [],
+      "strata": [
+        {
+          "dimension_type": "circle",
+          "lifts": 2,
+          "hand_words": 1,
+          "count": 3
+        },
+        {
+          "dimension_type": "closure_point",
+          "lifts": 4,
+          "hand_words": 1,
+          "count": 3
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 2,
+          "hand_words": 1,
+          "count": 3
+        },
+        {
+          "dimension_type": "open",
+          "lifts": 2,
+          "hand_words": 1,
+          "count": 1
+        }
+      ],
+      "uniform_panel": [],
+      "reference_only_panel": [],
+      "worst_per_view_minimum": 0,
+      "minimal_differences": [],
+      "ambiguous_axes": [
+        [
+          1,
+          -2,
+          1
+        ],
+        [
+          2,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          2
+        ]
+      ]
+    },
+    "octagon": {
+      "vertices": 8,
+      "general_position": false,
+      "bonds": 8,
+      "sites": [],
+      "strata": [
+        {
+          "dimension_type": "circle",
+          "lifts": 2,
+          "hand_words": 1,
+          "count": 8
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 2,
+          "hand_words": 1,
+          "count": 22
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 1,
+          "count": 1
+        },
+        {
+          "dimension_type": "open",
+          "lifts": 2,
+          "hand_words": 1,
+          "count": 1
+        }
+      ],
+      "uniform_panel": [],
+      "reference_only_panel": [],
+      "worst_per_view_minimum": 0,
+      "minimal_differences": [],
+      "ambiguous_axes": [
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "four-hands": {
+      "vertices": 12,
+      "general_position": false,
+      "bonds": 12,
+      "sites": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "strata": [
+        {
+          "dimension_type": "circle",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 9
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 26
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 4
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 6,
+          "hand_words": 6,
+          "count": 1
+        },
+        {
+          "dimension_type": "open",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 1
+        }
+      ],
+      "uniform_panel": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "reference_only_panel": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "worst_per_view_minimum": 3,
+      "minimal_differences": [
+        {
+          "sites": [
+            0
+          ],
+          "axis": [
+            2,
+            17,
+            -165
+          ],
+          "flips": [
+            [],
+            [
+              0,
+              8
+            ]
+          ]
+        },
+        {
+          "sites": [
+            2
+          ],
+          "axis": [
+            14,
+            -3,
+            -110
+          ],
+          "flips": [
+            [],
+            [
+              2,
+              9
+            ]
+          ]
+        },
+        {
+          "sites": [
+            4
+          ],
+          "axis": [
+            1,
+            -21,
+            285
+          ],
+          "flips": [
+            [],
+            [
+              4,
+              10
+            ]
+          ]
+        },
+        {
+          "sites": [
+            6
+          ],
+          "axis": [
+            7,
+            2,
+            -102
+          ],
+          "flips": [
+            [],
+            [
+              6,
+              11
+            ]
+          ]
+        }
+      ],
+      "ambiguous_axes": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          17,
+          -165
+        ],
+        [
+          14,
+          -3,
+          -110
+        ],
+        [
+          1,
+          -21,
+          285
+        ],
+        [
+          7,
+          2,
+          -102
+        ]
+      ]
+    }
+  },
+  "dyadic_ranks": {
+    "4": 42,
+    "5": 810,
+    "6": 14700
+  },
+  "graphs": {
+    "connected_labelled_graphs": 771,
+    "ordered_colourings": 55894,
+    "sets_of_sites": 4496
+  },
+  "random_views": 4435
+}

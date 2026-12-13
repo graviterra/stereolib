@@ -4,6 +4,12 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
 
+## Recovery from a single view
+
+[What can one view of a ring determine?](docs/research-notes/all-views.md) gives the connectivity criterion under generic placement hypotheses and an exact test for exceptional directions. For a fixed connected placement with nonzero bonds, at most two extra weighted centroid distances separate all compatible geometries across all views, allowing global reversal and translation in depth. The weights may use the input placement.
+
+Six Lean modules contain 53 kernel-only checks covering the connectivity argument under its hypotheses, the ring corollary and the linear lemmas. The [written proof and numerical study](docs/research-notes/view-note.pdf) give the geometric reduction, sharp counts for sugars and the limits of the model. The [molecular replay](docs/papers/data/all-views/reports/molecules.json) checks 175 one-site changes on five synthetic glucans.
+
 ## Projected rings and orientation-sensitive measurements
 
 A single ideal projection of a 72-carbon ring with six double bonds permits all but the all-Z pattern. The general construction realizes prescribed finite lists of indexed E/Z patterns and depth-reversed multiplicities with additional Z sites. In a separate symmetric model of saturated rings, the sharp order for mirror detection is six and the single-template reconstruction order is eight. Both results combine written proofs and finite computations. The mixed R/S, E/Z and M/P reader is experimental. [Scope, witnesses and replay](docs/research-notes/projected-rings.md)
@@ -949,8 +955,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,944 maintained Lean modules.
-The original umbrella brings the package total to 4,945 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,950 maintained Lean modules.
+The original umbrella brings the package total to 4,951 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

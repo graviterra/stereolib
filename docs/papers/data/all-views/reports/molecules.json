@@ -1,0 +1,4381 @@
+{
+  "fructofuranose": {
+    "vertices": 5,
+    "general_position": true,
+    "bonds": 5,
+    "sites": [],
+    "strata": [
+      {
+        "dimension_type": "circle",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 5
+      },
+      {
+        "dimension_type": "intersection",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 10
+      },
+      {
+        "dimension_type": "open",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 1
+      }
+    ],
+    "uniform_panel": [],
+    "reference_only_panel": [],
+    "worst_per_view_minimum": 0,
+    "minimal_differences": []
+  },
+  "glucopyranose": {
+    "vertices": 6,
+    "general_position": true,
+    "bonds": 6,
+    "sites": [],
+    "strata": [
+      {
+        "dimension_type": "circle",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 6
+      },
+      {
+        "dimension_type": "intersection",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 15
+      },
+      {
+        "dimension_type": "open",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 1
+      }
+    ],
+    "uniform_panel": [],
+    "reference_only_panel": [],
+    "worst_per_view_minimum": 0,
+    "minimal_differences": []
+  },
+  "cyclodextrin-ring-1": {
+    "vertices": 6,
+    "general_position": true,
+    "bonds": 6,
+    "sites": [],
+    "strata": [
+      {
+        "dimension_type": "circle",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 6
+      },
+      {
+        "dimension_type": "intersection",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 15
+      },
+      {
+        "dimension_type": "open",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 1
+      }
+    ],
+    "uniform_panel": [],
+    "reference_only_panel": [],
+    "worst_per_view_minimum": 0,
+    "minimal_differences": []
+  },
+  "cyclodextrin-ring-2": {
+    "vertices": 6,
+    "general_position": true,
+    "bonds": 6,
+    "sites": [],
+    "strata": [
+      {
+        "dimension_type": "circle",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 6
+      },
+      {
+        "dimension_type": "intersection",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 15
+      },
+      {
+        "dimension_type": "open",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 1
+      }
+    ],
+    "uniform_panel": [],
+    "reference_only_panel": [],
+    "worst_per_view_minimum": 0,
+    "minimal_differences": []
+  },
+  "cyclodextrin-ring-3": {
+    "vertices": 6,
+    "general_position": true,
+    "bonds": 6,
+    "sites": [],
+    "strata": [
+      {
+        "dimension_type": "circle",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 6
+      },
+      {
+        "dimension_type": "intersection",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 15
+      },
+      {
+        "dimension_type": "open",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 1
+      }
+    ],
+    "uniform_panel": [],
+    "reference_only_panel": [],
+    "worst_per_view_minimum": 0,
+    "minimal_differences": []
+  },
+  "cyclodextrin-ring-4": {
+    "vertices": 6,
+    "general_position": true,
+    "bonds": 6,
+    "sites": [],
+    "strata": [
+      {
+        "dimension_type": "circle",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 6
+      },
+      {
+        "dimension_type": "intersection",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 15
+      },
+      {
+        "dimension_type": "open",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 1
+      }
+    ],
+    "uniform_panel": [],
+    "reference_only_panel": [],
+    "worst_per_view_minimum": 0,
+    "minimal_differences": []
+  },
+  "cyclodextrin-ring-5": {
+    "vertices": 6,
+    "general_position": true,
+    "bonds": 6,
+    "sites": [],
+    "strata": [
+      {
+        "dimension_type": "circle",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 6
+      },
+      {
+        "dimension_type": "intersection",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 15
+      },
+      {
+        "dimension_type": "open",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 1
+      }
+    ],
+    "uniform_panel": [],
+    "reference_only_panel": [],
+    "worst_per_view_minimum": 0,
+    "minimal_differences": []
+  },
+  "cyclodextrin-ring-6": {
+    "vertices": 6,
+    "general_position": true,
+    "bonds": 6,
+    "sites": [],
+    "strata": [
+      {
+        "dimension_type": "circle",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 6
+      },
+      {
+        "dimension_type": "intersection",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 15
+      },
+      {
+        "dimension_type": "open",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 1
+      }
+    ],
+    "uniform_panel": [],
+    "reference_only_panel": [],
+    "worst_per_view_minimum": 0,
+    "minimal_differences": []
+  },
+  "cyclodextrin-ring-7": {
+    "vertices": 6,
+    "general_position": true,
+    "bonds": 6,
+    "sites": [],
+    "strata": [
+      {
+        "dimension_type": "circle",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 6
+      },
+      {
+        "dimension_type": "intersection",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 15
+      },
+      {
+        "dimension_type": "open",
+        "lifts": 2,
+        "hand_words": 1,
+        "count": 1
+      }
+    ],
+    "uniform_panel": [],
+    "reference_only_panel": [],
+    "worst_per_view_minimum": 0,
+    "minimal_differences": []
+  },
+  "cyclodextrin-host": {
+    "vertices": 77,
+    "general_position": true,
+    "bonds": 84,
+    "sites": [
+      0,
+      3,
+      4,
+      5,
+      7,
+      9,
+      10,
+      11,
+      16,
+      19,
+      21,
+      24,
+      26,
+      28,
+      29,
+      30,
+      33,
+      34,
+      38,
+      41,
+      43,
+      46,
+      48,
+      50,
+      51,
+      52,
+      55,
+      56,
+      60,
+      63,
+      65,
+      68,
+      70,
+      72,
+      73
+    ],
+    "strata": [
+      {
+        "dimension_type": "circle",
+        "lifts": 2,
+        "hand_words": 2,
+        "count": 77
+      },
+      {
+        "dimension_type": "circle",
+        "lifts": 4,
+        "hand_words": 2,
+        "count": 7
+      },
+      {
+        "dimension_type": "intersection",
+        "lifts": 2,
+        "hand_words": 2,
+        "count": 2912
+      },
+      {
+        "dimension_type": "intersection",
+        "lifts": 4,
+        "hand_words": 2,
+        "count": 532
+      },
+      {
+        "dimension_type": "intersection",
+        "lifts": 4,
+        "hand_words": 4,
+        "count": 21
+      },
+      {
+        "dimension_type": "intersection",
+        "lifts": 8,
+        "hand_words": 2,
+        "count": 21
+      },
+      {
+        "dimension_type": "open",
+        "lifts": 2,
+        "hand_words": 2,
+        "count": 1
+      }
+    ],
+    "uniform_panel": [
+      3,
+      4,
+      7,
+      10,
+      11,
+      16,
+      24,
+      26,
+      28,
+      33,
+      34,
+      38,
+      46,
+      48,
+      50,
+      55,
+      56,
+      60,
+      68,
+      70,
+      72
+    ],
+    "reference_only_panel": [
+      3,
+      4,
+      7,
+      10,
+      11,
+      16,
+      24,
+      26,
+      28,
+      33,
+      34,
+      38,
+      46,
+      48,
+      50,
+      55,
+      56,
+      60,
+      68,
+      70,
+      72
+    ],
+    "worst_per_view_minimum": 2,
+    "minimal_differences": [
+      {
+        "sites": [
+          3
+        ],
+        "axis": [
+          24898495,
+          29722514,
+          -32372335
+        ],
+        "flips": [
+          [],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      {
+        "sites": [
+          4
+        ],
+        "axis": [
+          15284754,
+          13656880,
+          -15933983
+        ],
+        "flips": [
+          [],
+          [
+            4,
+            8,
+            13
+          ]
+        ]
+      },
+      {
+        "sites": [
+          7
+        ],
+        "axis": [
+          3734442,
+          -2054458,
+          2491231
+        ],
+        "flips": [
+          [],
+          [
+            7,
+            12
+          ]
+        ]
+      },
+      {
+        "sites": [
+          10
+        ],
+        "axis": [
+          12981526,
+          -3962043,
+          -4190906
+        ],
+        "flips": [
+          [],
+          [
+            10,
+            15
+          ]
+        ]
+      },
+      {
+        "sites": [
+          11
+        ],
+        "axis": [
+          12337680,
+          71115709,
+          -3080617
+        ],
+        "flips": [
+          [],
+          [
+            11,
+            18,
+            22
+          ]
+        ]
+      },
+      {
+        "sites": [
+          16
+        ],
+        "axis": [
+          1667166,
+          -7298355,
+          -1310266
+        ],
+        "flips": [
+          [],
+          [
+            16,
+            20
+          ]
+        ]
+      },
+      {
+        "sites": [
+          24
+        ],
+        "axis": [
+          15374930,
+          3490591,
+          -16942210
+        ],
+        "flips": [
+          [],
+          [
+            24,
+            27
+          ]
+        ]
+      },
+      {
+        "sites": [
+          26
+        ],
+        "axis": [
+          72313915,
+          21127960,
+          -97950107
+        ],
+        "flips": [
+          [],
+          [
+            26,
+            31,
+            36
+          ]
+        ]
+      },
+      {
+        "sites": [
+          28
+        ],
+        "axis": [
+          5002020,
+          4194171,
+          23770150
+        ],
+        "flips": [
+          [],
+          [
+            28,
+            32
+          ]
+        ]
+      },
+      {
+        "sites": [
+          33
+        ],
+        "axis": [
+          119996050,
+          3302893,
+          -94744320
+        ],
+        "flips": [
+          [],
+          [
+            33,
+            37
+          ]
+        ]
+      },
+      {
+        "sites": [
+          34
+        ],
+        "axis": [
+          2814152,
+          -4043667,
+          -8741490
+        ],
+        "flips": [
+          [],
+          [
+            34,
+            40,
+            44
+          ]
+        ]
+      },
+      {
+        "sites": [
+          38
+        ],
+        "axis": [
+          30032080,
+          -42504507,
+          -91156070
+        ],
+        "flips": [
+          [],
+          [
+            38,
+            42
+          ]
+        ]
+      },
+      {
+        "sites": [
+          46
+        ],
+        "axis": [
+          145175030,
+          -13857623,
+          -66910780
+        ],
+        "flips": [
+          [],
+          [
+            46,
+            49
+          ]
+        ]
+      },
+      {
+        "sites": [
+          48
+        ],
+        "axis": [
+          140653456,
+          -9529175,
+          -64428794
+        ],
+        "flips": [
+          [],
+          [
+            48,
+            53,
+            58
+          ]
+        ]
+      },
+      {
+        "sites": [
+          50
+        ],
+        "axis": [
+          46429290,
+          -64981057,
+          -51569260
+        ],
+        "flips": [
+          [],
+          [
+            50,
+            54
+          ]
+        ]
+      },
+      {
+        "sites": [
+          55
+        ],
+        "axis": [
+          6404445,
+          -17053022,
+          43929310
+        ],
+        "flips": [
+          [],
+          [
+            55,
+            59
+          ]
+        ]
+      },
+      {
+        "sites": [
+          56
+        ],
+        "axis": [
+          67440203,
+          20811700,
+          65335821
+        ],
+        "flips": [
+          [],
+          [
+            56,
+            62,
+            66
+          ]
+        ]
+      },
+      {
+        "sites": [
+          60
+        ],
+        "axis": [
+          68702550,
+          25926269,
+          69054880
+        ],
+        "flips": [
+          [],
+          [
+            60,
+            64
+          ]
+        ]
+      },
+      {
+        "sites": [
+          68
+        ],
+        "axis": [
+          14136300,
+          -622227,
+          389800
+        ],
+        "flips": [
+          [],
+          [
+            68,
+            71
+          ]
+        ]
+      },
+      {
+        "sites": [
+          70
+        ],
+        "axis": [
+          136335341,
+          509327,
+          3586491
+        ],
+        "flips": [
+          [],
+          [
+            70,
+            74,
+            76
+          ]
+        ]
+      },
+      {
+        "sites": [
+          72
+        ],
+        "axis": [
+          8260825,
+          -7852161,
+          1905125
+        ],
+        "flips": [
+          [],
+          [
+            72,
+            75
+          ]
+        ]
+      }
+    ]
+  },
+  "reference-7": {
+    "heavy": {
+      "vertices": 78,
+      "general_position": true,
+      "bonds": 84,
+      "sites": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        23,
+        24,
+        25,
+        26,
+        27,
+        34,
+        35,
+        36,
+        37,
+        38,
+        45,
+        46,
+        47,
+        48,
+        49,
+        56,
+        57,
+        58,
+        59,
+        60,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "strata": [
+        {
+          "dimension_type": "circle",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 65
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 7
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 12
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 2052
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 448
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 821
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 2,
+          "count": 21
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 4,
+          "count": 84
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 8,
+          "count": 60
+        },
+        {
+          "dimension_type": "open",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 1
+        }
+      ],
+      "uniform_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        34,
+        36,
+        37,
+        45,
+        47,
+        48,
+        56,
+        58,
+        59,
+        67,
+        68,
+        69,
+        70
+      ],
+      "reference_only_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        34,
+        36,
+        37,
+        45,
+        47,
+        48,
+        56,
+        58,
+        59,
+        67,
+        68,
+        69,
+        70
+      ],
+      "worst_per_view_minimum": 3
+    },
+    "full": {
+      "vertices": 150,
+      "general_position": true,
+      "bonds": 156,
+      "sites": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        23,
+        24,
+        25,
+        26,
+        27,
+        34,
+        35,
+        36,
+        37,
+        38,
+        45,
+        46,
+        47,
+        48,
+        49,
+        56,
+        57,
+        58,
+        59,
+        60,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "strata": [
+        {
+          "dimension_type": "circle",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 114
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 30
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 12
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 6429
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 3397
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 1409
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 2,
+          "count": 435
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 4,
+          "count": 360
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 8,
+          "count": 60
+        },
+        {
+          "dimension_type": "open",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 1
+        }
+      ],
+      "uniform_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        34,
+        36,
+        37,
+        45,
+        47,
+        48,
+        56,
+        58,
+        59,
+        67,
+        68,
+        69,
+        70
+      ],
+      "reference_only_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        34,
+        36,
+        37,
+        45,
+        47,
+        48,
+        56,
+        58,
+        59,
+        67,
+        68,
+        69,
+        70
+      ],
+      "worst_per_view_minimum": 3
+    },
+    "necessary": [
+      "1:C1",
+      "1:C2",
+      "1:C3",
+      "1:C5",
+      "2:C2",
+      "2:C3",
+      "2:C5",
+      "3:C2",
+      "3:C3",
+      "3:C5",
+      "4:C2",
+      "4:C3",
+      "4:C5",
+      "5:C2",
+      "5:C3",
+      "5:C5",
+      "6:C2",
+      "6:C3",
+      "6:C5",
+      "7:C2",
+      "7:C3",
+      "7:C4",
+      "7:C5"
+    ],
+    "readback": {
+      "screened": {
+        "forced_by_singletons": [
+          3,
+          5,
+          14,
+          15,
+          25,
+          26,
+          34,
+          36,
+          37,
+          47,
+          56,
+          58,
+          59,
+          68,
+          70
+        ],
+        "chosen": [
+          3,
+          5,
+          14,
+          15,
+          25,
+          26,
+          34,
+          36,
+          37,
+          47,
+          56,
+          58,
+          59,
+          68,
+          70
+        ],
+        "isolated_axes_checked": 8,
+        "surviving_pairs": 0,
+        "extra_constraints": []
+      },
+      "coordinate_records": 24,
+      "start_min_squared_ticks": [
+        720807411,
+        300790772
+      ],
+      "retained_heavy": [
+        "1:C3",
+        "1:C2",
+        "1:C1",
+        "2:C3",
+        "2:C2",
+        "3:C3",
+        "3:C2",
+        "4:C5",
+        "4:C3",
+        "4:C2",
+        "5:C3",
+        "5:C2",
+        "6:C5",
+        "6:C3",
+        "6:C2",
+        "7:C4",
+        "7:C2"
+      ],
+      "retained_all": [
+        "1:C3",
+        "1:C1",
+        "2:C3",
+        "2:C2",
+        "3:C3",
+        "3:C2",
+        "4:C5",
+        "4:C3",
+        "4:C2",
+        "5:C5",
+        "5:C3",
+        "6:C5",
+        "6:C3",
+        "6:C2",
+        "7:C4",
+        "7:C3",
+        "7:C2"
+      ],
+      "min_squared_ticks": [
+        [
+          "1:C5",
+          "598368817885516030352969/2298240719930905",
+          "596522291187041308901798/2298240719930905"
+        ],
+        [
+          "1:C3",
+          "720807411",
+          "300790772"
+        ],
+        [
+          "1:C2",
+          "720807411",
+          "2788184728624139849531864/11892450082442589"
+        ],
+        [
+          "1:C1",
+          "720807411",
+          "300790772"
+        ],
+        [
+          "2:C5",
+          "1598046659279659706155289/2393168191107689",
+          "590987943460797001754897/2393168191107689"
+        ],
+        [
+          "2:C3",
+          "720807411",
+          "300790772"
+        ],
+        [
+          "2:C2",
+          "720807411",
+          "300790772"
+        ],
+        [
+          "3:C5",
+          "492036041893020781464889/1171902925288469",
+          "398375738509556729636771/3515708775865407"
+        ],
+        [
+          "3:C3",
+          "720807411",
+          "300790772"
+        ],
+        [
+          "3:C2",
+          "720807411",
+          "300790772"
+        ],
+        [
+          "4:C5",
+          "720807411",
+          "307137014"
+        ],
+        [
+          "4:C3",
+          "720807411",
+          "300790772"
+        ],
+        [
+          "4:C2",
+          "720807411",
+          "300790772"
+        ],
+        [
+          "5:C5",
+          "6918273685789542022772713/10658407839338435",
+          "300790772"
+        ],
+        [
+          "5:C3",
+          "720807411",
+          "300790772"
+        ],
+        [
+          "5:C2",
+          "720807411",
+          "2508067709014043057505083/12454928787470563"
+        ],
+        [
+          "6:C5",
+          "720807411",
+          "300790772"
+        ],
+        [
+          "6:C3",
+          "726134987",
+          "300790772"
+        ],
+        [
+          "6:C2",
+          "720807411",
+          "300790772"
+        ],
+        [
+          "7:C5",
+          "2508165585239715428609730/4205289590117249",
+          "1180110141100475222225881/4205289590117249"
+        ],
+        [
+          "7:C4",
+          "720807411",
+          "300790772"
+        ],
+        [
+          "7:C3",
+          "176566212917299994407619/247890451626641",
+          "300790772"
+        ],
+        [
+          "7:C2",
+          "726134987",
+          "300790772"
+        ]
+      ]
+    }
+  },
+  "linear-12": {
+    "heavy": {
+      "vertices": 133,
+      "general_position": true,
+      "bonds": 144,
+      "sites": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        23,
+        24,
+        25,
+        26,
+        27,
+        34,
+        35,
+        36,
+        37,
+        38,
+        45,
+        46,
+        47,
+        48,
+        49,
+        56,
+        57,
+        58,
+        59,
+        60,
+        67,
+        68,
+        69,
+        70,
+        71,
+        78,
+        79,
+        80,
+        81,
+        82,
+        89,
+        90,
+        91,
+        92,
+        93,
+        100,
+        101,
+        102,
+        103,
+        104,
+        111,
+        112,
+        113,
+        114,
+        115,
+        122,
+        123,
+        124,
+        125,
+        126
+      ],
+      "strata": [
+        {
+          "dimension_type": "circle",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 110
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 12
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 22
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 5947
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 1308
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 2491
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 2,
+          "count": 66
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 4,
+          "count": 264
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 8,
+          "count": 220
+        },
+        {
+          "dimension_type": "open",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 1
+        }
+      ],
+      "uniform_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        34,
+        36,
+        37,
+        45,
+        47,
+        48,
+        56,
+        58,
+        59,
+        67,
+        69,
+        70,
+        78,
+        80,
+        81,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "reference_only_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        34,
+        36,
+        37,
+        45,
+        47,
+        48,
+        56,
+        58,
+        59,
+        67,
+        69,
+        70,
+        78,
+        80,
+        81,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "worst_per_view_minimum": 3
+    },
+    "full": {
+      "vertices": 255,
+      "general_position": true,
+      "bonds": 266,
+      "sites": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        23,
+        24,
+        25,
+        26,
+        27,
+        34,
+        35,
+        36,
+        37,
+        38,
+        45,
+        46,
+        47,
+        48,
+        49,
+        56,
+        57,
+        58,
+        59,
+        60,
+        67,
+        68,
+        69,
+        70,
+        71,
+        78,
+        79,
+        80,
+        81,
+        82,
+        89,
+        90,
+        91,
+        92,
+        93,
+        100,
+        101,
+        102,
+        103,
+        104,
+        111,
+        112,
+        113,
+        114,
+        115,
+        122,
+        123,
+        124,
+        125,
+        126
+      ],
+      "strata": [
+        {
+          "dimension_type": "circle",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 194
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 50
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 22
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 18699
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 9662
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 4339
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 2,
+          "count": 1225
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 4,
+          "count": 1100
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 8,
+          "count": 220
+        },
+        {
+          "dimension_type": "open",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 1
+        }
+      ],
+      "uniform_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        34,
+        36,
+        37,
+        45,
+        47,
+        48,
+        56,
+        58,
+        59,
+        67,
+        69,
+        70,
+        78,
+        80,
+        81,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "reference_only_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        34,
+        36,
+        37,
+        45,
+        47,
+        48,
+        56,
+        58,
+        59,
+        67,
+        69,
+        70,
+        78,
+        80,
+        81,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "worst_per_view_minimum": 3
+    },
+    "necessary": [
+      "1:C1",
+      "1:C2",
+      "1:C3",
+      "1:C5",
+      "2:C2",
+      "2:C3",
+      "2:C5",
+      "3:C2",
+      "3:C3",
+      "3:C5",
+      "4:C2",
+      "4:C3",
+      "4:C5",
+      "5:C2",
+      "5:C3",
+      "5:C5",
+      "6:C2",
+      "6:C3",
+      "6:C5",
+      "7:C2",
+      "7:C3",
+      "7:C5",
+      "8:C2",
+      "8:C3",
+      "8:C5",
+      "9:C2",
+      "9:C3",
+      "9:C5",
+      "10:C2",
+      "10:C3",
+      "10:C5",
+      "11:C2",
+      "11:C3",
+      "11:C5",
+      "12:C2",
+      "12:C3",
+      "12:C4",
+      "12:C5"
+    ],
+    "readback": {
+      "screened": {
+        "forced_by_singletons": [
+          3,
+          4,
+          5,
+          12,
+          14,
+          15,
+          25,
+          37,
+          59,
+          67,
+          69,
+          70,
+          78,
+          80,
+          81,
+          89,
+          92,
+          100,
+          102,
+          113,
+          123,
+          124
+        ],
+        "chosen": [
+          3,
+          4,
+          5,
+          12,
+          14,
+          15,
+          25,
+          37,
+          59,
+          67,
+          69,
+          70,
+          78,
+          80,
+          81,
+          89,
+          92,
+          100,
+          102,
+          113,
+          123,
+          124
+        ],
+        "isolated_axes_checked": 20,
+        "surviving_pairs": 0,
+        "extra_constraints": []
+      },
+      "coordinate_records": 39,
+      "start_min_squared_ticks": [
+        684357930,
+        271561514
+      ],
+      "retained_heavy": [
+        "1:C3",
+        "1:C2",
+        "1:C1",
+        "2:C5",
+        "2:C3",
+        "2:C2",
+        "3:C3",
+        "3:C2",
+        "4:C3",
+        "4:C2",
+        "5:C2",
+        "6:C2",
+        "7:C5",
+        "7:C3",
+        "7:C2",
+        "8:C5",
+        "8:C3",
+        "8:C2",
+        "9:C5",
+        "9:C2",
+        "10:C5",
+        "10:C3",
+        "10:C2",
+        "11:C3",
+        "12:C4",
+        "12:C3"
+      ],
+      "retained_all": [
+        "1:C3",
+        "1:C2",
+        "1:C1",
+        "2:C5",
+        "2:C3",
+        "2:C2",
+        "3:C3",
+        "4:C2",
+        "5:C3",
+        "6:C3",
+        "6:C2",
+        "7:C5",
+        "7:C3",
+        "7:C2",
+        "8:C5",
+        "8:C3",
+        "8:C2",
+        "9:C5",
+        "9:C2",
+        "10:C5",
+        "10:C3",
+        "11:C3",
+        "11:C2",
+        "12:C5",
+        "12:C4",
+        "12:C3",
+        "12:C2"
+      ],
+      "min_squared_ticks": [
+        [
+          "1:C5",
+          "2262540285786016255233042/4258521195006061",
+          "663253366268816419573169/4258521195006061"
+        ],
+        [
+          "1:C3",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "1:C2",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "1:C1",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "2:C5",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "2:C3",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "2:C2",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "3:C5",
+          "4542929171916159450701222/6986722541539021",
+          "1670756475638591618602094/6986722541539021"
+        ],
+        [
+          "3:C3",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "3:C2",
+          "684357930",
+          "2424285980844498183473880/9853430981441833"
+        ],
+        [
+          "4:C5",
+          "10326203318069119704005265/21572710815845717",
+          "2722903948294274774595391/21572710815845717"
+        ],
+        [
+          "4:C3",
+          "684357930",
+          "8121598619384956908154601/47830166839883201"
+        ],
+        [
+          "4:C2",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "5:C5",
+          "2776474871143751534376991/21216632510024303",
+          "1817450479410482359305383/21216632510024303"
+        ],
+        [
+          "5:C3",
+          "198264716621683701264436/326449826664929",
+          "271561514"
+        ],
+        [
+          "5:C2",
+          "684357930",
+          "1159402270750866779681426/6218647756625779"
+        ],
+        [
+          "6:C5",
+          "23650355956507966174012309/42339156121995521",
+          "10531350999525881889791657/42339156121995521"
+        ],
+        [
+          "6:C3",
+          "24634928547547130012561507/46669585738879619",
+          "343190693"
+        ],
+        [
+          "6:C2",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "7:C5",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "7:C3",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "7:C2",
+          "729184949",
+          "82224671506298411906047/246800897198371"
+        ],
+        [
+          "8:C5",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "8:C3",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "8:C2",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "9:C5",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "9:C3",
+          "702406672676787911655160/1191149486266511",
+          "1768642087283721046001971/8338046403865577"
+        ],
+        [
+          "9:C2",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "10:C5",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "10:C3",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "10:C2",
+          "684357930",
+          "3179550874469587287642072/13074195276175963"
+        ],
+        [
+          "11:C5",
+          "1250244275898618811249019/5227162775799985",
+          "1063798951096282931043378/5227162775799985"
+        ],
+        [
+          "11:C3",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "11:C2",
+          "15836317498397768605393562/25710514122648249",
+          "271561514"
+        ],
+        [
+          "12:C5",
+          "23478561951131777051581189/40496596618174913",
+          "271561514"
+        ],
+        [
+          "12:C4",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "12:C3",
+          "684357930",
+          "271561514"
+        ],
+        [
+          "12:C2",
+          "34106115540755941972197/50955932867597",
+          "271561514"
+        ]
+      ]
+    }
+  },
+  "linear-12-b": {
+    "heavy": {
+      "vertices": 133,
+      "general_position": true,
+      "bonds": 144,
+      "sites": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        23,
+        24,
+        25,
+        26,
+        27,
+        34,
+        35,
+        36,
+        37,
+        38,
+        45,
+        46,
+        47,
+        48,
+        49,
+        56,
+        57,
+        58,
+        59,
+        60,
+        67,
+        68,
+        69,
+        70,
+        71,
+        78,
+        79,
+        80,
+        81,
+        82,
+        89,
+        90,
+        91,
+        92,
+        93,
+        100,
+        101,
+        102,
+        103,
+        104,
+        111,
+        112,
+        113,
+        114,
+        115,
+        122,
+        123,
+        124,
+        125,
+        126
+      ],
+      "strata": [
+        {
+          "dimension_type": "circle",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 110
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 12
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 22
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 5947
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 1308
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 2491
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 2,
+          "count": 66
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 4,
+          "count": 264
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 8,
+          "count": 220
+        },
+        {
+          "dimension_type": "open",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 1
+        }
+      ],
+      "uniform_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        34,
+        36,
+        37,
+        45,
+        47,
+        48,
+        56,
+        58,
+        59,
+        67,
+        69,
+        70,
+        78,
+        80,
+        81,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "reference_only_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        34,
+        36,
+        37,
+        45,
+        47,
+        48,
+        56,
+        58,
+        59,
+        67,
+        69,
+        70,
+        78,
+        80,
+        81,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "worst_per_view_minimum": 3
+    },
+    "full": {
+      "vertices": 255,
+      "general_position": true,
+      "bonds": 266,
+      "sites": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        23,
+        24,
+        25,
+        26,
+        27,
+        34,
+        35,
+        36,
+        37,
+        38,
+        45,
+        46,
+        47,
+        48,
+        49,
+        56,
+        57,
+        58,
+        59,
+        60,
+        67,
+        68,
+        69,
+        70,
+        71,
+        78,
+        79,
+        80,
+        81,
+        82,
+        89,
+        90,
+        91,
+        92,
+        93,
+        100,
+        101,
+        102,
+        103,
+        104,
+        111,
+        112,
+        113,
+        114,
+        115,
+        122,
+        123,
+        124,
+        125,
+        126
+      ],
+      "strata": [
+        {
+          "dimension_type": "circle",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 194
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 50
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 22
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 18699
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 9662
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 4339
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 2,
+          "count": 1225
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 4,
+          "count": 1100
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 8,
+          "count": 220
+        },
+        {
+          "dimension_type": "open",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 1
+        }
+      ],
+      "uniform_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        34,
+        36,
+        37,
+        45,
+        47,
+        48,
+        56,
+        58,
+        59,
+        67,
+        69,
+        70,
+        78,
+        80,
+        81,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "reference_only_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        34,
+        36,
+        37,
+        45,
+        47,
+        48,
+        56,
+        58,
+        59,
+        67,
+        69,
+        70,
+        78,
+        80,
+        81,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "worst_per_view_minimum": 3
+    },
+    "necessary": [
+      "1:C1",
+      "1:C2",
+      "1:C3",
+      "1:C5",
+      "2:C2",
+      "2:C3",
+      "2:C5",
+      "3:C2",
+      "3:C3",
+      "3:C5",
+      "4:C2",
+      "4:C3",
+      "4:C5",
+      "5:C2",
+      "5:C3",
+      "5:C5",
+      "6:C2",
+      "6:C3",
+      "6:C5",
+      "7:C2",
+      "7:C3",
+      "7:C5",
+      "8:C2",
+      "8:C3",
+      "8:C5",
+      "9:C2",
+      "9:C3",
+      "9:C5",
+      "10:C2",
+      "10:C3",
+      "10:C5",
+      "11:C2",
+      "11:C3",
+      "11:C5",
+      "12:C2",
+      "12:C3",
+      "12:C4",
+      "12:C5"
+    ],
+    "readback": {
+      "screened": {
+        "forced_by_singletons": [
+          1,
+          3,
+          5,
+          14,
+          25,
+          26,
+          37,
+          48,
+          58,
+          81,
+          91,
+          102,
+          103,
+          113,
+          114,
+          123,
+          124,
+          125
+        ],
+        "chosen": [
+          1,
+          3,
+          5,
+          14,
+          25,
+          26,
+          37,
+          48,
+          58,
+          81,
+          91,
+          102,
+          103,
+          113,
+          114,
+          123,
+          124,
+          125
+        ],
+        "isolated_axes_checked": 24,
+        "surviving_pairs": 0,
+        "extra_constraints": []
+      },
+      "coordinate_records": 39,
+      "start_min_squared_ticks": [
+        706940328,
+        288387745
+      ],
+      "retained_heavy": [
+        "1:C5",
+        "1:C3",
+        "1:C2",
+        "1:C1",
+        "2:C3",
+        "3:C3",
+        "3:C2",
+        "4:C2",
+        "5:C2",
+        "6:C3",
+        "8:C2",
+        "9:C3",
+        "10:C3",
+        "10:C2",
+        "11:C3",
+        "11:C2",
+        "12:C4",
+        "12:C3",
+        "12:C2"
+      ],
+      "retained_all": [
+        "1:C5",
+        "1:C3",
+        "1:C1",
+        "2:C5",
+        "2:C3",
+        "3:C5",
+        "3:C3",
+        "3:C2",
+        "4:C3",
+        "4:C2",
+        "5:C3",
+        "5:C2",
+        "6:C3",
+        "6:C2",
+        "7:C3",
+        "7:C2",
+        "8:C3",
+        "8:C2",
+        "9:C3",
+        "9:C2",
+        "10:C3",
+        "10:C2",
+        "11:C3",
+        "11:C2",
+        "12:C4",
+        "12:C3",
+        "12:C2"
+      ],
+      "min_squared_ticks": [
+        [
+          "1:C5",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "1:C3",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "1:C2",
+          "706940328",
+          "1307776530482631803127960/4916919583467827"
+        ],
+        [
+          "1:C1",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "2:C5",
+          "1306360080905417396980707/2338388286052673",
+          "288387745"
+        ],
+        [
+          "2:C3",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "2:C2",
+          "14440046898377782603751625/24432221400395233",
+          "6559957545168141608718533/24432221400395233"
+        ],
+        [
+          "3:C5",
+          "3015612235986535920301384/5282066892550055",
+          "288387745"
+        ],
+        [
+          "3:C3",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "3:C2",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "4:C5",
+          "1570003709547676143927362/4629630420268561",
+          "201840610043318705699699/4629630420268561"
+        ],
+        [
+          "4:C3",
+          "3467004164471919205728044/4957221260498369",
+          "288387745"
+        ],
+        [
+          "4:C2",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "5:C5",
+          "8507029864782843332605243/14261542583070323",
+          "2068637473801178695539858/14261542583070323"
+        ],
+        [
+          "5:C3",
+          "8301015883352264728163580/12296050196758459",
+          "288387745"
+        ],
+        [
+          "5:C2",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "6:C5",
+          "5561913941053311849794190/8550506362977949",
+          "2350224066000394462227704/8550506362977949"
+        ],
+        [
+          "6:C3",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "6:C2",
+          "30399232039031939874788593/48366020172706669",
+          "288387745"
+        ],
+        [
+          "7:C5",
+          "7416237395603588314327316/20067219643171631",
+          "4619887892832791066446706/20067219643171631"
+        ],
+        [
+          "7:C3",
+          "31181010129506996697242619/47206608982243379",
+          "288387745"
+        ],
+        [
+          "7:C2",
+          "1213608854649248208568651/1969056531333329",
+          "288387745"
+        ],
+        [
+          "8:C5",
+          "12417687387383908630612398/42259451335746365",
+          "534392484496319572743274/6037064476535195"
+        ],
+        [
+          "8:C3",
+          "32434021951185537480888425/48597788696615341",
+          "288387745"
+        ],
+        [
+          "8:C2",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "9:C5",
+          "5485603474954299872412361/9981798227897153",
+          "23696337142425462355186/188335815620701"
+        ],
+        [
+          "9:C3",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "9:C2",
+          "32068921542659690834445442/48154692710421821",
+          "288387745"
+        ],
+        [
+          "10:C5",
+          "1199217754049961871238234/2105676209119585",
+          "2412053795712239953305877/10528381045597925"
+        ],
+        [
+          "10:C3",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "10:C2",
+          "741852050",
+          "305045078"
+        ],
+        [
+          "11:C5",
+          "13980505566230754616090014/42375300255406969",
+          "4746497435957815441912099/42375300255406969"
+        ],
+        [
+          "11:C3",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "11:C2",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "12:C5",
+          "306327064926804681033115/497124539249169",
+          "105789496201352800719746/497124539249169"
+        ],
+        [
+          "12:C4",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "12:C3",
+          "706940328",
+          "288387745"
+        ],
+        [
+          "12:C2",
+          "706940328",
+          "288387745"
+        ]
+      ]
+    }
+  },
+  "branched-12": {
+    "heavy": {
+      "vertices": 133,
+      "general_position": true,
+      "bonds": 144,
+      "sites": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        23,
+        24,
+        25,
+        26,
+        27,
+        34,
+        35,
+        36,
+        37,
+        38,
+        44,
+        45,
+        46,
+        47,
+        48,
+        55,
+        56,
+        57,
+        58,
+        59,
+        66,
+        67,
+        68,
+        69,
+        70,
+        77,
+        78,
+        79,
+        80,
+        81,
+        89,
+        90,
+        91,
+        92,
+        93,
+        100,
+        101,
+        102,
+        103,
+        104,
+        111,
+        112,
+        113,
+        114,
+        115,
+        122,
+        123,
+        124,
+        125,
+        126
+      ],
+      "strata": [
+        {
+          "dimension_type": "circle",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 110
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 11
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 23
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 5946
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 1199
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 2602
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 2,
+          "count": 55
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 4,
+          "count": 254
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 8,
+          "count": 240
+        },
+        {
+          "dimension_type": "open",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 1
+        }
+      ],
+      "uniform_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        36,
+        37,
+        44,
+        46,
+        47,
+        55,
+        57,
+        58,
+        66,
+        68,
+        69,
+        77,
+        78,
+        79,
+        80,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "reference_only_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        36,
+        37,
+        44,
+        46,
+        47,
+        55,
+        57,
+        58,
+        66,
+        68,
+        69,
+        77,
+        78,
+        79,
+        80,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "worst_per_view_minimum": 3
+    },
+    "full": {
+      "vertices": 255,
+      "general_position": true,
+      "bonds": 266,
+      "sites": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        23,
+        24,
+        25,
+        26,
+        27,
+        34,
+        35,
+        36,
+        37,
+        38,
+        44,
+        45,
+        46,
+        47,
+        48,
+        55,
+        56,
+        57,
+        58,
+        59,
+        66,
+        67,
+        68,
+        69,
+        70,
+        77,
+        78,
+        79,
+        80,
+        81,
+        89,
+        90,
+        91,
+        92,
+        93,
+        100,
+        101,
+        102,
+        103,
+        104,
+        111,
+        112,
+        113,
+        114,
+        115,
+        122,
+        123,
+        124,
+        125,
+        126
+      ],
+      "strata": [
+        {
+          "dimension_type": "circle",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 194
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 49
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 23
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 18699
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 9468
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 4533
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 2,
+          "count": 1176
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 4,
+          "count": 1129
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 8,
+          "count": 240
+        },
+        {
+          "dimension_type": "open",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 1
+        }
+      ],
+      "uniform_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        36,
+        37,
+        44,
+        46,
+        47,
+        55,
+        57,
+        58,
+        66,
+        68,
+        69,
+        77,
+        78,
+        79,
+        80,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "reference_only_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        36,
+        37,
+        44,
+        46,
+        47,
+        55,
+        57,
+        58,
+        66,
+        68,
+        69,
+        77,
+        78,
+        79,
+        80,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "worst_per_view_minimum": 3
+    },
+    "necessary": [
+      "1:C1",
+      "1:C2",
+      "1:C3",
+      "1:C5",
+      "2:C2",
+      "2:C3",
+      "2:C5",
+      "3:C2",
+      "3:C3",
+      "3:C5",
+      "4:C2",
+      "4:C3",
+      "5:C2",
+      "5:C3",
+      "5:C5",
+      "6:C2",
+      "6:C3",
+      "6:C5",
+      "7:C2",
+      "7:C3",
+      "7:C5",
+      "8:C2",
+      "8:C3",
+      "8:C4",
+      "8:C5",
+      "9:C2",
+      "9:C3",
+      "9:C5",
+      "10:C2",
+      "10:C3",
+      "10:C5",
+      "11:C2",
+      "11:C3",
+      "11:C5",
+      "12:C2",
+      "12:C3",
+      "12:C4",
+      "12:C5"
+    ],
+    "readback": {
+      "screened": {
+        "forced_by_singletons": [
+          3,
+          5,
+          12,
+          14,
+          15,
+          25,
+          26,
+          37,
+          44,
+          46,
+          69,
+          77,
+          78,
+          79,
+          89,
+          91,
+          92,
+          100,
+          102,
+          103,
+          113,
+          114,
+          122,
+          124
+        ],
+        "chosen": [
+          3,
+          5,
+          12,
+          14,
+          15,
+          25,
+          26,
+          37,
+          44,
+          46,
+          69,
+          77,
+          78,
+          79,
+          89,
+          91,
+          92,
+          100,
+          102,
+          103,
+          113,
+          114,
+          122,
+          124
+        ],
+        "isolated_axes_checked": 18,
+        "surviving_pairs": 0,
+        "extra_constraints": []
+      },
+      "coordinate_records": 39,
+      "start_min_squared_ticks": [
+        715085698,
+        292681610
+      ],
+      "retained_heavy": [
+        "1:C3",
+        "1:C1",
+        "2:C5",
+        "2:C3",
+        "2:C2",
+        "3:C3",
+        "3:C2",
+        "4:C2",
+        "5:C5",
+        "5:C3",
+        "6:C3",
+        "7:C2",
+        "8:C5",
+        "8:C4",
+        "8:C3",
+        "9:C5",
+        "9:C3",
+        "9:C2",
+        "10:C5",
+        "10:C3",
+        "10:C2",
+        "11:C3",
+        "11:C2",
+        "12:C5",
+        "12:C3"
+      ],
+      "retained_all": [
+        "1:C3",
+        "1:C2",
+        "1:C1",
+        "2:C5",
+        "2:C3",
+        "2:C2",
+        "3:C3",
+        "3:C2",
+        "4:C3",
+        "4:C2",
+        "5:C5",
+        "5:C3",
+        "5:C2",
+        "7:C3",
+        "7:C2",
+        "8:C5",
+        "8:C4",
+        "8:C3",
+        "8:C2",
+        "9:C5",
+        "9:C3",
+        "9:C2",
+        "10:C5",
+        "10:C3",
+        "10:C2",
+        "11:C3",
+        "11:C2",
+        "12:C5",
+        "12:C4",
+        "12:C3"
+      ],
+      "min_squared_ticks": [
+        [
+          "1:C5",
+          "27985716789218448580181667/42057031770618035",
+          "2091170778841993771644941/8411406354123607"
+        ],
+        [
+          "1:C3",
+          "715085698",
+          "305701172"
+        ],
+        [
+          "1:C2",
+          "3924423688796315603651077/6031542087794729",
+          "292681610"
+        ],
+        [
+          "1:C1",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "2:C5",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "2:C3",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "2:C2",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "3:C5",
+          "265105076961335457895164/2301561964100405",
+          "265105076961335457895164/2301561964100405"
+        ],
+        [
+          "3:C3",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "3:C2",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "4:C3",
+          "413070654735437028734699/673231861465539",
+          "292681610"
+        ],
+        [
+          "4:C2",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "5:C5",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "5:C3",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "5:C2",
+          "3447226493132624570513029/5497781895748101",
+          "292681610"
+        ],
+        [
+          "6:C5",
+          "2479473636768146123774201/4845066576229091",
+          "692536871710540964986956/4845066576229091"
+        ],
+        [
+          "6:C3",
+          "723290549",
+          "433742429362584453729422/2776856571064357"
+        ],
+        [
+          "6:C2",
+          "25437958465413750778688898/48736365437324881",
+          "13835539193531066035691513/48736365437324881"
+        ],
+        [
+          "7:C5",
+          "6399279534515332620029741/10686795259212705",
+          "3015490966541143979933027/10686795259212705"
+        ],
+        [
+          "7:C3",
+          "3682231276860591165347551/5383398318083787",
+          "292681610"
+        ],
+        [
+          "7:C2",
+          "723290549",
+          "292681610"
+        ],
+        [
+          "8:C5",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "8:C4",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "8:C3",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "8:C2",
+          "628393570573538108482033/1066240985054411",
+          "292681610"
+        ],
+        [
+          "9:C5",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "9:C3",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "9:C2",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "10:C5",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "10:C3",
+          "715085698",
+          "305701172"
+        ],
+        [
+          "10:C2",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "11:C5",
+          "21522999663753835616672362/42587203160968059",
+          "2041284201257763344058866/14195734386989353"
+        ],
+        [
+          "11:C3",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "11:C2",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "12:C5",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "12:C4",
+          "15221922532992987124862772/24817466311002953",
+          "292681610"
+        ],
+        [
+          "12:C3",
+          "715085698",
+          "292681610"
+        ],
+        [
+          "12:C2",
+          "30016865143317587968733049/49544666517029027",
+          "10945800708718773859655839/49544666517029027"
+        ]
+      ]
+    }
+  },
+  "branched-12-b": {
+    "heavy": {
+      "vertices": 133,
+      "general_position": true,
+      "bonds": 144,
+      "sites": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        23,
+        24,
+        25,
+        26,
+        27,
+        34,
+        35,
+        36,
+        37,
+        38,
+        44,
+        45,
+        46,
+        47,
+        48,
+        55,
+        56,
+        57,
+        58,
+        59,
+        66,
+        67,
+        68,
+        69,
+        70,
+        77,
+        78,
+        79,
+        80,
+        81,
+        89,
+        90,
+        91,
+        92,
+        93,
+        100,
+        101,
+        102,
+        103,
+        104,
+        111,
+        112,
+        113,
+        114,
+        115,
+        122,
+        123,
+        124,
+        125,
+        126
+      ],
+      "strata": [
+        {
+          "dimension_type": "circle",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 110
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 11
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 23
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 5946
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 1199
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 2602
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 2,
+          "count": 55
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 4,
+          "count": 254
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 8,
+          "count": 240
+        },
+        {
+          "dimension_type": "open",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 1
+        }
+      ],
+      "uniform_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        36,
+        37,
+        44,
+        46,
+        47,
+        55,
+        57,
+        58,
+        66,
+        68,
+        69,
+        77,
+        78,
+        79,
+        80,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "reference_only_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        36,
+        37,
+        44,
+        46,
+        47,
+        55,
+        57,
+        58,
+        66,
+        68,
+        69,
+        77,
+        78,
+        79,
+        80,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "worst_per_view_minimum": 3
+    },
+    "full": {
+      "vertices": 255,
+      "general_position": true,
+      "bonds": 266,
+      "sites": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        23,
+        24,
+        25,
+        26,
+        27,
+        34,
+        35,
+        36,
+        37,
+        38,
+        44,
+        45,
+        46,
+        47,
+        48,
+        55,
+        56,
+        57,
+        58,
+        59,
+        66,
+        67,
+        68,
+        69,
+        70,
+        77,
+        78,
+        79,
+        80,
+        81,
+        89,
+        90,
+        91,
+        92,
+        93,
+        100,
+        101,
+        102,
+        103,
+        104,
+        111,
+        112,
+        113,
+        114,
+        115,
+        122,
+        123,
+        124,
+        125,
+        126
+      ],
+      "strata": [
+        {
+          "dimension_type": "circle",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 194
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 49
+        },
+        {
+          "dimension_type": "circle",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 23
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 18699
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 2,
+          "count": 9468
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 4,
+          "hand_words": 4,
+          "count": 4533
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 2,
+          "count": 1176
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 4,
+          "count": 1129
+        },
+        {
+          "dimension_type": "intersection",
+          "lifts": 8,
+          "hand_words": 8,
+          "count": 240
+        },
+        {
+          "dimension_type": "open",
+          "lifts": 2,
+          "hand_words": 2,
+          "count": 1
+        }
+      ],
+      "uniform_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        36,
+        37,
+        44,
+        46,
+        47,
+        55,
+        57,
+        58,
+        66,
+        68,
+        69,
+        77,
+        78,
+        79,
+        80,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "reference_only_panel": [
+        1,
+        3,
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        25,
+        26,
+        36,
+        37,
+        44,
+        46,
+        47,
+        55,
+        57,
+        58,
+        66,
+        68,
+        69,
+        77,
+        78,
+        79,
+        80,
+        89,
+        91,
+        92,
+        100,
+        102,
+        103,
+        111,
+        113,
+        114,
+        122,
+        123,
+        124,
+        125
+      ],
+      "worst_per_view_minimum": 3
+    },
+    "necessary": [
+      "1:C1",
+      "1:C2",
+      "1:C3",
+      "1:C5",
+      "2:C2",
+      "2:C3",
+      "2:C5",
+      "3:C2",
+      "3:C3",
+      "3:C5",
+      "4:C2",
+      "4:C3",
+      "5:C2",
+      "5:C3",
+      "5:C5",
+      "6:C2",
+      "6:C3",
+      "6:C5",
+      "7:C2",
+      "7:C3",
+      "7:C5",
+      "8:C2",
+      "8:C3",
+      "8:C4",
+      "8:C5",
+      "9:C2",
+      "9:C3",
+      "9:C5",
+      "10:C2",
+      "10:C3",
+      "10:C5",
+      "11:C2",
+      "11:C3",
+      "11:C5",
+      "12:C2",
+      "12:C3",
+      "12:C4",
+      "12:C5"
+    ],
+    "readback": {
+      "screened": {
+        "forced_by_singletons": [
+          4,
+          5,
+          14,
+          26,
+          36,
+          37,
+          47,
+          57,
+          58,
+          68,
+          69,
+          77,
+          79,
+          89,
+          91,
+          102,
+          103,
+          113,
+          114,
+          122,
+          124,
+          125
+        ],
+        "chosen": [
+          4,
+          5,
+          14,
+          26,
+          36,
+          37,
+          47,
+          57,
+          58,
+          68,
+          69,
+          77,
+          79,
+          89,
+          91,
+          102,
+          103,
+          113,
+          114,
+          122,
+          124,
+          125
+        ],
+        "isolated_axes_checked": 16,
+        "surviving_pairs": 0,
+        "extra_constraints": []
+      },
+      "coordinate_records": 39,
+      "start_min_squared_ticks": [
+        657089601,
+        281303429
+      ],
+      "retained_heavy": [
+        "1:C3",
+        "1:C2",
+        "1:C1",
+        "2:C3",
+        "3:C3",
+        "3:C2",
+        "4:C3",
+        "4:C2",
+        "5:C3",
+        "5:C2",
+        "6:C3",
+        "6:C2",
+        "7:C3",
+        "7:C2",
+        "8:C5",
+        "8:C3",
+        "8:C2",
+        "9:C5",
+        "9:C3",
+        "10:C3",
+        "10:C2",
+        "11:C3",
+        "11:C2",
+        "12:C5",
+        "12:C4",
+        "12:C3",
+        "12:C2"
+      ],
+      "retained_all": [
+        "1:C2",
+        "1:C1",
+        "2:C3",
+        "2:C2",
+        "3:C2",
+        "4:C3",
+        "4:C2",
+        "5:C2",
+        "6:C3",
+        "6:C2",
+        "7:C3",
+        "7:C2",
+        "8:C5",
+        "8:C3",
+        "9:C5",
+        "9:C3",
+        "10:C3",
+        "10:C2",
+        "11:C3",
+        "11:C2",
+        "12:C5",
+        "12:C3",
+        "12:C2"
+      ],
+      "min_squared_ticks": [
+        [
+          "1:C5",
+          "10148980743194464658713315/20878242985245887",
+          "4751969568987354921124547/20878242985245887"
+        ],
+        [
+          "1:C3",
+          "657089601",
+          "12803674761262079047082340/49101758029938389"
+        ],
+        [
+          "1:C2",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "1:C1",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "2:C5",
+          "12648326334122659266045782/20770798558163873",
+          "3336085167849731449057064/20770798558163873"
+        ],
+        [
+          "2:C3",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "2:C2",
+          "12888106200888111829403858/24531628885609687",
+          "281303429"
+        ],
+        [
+          "3:C5",
+          "2877055440857930155513196/5199306000712171",
+          "1302229369879891570440335/5199306000712171"
+        ],
+        [
+          "3:C3",
+          "4075829356053752395765037/5825650968688101",
+          "1370401238210857817579126/5825650968688101"
+        ],
+        [
+          "3:C2",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "4:C3",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "4:C2",
+          "705139329",
+          "288446089"
+        ],
+        [
+          "5:C5",
+          "5437609564410292433016476/21620142055598383",
+          "3368926645523642470351146/21620142055598383"
+        ],
+        [
+          "5:C3",
+          "657089601",
+          "8050240762870575903905936/47811413286192509"
+        ],
+        [
+          "5:C2",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "6:C5",
+          "7967880229843730265485432/21615293076012723",
+          "1592010206366758242809641/21615293076012723"
+        ],
+        [
+          "6:C3",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "6:C2",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "7:C5",
+          "3342423758699857996945261/7196818605864989",
+          "3673371707394567226877503/21590455817594967"
+        ],
+        [
+          "7:C3",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "7:C2",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "8:C5",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "8:C4",
+          "4270216569786318026654507/6974918845919051",
+          "12217513545486837234508777/48824431921433357"
+        ],
+        [
+          "8:C3",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "8:C2",
+          "657089601",
+          "18360791160959296210910/68268595977223"
+        ],
+        [
+          "9:C5",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "9:C3",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "9:C2",
+          "4926227513217273089734649/8428848085321021",
+          "1025642941118172896226829/8428848085321021"
+        ],
+        [
+          "10:C5",
+          "553457516515050940970321/1523460592664641",
+          "274217417572530842295309/1523460592664641"
+        ],
+        [
+          "10:C3",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "10:C2",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "11:C5",
+          "3422054610522062095515055/5328102547115709",
+          "414779499276665114215771/1776034182371903"
+        ],
+        [
+          "11:C3",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "11:C2",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "12:C5",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "12:C4",
+          "657089601",
+          "2518770343992385391033785/12238220272745307"
+        ],
+        [
+          "12:C3",
+          "657089601",
+          "281303429"
+        ],
+        [
+          "12:C2",
+          "657089601",
+          "281303429"
+        ]
+      ]
+    }
+  }
+}

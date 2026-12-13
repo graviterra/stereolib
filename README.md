@@ -4,7 +4,17 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 40 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 41 research notes**](https://www.graviterra.org/stereolib-research)
+
+## A chair and a boat can cast the same shadow
+
+Even if you know every bond length and angle, an ideal six-membered ring has **three viewing axes** where a chair and a boat give exactly the same labelled projection. Tilt the view to see whether the coloured atoms lie on the same side of the other four or on opposite sides.
+
+[![Chair and boat shown at an angle on either side of their common labelled projection. The coloured atoms lie on opposite sides of the plane in the chair and on the same side in the boat.](assets/chair-and-boat.svg)](https://www.graviterra.org/stereolib#sl-view)
+
+**When is one view enough from every direction?** For generic placements of at least five labelled points in three dimensions, the graph of measured distances must stay connected after any three vertices are removed. That condition is also sufficient. The ideal chair shows why the generic placement hypothesis matters.
+
+[**Tilt the view**](https://www.graviterra.org/stereolib#sl-view) · [What this means for sugars](docs/research-notes/all-views.md) · [Read the proof](docs/research-notes/view-note.pdf) · [Download the replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/all-views.zip)
 
 ## Two drawings agree at any three sites and disagree at all four together
 
