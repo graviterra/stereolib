@@ -1,0 +1,42 @@
+{
+  "small_plans": 706,
+  "sign_patterns": 4239760,
+  "collision_bounds": [
+    2,
+    3,
+    5,
+    7,
+    10,
+    14,
+    19
+  ],
+  "five": [
+    14950,
+    {
+      "3": 80
+    }
+  ],
+  "six": [
+    3478761,
+    {
+      "6": 460
+    }
+  ],
+  "seven_ranks": [
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "minima_including_classification": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    15,
+    21
+  ],
+  "32_site_total_spectrum": 76
+}

@@ -1,0 +1,102 @@
+{
+  "A": {
+    "checks": 24,
+    "reports": 256
+  },
+  "B": {
+    "free_arm_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      8,
+      12,
+      16,
+      21,
+      32,
+      33,
+      53
+    ],
+    "pin_assignments": 4096,
+    "valid_signings": 1024,
+    "reports": 512
+  },
+  "union": 766,
+  "common": [
+    "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ"
+  ],
+  "triples": 4960,
+  "distinct_cross_differences": 65536,
+  "fixed_panel": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    10,
+    12,
+    13,
+    16,
+    19,
+    22,
+    25,
+    28
+  ],
+  "first_nine": [
+    4,
+    7,
+    10,
+    13,
+    16,
+    19,
+    22,
+    25,
+    28
+  ],
+  "prefix_counts": {
+    "shared": 2,
+    "one": 256,
+    "two": 254,
+    "0": 128,
+    "2": 32,
+    "3": 16,
+    "1": 64,
+    "5": 8,
+    "12": 2,
+    "9": 4
+  },
+  "examples": {
+    "EEZZEEZZZ": {
+      "reports": [
+        "EZZZEEZEEEZZEZEEEZEEZEZZZZEZZEEZ",
+        "EZZEEZZEEZZEEZEZEZZEEZZEEZEZZEZE"
+      ],
+      "next_site": 3
+    },
+    "EEZZEZZZE": {
+      "reports": [
+        "EZEZEZZEZEZEZZEEEZEZEEZZZZEZEEZZ"
+      ],
+      "next_site": null
+    },
+    "EEZZEZZZZ": {
+      "reports": [
+        "EZEZEZZEZEZEEZEZEZEZZEZEEZEZZEEZ",
+        "EZEZEZZEZEZEZZEEEZEZEEZZZZZEZZEE"
+      ],
+      "next_site": 12
+    },
+    "ZZZZZZZZZ": {
+      "reports": [
+        "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ"
+      ],
+      "next_site": null
+    }
+  }
+}

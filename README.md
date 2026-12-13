@@ -4,7 +4,22 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 47 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 50 research notes**](https://www.graviterra.org/stereolib-research)
+
+## One flexible choice saves six readings
+
+Suppose a partial E/Z report belongs to one of two drawings of the same 384-carbon ring. You know the site numbers, but the drawing is missing. **How much must you read to fill in all 32 letters?**
+
+| How you choose the sites | Fewest readings that always suffice |
+| --- | ---: |
+| Pick every site in advance | **16** |
+| Pick nine in advance, then choose where to look next | **10** |
+
+Start at site 4 and read every third site through 28. At most two reports fit. Read one place where they disagree. Changing just the reading at site 19 can move the deciding site from **12 to 3**.
+
+[**Try the last reading**](https://www.graviterra.org/stereolib#sl-last) · [Two-page proof](docs/research-notes/last-note.pdf) · [Check all 766 reports](docs/research-notes/last-reading.md)
+
+Both drawings allow all eight patterns at any three sites. Only all E and all Z occur in both complete lists. The result assumes exact readings in a fixed order. It recovers the letters, which can still describe multiple shapes.
 
 ## When eight readings tell us more than 21
 
@@ -190,7 +205,7 @@ The public census records both ends of the double bond in isotope-labelled deriv
 
 ## Status
 
-**December 12, 2026 · Universal chemical correctness for rings remains open.** The mathematical results above concern specific models of motion, symmetry and observation. The Cahn–Ingold–Prelog (CIP) evaluator has a separate proof obligation. On a [13-atom spiro example](validation/ring-chronology/OriginMetricSpiro.lean), changing where duplicate-atom distance is measured flips the final carbon from R to S.
+**December 13, 2026 · Universal chemical correctness for rings remains open.** The mathematical results above concern specific models of motion, symmetry and observation. The Cahn–Ingold–Prelog (CIP) evaluator has a separate proof obligation. On a [13-atom spiro example](validation/ring-chronology/OriginMetricSpiro.lean), changing where duplicate-atom distance is measured flips the final carbon from R to S.
 
 ## What is proved
 

@@ -4,6 +4,25 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
 
+## Two drawings and one flexible reading
+
+[One flexible choice saves six readings](docs/research-notes/last-reading.md) compares two specified high-precision projections of the same 384-carbon ring. With shared numbering, exact readings and an unknown choice of drawing, a fixed set needs 16 sites to recover the indexed report. A plan with just one adaptive choice needs ten. These are sharp worst-case counts. The [Python checker](validation/ring-chronology/check_last_reading.py) verifies both signed equations, all 4,960 triples, all 766 distinct reports and every branch of the adaptive rule. The lower bounds are mathematical arguments. This comparison has no Lean certificate.
+
+[What a second sign can encode](docs/research-notes/sparse-note.pdf) covers the 256-report construction and the difference restriction. Its twelve Lean modules contain 99 kernel-only checks. In particular [ContactCoverage](TetraStereo/Combinatorics/ContactCoverage.lean) supplies 13 checks, including the derivation of a defect when a rank-k target is covered but no k-dimensional covering subspace exists inside that space. The regularity characterization and analytic estimates use separate arguments. [Build record](docs/papers/data/sparse-frontier/checks/coverage-verified.txt)
+
+[How complex must the hidden signs be?](docs/research-notes/walsh-note.pdf) gives the 512-report construction. Both [RDKit 2025.09.6](docs/papers/data/two-sign-extension/reports/paired.json) and [RDKit 2026.09.3](docs/papers/data/two-sign-extension/reports/paired2.json) read all 16,384 letters from 512 coordinate witnesses. The [compiler](tools/walsh_ring_closure.py) uses twelve Walsh frequencies on this example. The [small tests](validation/ring-chronology/check_walsh_closure.py) cover 706 plans and 4,239,760 sign patterns. The rank-seven simplex minimum uses the five size-19 representatives in [Davydov, Marcugini and Pambianco, Table 6](https://arxiv.org/pdf/1802.04214#page=20). The [triangle test](validation/ring-chronology/check_walsh_triangles.py) concerns an equation, with no coordinate export.
+
+| Lean module | Kernel-only checks | Scope |
+| --- | ---: | --- |
+| [ContactChannels](TetraStereo/Combinatorics/ContactChannels.lean) | 11 | Four solutions under the even-reading and sign-product hypotheses |
+| [ContactWalsh](TetraStereo/Combinatorics/ContactWalsh.lean) | 17 | Inversion, rephasing and pair outputs |
+| [ContactWalshConverse](TetraStereo/Combinatorics/ContactWalshConverse.lean) | 10 | Scalar realization under the exact phase-image hypothesis |
+| [ContactCollisions](TetraStereo/Combinatorics/ContactCollisions.lean) | 5 | Direction and tetrad counts, conditional simplex bound |
+| [ContactEnergy](TetraStereo/Combinatorics/ContactEnergy.lean) | 12 | Support and energy bounds for polynomial phases |
+| [ContactReconstruct](TetraStereo/Combinatorics/ContactReconstruct.lean) | 6 | Majority reconstruction and affine sampling |
+
+The six modules supply 61 checks. The minimization argument, matching procedure, asymptotic bounds, geometry and external classification have separate evidence. [Build records](docs/papers/data/two-sign-extension/checks/) · [Standalone packages](docs/research-notes/packages/)
+
 ## Consecutive readings on a 32-site projection
 
 The [32-site study](docs/research-notes/ring-windows.md) checks the 256 reported words against the signed integer equation. Extracting 24 independent parity checks bounds the number from above. The supplied signs attain the bound. Python tests all 1,024 consecutive stretches, giving exact lengths with up to three substitutions. Both RDKit releases recover all 8,192 letters from the deposited 3D models.
@@ -995,8 +1014,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,998 maintained Lean modules.
-The original umbrella brings the package total to 4,999 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 5,005 maintained Lean modules.
+The original umbrella brings the package total to 5,006 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

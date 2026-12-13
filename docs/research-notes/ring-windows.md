@@ -34,6 +34,10 @@ In the [signed closure equation](../papers/data/sparse-frontier/examples/cube/co
 
 The last eight sites run through all possible eight-letter strings exactly once. Each of the first 24 letters is the parity of three of those eight, as specified by the [generators](../papers/data/sparse-frontier/examples/cube/generators.json). This gives another way to reconstruct the report starting at 24.
 
+### What if the drawing is missing?
+
+The [two-drawing study](last-reading.md) compares this 256-report list with a [512-report list](walsh-note.pdf) on the same indexed constitution. It gives exact worst-case costs for fixed and adaptive readings.
+
 ### What the geometry establishes
 
 The [projection](../papers/data/sparse-frontier/examples/cube/32-projection.json) is a synthetic, high-precision observation. The [molecular replay](../../validation/ring-chronology/check_dictionary_projection.py) recovers all 32 coefficient pairs from the projected data, checks the sign witnesses and tests a coordinate model for each report. RDKit [2025.09.6](../papers/data/sparse-frontier/reports/cube.json) and [2026.09.3](../papers/data/sparse-frontier/reports/cube2.json) each recovered all 8,192 letters from the 256 models. The compressed coordinates are in the ZIP.

@@ -4,11 +4,17 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 [**Download research packages**](packages/) · [Project home](../../README.md) · [Full proof status](../../RING_STATUS.md) · [All molecular reports](../papers/) · [Evaluator guide](../ring-evaluator.md)
 
+## What if the source drawing is missing?
+
+**[One flexible choice saves six readings](last-note.pdf)** For two registered 32-site drawings there are 766 possible reports. A fixed plan needs 16 readings. Choosing just the last site after seeing nine letters brings that down to ten. [Try it](https://www.graviterra.org/stereolib#sl-last) · [Proof and data](last-reading.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/last-reading.zip)
+
+**[How complex must the hidden signs be?](walsh-note.pdf)** One 32-site drawing admits all eight patterns on any three sites. Only 512 complete reports fit. Twelve shared binary frequencies suffice and eleven cannot work. [Compiler](../../tools/walsh_ring_closure.py) · [Scope of verification](../../RING_STATUS.md#two-drawings-and-one-flexible-reading) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/two-sign-extension.zip)
+
 ## Where should we start reading a ring?
 
 **[When eight readings tell us more than 21](window-note.pdf)** Three starting sites let eight consecutive letters identify all 32. If you have to accept any known starting position, 22 letters guarantee recovery. The study also gives the sharp lengths for one, two and three copying errors. [Try it](https://www.graviterra.org/stereolib#sl-window) · [Proof and data](ring-windows.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-windows.zip)
 
-**[What a second sign can encode](second-sign.md)** Keeping only the difference between two depth signs preserves every individual letter. One such equation accepts 15 reports for seven sites. Keeping both signs allows an equation that accepts just the intended eight. [Try seven letters](https://www.graviterra.org/stereolib#sl-signs) · [Lean proof](../../TetraStereo/Combinatorics/ContactEleven.lean)
+**[What a second sign can encode](sparse-note.pdf)** Keeping only the difference between two depth signs preserves every individual letter. One such equation accepts 15 reports for seven sites. Keeping both signs allows an equation that accepts just the intended eight. [Try seven letters](https://www.graviterra.org/stereolib#sl-signs) · [Worked example](second-sign.md) · [Lean proof](../../TetraStereo/Combinatorics/ContactCoverage.lean) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/sparse-frontier.zip)
 
 ## Can a ring correct a copying error?
 

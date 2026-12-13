@@ -12,6 +12,9 @@ These public editions preserve the study data and replay inputs. The guides poin
 
 | Study and PDF | Download | Guide |
 | --- | --- | --- |
+| [One flexible choice saves six readings](../last-note.pdf) | [ZIP · 43 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/last-reading.zip) | `README.md` |
+| [How complex must the hidden signs be?](../walsh-note.pdf) | [ZIP · 3.3 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/two-sign-extension.zip) | `README.md` |
+| [What a second sign can encode](../sparse-note.pdf) | [ZIP · 2.6 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/sparse-frontier.zip) | `README.md` |
 | [When eight readings tell us more than 21](../window-note.pdf) | [ZIP · 1.6 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-windows.zip) | `README.md` |
 | [How many sites does a parity rule need?](../span-note.pdf) | [ZIP · 5.0 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/affine-span.zip) | `README.md` |
 | [Perfect codes on a single ring](../flow-note.pdf) | [ZIP · 37.5 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/flow-closure.zip) | `README.md` |

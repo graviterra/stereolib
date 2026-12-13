@@ -1,6 +1,6 @@
 # What a second sign can encode
 
-[**Try seven letters**](https://www.graviterra.org/stereolib#sl-signs) · [Lean theorems](../../TetraStereo/Combinatorics/ContactEleven.lean) · [All accepted reports](../papers/data/sparse-frontier/reports/signs.json) · [Replay](../../validation/ring-chronology/check_sign_readings.py)
+[Research note](sparse-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/sparse-frontier.zip) · [**Try seven letters**](https://www.graviterra.org/stereolib#sl-signs) · [Lean theorems](../../TetraStereo/Combinatorics/ContactEleven.lean) · [All accepted reports](../papers/data/sparse-frontier/reports/signs.json) · [Replay](../../validation/ring-chronology/check_sign_readings.py)
 
 Two arms extend from a double bond. In this ideal ring model each arm has a depth sign, +1 or −1. Equal signs read Z. Opposite signs read E. The signs also enter an equation that checks whether the ring closes.
 
@@ -64,4 +64,4 @@ The independent Python check tries all 2,187 and 177,147 ternary rows for the tw
 python3 -B validation/ring-chronology/check_sign_readings.py
 ```
 
-These checks characterize the displayed equations. A claim about the best possible equation across a class of models requires a separate argument. The [signed-lift search](../../validation/ring-chronology/check_difference_rigidity.py) and [results](../papers/data/sparse-frontier/reports/rigidity.json) describe additional finite tests. The [32-site study](ring-windows.md) gives a related example where the placement of observations determines how much they reveal.
+These checks characterize the displayed equations. The [full note](sparse-note.pdf) gives the separate argument for the optimum under the difference restriction. [ContactCoverage](../../TetraStereo/Combinatorics/ContactCoverage.lean) derives the defect when the covering space has no covering subspace of the target dimension. The [signed-lift search](../../validation/ring-chronology/check_difference_rigidity.py) and [results](../papers/data/sparse-frontier/reports/rigidity.json) describe additional finite tests. The [32-site study](ring-windows.md) gives a related example where the placement of observations determines how much they reveal.
