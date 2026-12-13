@@ -1,0 +1,28 @@
+{
+  "binary": 1200,
+  "mixed": 60,
+  "shared": 40,
+  "sample": {
+    "shape_bits": 4,
+    "pairs": [
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "feasible": true,
+    "minimum": 2,
+    "selected": [
+      5,
+      7
+    ],
+    "known_rank": 0,
+    "unknown_target_bits": 4,
+    "remaining_state_bits": 0,
+    "separation_constraints": 5
+  }
+}

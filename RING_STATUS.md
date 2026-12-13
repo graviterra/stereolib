@@ -8,7 +8,9 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [What a distance says about stereochemistry](docs/research-notes/atom-distances.md) studies two distinct problems. With a labelled projection, graph cuts determine which relative orientations agree between every pair of generic reconstructions. Without a projection, an exact distance can identify all the reflection choices on a path of rigid pieces under the shared-triangle hypotheses.
 
-The [formal results](docs/research-notes/atom-distances.md#what-lean-verifies) include 68 kernel-only checks in seven modules. The [written proofs](docs/research-notes/atom-note.pdf) cover the geometric reductions and precision bounds. The [finite certificate](docs/papers/data/atom-distances/reports/spiro.json) separates 16,777,216 end-to-end readings for a synthetic thirteen-ring chain. It gives no minimum gap for that case. The [five glucan models](docs/papers/data/atom-distances/reports/turns.json) gave 275 single-site reversals in two RDKit releases.
+The [formal results](docs/research-notes/atom-distances.md#what-lean-verifies) include 87 kernel-only checks in ten modules. The [written proofs](docs/research-notes/atom-note.pdf) cover the geometric reductions and precision bounds. The [finite certificate](docs/papers/data/atom-distances/reports/spiro.json) separates 16,777,216 end-to-end readings for a synthetic thirteen-ring chain. It gives no minimum gap for that case. The [five glucan models](docs/papers/data/atom-distances/reports/turns.json) gave 275 single-site reversals in two RDKit releases.
+
+In the [contact example](docs/papers/data/atom-distances/reports/contact.json), the best two fixed distances give 12 distinct answers on 16 retained shapes of a model cyclopentane. Choosing the second pair after the first reading distinguishes all 16. [CertificateCost](TetraStereo/Combinatorics/CertificateCost.lean) checks when a local certificate permits a strict expected saving for some positive integer prices, assuming a full-support distribution on a finite state space and the existence of a sufficient list. [ThresholdReads](TetraStereo/Combinatorics/ThresholdReads.lean) proves both sharp costs for the separate ordered model.
 
 ## Recovery from a single view
 
@@ -961,8 +963,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,957 maintained Lean modules.
-The original umbrella brings the package total to 4,958 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,960 maintained Lean modules.
+The original umbrella brings the package total to 4,961 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

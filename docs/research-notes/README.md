@@ -6,6 +6,8 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 ## How much can one distance reveal?
 
+**[When should a measurement change the next question?](adaptive-note.pdf)** For a five-carbon ring with 16 possible shapes, choosing a second atom pair after the first reading identifies every shape. Choosing both pairs in advance yields at most 12 different answers. Use the two-page guide to follow one shape through the measurements. [Choose the second distance](https://www.graviterra.org/stereolib#sl-contact) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip)
+
 **[What a distance says about stereochemistry](atom-distances.md)** Two models of a chain of nine rings differ at three junctions. The distance between the terminal carbons rounds to the same value at six decimal places. In a chain of thirteen rings, one exact distance distinguishes 16,777,216 shapes up to congruence. [Try rounding the measurements](https://www.graviterra.org/stereolib#sl-distance) · [PDF](atom-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip)
 
 ## What can you recover from a drawing?

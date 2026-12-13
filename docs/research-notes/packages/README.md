@@ -12,7 +12,7 @@ These public editions preserve the study data and replay inputs. The guides poin
 
 | Study and PDF | Download | Guide |
 | --- | --- | --- |
-| [What a distance says about stereochemistry](../atom-note.pdf) | [ZIP · 1.0 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip) | `README.md` |
+| [What a distance says about stereochemistry](../atom-note.pdf) · [Worked example](../adaptive-note.pdf) | [ZIP · 1.1 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip) | `README.md` |
 | [What can one view of a ring determine?](../view-note.pdf) | [ZIP · 486 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/all-views.zip) | `README.md` |
 | [Three methylenes and the stereochemistry of a whole ring](../mix-note.pdf) | [ZIP · 2.5 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/common-parity.zip) | `README.md` |
 | [One drawing, sixty-three E/Z words](../lift-note.pdf) | [ZIP · 1.8 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/metric-lift.zip) | `README.md` |

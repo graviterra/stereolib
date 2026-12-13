@@ -161,7 +161,10 @@ def main():
     for bad in (
         dict(sample, products=[[1]]),
         dict(sample, known=[[0, 99]]),
-        {"pieces": [[0, 1, 2, i] for i in (3, 4, 5)], "links": [[0, 1], [0, 2]]},
+        {
+            "pieces": [[0, 1, 2, 3], [0, 1, 4, 5], [0, 1, 2, 6]],
+            "links": [[0, 1], [0, 2]],
+        },
         {
             "pieces": [[0, 1, 2, 3], [1, 2, 3, 4], [0, 2, 3, 4]],
             "links": [[0, 1], [1, 2]],

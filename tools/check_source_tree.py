@@ -21,8 +21,9 @@ TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.p
 ASSET_FILES = {'assets/chair-and-boat.svg', 'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
-    'docs/research-notes/atom-note.pdf': 'd4068973743e3d0089988d38dc4b394b829badae2ca50562a04863b082ea843b',
-    'docs/research-notes/packages/atom-distances.zip': 'f73c80e2f6fd0a4b3812b75b9af46f2ea3b435a10dca17410d2e866f8cf89013',
+    'docs/research-notes/adaptive-note.pdf': '20d1cc852ca64172828ecdba280f522e77d8281ff38b34259a89dfa8c6daaf3d',
+    'docs/research-notes/atom-note.pdf': 'bb9f1f566a263427e3abde061ae89421110e3bae1d37a68cac7422dfc80674ad',
+    'docs/research-notes/packages/atom-distances.zip': 'cf8b98ff77b53e9fa6545b52566dd3f6fae84daad53efdf409a416f5a3604c71',
     'docs/research-notes/view-note.pdf': 'b0a0b5eb01587313805d0cd16e9aed2f42fbefb3b693435aa53db8f2891d8350',
     'docs/research-notes/packages/all-views.zip': 'd35d084da65c995f039800f63cb8e43eb40a276d2deb5c6a0969944fc8c0a3fd',
     'assets/intervals.wav': '40df8266f275fdb039a1052b6b49b545c9218e03b751d6df57fce375b5aa4b0d',
@@ -40,7 +41,7 @@ BINARY_EVIDENCE = {
     'docs/research-notes/packages/metric-lift.zip': 'ef8d664244ef702731a79550334f658b34997004f71703038c9aff641ad1dff3',
     'docs/research-notes/packages/oriented-fiber.zip': 'c53dd7f2a06f83fe85925f737170380d8b6ac9afd571b66c84b8a1e208fc5e05',
     'docs/research-notes/fiber-note.pdf': 'a4a960224828f94b15f1a347c3931175ddbe176371b344b57039a30a3ce78724',
-    'docs/research-notes/packages/SHA256SUMS': '02d8b1b27d2b58629a835dfec4356a942711ce993fcc1b90e25fab0bf5ca61a9',
+    'docs/research-notes/packages/SHA256SUMS': '747f848005747aef5717e6d185d8fbed63f60177a1db2d1407abcd79494b039c',
     'docs/research-notes/packages/alkene-orbit.zip': '23d678d766acc942297bf6c68888ea33af0c49032495fe30903c4b9fb8a75f68',
     'docs/research-notes/packages/common-frame-transport.zip': '53daae686c26e7b9286766d03e03f7651556a940eb2a1bd7cbbfd575727c6ccf',
     'docs/research-notes/packages/composite-rings.zip': '1c6fb41862010e426493de8c65df9aafd9e4881a2d26e8332906907aecdac5f1',
@@ -145,6 +146,15 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'docs/papers/data/atom-distances/contact/cliques.json',
+    'docs/papers/data/atom-distances/contact/cyclopentane.json',
+    'docs/papers/data/atom-distances/contact/cyclopentane.sdf',
+    'docs/papers/data/atom-distances/examples/mixed.json',
+    'docs/papers/data/atom-distances/reports/contact.json',
+    'docs/papers/data/atom-distances/reports/mixed.json',
+    'tools/linear_observations.py',
+    'validation/ring-chronology/check_contact_adaptivity.py',
+    'validation/ring-chronology/check_linear_observations.py',
     'docs/papers/data/atom-distances/examples/branch.json',
     'docs/papers/data/atom-distances/examples/directions/chair.json',
     'docs/papers/data/atom-distances/examples/directions/four-hands.json',

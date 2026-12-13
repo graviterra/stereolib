@@ -2,11 +2,13 @@
 
 Generic labelled 3-D placements, no image. "pieces" lists the atom labels
 of each clique, "links" the tree edges between piece indices. Neighbours
-share three labels, all shared triangles are distinct, and each atom occurs
-in a connected subtree. A piece has the sign of an ordered tetrahedron.
+share at least d labels (d = "dimension", default 3). Each atom occurs
+in a connected subtree. A piece has the sign of an ordered full-dimensional simplex.
 Optional "products" gives lists of piece indices, one even list per queried
 product (repetition allowed). Omit it to recover the entire labelled shape
 up to Euclidean congruence. Additional known pairs go in "known".
+Use --linear to export the equivalent binary problem. Repeated and larger
+interfaces use an exact solver with potentially exponential running time.
 """
 
 import argparse
@@ -27,30 +29,37 @@ def rows(value):
 
 
 def tree(data):
-    if type(data) is not dict or set(data) - {"pieces", "links", "products", "known"}:
+    if type(data) is not dict or set(data) - {
+        "pieces",
+        "links",
+        "products",
+        "known",
+        "dimension",
+    }:
         raise ValueError("expected a clique tree")
+    d = data.get("dimension", 3)
+    if type(d) is not int or d < 1:
+        raise ValueError("expected a positive dimension")
     pieces = rows(data.get("pieces"))
     links = rows(data.get("links"))
     n = len(pieces)
     if (
         not n
         or len(links) != n - 1
-        or any(len(p) < 4 or len(set(p)) != len(p) for p in pieces)
+        or any(len(p) <= d or len(set(p)) != len(p) for p in pieces)
     ):
         raise ValueError(
-            "expected nonempty tree of cliques with at least four distinct atoms each"
+            "expected nonempty tree of cliques with at least d+1 distinct atoms each"
         )
     bags = [set(p) for p in pieces]
     adj = [set() for _ in pieces]
-    triangles = set()
     for edge in links:
         if len(edge) != 2 or max(edge) >= n:
             raise ValueError("invalid tree link")
         a, b = edge
         tri = frozenset(bags[a] & bags[b])
-        if len(tri) != 3 or tri in triangles:
-            raise ValueError("links require distinct shared triangles")
-        triangles.add(tri)
+        if a == b or len(tri) < d:
+            raise ValueError("each link needs at least d shared labels")
         adj[a].add(b)
         adj[b].add(a)
     # Rooted DFS. Each label is introduced exactly once.
@@ -104,8 +113,84 @@ def path_union(pairs, bags, owner, order, parent):
     return edges
 
 
+def experiment(data):
+    """Compile each ordinary reading to its bundle of separator parity rows."""
+    from itertools import combinations
+
+    bags, order, parent, owner = tree(data)
+    d = data.get("dimension", 3)
+    codes = [0] * len(bags)
+    masks = defaultdict(int)
+    count = 0
+    for i in order[1:]:
+        p = parent[i]
+        codes[i] = codes[p]
+        overlap = frozenset(bags[i] & bags[p])
+        if len(overlap) == d:
+            codes[i] |= 1 << count
+            masks[overlap] |= 1 << count
+            count += 1
+
+    def observe(a, b):
+        if a == b or a not in owner or b not in owner:
+            raise ValueError("invalid atom pair")
+        path = codes[owner[a]] ^ codes[owner[b]]
+        return [
+            path & mask
+            for s, mask in masks.items()
+            if a not in s and b not in s and path & mask
+        ]
+
+    fixed = []
+    for pair in rows(data.get("known", [])):
+        if len(pair) != 2:
+            raise ValueError("invalid atom pair")
+        fixed.extend(observe(*pair))
+    if "products" in data:
+        target = []
+        for word in rows(data["products"]):
+            if len(word) % 2 or any(i >= len(bags) for i in word):
+                raise ValueError("each product must be even and use existing pieces")
+            row = 0
+            for i in word:
+                row ^= codes[i]
+            target.append(row)
+    else:
+        target = [1 << i for i in range(count)]
+    candidates = {}
+    for pair in combinations(sorted(owner), 2):
+        values = tuple(observe(*pair))
+        if values:
+            candidates.setdefault(values, pair)
+    return {
+        "dimension": count,
+        "known": fixed,
+        "target": target,
+        "sensors": [list(k) for k in candidates],
+    }, list(candidates.values())
+
+
+def general_panel(data):
+    from linear_observations import solve
+
+    problem, pairs = experiment(data)
+    result = solve(problem)
+    if not result["feasible"]:
+        raise ArithmeticError("all pair distances must determine the shape")
+    return {
+        "shape_bits": problem["dimension"],
+        "pairs": [pairs[i] for i in result["selected"]],
+        **result,
+    }
+
+
 def panel(data):
     bags, order, parent, owner = tree(data)
+    faces = {frozenset(bags[i] & bags[parent[i]]) for i in order[1:]}
+    if len(faces) != len(bags) - 1 or any(
+        len(face) != data.get("dimension", 3) for face in faces
+    ):
+        return general_panel(data)
     wanted = set(order[1:])
     if "products" in data:
         toggles = [set() for _ in bags]
@@ -156,5 +241,12 @@ def panel(data):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
+    parser.add_argument("--linear", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(panel(read_json(args.input)), indent=2))
+    data = read_json(args.input)
+    if args.linear:
+        problem, pairs = experiment(data)
+        result = {"problem": problem, "pairs": pairs, "solution": general_panel(data)}
+    else:
+        result = panel(data)
+    print(json.dumps(result, indent=2))

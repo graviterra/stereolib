@@ -4,7 +4,7 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 42 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 43 research notes**](https://www.graviterra.org/stereolib-research)
 
 ## One distance distinguishes 16,777,216 shapes
 
@@ -20,6 +20,12 @@ A chain of thirteen rings has **16,777,216 possible shapes** in our geometric mo
 These are exact calculations on synthetic coordinates. The larger count has no contact screen and makes no prediction of how many shapes could be isolated.
 
 [**Reveal the seventh digit**](https://www.graviterra.org/stereolib#sl-distance) · [Study and Lean results](docs/research-notes/atom-distances.md) · [Read the proof](docs/research-notes/atom-note.pdf) · [Download the replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip)
+
+## When should the first answer change the next question?
+
+In a model of a substituted five-carbon ring, a minimum separation between atoms leaves 16 possible shapes. Measure two distances chosen in advance and even the best pair gives only **12 distinct answers**. Let the first reading determine the second pair and **all 16 shapes are distinguishable**. Before the separation test, both strategies need three readings.
+
+[**Choose the second measurement**](https://www.graviterra.org/stereolib#sl-contact) · [Two-page guide](docs/research-notes/adaptive-note.pdf) · [See all four branches](docs/research-notes/atom-distances.md#can-the-first-answer-tell-you-what-to-measure-next) · [When adaptation saves effort](TetraStereo/Combinatorics/CertificateCost.lean)
 
 ## A chair and a boat can cast the same shadow
 

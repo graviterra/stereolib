@@ -1,6 +1,6 @@
 # What a distance says about stereochemistry
 
-[**Reveal the seventh digit**](https://www.graviterra.org/stereolib#sl-distance) · [Research note (PDF)](atom-note.pdf) · [Standalone replay (ZIP)](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip)
+[**Choose the next measurement**](https://www.graviterra.org/stereolib#sl-contact) · [**Reveal the seventh digit**](https://www.graviterra.org/stereolib#sl-distance) · [Research note (PDF)](atom-note.pdf) · [Standalone replay (ZIP)](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip)
 
 Consider nine rings in a chain. Each neighbouring pair shares one carbon atom, giving eight junctions. Two models have identical heavy-atom bond lengths and bond angles. Three junctions change hand. How much of that change reaches the ends of the chain?
 
@@ -46,9 +46,30 @@ When we choose ordinary atom pairs **before seeing the view**, the following min
 
 The [sugar study](../papers/data/atom-distances/reports/sugars.json) checked both hydrogen conventions for 17,565 small networks and tested 20 coordinate inputs. Across five synthetic glucans, [275 single-site changes](../papers/data/atom-distances/reports/turns.json) required one reflection in 175 cases and two in 100 cases. RDKit 2025.09.6 and 2026.09.3 each recovered the predicted single R/S change in all 275 records.
 
+## Can the first answer tell you what to measure next?
+
+[**Try the two-step experiment**](https://www.graviterra.org/stereolib#sl-contact) · [Worked example (PDF)](adaptive-note.pdf) · [Decision tree](../papers/data/atom-distances/reports/contact.json) · [All 32 model structures](../papers/data/atom-distances/contact/cyclopentane.sdf)
+
+A five-carbon ring carries two different halogens on each carbon. Hold the carbon ring fixed. Each pair of substituents can flip, so there are 32 labelled shapes. Without further information, **three distances are necessary and sufficient** whether or not we choose each pair after seeing earlier readings.
+
+For this synthetic example, require atoms at least three bonds apart to stay at least 2.75 Å apart. Sixteen shapes remain. Atoms 5 and 9 give four possible first readings. Each leaves four candidate shapes, and the right second measurement separates all four.
+
+| First distance, atoms 5–9 | Measure next | Distinct answers with that pair | With the other pair |
+| ---: | --- | ---: | ---: |
+| 4.115 Å | 7–13 | 4 | 2 |
+| 4.388 Å | 12–14 | 4 | 2 |
+| 4.827 Å | 7–13 | 4 | 2 |
+| 5.132 Å | 12–14 | 4 | 2 |
+
+Here the atom indices start at zero and the display rounds the readings to three decimals. The [replay](../../validation/ring-chronology/check_contact_adaptivity.py) uses exact squared distances. Of the 5,460 ways to pick two distances in advance, the best give only **12 distinct joint answers** across 16 shapes. With the choice above, all 16 give distinct answers. The cutoff was selected during a search for an example. It provides no estimate of the frequency or physical stability of such cases.
+
+**When does choosing as you go help?** Suppose the states are finite, every state has positive probability and some fixed list of measurements can always answer the question. If one list can certify the answer for a particular state but fails to do so for all states, some choice of positive integer measurement costs makes a branching strategy cheaper on average than every fixed list. The converse holds as well. This concerns expected cost. The five-carbon example saves one reading even in the worst case at equal prices.
+
+In a separate mathematical model, 728 binary positions consist of a run of zeros followed by a run of ones. Either run may be empty. The 729 possible transition positions require **364** fixed readings of pairs, or **6** in the worst case when the next pair can depend on the previous answers. Each query can split the remaining interval into three. The construction uses a rigid core with no valence bound.
+
 ## What Lean verifies
 
-The seven modules below contain 68 `assert_kernel_only` checks. The [written proof](atom-note.pdf) supplies the geometric and chemical reductions, precision bounds and counting arguments. The [coordinate checks](../../validation/ring-chronology/check_spiro_distances.py) are separate computations. Universal IUPAC correctness remains open.
+The ten modules below contain 87 `assert_kernel_only` checks. The [written proof](atom-note.pdf) supplies the geometric and chemical reductions, precision bounds and counting arguments. The [coordinate checks](../../validation/ring-chronology/check_spiro_distances.py) are separate computations. Universal IUPAC correctness remains open.
 
 | Lean source | Subject | Checks |
 | --- | --- | ---: |
@@ -59,14 +80,18 @@ The seven modules below contain 68 `assert_kernel_only` checks. The [written pro
 | [HandSeparations](../../TetraStereo/Combinatorics/HandSeparations.lean) | Small vertex cuts and invariant products | 7 |
 | [SpiroDigits](../../TetraStereo/Combinatorics/SpiroDigits.lean) | Prefix signs, the uniform signed grid and integer recurrence | 14 |
 | [ReflectionWord](../../TetraStereo/Combinatorics/ReflectionWord.lean) | Distinct ordered products under a factor variation hypothesis | 5 |
+| [AdaptiveOrbit](../../TetraStereo/Combinatorics/AdaptiveOrbit.lean) | When each path also works as a fixed schedule | 6 |
+| [ThresholdReads](../../TetraStereo/Combinatorics/ThresholdReads.lean) | Sharp budgets for fixed and adaptive pair queries | 7 |
+| [CertificateCost](../../TetraStereo/Combinatorics/CertificateCost.lean) | Local certificates and expected cost with positive integer prices | 6 |
 
 ## Try it from the repository
 
-These four commands use the Python standard library. The [standalone ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip) also includes the original inputs, SDF files, checksums, focused Lean logs, note source and instructions for the molecular replays.
+These five commands use the Python standard library. The [standalone ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip) also includes the original inputs, SDF files, checksums, focused Lean logs, note source and instructions for the molecular replays.
 
 ```sh
 d=docs/papers/data/atom-distances
 python3 -B tools/clique_tree_distances.py "$d/examples/branch.json"
+python3 -B tools/clique_tree_distances.py "$d/examples/mixed.json" --linear
 python3 -B tools/atom_distance_panels.py "$d/examples/directions/chair.json"
 python3 -B tools/hand_distance_panels.py "$d/spiro/chain-2.json" --product 1 2
 python3 -B tools/hand_reorientations.py "$d/spiro/chain-2.json" --flip 1
