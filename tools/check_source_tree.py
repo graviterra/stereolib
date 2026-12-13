@@ -131,6 +131,11 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'docs/papers/data/mixed-projection/switch/carbon-xy.json',
+    'docs/papers/data/mixed-projection/switch/even-xy.json',
+    'docs/papers/data/mixed-projection/switch/odd-xy.json',
+    'docs/papers/data/mixed-projection/switch/words.json',
+    'validation/ring-chronology/check_mixed_ring_words.py',
     'docs/papers/data/metric-lift/examples/compiled/common-counts.json',
     'docs/papers/data/metric-lift/examples/compiled/common-xy.json',
     'docs/papers/data/metric-lift/examples/compiled/common.json',

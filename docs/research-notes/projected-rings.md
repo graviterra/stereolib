@@ -46,16 +46,34 @@ The projection reader yields necessary bounds in general. The paper and separate
 
 ## Experimental extension to mixed descriptors
 
-A [380-carbon input](../papers/data/mixed-projection/carbon-xy.json) records projected coordinates, bonds, scale and error. The [reader](../../tools/mixed_ring_projection.py) returns four candidate strings, each once. They are `RREPEM`, `RSZMEP`, `SRZPEM` and `SSEMEP`. Reflection exchanges R with S and M with P together while retaining E/Z. The first two positions are carbon centres, followed by runs of one, two, three and four double bonds.
+A [380-carbon input](../papers/data/mixed-projection/switch/carbon-xy.json) records projected coordinates, bonds, scale and error. The [reader](../../tools/mixed_ring_projection.py) returns four candidate strings, each once. They are `RREPEM`, `RSZMEP`, `SRZPEM` and `SSEMEP`. Reflection exchanges R with S and M with P together while retaining E/Z. The first two positions are carbon centres, followed by runs of one, two, three and four double bonds.
 
 With Python and python-flint 0.9.0, reproduce the local interval checks and the finite reader test.
 
 ```sh
 m=docs/papers/data/mixed-projection
-python3 -B tools/mixed_ring_geometry.py "$m/input.json" | cmp - "$m/carbon-xy.json"
+python3 -B tools/mixed_ring_geometry.py "$m/input.json" | cmp - "$m/switch/carbon-xy.json"
+python3 -B tools/mixed_ring_projection.py "$m/switch/carbon-xy.json" | cmp - "$m/readback.json"
 python3 -B tools/mixed_ring_projection.py "$m/carbon-xy.json" | cmp - "$m/readback.json"
 python3 -B validation/ring-chronology/check_mixed_ring_cells.py | cmp - "$m/cells.json"
 python3 -B validation/ring-chronology/check_mixed_projection_exchange.py
 ```
 
 The last test covers all 16 mirror-closed subsets for one centre, one alkene and one two-double-bond run. It also checks a repeated pair and the six-position example, each with shuffled atom and bond indices. This is a development snapshot. The general mixed-descriptor construction, chemical naming policy and experimental realizability need separate justification.
+
+### Three projected positions control a four-site test
+
+On a fixed 280-carbon graph, keep 277 projected carbon positions fixed. At the four indexed sites the letters come from R/S, Z/E, M/P and Z/E respectively. Reflection exchanges R/S and M/P simultaneously, giving eight pairs among the 16 possible strings. A set closed under reflection can include or omit each pair independently. That makes 256 sets, including the empty one.
+
+The [finite replay](../../validation/ring-chronology/check_mixed_ring_words.py) generates all 256 sets by changing only projected positions 4, 5 and 6 (zero-based). It reads the drawings back after renumbering atoms and shuffling bonds. The [recorded results](../papers/data/mixed-projection/switch/words.json) include 2,048 candidate sign assignments and a separate 80-table multiplicity check.
+
+Compare the [even drawing](../papers/data/mixed-projection/switch/even-xy.json) with the [odd drawing](../papers/data/mixed-projection/switch/odd-xy.json). Keep any three of the four letters and both allow all eight triples exactly once. Keep all four and their eight-element sets are disjoint. This is an exact-coordinate test in the specified model. The tiny changes in the input are important. These results do not imply that an experimental drawing resolves them.
+
+```sh
+m=docs/papers/data/mixed-projection/switch
+python3 -B validation/ring-chronology/check_mixed_ring_words.py | cmp - "$m/words.json"
+python3 -B tools/mixed_ring_projection.py "$m/even-xy.json"
+python3 -B tools/mixed_ring_projection.py "$m/odd-xy.json"
+```
+
+The [earlier 380-carbon drawing](../papers/data/mixed-projection/carbon-xy.json) remains available. The revised generator uses a different scale and template. Both drawings return the same four strings and counts.

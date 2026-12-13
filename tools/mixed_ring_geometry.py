@@ -9,6 +9,7 @@ stated. A uniform interval check is in check_mixed_ring_cells.py.
 
 import json
 from dataclasses import dataclass
+from functools import lru_cache
 from itertools import accumulate
 
 from flint import arb, arb_mat, ctx
@@ -20,7 +21,7 @@ SEEDS = {
     "S": (
         654,
         0,
-        (0, 1, 3, 4),
+        (2, 3, 4, 5),
         (
             -18211274254,
             -42649479835,
@@ -275,13 +276,20 @@ class Embedding:
         return [tuple(v / grid for v in p) for p in self.integers(signs)]
 
 
+@lru_cache(maxsize=128)
+def refined_arm(kind, w, unit, bits):
+    # Called inside render's fixed work precision. Reuse interval
+    # witnesses when just the reference coefficient changes.
+    return enclose(kind, arb(w) / unit, bits)[0]
+
+
 def render(parts, weights):
     if not __debug__:
         raise RuntimeError("certified geometry requires assertions")
     if sum(len(part.arms) for part in parts) != len(weights):
         raise ValueError("coefficient count does not match layout")
     size = sum(16 + part.order for part in parts)
-    largest = max(1, max(map(abs, weights)))
+    largest = max(1, abs(weights[0]), sum(map(abs, weights[1:])))
     unit = RANGE * largest
     grid = 10**30 * (size * largest) ** 2
     bits = grid.bit_length()
@@ -294,19 +302,14 @@ def render(parts, weights):
             assert abs(value - out) < 1
             return out
 
-        cache = {}
-
-        def arm(kind, w):
-            if (kind, w) not in cache:
-                cache[kind, w] = enclose(kind, arb(w) / unit, bits)[0]
-            return cache[kind, w]
-
         origin = (0, 0, 0)
         turns = cursor = 0
         for part in parts:
             kinds = part.arms
             chosen = [
-                arm(k, weights[cursor + i] * (-1 if k in "LA" else 1))
+                refined_arm(
+                    k, weights[cursor + i] * (-1 if k in "LA" else 1), unit, bits
+                )
                 for i, k in enumerate(kinds)
             ]
             ref = cursor + int(bool(part.order))

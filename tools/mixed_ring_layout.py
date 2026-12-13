@@ -127,20 +127,70 @@ def carbon_count(h, cores, capacity):
     )
 
 
-def design(data, capacity=0, *, max_carbons=None):
+def switch_weights(letters, first, reps, copies, outputs, neutral, size):
+    """A single varying target for every multiplicity table up to copies.
+
+    The memory has one ternary place per (word, binary digit). Only
+    the target depends on the table. One active selector fixes the word
+    and leaves exactly j free binary choices for digit j.
+    """
+    live = [i for i in range(len(letters)) if i != first]
+    n, b = 1 << len(live), copies.bit_length()
+    length = n * b
+    d, jbase = 3**length, 4 ** (b - 1)
+    high = d * jbase * (n + 1) * (length + 2)
+    weights = [2 * high] * size
+    for k, site in enumerate(live):
+        weights[outputs[site][0]] = d * jbase * (1 << k)
+    memory = 0
+    place = 1
+    counts = Counter(reps)
+    for address in range(n):
+        word = [p[0] for p in letters]
+        for k, site in enumerate(live):
+            word[site] = letters[site][(address >> k) & 1]
+        count = counts["".join(word)]
+        if count > copies:
+            raise ValueError("multiplicity exceeds --switch bound")
+        for j in range(b):
+            slot = b * address + j
+            if (count >> j) & 1:
+                memory += place
+            suffix = (jbase - 4**j) // 3
+            weights[neutral[2 * slot]] = (
+                high + place + d * (suffix + jbase * (n - 1 - address))
+            )
+            weights[neutral[2 * slot + 1]] = place
+            place *= 3
+    for r in range(b - 1):
+        for k in (0, 1):
+            weights[neutral[2 * (length + r) + k]] = d * 4**r
+    target = high + memory + d * ((jbase - 1) // 3 + jbase * (n - 1))
+    return weights, target
+
+
+def design(data, capacity=0, *, switch=None, max_carbons=None):
     h, cores, words = validate(data)
     if type(capacity) is not int or capacity < 0:
         raise ValueError("nonnegative selector capacity expected")
-    if max_carbons is not None:
-        count = len(words) if not h and all(k % 2 for k in cores) else len(words) // 2
-        if carbon_count(h, cores, max(count, capacity)) > max_carbons:
-            raise ValueError(
-                "layout exceeds the requested carbon budget, raise --max-carbons if appropriate"
-            )
+    if switch is not None and (type(switch) is not int or switch < 1):
+        raise ValueError("positive integer --switch bound expected")
+    chiral = bool(h or any(k % 2 == 0 for k in cores))
+    count = len(words) // (1 + chiral)
+    if max_carbons is not None and carbon_count(h, cores, capacity) > max_carbons:
+        raise ValueError("layout exceeds the requested carbon budget")
+    if switch is not None:
+        b = switch.bit_length()
+        count = 2 * ((b << (h + len(cores) - chiral)) + b - 1)
+    capacity = max(count, capacity)
+    if max_carbons is not None and carbon_count(h, cores, capacity) > max_carbons:
+        raise ValueError(
+            "layout exceeds the requested carbon budget, raise --max-carbons if appropriate"
+        )
     letters = alphabet(h, cores)
     first = next((i for i, p in enumerate(letters) if p != "ZE"), None)
     reps = sorted(w for w in words if first is None or w[first] == letters[first][0])
-    parts = layout(h, cores, max(len(reps), capacity))
+    parts = layout(h, cores, capacity)
     # Each output bit is the relative sign of one arm, corrected for
     # which ring neighbour has priority. An odd core fixes its right arm.
     neutral = []
@@ -157,20 +207,26 @@ def design(data, capacity=0, *, max_carbons=None):
         elif index:
             neutral.append(index)
         index += len(part.arms)
-    if len(neutral) < len(reps):
+    if len(neutral) < capacity:
         raise ArithmeticError("layout lacks neutral arms")
-    # A positive sign relative to g encodes zero. The target 2B-1
-    # permits just one row bit, whose value determines all output bits.
-    B = 1 << len(letters)
-    target = 2 * B - 1
-    weights = [2 * B] * index
-    for i, (arm, _) in enumerate(outputs):
-        weights[arm] = 1 << i
-    for arm, w in zip(neutral[: len(reps)], reps, strict=True):
-        value = sum(
-            (x == p[1]) << i for i, (x, p) in enumerate(zip(w, letters, strict=True))
+    if switch is not None:
+        weights, target = switch_weights(
+            letters, first, reps, switch, outputs, neutral, index
         )
-        weights[arm] = target - value
+    else:
+        # A positive sign relative to g encodes zero. The target 2B-1
+        # permits just one row bit, whose value determines all output bits.
+        B = 1 << len(letters)
+        target = 2 * B - 1
+        weights = [2 * B] * index
+        for i, (arm, _) in enumerate(outputs):
+            weights[arm] = 1 << i
+        for arm, w in zip(neutral[: len(reps)], reps, strict=True):
+            value = sum(
+                (x == p[1]) << i
+                for i, (x, p) in enumerate(zip(w, letters, strict=True))
+            )
+            weights[arm] = target - value
     weights[0] = 2 * target - sum(weights[1:])
     for arm, sign in outputs:
         weights[arm] *= sign
@@ -180,6 +236,12 @@ def design(data, capacity=0, *, max_carbons=None):
 def arguments(description):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("input", type=Path)
+    parser.add_argument(
+        "--switch",
+        type=int,
+        metavar="K",
+        help="keep all but three projected carbons fixed across tables of multiplicity at most K",
+    )
     parser.add_argument(
         "--capacity",
         type=int,
@@ -193,7 +255,12 @@ def arguments(description):
         help="limit expansion of compact CLI problems (default 50000)",
     )
     args = parser.parse_args()
-    return design(read_json(args.input), args.capacity, max_carbons=args.max_carbons)
+    return design(
+        read_json(args.input),
+        args.capacity,
+        switch=args.switch,
+        max_carbons=args.max_carbons,
+    )
 
 
 if __name__ == "__main__":
