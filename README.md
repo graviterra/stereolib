@@ -4,7 +4,15 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 46 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 47 research notes**](https://www.graviterra.org/stereolib-research)
+
+## When eight readings tell us more than 21
+
+A drawing of one 384-carbon ring allows **256 ways to label 32 double bonds**. Read the eight E/Z letters at sites 24 to 31 and you can fill in the whole report. Read the 21 letters at sites 3 to 23 and two answers still fit. The very next letter tells them apart.
+
+[**Move the reading window**](https://www.graviterra.org/stereolib#sl-window) · [See both answers (PDF)](docs/research-notes/window-note.pdf) · [Proof and reproduction](docs/research-notes/ring-windows.md)
+
+The [independent checker](validation/ring-chronology/check_ring_windows.py) tests all 1,024 consecutive stretches and all 32,640 pairs of reports. The starting site and direction must be known. Recovery here means identifying a complete E/Z report on this ideal drawing. Different spatial structures can share that report.
 
 ## Can a ring correct a copying error?
 

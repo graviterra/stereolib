@@ -12,6 +12,7 @@ These public editions preserve the study data and replay inputs. The guides poin
 
 | Study and PDF | Download | Guide |
 | --- | --- | --- |
+| [When eight readings tell us more than 21](../window-note.pdf) | [ZIP · 1.6 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-windows.zip) | `README.md` |
 | [How many sites does a parity rule need?](../span-note.pdf) | [ZIP · 5.0 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/affine-span.zip) | `README.md` |
 | [Perfect codes on a single ring](../flow-note.pdf) | [ZIP · 37.5 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/flow-closure.zip) | `README.md` |
 | [What can one ring closure enforce?](../code-note.pdf) | [ZIP · 462 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/contact-code.zip) | `README.md` |

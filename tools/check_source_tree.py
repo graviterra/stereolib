@@ -21,6 +21,8 @@ TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.p
 ASSET_FILES = {'assets/chair-and-boat.svg', 'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
+    'docs/research-notes/packages/ring-windows.zip': 'd1748e61beb87285b84b6deb9d2d3cfdf89d6fdbaaaad83f9cccf45bec3d08ad',
+    'docs/research-notes/window-note.pdf': '65dcf13414267051d8ff0976fe6a47a13b58121696d64f5deacd739a1fdb5b2b',
     'docs/research-notes/packages/affine-span.zip': '52d88aac9b0c24b788f4ed20703365542799f049ac3c57541912c12feba5ee65',
     'docs/research-notes/span-note.pdf': 'f3e5a058ed3f43cfbb4085f9f575f3d37e094b7202b5e2fc29f01e90564148c1',
     'docs/research-notes/code-note.pdf': '1a4c089c0d48cc517aff5e0e306942687cee3a41290489f96e829887fbb2faaf',
@@ -47,7 +49,7 @@ BINARY_EVIDENCE = {
     'docs/research-notes/packages/metric-lift.zip': 'ef8d664244ef702731a79550334f658b34997004f71703038c9aff641ad1dff3',
     'docs/research-notes/packages/oriented-fiber.zip': 'c53dd7f2a06f83fe85925f737170380d8b6ac9afd571b66c84b8a1e208fc5e05',
     'docs/research-notes/fiber-note.pdf': 'a4a960224828f94b15f1a347c3931175ddbe176371b344b57039a30a3ce78724',
-    'docs/research-notes/packages/SHA256SUMS': '37fa7d39e816b985255018ad65da345363b3606963a2a689c72dbe288269603c',
+    'docs/research-notes/packages/SHA256SUMS': '52f43a38f74309d9afbb832c36633bc756a3a7fc70063eca8b2496f2a09118bb',
     'docs/research-notes/packages/alkene-orbit.zip': '23d678d766acc942297bf6c68888ea33af0c49032495fe30903c4b9fb8a75f68',
     'docs/research-notes/packages/common-frame-transport.zip': '53daae686c26e7b9286766d03e03f7651556a940eb2a1bd7cbbfd575727c6ccf',
     'docs/research-notes/packages/composite-rings.zip': '1c6fb41862010e426493de8c65df9aafd9e4881a2d26e8332906907aecdac5f1',
@@ -152,6 +154,21 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'docs/papers/data/ring-windows/reports/windows.json',
+    'docs/papers/data/sparse-frontier/examples/cube/32-projection.json',
+    'docs/papers/data/sparse-frontier/examples/cube/compiled.json',
+    'docs/papers/data/sparse-frontier/examples/cube/generators.json',
+    'docs/papers/data/sparse-frontier/examples/cube/lifts.json',
+    'docs/papers/data/sparse-frontier/reports/cube.json',
+    'docs/papers/data/sparse-frontier/reports/cube2.json',
+    'docs/papers/data/sparse-frontier/reports/dictionary.json',
+    'docs/papers/data/sparse-frontier/reports/rigidity.json',
+    'docs/research-notes/ring-windows.md',
+    'tools/dictionary_ring_closure.py',
+    'validation/ring-chronology/check_dictionary_closure.py',
+    'validation/ring-chronology/check_dictionary_projection.py',
+    'validation/ring-chronology/check_difference_rigidity.py',
+    'validation/ring-chronology/check_ring_windows.py',
     'docs/papers/data/affine-span/examples/extended-word.json',
     'docs/papers/data/affine-span/examples/feedback-word.json',
     'docs/papers/data/affine-span/examples/feedback/23-projection.json',
