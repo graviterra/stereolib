@@ -84,6 +84,27 @@ The ten modules below contain 87 `assert_kernel_only` checks. The [written proof
 | [ThresholdReads](../../TetraStereo/Combinatorics/ThresholdReads.lean) | Sharp budgets for fixed and adaptive pair queries | 7 |
 | [CertificateCost](../../TetraStereo/Combinatorics/CertificateCost.lean) | Local certificates and expected cost with positive integer prices | 6 |
 
+## Why must a fixed plan cover all five sites?
+
+The contact screen removes half the shapes. Yet **each of the five sites can still change on its own in some pair of allowed shapes**. Read the state numbers from the [contact report](../papers/data/atom-distances/reports/contact.json). Bit zero records the flip at carbon 0, and so on.
+
+| Only site that changes | Two surviving states |
+| ---: | --- |
+| 0 | 0 and 1 |
+| 1 | 0 and 2 |
+| 2 | 0 and 4 |
+| 3 | 1 and 9 |
+| 4 | 0 and 16 |
+
+Every distance in this model depends on at most two sites. Two distances chosen in advance miss at least one site, so one row of this table must remain indistinguishable. The table also rules out any constant parity involving a nonempty subset of the five flips. Pick a site in that subset and its row changes the parity.
+
+Two further Lean modules give the general rule behind the example.
+
+- [ContactMajority](../../TetraStereo/Combinatorics/ContactMajority.lean) proves that a finite set of binary patterns can be specified by constraints on at most two positions at a time exactly when taking the majority at each position of any three allowed patterns always gives an allowed pattern. Group varying positions that always agree or always disagree. A fixed observation of positions identifies every pattern exactly when it covers every such group. The same criterion applies to measurements whose readings agree exactly when their assigned positions agree.
+- [ContactHull](../../TetraStereo/Combinatorics/ContactHull.lean) proves that for a nonempty family satisfying this condition, a parity is constant exactly when every varying group occurs an even number of times. One allowed pattern gives its value. This also applies to parities of reports formed by combining bits with exclusive OR, counting repeated positions each time.
+
+The two sources contain eight and nine additional kernel-only checks respectively. The assignment of those five bits to this molecular model is a separate calculation.
+
 ## Try it from the repository
 
 These five commands use the Python standard library. The [standalone ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip) also includes the original inputs, SDF files, checksums, focused Lean logs, note source and instructions for the molecular replays.

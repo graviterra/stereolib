@@ -12,6 +12,10 @@ The [formal results](docs/research-notes/atom-distances.md#what-lean-verifies) i
 
 In the [contact example](docs/papers/data/atom-distances/reports/contact.json), the best two fixed distances give 12 distinct answers on 16 retained shapes of a model cyclopentane. Choosing the second pair after the first reading distinguishes all 16. [CertificateCost](TetraStereo/Combinatorics/CertificateCost.lean) checks when a local certificate permits a strict expected saving for some positive integer prices, assuming a full-support distribution on a finite state space and the existence of a sufficient list. [ThresholdReads](TetraStereo/Combinatorics/ThresholdReads.lean) proves both sharp costs for the separate ordered model.
 
+### Which sites must a fixed set of measurements cover?
+
+[ContactMajority](TetraStereo/Combinatorics/ContactMajority.lean) and [ContactHull](TetraStereo/Combinatorics/ContactHull.lean) add 17 kernel-only checks for finite binary models. The first gives an exact observation criterion under pairwise constraints. The second determines every parity equation that holds across the surviving states. The [five-site example](docs/research-notes/atom-distances.md#why-must-a-fixed-plan-cover-all-five-sites) illustrates the distinction between cutting the state count in half and fixing a parity. These two modules are available directly in the repository, separately from the ten-module distance study.
+
 ## Recovery from a single view
 
 [What can one view of a ring determine?](docs/research-notes/all-views.md) gives the connectivity criterion under generic placement hypotheses and an exact test for exceptional directions. For a fixed connected placement with nonzero bonds, at most two extra weighted centroid distances separate all compatible geometries across all views, allowing global reversal and translation in depth. The weights may use the input placement.
@@ -963,8 +967,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,960 maintained Lean modules.
-The original umbrella brings the package total to 4,961 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,962 maintained Lean modules.
+The original umbrella brings the package total to 4,963 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

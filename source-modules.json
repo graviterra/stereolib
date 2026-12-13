@@ -40,6 +40,8 @@
     "TetraStereo.Combinatorics.CertificateCost",
     "TetraStereo.Combinatorics.CommonRealization",
     "TetraStereo.Combinatorics.ConfigurationSpaceCells",
+    "TetraStereo.Combinatorics.ContactHull",
+    "TetraStereo.Combinatorics.ContactMajority",
     "TetraStereo.Combinatorics.CoordinationFrameTransport",
     "TetraStereo.Combinatorics.CoordinationParity",
     "TetraStereo.Combinatorics.CyclicGlucanDescriptors",
