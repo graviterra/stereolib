@@ -20,8 +20,11 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 | [ContactCollisions](TetraStereo/Combinatorics/ContactCollisions.lean) | 5 | Direction and tetrad counts, conditional simplex bound |
 | [ContactEnergy](TetraStereo/Combinatorics/ContactEnergy.lean) | 12 | Support and energy bounds for polynomial phases |
 | [ContactReconstruct](TetraStereo/Combinatorics/ContactReconstruct.lean) | 6 | Majority reconstruction and affine sampling |
+| [ContactChord](TetraStereo/Combinatorics/ContactChord.lean) | 6 | Path parity and its converse under simultaneous signed-sum coverage |
 
-The six modules supply 61 checks. The minimization argument, matching procedure, asymptotic bounds, geometry and external classification have separate evidence. [Build records](docs/papers/data/two-sign-extension/checks/) · [Standalone packages](docs/research-notes/packages/)
+The [chord test](validation/ring-chronology/check_walsh_chords.py) joins a ten-edge path with 45 extra edges. Each added reading follows from the path between its endpoints. The signed equation accepts [524,800 of 1,048,576 pairs](docs/papers/data/two-sign-extension/reports/chords.json) of cuts and binary checks. The [512 examples](docs/papers/data/two-sign-extension/examples/chords/) use the alternating check. The general extension theorem in the note shows how to add O(n log n) determined readings at any rank without adding independent bits.
+
+The seven modules supply 67 checks. The minimization argument, matching procedure, asymptotic bounds, geometry and external classification have separate evidence. [Build records](docs/papers/data/two-sign-extension/checks/) · [Standalone packages](docs/research-notes/packages/)
 
 ## Consecutive readings on a 32-site projection
 
@@ -1014,8 +1017,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 5,005 maintained Lean modules.
-The original umbrella brings the package total to 5,006 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 5,006 maintained Lean modules.
+The original umbrella brings the package total to 5,007 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

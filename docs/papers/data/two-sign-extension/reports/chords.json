@@ -1,0 +1,9 @@
+{
+  "sites": 55,
+  "chords": 45,
+  "minimum_available": 16,
+  "cuts": 1024,
+  "checks": 1024,
+  "accepted_cut_check_pairs": 524800,
+  "example_lifts": 512
+}
