@@ -12,7 +12,14 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from check_mixed_ring_words import MIXED, design, mirror, render, signings
+from check_mixed_ring_words import (
+    MIXED,
+    design,
+    mirror,
+    musical_tables,
+    render,
+    signings,
+)
 from mixed_ring_projection import backbone
 from rdkit import Chem
 from rdkit.Chem import rdCIPLabeler, rdMolTransforms
@@ -65,8 +72,10 @@ def frame(mh, graph, low, high, phi):
     return f"Y {focus} {near} {far} {u} {a} {v} {b} {2 if vol < 0 else 1}"
 
 
-def check_case(data, folder, tag, answers, switch=None):
-    parts, weights = design(data, switch=switch)
+def check_case(data, folder, tag, answers, switch=None, table=None):
+    parts, weights = design(data, switch=switch, table=table)
+    if table is not None:
+        data = data[table]
     ex = render(parts, weights)
     d = ex.drawing
     graph = backbone(len(d["xy"]), d["bonds"])
@@ -133,6 +142,10 @@ def main():
             ("series", series, None),
         ]
     }
+    music = musical_tables()
+    for i in range(len(music)):
+        tag = f"music-{i}"
+        table[tag] = check_case(music, folder, tag, expected, table=i)
     (folder / "expected.txt").write_text("".join(expected))
     print(json.dumps(table, indent=2))
 

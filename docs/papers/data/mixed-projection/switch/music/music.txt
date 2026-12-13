@@ -1,0 +1,4 @@
+12 alternating sums [4, 0, 0] triple moment numerators /24 (8, -8)
+24 alternating sums [6, 2, 2, 2] triple moment numerators /24 (-16, 0)
+24 shifts, 12 four-bit codes, all 276 chiral pairs checked
+First panel masks the family. Second panel identifies all 24 mirror pairs.

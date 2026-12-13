@@ -1,0 +1,54 @@
+{
+  "mixed": {
+    "carbons": 380,
+    "components": 47
+  },
+  "other_sparse": 52,
+  "support_switch": {
+    "tables": 256,
+    "sign_assignments": 2048,
+    "carbons": 280,
+    "components": 35,
+    "changed": [
+      4,
+      5,
+      6
+    ],
+    "grid": 137958042760404388900000000000000000000000000000000,
+    "largest_component_change_ticks": 20978283268029577824919877915882877,
+    "even": [
+      "RZMZ",
+      "SZPZ",
+      "RZPE",
+      "SZME",
+      "REME",
+      "SEPE",
+      "REPZ",
+      "SEMZ"
+    ],
+    "odd": [
+      "RZME",
+      "SZPE",
+      "RZPZ",
+      "SZMZ",
+      "REMZ",
+      "SEPZ",
+      "REPE",
+      "SEME"
+    ]
+  },
+  "multiplicity_switch": {
+    "tables": 80,
+    "sign_assignments": 992
+  },
+  "music": {
+    "carbons": 1313,
+    "components": 162,
+    "words": [
+      24,
+      24,
+      24,
+      24
+    ]
+  }
+}

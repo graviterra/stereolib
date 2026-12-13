@@ -71,7 +71,7 @@ Compare the [even drawing](../papers/data/mixed-projection/switch/even-xy.json) 
 
 ```sh
 m=docs/papers/data/mixed-projection/switch
-python3 -B validation/ring-chronology/check_mixed_ring_words.py | cmp - "$m/words.json"
+python3 -B validation/ring-chronology/check_mixed_ring_words.py | cmp - "$m/music/words.json"
 python3 -B tools/mixed_ring_projection.py "$m/even-xy.json"
 python3 -B tools/mixed_ring_projection.py "$m/odd-xy.json"
 ```
@@ -80,7 +80,7 @@ A [second 380-carbon drawing](../papers/data/mixed-projection/carbon-xy.json) us
 
 ### Reading the labels from three-dimensional coordinates
 
-The [V3000 replay](../../validation/ring-chronology/check_mixed_ring_chemistry.py) writes and reads 22 structures without supplying stereo labels to the assignment routines. RDKit 2025.09.6 reads tetrahedral centres and isolated double bonds. The replay uses the signed terminal dihedral for longer double-bond runs. The [results](../papers/data/mixed-projection/switch/readings.json) cover [four 380-carbon structures](../papers/data/mixed-projection/switch/mixed.sdf.gz), [sixteen 280-carbon structures](../papers/data/mixed-projection/switch/full.sdf.gz) and [two 1,215-carbon structures](../papers/data/mixed-projection/switch/series.sdf.gz). The exported SDF records include the computed reading for comparison. Their rounded coordinates are for testing 3D readback. Use the integer-grid JSON files for the projection tests.
+The [V3000 replay](../../validation/ring-chronology/check_mixed_ring_chemistry.py) writes and reads 118 structures without supplying stereo labels to the assignment routines. RDKit 2025.09.6 reads tetrahedral centres and isolated double bonds. The replay uses the signed terminal dihedral for longer double-bond runs. The [results](../papers/data/mixed-projection/switch/music/readings.json) cover [four 380-carbon structures](../papers/data/mixed-projection/switch/mixed.sdf.gz), [sixteen 280-carbon structures](../papers/data/mixed-projection/switch/full.sdf.gz) [two 1,215-carbon structures](../papers/data/mixed-projection/switch/series.sdf.gz) and [96 structures encoding musical patterns](music-and-rings.md#choosing-which-measurements-to-make). The exported SDF records include the computed reading for comparison. Their rounded coordinates are for testing 3D readback. Use the integer-grid JSON files for the projection tests.
 
 With NumPy, RDKit and python-flint installed, run from the repository root.
 
@@ -88,8 +88,11 @@ With NumPy, RDKit and python-flint installed, run from the repository root.
 m=docs/papers/data/mixed-projection/switch
 out=$(mktemp -d)
 python3 -B validation/ring-chronology/check_mixed_ring_chemistry.py "$out" > "$out/readings.json"
-cmp "$out/readings.json" "$m/readings.json"
+cmp "$out/readings.json" "$m/music/readings.json"
 for name in mixed full series; do
   gzip -cd "$m/$name.sdf.gz" | cmp - "$out/$name.sdf"
+done
+for name in music-0 music-1 music-2 music-3; do
+  gzip -cd "$m/music/$name.sdf.gz" | cmp - "$out/$name.sdf"
 done
 ```

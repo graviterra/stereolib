@@ -21,6 +21,10 @@ TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.p
 ASSET_FILES = {'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
+    'docs/papers/data/mixed-projection/switch/music/music-0.sdf.gz': 'f7d569f149e3b6a7d99e5b1f324b8d7d483d9b962c23ed81b7a8e65b12ea1a9c',
+    'docs/papers/data/mixed-projection/switch/music/music-1.sdf.gz': 'dd1de14503453626ce5fad74cbe2549657c1af1a991cbf88b376fc3a6aa09f17',
+    'docs/papers/data/mixed-projection/switch/music/music-2.sdf.gz': '600789120c104d35bae70341ce41ec55a0feea1b0bb61ec7f31bbfd8098934f1',
+    'docs/papers/data/mixed-projection/switch/music/music-3.sdf.gz': '24b7d9b7e3a3dc7a731c3f8a0225748790352c6b0e7a3a77bf8952df40990750',
     'docs/papers/data/mixed-projection/switch/full.sdf.gz': '21203fa47eb4cd3538122450cd61055d9e379754d7a0437bfa99a6a330b16cb4',
     'docs/papers/data/mixed-projection/switch/mixed.sdf.gz': '5b2c11af97bdc24e212bc57625d46dba65199cea0488da5991edc21c4fdd1bed',
     'docs/papers/data/mixed-projection/switch/series.sdf.gz': '8dd048f08e5be3649bb778d15b76c2111b960863ad986618f78d11f86585591e',
@@ -134,6 +138,22 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'docs/papers/data/mixed-projection/switch/music/mixtures.txt',
+    'docs/papers/data/mixed-projection/switch/music/music-0-counts.json',
+    'docs/papers/data/mixed-projection/switch/music/music-0-xy.json',
+    'docs/papers/data/mixed-projection/switch/music/music-1-counts.json',
+    'docs/papers/data/mixed-projection/switch/music/music-1-xy.json',
+    'docs/papers/data/mixed-projection/switch/music/music-2-counts.json',
+    'docs/papers/data/mixed-projection/switch/music/music-2-xy.json',
+    'docs/papers/data/mixed-projection/switch/music/music-3-counts.json',
+    'docs/papers/data/mixed-projection/switch/music/music-3-xy.json',
+    'docs/papers/data/mixed-projection/switch/music/music.json',
+    'docs/papers/data/mixed-projection/switch/music/music.txt',
+    'docs/papers/data/mixed-projection/switch/music/readings.json',
+    'docs/papers/data/mixed-projection/switch/music/words.json',
+    'docs/research-notes/music-and-rings.md',
+    'validation/ring-chronology/check_mixed_musical_switch.py',
+    'validation/ring-chronology/check_mixed_tetrachord_reports.py',
     'docs/papers/data/mixed-projection/switch/readings.json',
     'validation/ring-chronology/check_mixed_ring_chemistry.py',
     'docs/papers/data/mixed-projection/switch/carbon-xy.json',

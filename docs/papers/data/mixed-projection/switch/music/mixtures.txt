@@ -1,0 +1,2 @@
+29 chord classes, rank 6 without reporters, 29 with 7 quartets or 9 edges
+no eight edges cover 23 quartets, visited partial sets 2357990

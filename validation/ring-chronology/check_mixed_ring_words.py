@@ -14,6 +14,7 @@ from pathlib import Path
 from random import Random
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+from check_mixed_musical_switch import musical_tables
 from mixed_ring_geometry import render
 from mixed_ring_layout import alphabet, carbon_count, design, mirror
 from mixed_ring_projection import report, signings
@@ -151,6 +152,36 @@ def replay_counts(rng, save):
     return {"tables": total, "sign_assignments": signs}
 
 
+def replay_music(rng, save):
+    tables = musical_tables()
+    if save:
+        (save / "music.json").write_text(json.dumps(tables, indent=2) + "\n")
+    readings = []
+    for i, data in enumerate(tables):
+        parts, w = design(tables, table=i)
+        d = render(parts, w).drawing
+        if not i:
+            base, fixed = d, w[1:]
+        assert fixed == w[1:] and d["bonds"] == base["bonds"]
+        assert d["units_per_angstrom"] == base["units_per_angstrom"]
+        assert [
+            j
+            for j, (a, b) in enumerate(zip(d["xy"], base["xy"], strict=True))
+            if a != b
+        ] == ([4, 5, 6] if i else [])
+        ans = report(renamed(d, rng))
+        assert ans["components"] == len(w) and ans["candidate_sign_counts"] == Counter(
+            data["words"]
+        )
+        readings.append(sum(ans["candidate_sign_counts"].values()))
+        if save:
+            for suffix, obj in (("xy", d), ("counts", ans)):
+                (save / f"music-{i}-{suffix}.json").write_text(
+                    json.dumps(obj, indent=2) + "\n"
+                )
+    return {"carbons": len(base["xy"]), "components": 1 + len(fixed), "words": readings}
+
+
 def tests(save):
     rng = Random(4711)
     d, w = verify(MIXED, rng, save=save, tag="mixed")
@@ -172,6 +203,9 @@ def tests(save):
         ({"centres": 0, "cores": [10**30], "words": []}, {}),
         (MIXED, {"switch": 0}),
         (MIXED, {"capacity": -1}),
+        ([MIXED], {"table": 1}),
+        ([MIXED, MIXED], {"table": 0, "switch": 2}),
+        ([MIXED, {"centres": 1, "cores": [], "words": []}], {"table": 0}),
     ]:
         try:
             design(bad, max_carbons=50000, **options)
@@ -183,6 +217,7 @@ def tests(save):
         "other_sparse": extra,
         "support_switch": robust_switch(rng, save),
         "multiplicity_switch": replay_counts(rng, save),
+        "music": replay_music(rng, save),
     }
 
 

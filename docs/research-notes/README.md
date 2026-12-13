@@ -13,6 +13,8 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 ## When do identical measurements hide a different ring?
 
+[Two chords that tell rings apart](music-and-rings.md) shows why the very same four-note shapes that share all six intervals can settle every remaining ambiguity in a 24-site ring test.
+
 [When two rings have the same triangles (PDF)](fiber-note.pdf) exhibits configurations with matching indexed R/S assignments and matching inventories of element-labelled triangles. Four-carbon distances reveal the difference. The [replay package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/shape-fiber.zip) includes molecular records, a decoder and a listening example using musical intervals.
 
 ## How many configurations can share a ring shape?

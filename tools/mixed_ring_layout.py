@@ -7,6 +7,10 @@ cannot distinguish a word from its mirror, so counts must match. For
 pure E/Z, each listed copy requests a pair of mirror lifts. Otherwise
 each copy requests one lift of the indicated word.
 
+With --table R, supply a nonempty array of these inputs on the same
+sites. The zero-based index R selects one table by changing a single
+coefficient. This sparse option costs one selector per listed mirror pair.
+
 The result describes the traversal for the geometric constructor. It is
 never supplied to the projection reader.
 """
@@ -169,14 +173,34 @@ def switch_weights(letters, first, reps, copies, outputs, neutral, size):
     return weights, target
 
 
-def design(data, capacity=0, *, switch=None, max_carbons=None):
-    h, cores, words = validate(data)
+def design(data, capacity=0, *, switch=None, table=None, max_carbons=None):
+    if table is None:
+        tables = [validate(data)]
+        table = 0
+    else:
+        if (
+            switch is not None
+            or type(data) is not list
+            or type(table) is not int
+            or not 0 <= table < len(data)
+        ):
+            raise ValueError(
+                "expected a valid table index on a nonempty array, without --switch"
+            )
+        tables = [validate(item) for item in data]
+    h, cores, _ = tables[0]
+    if any((m, ks) != (h, cores) for m, ks, _ in tables):
+        raise ValueError("every table must use the same sites")
     if type(capacity) is not int or capacity < 0:
         raise ValueError("nonnegative selector capacity expected")
     if switch is not None and (type(switch) is not int or switch < 1):
         raise ValueError("positive integer --switch bound expected")
     chiral = bool(h or any(k % 2 == 0 for k in cores))
-    count = len(words) // (1 + chiral)
+    count = sum(len(words) for _, _, words in tables) // (1 + chiral)
+    if len(tables) > 1:
+        # A spare guard keeps the sum of the fixed coefficients above
+        # every possible target, so the coordinate grid is common.
+        count += 1
     if max_carbons is not None and carbon_count(h, cores, capacity) > max_carbons:
         raise ValueError("layout exceeds the requested carbon budget")
     if switch is not None:
@@ -189,7 +213,12 @@ def design(data, capacity=0, *, switch=None, max_carbons=None):
         )
     letters = alphabet(h, cores)
     first = next((i for i, p in enumerate(letters) if p != "ZE"), None)
-    reps = sorted(w for w in words if first is None or w[first] == letters[first][0])
+    reps = sorted(
+        (r, w)
+        for r, (_, _, words) in enumerate(tables)
+        for w in words
+        if first is None or w[first] == letters[first][0]
+    )
     parts = layout(h, cores, capacity)
     # Each output bit is the relative sign of one arm, corrected for
     # which ring neighbour has priority. An odd core fixes its right arm.
@@ -211,22 +240,24 @@ def design(data, capacity=0, *, switch=None, max_carbons=None):
         raise ArithmeticError("layout lacks neutral arms")
     if switch is not None:
         weights, target = switch_weights(
-            letters, first, reps, switch, outputs, neutral, index
+            letters, first, [w for _, w in reps], switch, outputs, neutral, index
         )
     else:
-        # A positive sign relative to g encodes zero. The target 2B-1
-        # permits just one row bit, whose value determines all output bits.
+        # A positive sign relative to g encodes zero. All m targets are
+        # below twice the smallest row weight. Each occupies its own
+        # interval of width B, with the output bits filling the gap.
         B = 1 << len(letters)
-        target = 2 * B - 1
-        weights = [2 * B] * index
+        m = len(tables)
+        target = (m + table + 1) * B - 1
+        weights = [2 * m * B] * index
         for i, (arm, _) in enumerate(outputs):
             weights[arm] = 1 << i
-        for arm, w in zip(neutral[: len(reps)], reps, strict=True):
+        for arm, (r, w) in zip(neutral[: len(reps)], reps, strict=True):
             value = sum(
                 (x == p[1]) << i
                 for i, (x, p) in enumerate(zip(w, letters, strict=True))
             )
-            weights[arm] = target - value
+            weights[arm] = (m + r + 1) * B - 1 - value
     weights[0] = 2 * target - sum(weights[1:])
     for arm, sign in outputs:
         weights[arm] *= sign
@@ -236,7 +267,14 @@ def design(data, capacity=0, *, switch=None, max_carbons=None):
 def arguments(description):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("input", type=Path)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--table",
+        type=int,
+        metavar="R",
+        help="select table R from an array of inputs on the same sites (zero based)",
+    )
+    mode.add_argument(
         "--switch",
         type=int,
         metavar="K",
@@ -259,6 +297,7 @@ def arguments(description):
         read_json(args.input),
         args.capacity,
         switch=args.switch,
+        table=args.table,
         max_carbons=args.max_carbons,
     )
 
