@@ -58,6 +58,7 @@
     "TetraStereo.Combinatorics.ContactLift",
     "TetraStereo.Combinatorics.ContactMajority",
     "TetraStereo.Combinatorics.ContactPacking",
+    "TetraStereo.Combinatorics.ContactPairs",
     "TetraStereo.Combinatorics.ContactPath",
     "TetraStereo.Combinatorics.ContactPerfect",
     "TetraStereo.Combinatorics.ContactPerturb",

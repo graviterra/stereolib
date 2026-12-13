@@ -14,6 +14,8 @@ Eight related [Lean modules](docs/research-notes/ring-windows.md#what-lean-check
 
 [ContactDefect](TetraStereo/Combinatorics/ContactDefect.lean) adds 14 kernel-only checks. Under the signed-lift hypotheses, a half-sum outside the binary code gives four distinct extra reports. The [seven-site example](docs/research-notes/second-sign.md#one-extra-report-can-force-three-more) gives all four.
 
+[ContactPairs](TetraStereo/Combinatorics/ContactPairs.lean) adds nine kernel-only checks. For N target reports with the same defect, the extra reports must form at least 2N − 2 distinct unordered pairs. Eight targets require at least six extra reports. The [eleven-site example](docs/research-notes/second-sign.md#why-six-extra-reports-is-a-sharp-bound) attains six.
+
 ## Ring closure and error correction
 
 A [23-site projection](docs/research-notes/ring-codes.md) admits exactly the 4,096 assignments of a binary Golay code. Every reported word has one allowed assignment within three changes. On the extended 24-site design, a report at distance four has six nearest assignments. The [reader](tools/ring_word_repair.py) returns every tie. Recovery assumes the right drawing and numbering and an appropriate error bound.
@@ -993,8 +995,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 4,997 maintained Lean modules.
-The original umbrella brings the package total to 4,998 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 4,998 maintained Lean modules.
+The original umbrella brings the package total to 4,999 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

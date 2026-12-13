@@ -34,6 +34,26 @@ Add the three rows and halve each coordinate. You get **1, 1, −1, 0, 0, 0, 0**
 
 [ContactDefect](../../TetraStereo/Combinatorics/ContactDefect.lean) proves why the four come together. The target reports must form a binary linear code with E as one. Every target must admit a row of zeros and signed ones in a common real linear subspace, with its E positions exactly the nonzero entries. Choose two such reports and their bitwise exclusive OR. If the half-sum produces an extra report, the four sign choices above give four distinct extra reports. The theorem also propagates this obstruction to triangles in every translate of the four-element plane within the code. Different triangles can produce overlapping sets of extra reports. The [build record](../papers/data/sparse-frontier/checks/defect-verified.txt) covers 14 kernel-only checks.
 
+## Why six extra reports is a sharp bound
+
+Under those same hypotheses, suppose a half-sum falls outside the target code. If there are **N** target reports and **f** extra reports, then
+
+**f(f − 1) / 2 ≥ 2N − 2.**
+
+The left side counts unordered pairs of distinct extra reports. The proof counts how often two extra reports differ by a target word. [ContactPairs](../../TetraStereo/Combinatorics/ContactPairs.lean) proves the bound, and shows that among codes with at least eight targets, six extras are possible only at eight targets. Its [build record](../papers/data/sparse-frontier/checks/contactpairs-verified.txt) covers nine kernel-only checks.
+
+With eight targets the bound requires at least 14 pairs. Five extras produce only 10 pairs, so we need at least **six**. The eleven-site equation above achieves six. Here are three of its target rows, with the third report equal to the bitwise exclusive OR of the first two.
+
+| Row | Signed values | Target |
+| --- | --- | --- |
+| A | 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1 | EEZEZZEEZZE |
+| B | 1, 0, 1, −1, 0, 1, 0, 0, 1, 1, 0 | EZEEZEZZEEZ |
+| C | 0, 1, 1, 0, 0, 1, 1, −1, −1, −1, −1 | ZEEZZEEEEEE |
+
+Each has zero dot product with the [eleven weights](../papers/data/sparse-frontier/reports/signs.json). Their half-sum reads **EEEZZEEZZZZ**, one of the six extras. This verifies the defect hypothesis in this example. The support list and the general inequality are formal results. The substitution of these three rows is a direct calculation.
+
+The same bound requires at least 9, 12, 17 and 24 extras for 16, 32, 64 and 128 targets respectively. It gives no such conclusion without the defect hypothesis.
+
 ## How to verify the counts
 
 [ContactEleven](../../TetraStereo/Combinatorics/ContactEleven.lean) contains eight kernel-only checks. Its two support theorems characterize exactly which sets of E positions are attainable for the specified half-difference equations. A reduction modulo five leaves four free ternary values in each case. The [build record](../papers/data/sparse-frontier/checks/eleven-verified.txt) includes the source hashes. Local paths and temporary process identifiers are abbreviated.

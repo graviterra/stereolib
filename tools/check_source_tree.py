@@ -154,6 +154,7 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'docs/papers/data/sparse-frontier/checks/contactpairs-verified.txt',
     'docs/papers/data/sparse-frontier/checks/defect-verified.txt',
     'docs/papers/data/sparse-frontier/checks/eleven-verified.txt',
     'docs/papers/data/sparse-frontier/reports/signs.json',
