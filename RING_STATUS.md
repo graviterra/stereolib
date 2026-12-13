@@ -4,6 +4,23 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
 
+## Which parity checks survive ring closure?
+
+[Eight-site example](docs/research-notes/parity-test.md) · [Classification](docs/research-notes/full-note.pdf) · [Reproduction package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/full-shadow.zip)
+
+The [two-drawing replay](validation/ring-chronology/check_full_shadow_projection.py) enumerates all 65,536 assignments in each projection. Each has the same 128 E/Z strings. The projected integer lattice gives 128 on [A](docs/papers/data/full-shadow/reports/exact.json) and 256 on [B](docs/papers/data/full-shadow/reports/full.json). RDKit 2025.09.6 and 2026.09.3 each reproduce 256 coordinate records. The separate seven-site Fano check uses sign equations alone.
+
+The written classification allows extra sites whose letters are independent of all the others. A space of parity differences on the original sites is attainable exactly when it contains all actual differences and vanishes at constant sites. [Compiler](tools/free_ring_closure.py) · [Table and sign tests](validation/ring-chronology/check_free_closure.py) · [Radix checks](validation/ring-chronology/check_radix_shadow.py) · [Reports](docs/papers/data/full-shadow/reports/)
+
+| Lean module | Kernel-only checks | Scope |
+| --- | ---: | --- |
+| [ContactProjection](TetraStereo/Combinatorics/ContactProjection.lean) | 6 | Independent partner signs and integer residues |
+| [ContactRepeat](TetraStereo/Combinatorics/ContactRepeat.lean) | 6 | Sixteen solutions of the twelve-arm system and an integer right inverse at zero input |
+| [ContactNormal](TetraStereo/Combinatorics/ContactNormal.lean) | 13 | Signed expansion, uniqueness and the parity criterion in equation (N1) |
+| [ContactRadix](TetraStereo/Combinatorics/ContactRadix.lean) | 8 | Two-dimensional division, digit uniqueness and shared corrections |
+
+The 33 checks cover local statements. The general classification, asymptotic estimates and the software calculations have separate evidence. [Build records](docs/papers/data/full-shadow/checks/)
+
 ## When parity forgets ring closure
 
 [The 32-site study](docs/research-notes/entropy-note.pdf) compares two different ideal projections of the same 384-carbon ring. For each projection, take the real span of its **actual depth-sign solutions**, admit every integer point in that span, and add each pair modulo two. The two sets of actual readings agree. This relaxed test gives very different answers.
@@ -1038,8 +1055,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 5,009 maintained Lean modules.
-The original umbrella brings the package total to 5,010 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 5,013 maintained Lean modules.
+The original umbrella brings the package total to 5,014 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

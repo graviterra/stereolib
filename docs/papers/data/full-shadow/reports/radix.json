@@ -1,0 +1,19 @@
+{
+  "group_sizes": [
+    32768,
+    65532,
+    65536,
+    1048572,
+    1048576,
+    1048580,
+    18446744073709551616,
+    170141183460469231731687303715884105724
+  ],
+  "correction_copies_per_direction": 12,
+  "six_site_selections": 64,
+  "six_digit_subsets": 4096,
+  "signed_targets": 640,
+  "wrong_parities_rejected": 24,
+  "swap_directions_used": 4,
+  "maximum_residual_coordinate": 9
+}

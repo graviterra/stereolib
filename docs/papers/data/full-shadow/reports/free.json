@@ -1,0 +1,203 @@
+{
+  "gadget": {
+    "signings": 16,
+    "conditional_rank": 6,
+    "projection_ranks": [
+      2,
+      3
+    ]
+  },
+  "small": {
+    "nonaffine": {
+      "complete_words": 393216,
+      "patterns_counted": 64,
+      "constant_columns": 0,
+      "sample": {
+        "sites": 19,
+        "words": 61,
+        "binary_rank": 26,
+        "rational_rank": 28,
+        "word_rank": 19,
+        "projected_saturation_rank": 19
+      }
+    },
+    "dependent": {
+      "complete_words": 50331648,
+      "patterns_counted": 512,
+      "constant_columns": 0,
+      "sample": {
+        "sites": 27,
+        "words": 210,
+        "binary_rank": 36,
+        "rational_rank": 39,
+        "word_rank": 26,
+        "projected_saturation_rank": 27
+      }
+    },
+    "affine": {
+      "complete_words": 2048,
+      "patterns_counted": 32,
+      "constant_columns": 0,
+      "sample": {
+        "sites": 12,
+        "words": 23,
+        "binary_rank": 16,
+        "rational_rank": 17,
+        "word_rank": 11,
+        "projected_saturation_rank": 12
+      }
+    },
+    "constant": {
+      "complete_words": 256,
+      "patterns_counted": 8,
+      "constant_columns": 1,
+      "sample": {
+        "sites": 9,
+        "words": 10,
+        "binary_rank": 10,
+        "rational_rank": 10,
+        "word_rank": 8,
+        "projected_saturation_rank": 8
+      }
+    },
+    "preserve_constant": {
+      "complete_words": 32768,
+      "patterns_counted": 128,
+      "constant_columns": 1,
+      "sample": {
+        "sites": 16,
+        "words": 73,
+        "binary_rank": 19,
+        "rational_rank": 19,
+        "word_rank": 15,
+        "projected_saturation_rank": 15
+      }
+    },
+    "affine_constant": {
+      "complete_words": 32768,
+      "patterns_counted": 128,
+      "constant_columns": 1,
+      "sample": {
+        "sites": 16,
+        "words": 73,
+        "binary_rank": 19,
+        "rational_rank": 19,
+        "word_rank": 15,
+        "projected_saturation_rank": 15
+      }
+    },
+    "unrestricted": {
+      "complete_words": 4,
+      "patterns_counted": 2,
+      "constant_columns": 0,
+      "sample": {
+        "sites": 2,
+        "words": 3,
+        "binary_rank": 3,
+        "rational_rank": 3,
+        "word_rank": 2,
+        "projected_saturation_rank": 2
+      }
+    }
+  },
+  "prescribed": {
+    "preserve0": {
+      "sites": 27,
+      "base_sites": 27,
+      "samples": 56,
+      "preserve": [],
+      "projected_saturation_rank": 27
+    },
+    "preserve1": {
+      "sites": 36,
+      "base_sites": 27,
+      "samples": 126,
+      "preserve": [
+        "110"
+      ],
+      "projected_saturation_rank": 35
+    },
+    "preserve1b": {
+      "sites": 36,
+      "base_sites": 27,
+      "samples": 126,
+      "preserve": [
+        "101"
+      ],
+      "projected_saturation_rank": 35
+    },
+    "preserve1c": {
+      "sites": 36,
+      "base_sites": 27,
+      "samples": 126,
+      "preserve": [
+        "011"
+      ],
+      "projected_saturation_rank": 35
+    },
+    "fixed": {
+      "sites": 18,
+      "base_sites": 18,
+      "samples": 38,
+      "preserve": [],
+      "projected_saturation_rank": 17
+    },
+    "no_extra": {
+      "sites": 2,
+      "base_sites": 2,
+      "samples": 4,
+      "preserve": [],
+      "projected_saturation_rank": 2
+    },
+    "preserve2": {
+      "sites": 45,
+      "base_sites": 27,
+      "samples": 196,
+      "preserve": [
+        "110",
+        "011"
+      ],
+      "projected_saturation_rank": 43
+    },
+    "preserve_affine": {
+      "sites": 21,
+      "base_sites": 12,
+      "samples": 184,
+      "preserve": [
+        "111"
+      ],
+      "projected_saturation_rank": 20
+    },
+    "preserve_nonlinear": {
+      "sites": 36,
+      "base_sites": 27,
+      "samples": 189,
+      "preserve": [
+        "011"
+      ],
+      "projected_saturation_rank": 35
+    },
+    "preserve_padded": {
+      "sites": 46,
+      "base_sites": 28,
+      "samples": 396,
+      "preserve": [
+        "110",
+        "110"
+      ],
+      "projected_saturation_rank": 45
+    }
+  },
+  "padded": {
+    "dense_comparisons": 104,
+    "words": 4000,
+    "sites": 4096
+  },
+  "large": {
+    "original": 192,
+    "rank": 64,
+    "sites": 1805,
+    "samples": 32
+  },
+  "invalid_inputs": 34
+}

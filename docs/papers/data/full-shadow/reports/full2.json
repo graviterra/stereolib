@@ -1,0 +1,95 @@
+{
+  "sites": 8,
+  "carbons": 96,
+  "hydrogens": 176,
+  "interval_scale": 1461501637330902918203684832716283019655932542976,
+  "rise_ticks_per_angstrom": 1000000000000,
+  "xy_units_per_angstrom": 100000000000000000000000000000000,
+  "xy_error_units": 1,
+  "box_radius_denominator": 10000000000000000000000000000000000000,
+  "max_contraction_ratio_below_trillionths": 28321,
+  "first_xy": [
+    -420780888239150311756152786559569,
+    372737133920170578845885430609077
+  ],
+  "first_recovered_coefficients": [
+    -293,
+    29
+  ],
+  "recovered_pairs": 8,
+  "axis_and_join_drift_units": 426319503124290430,
+  "arm_error_units": 2669,
+  "total_error_units": 426319503124293099,
+  "units_per_tick": 100000000000000000000,
+  "centre_translation_bound_ticks": 1700,
+  "clearance_lower_1e-4_A_CC_CH_HH": [
+    41004,
+    25037,
+    20738
+  ],
+  "witnesses": 128,
+  "first_word": "EEEEEEEE",
+  "coordinate_readbacks": 128,
+  "rdkit": "2026.09.3",
+  "mode": "full",
+  "profile": {
+    "sites": 8,
+    "words": 128,
+    "binary_rank": 11,
+    "rational_rank": 12,
+    "word_rank": 7,
+    "projected_saturation_rank": 8
+  },
+  "coefficients": [
+    [
+      -293,
+      29
+    ],
+    [
+      175,
+      -60
+    ],
+    [
+      142,
+      -143
+    ],
+    [
+      -354,
+      286
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      30,
+      0
+    ],
+    [
+      180,
+      0
+    ]
+  ],
+  "integer_point": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    0,
+    2,
+    0,
+    3,
+    0,
+    1,
+    0
+  ]
+}

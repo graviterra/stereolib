@@ -6,6 +6,8 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 ## When can a parity test accept an impossible report?
 
+**[Which parity checks survive ring closure?](full-note.pdf)** Two drawings permit the same 128 strings. On one drawing a shortcut admits all 256. The general theorem classifies the checks that can survive when extra independent sites are allowed. [Try the eight letters](https://www.graviterra.org/stereolib#sl-parity) · [How it works](parity-test.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/full-shadow.zip)
+
 **[When parity forgets ring closure](entropy-note.pdf)** Two drawings of one 384-carbon ring allow the same 32 E/Z strings. A check using integer sums modulo two accepts exactly 32 on the first and 8,192 on the second. [Why the extra answers appear](../../RING_STATUS.md#when-parity-forgets-ring-closure) · [Reproduce all 103 coordinate records](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-entropy.zip)
 
 ## What if the source drawing is missing?

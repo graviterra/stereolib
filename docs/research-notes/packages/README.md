@@ -12,6 +12,7 @@ These public editions preserve the study data and replay inputs. The guides poin
 
 | Study and PDF | Download | Guide |
 | --- | --- | --- |
+| [Which parity checks survive ring closure?](../full-note.pdf) | [ZIP · 2.3 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/full-shadow.zip) | `README.md` |
 | [When parity forgets ring closure](../entropy-note.pdf) | [ZIP · 2.3 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-entropy.zip) | `README.md` |
 | [One flexible choice saves six readings](../last-note.pdf) | [ZIP · 43 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/last-reading.zip) | `README.md` |
 | [How complex must the hidden signs be?](../walsh-note.pdf) | [ZIP · 3.4 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/two-sign-extension.zip) | `README.md` |

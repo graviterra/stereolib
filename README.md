@@ -4,7 +4,18 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 51 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 52 research notes**](https://www.graviterra.org/stereolib-research)
+
+## Can a ring pass a test and still fail to close?
+
+Try **EEZEZZEE** on a ring with eight double bonds. The first four letters must contain an even number of E’s for the ring to close. This string has three. Two drawings of the ring enforce exactly the same rule. Yet when we replace their depth constraints with an integer parity test, one drawing catches every impossible string and the other catches none.
+
+| Eight-site drawing | Strings that close | Strings passing the test | False positives |
+| --- | ---: | ---: | ---: |
+| A | 128 | 128 | 0 |
+| B | 128 | 256 | 128 |
+
+[**Try the eight letters**](https://www.graviterra.org/stereolib#sl-parity) · [Check the calculation](docs/research-notes/parity-test.md) · [General classification with added sites](docs/research-notes/full-note.pdf)
 
 ## When a shortcut admits 8,160 extra answers
 
