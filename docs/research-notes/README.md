@@ -4,6 +4,10 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 [**Download research packages**](packages/) · [Project home](../../README.md) · [Full proof status](../../RING_STATUS.md) · [All molecular reports](../papers/) · [Evaluator guide](../ring-evaluator.md)
 
+## How much can one distance reveal?
+
+**[What a distance says about stereochemistry](atom-distances.md)** Two models of a chain of nine rings differ at three junctions. The distance between the terminal carbons rounds to the same value at six decimal places. In a chain of thirteen rings, one exact distance distinguishes 16,777,216 shapes up to congruence. [Try rounding the measurements](https://www.graviterra.org/stereolib#sl-distance) · [PDF](atom-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip)
+
 ## What can you recover from a drawing?
 
 **[What can one view of a ring determine?](all-views.md)** An ideal chair and a boat share one labelled drawing. Tilt the view to separate them, see which measurements work in every direction and explore how a branched sugar can require 38 readings or only three. [Interactive view](https://www.graviterra.org/stereolib#sl-view) · [PDF](view-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/all-views.zip)

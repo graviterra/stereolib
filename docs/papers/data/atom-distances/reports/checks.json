@@ -1,0 +1,188 @@
+{
+  "graphs": {
+    "all_through_five": 771,
+    "larger_random": 130,
+    "augmentations": 2003
+  },
+  "geometry": {
+    "small_minima": 363,
+    "examples": {
+      "chair": {
+        "geometry": {
+          "scope": "given_coordinates",
+          "line_pairs": 0,
+          "point_pairs": 3,
+          "minimum": 3,
+          "pairs": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "requirements": 0,
+          "endpoint_lower_bound": 0,
+          "endpoint_packing": []
+        },
+        "hands": {
+          "scope": "given_coordinates",
+          "marked": [],
+          "target": "relative_hands",
+          "known": [],
+          "generic_groups_before_additions": [],
+          "minimum": 0,
+          "pairs": [],
+          "requirements": 0,
+          "endpoint_lower_bound": 0,
+          "endpoint_packing": []
+        }
+      },
+      "octagon": {
+        "geometry": {
+          "scope": "given_coordinates",
+          "line_pairs": 0,
+          "point_pairs": 1,
+          "minimum": 1,
+          "pairs": [
+            [
+              0,
+              4
+            ]
+          ],
+          "requirements": 0,
+          "endpoint_lower_bound": 0,
+          "endpoint_packing": []
+        },
+        "hands": {
+          "scope": "given_coordinates",
+          "marked": [],
+          "target": "relative_hands",
+          "known": [],
+          "generic_groups_before_additions": [],
+          "minimum": 0,
+          "pairs": [],
+          "requirements": 0,
+          "endpoint_lower_bound": 0,
+          "endpoint_packing": []
+        }
+      },
+      "four-hands": {
+        "geometry": {
+          "scope": "given_coordinates",
+          "line_pairs": 0,
+          "point_pairs": 7,
+          "minimum": 2,
+          "pairs": [
+            [
+              8,
+              10
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "requirements": 4,
+          "endpoint_lower_bound": 2,
+          "endpoint_packing": [
+            {
+              "shore": [
+                8
+              ],
+              "endpoints": 1
+            },
+            {
+              "shore": [
+                9
+              ],
+              "endpoints": 1
+            },
+            {
+              "shore": [
+                10
+              ],
+              "endpoints": 1
+            },
+            {
+              "shore": [
+                11
+              ],
+              "endpoints": 1
+            }
+          ]
+        },
+        "hands": {
+          "scope": "given_coordinates",
+          "marked": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "target": "relative_hands",
+          "known": [],
+          "generic_groups_before_additions": [
+            [
+              0
+            ],
+            [
+              2
+            ],
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "minimum": 2,
+          "pairs": [
+            [
+              8,
+              10
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "requirements": 4,
+          "endpoint_lower_bound": 2,
+          "endpoint_packing": [
+            {
+              "shore": [
+                8
+              ],
+              "endpoints": 1
+            },
+            {
+              "shore": [
+                9
+              ],
+              "endpoints": 1
+            },
+            {
+              "shore": [
+                10
+              ],
+              "endpoints": 1
+            },
+            {
+              "shore": [
+                11
+              ],
+              "endpoints": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

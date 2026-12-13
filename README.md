@@ -4,7 +4,22 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 41 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 42 research notes**](https://www.graviterra.org/stereolib-research)
+
+## One distance distinguishes 16,777,216 shapes
+
+A chain of thirteen rings has **16,777,216 possible shapes** in our geometric model. Every one gives a different distance between the two end carbons. We fix the heavy-atom bond lengths and angles, keep the atoms labelled and count each shape and its mirror together.
+
+**How many digits would you need to tell two shapes apart?** In a shorter chain of nine rings, the two models below differ at junctions **1, 5 and 7**. Round to six decimal places and the difference disappears.
+
+| Model | Hands at the eight junctions | Six decimal places | Seven decimal places |
+| --- | --- | ---: | ---: |
+| A | **S** S R S **S** R **S** S | 13.820749 Å | 13.820749**0** Å |
+| B | **R** S R S **R** R **R** S | 13.820749 Å | 13.820749**2** Å |
+
+These are exact calculations on synthetic coordinates. The larger count has no contact screen and makes no prediction of how many shapes could be isolated.
+
+[**Reveal the seventh digit**](https://www.graviterra.org/stereolib#sl-distance) · [Study and Lean results](docs/research-notes/atom-distances.md) · [Read the proof](docs/research-notes/atom-note.pdf) · [Download the replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip)
 
 ## A chair and a boat can cast the same shadow
 

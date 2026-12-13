@@ -32,6 +32,10 @@ Here the target changes. The observer wants the ordered list of hands at marked 
 
 These counts use the linkage and geometry assumptions of the note. Products are mathematical observations. Adding a minimum-distance screen changed the fixed individual minimum to 24 and 22 for the two branched conformers. RDKit 2025.09.6 and 2026.09.3 each recovered precisely the predicted one-letter change in all 175 variants across five explicit-hydrogen models.
 
+## What if you can measure only distances between atoms?
+
+[What a distance says about stereochemistry](atom-distances.md) treats ordinary atom pairs. On the 77-atom β-cyclodextrin model, eleven distances chosen in advance determine the relative hands in every view. Fourteen are required for the whole heavy-atom shape up to reflection.
+
 ## Inspect the evidence
 
 From the repository root with Python 3.11 or later and assertions enabled, try the three questions below. The commands use the standard library.
