@@ -21,6 +21,8 @@ TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.p
 ASSET_FILES = {'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
+    'docs/research-notes/mix-note.pdf': '342a140c6f9f27fcad25329cee7241ff40a4df7db31e2142372ff2a6a02eea67',
+    'docs/research-notes/packages/common-parity.zip': '296b1b967d6f5780d5171e1406c4ee0d67228b57fd4df5e23bc8efbe88124d4d',
     'docs/papers/data/mixed-projection/switch/music/music-0.sdf.gz': 'f7d569f149e3b6a7d99e5b1f324b8d7d483d9b962c23ed81b7a8e65b12ea1a9c',
     'docs/papers/data/mixed-projection/switch/music/music-1.sdf.gz': 'dd1de14503453626ce5fad74cbe2549657c1af1a991cbf88b376fc3a6aa09f17',
     'docs/papers/data/mixed-projection/switch/music/music-2.sdf.gz': '600789120c104d35bae70341ce41ec55a0feea1b0bb61ec7f31bbfd8098934f1',
@@ -33,7 +35,7 @@ BINARY_EVIDENCE = {
     'docs/research-notes/packages/metric-lift.zip': 'ef8d664244ef702731a79550334f658b34997004f71703038c9aff641ad1dff3',
     'docs/research-notes/packages/oriented-fiber.zip': 'c53dd7f2a06f83fe85925f737170380d8b6ac9afd571b66c84b8a1e208fc5e05',
     'docs/research-notes/fiber-note.pdf': 'a4a960224828f94b15f1a347c3931175ddbe176371b344b57039a30a3ce78724',
-    'docs/research-notes/packages/SHA256SUMS': '47c80f7d5181d0de2e86d01ba6d0cb566083ca6749b1b1e86fd110ea675a76c6',
+    'docs/research-notes/packages/SHA256SUMS': '860af9d3847693d02994d75441b4db0e774f29e13c96901d5365532621d0682e',
     'docs/research-notes/packages/alkene-orbit.zip': '23d678d766acc942297bf6c68888ea33af0c49032495fe30903c4b9fb8a75f68',
     'docs/research-notes/packages/common-frame-transport.zip': '53daae686c26e7b9286766d03e03f7651556a940eb2a1bd7cbbfd575727c6ccf',
     'docs/research-notes/packages/composite-rings.zip': '1c6fb41862010e426493de8c65df9aafd9e4881a2d26e8332906907aecdac5f1',
@@ -138,6 +140,8 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'docs/papers/data/mixed-projection/switch/cells.json',
+    'docs/papers/data/mixed-projection/switch/centres.txt',
     'docs/papers/data/mixed-projection/switch/music/mixtures.txt',
     'docs/papers/data/mixed-projection/switch/music/music-0-counts.json',
     'docs/papers/data/mixed-projection/switch/music/music-0-xy.json',

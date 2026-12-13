@@ -256,7 +256,9 @@ class Embedding:
 
     def integers(self, signs):
         """Rounded xyz triples on the projection's original integer grid."""
-        if len(signs) != len(self.weights) or any(s not in (-1, 1) for s in signs):
+        if len(signs) != len(self.weights) or any(
+            type(s) is not int or s not in (-1, 1) for s in signs
+        ):
             raise ValueError("one sign per arm required")
         prefix = [0]
         for w, s in zip(self.weights, signs, strict=True):

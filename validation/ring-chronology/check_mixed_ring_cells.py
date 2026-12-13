@@ -11,7 +11,7 @@ import sys
 from itertools import combinations, product
 from pathlib import Path
 
-from flint import arb, ctx
+from flint import arb, arb_mat, ctx
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from mixed_ring_geometry import (
@@ -21,8 +21,11 @@ from mixed_ring_geometry import (
     advance,
     arm_atoms,
     atoms,
+    cross,
+    equations,
     rot,
     scale,
+    seed,
     uniform,
 )
 from mixed_ring_layout import Part
@@ -75,6 +78,31 @@ def join(margins, part, first, second):
         screen(margins, a, b, q, dist, True)
 
 
+def sensitivity():
+    """Enclose the derivative in angstroms per angstrom of rise."""
+    t = seed("S")
+    active = SEEDS["S"][2]
+    assert active == (2, 3, 4, 5)
+    for i in active:
+        t[i] += arb(0, arb(1) / 10**8)
+    _, jac, steps = equations("S", t, arb(0))
+    speed = jac.inv() * arb_mat([[0], [0], [arb(2) / 3], [0]])
+    bounds = []
+    for j in (4, 5, 6):
+        change = (0, 0, 0)
+        for k, i in enumerate(active):
+            if i + 1 >= j:
+                continue
+            tail = tuple(map(sum, zip(*steps[i + 1 : j], strict=True)))
+            change = add(
+                change, scale(3 * speed[k, 0] / (1 + t[i] ** 2), cross(steps[i], tail))
+            )
+        for axis in [0, 1] if j != 6 else [1]:
+            assert arb("0.0019") < abs(change[axis]) < arb("0.53")
+            bounds.append(down(abs(change[axis]), 10**5))
+    return bounds
+
+
 def main():
     if not __debug__:
         raise RuntimeError("verification requires assertions")
@@ -123,6 +151,7 @@ def main():
                     "lower_1e4_angstrom_CC_CH_HH_projectedCC": margins,
                     "min_abs_nonflat_unit_slope_1e6": min_slope,
                     "max_rise_denominator": RANGE,
+                    "lower_abs_derivatives_x4_y4_x5_y5_y6_1e5": sensitivity(),
                 },
                 indent=2,
             )

@@ -6,6 +6,8 @@ Place the twelve pitch classes on a clock, starting with C at zero. Measure the 
 
 [Play the chords](https://www.graviterra.org/stereolib#sl-music) · [Ring study](fiber-note.pdf) · [Detailed argument, recorded audio and data](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/shape-fiber.zip)
 
+**The source of ambiguity at one scale becomes the instrument of resolution at another.**
+
 ## Turn the ambiguous shapes into measuring tools
 
 Imagine a ring of 24 sites. Each site is marked or empty. Count every pattern of up to three marked positions as you go clockwise around the ring. Even with those counts, six pairs of patterns remain indistinguishable after rotations and reversals are factored out.
@@ -27,11 +29,15 @@ Keep the first three positions of the first chord, C, C♯ and E. Give each note
 
 ## Choosing which measurements to make
 
+Can a measurement identify the right answer within a family and still fail to tell us whether we chose the right family? [Three methylenes and the stereochemistry of a whole ring](mix-note.pdf) gives a concrete example.
+
 A [separate finite experiment](../../validation/ring-chronology/check_mixed_musical_switch.py) uses two patterns on 24 positions built by interleaving six-note sets. One layer starts from C, D, E, F, G, A. In the other, D moves to A♭. Shift the first layer by a major third to form the second pattern. The experiment uses a reflected registration of that pattern.
 
 Each family has 24 rotations. Encode the signs at the 24 positions as R/S. Choose five pairs of positions and record Z for matching signs and E for opposite signs. For one choice of five pairs, even adding the letter at any one specified position gives identical frequencies in the two families. A different choice of five pairs identifies all 24 mirror pairs. Adding any one specified R/S letter distinguishes all 48 readings.
 
 The [four tables and coordinates](../papers/data/mixed-projection/switch/music) use the same 1,313-carbon graph. Only three projected carbon positions change. The five pair relations are imposed in this construction. They are not a general law relating R/S to E/Z. An [independent rank calculation](../../validation/ring-chronology/check_mixed_tetrachord_reports.py) tests measurements on the 29 four-note classes with rotations, reversals and mirror signs averaged.
+
+In the mixture model, measurements of pairs of sites already constrain the possible proportions. The note proves that seven extra binary readings suffice to identify every mixture of the 29 classes, and six cannot suffice. If each extra reading must compare just two signs, nine are necessary and sufficient. These bounds assume the averaging and measurement rules stated in the note.
 
 ## Reproduce the counts
 

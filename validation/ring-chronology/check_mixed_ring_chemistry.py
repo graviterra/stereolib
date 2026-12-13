@@ -43,7 +43,8 @@ def round_trip(xyz, bonds):
     text = Chem.MolToMolBlock(m, params)
     mol = Chem.MolFromMolBlock(text, removeHs=False)
     assert mol is not None and mol.GetNumAtoms() == len(xyz)
-    assert np.max(np.abs(mol.GetConformer().GetPositions() - xyz)) < 0.51e-12
+    error = np.abs(mol.GetConformer().GetPositions() - xyz)
+    assert np.all(error <= 0.5e-12 + 2 * np.spacing(np.abs(xyz)))
     Chem.RemoveStereochemistry(mol)
     Chem.AssignStereochemistryFrom3D(mol)
     rdCIPLabeler.AssignCIPLabels(mol)

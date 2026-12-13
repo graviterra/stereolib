@@ -6,7 +6,9 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 ## What can you recover from a drawing?
 
-**[One drawing, 63 E/Z patterns](projected-rings.md)** shows why every five-site assignment can work while one six-site combination fails. It includes Python replays and a separate experimental example mixing R/S, E/Z and M/P.
+**[Three methylenes and the stereochemistry of a whole ring](mix-note.pdf)** asks how much a small change in a drawing can hide. Two projections agree on every three-site reading and share no four-site configuration. [Coordinates and replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/common-parity.zip) · [Music and measurement](music-and-rings.md)
+
+**[One drawing, 63 E/Z patterns](projected-rings.md)** shows why every five-site assignment can work while one six-site combination fails. It includes Python replays and a construction mixing R/S, E/Z and M/P.
 
 - [One drawing, sixty-three E/Z words (PDF)](lift-note.pdf) proves a general construction for prescribed patterns and their multiplicities under depth reversal.
 - [Three notes, four configurations (PDF)](orient-note.pdf) connects methyl distances to constraints on a whole mixture and gives sharp six- and eight-atom bounds in a symmetric ring family.

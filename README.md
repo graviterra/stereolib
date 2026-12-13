@@ -4,7 +4,15 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 39 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 40 research notes**](https://www.graviterra.org/stereolib-research)
+
+## Two drawings agree at any three sites and disagree at all four together
+
+Take two projections of the same 280-carbon ring. The positions of 277 carbons are identical. Choose any three of the four stereochemical sites and **every possible triple occurs once in both drawings**. Read the fourth site and the two sets of eight answers have no overlap.
+
+The proof constructs rings that can encode a prescribed collection of mirror pairs of R/S, E/Z and M/P readings. Only three projected carbon positions need to vary. The example uses ideal geometry and coordinate differences far below experimental resolution.
+
+[**Try all 32 choices**](https://www.graviterra.org/stereolib#sl-four) · [Read the study](docs/research-notes/mix-note.pdf) · [Download the replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/common-parity.zip) · [Hear the music connection](https://www.graviterra.org/stereolib#sl-music) · [Why two chords can tell rings apart](docs/research-notes/music-and-rings.md)
 
 ## One drawing admits 63 of 64 E/Z patterns
 
@@ -14,7 +22,7 @@ The broader result is that one ideal projected ring can encode **any finite set 
 
 A second study finds sharp bounds for a different measurement. In a symmetric family of saturated rings, **six atoms** suffice to reveal a distinguishable mirror and **eight** to recover a single template. One pair agrees through seven atoms, even with its indexed R/S letters supplied.
 
-[**What the two results mean**](docs/research-notes/projected-rings.md) · [Projection proof (PDF)](docs/research-notes/lift-note.pdf) · [Oriented shapes (PDF)](docs/research-notes/orient-note.pdf) · [Experimental mixed R/S, E/Z and M/P replay](docs/research-notes/projected-rings.md#experimental-extension-to-mixed-descriptors)
+[**What the two results mean**](docs/research-notes/projected-rings.md) · [Projection proof (PDF)](docs/research-notes/lift-note.pdf) · [Oriented shapes (PDF)](docs/research-notes/orient-note.pdf) · [Mixed R/S, E/Z and M/P replay](docs/research-notes/projected-rings.md#how-three-carbon-positions-control-a-whole-ring)
 
 ## Two ring shapes cover all 256 configurations
 
