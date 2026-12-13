@@ -43,6 +43,7 @@
     "TetraStereo.Combinatorics.ContactBridge",
     "TetraStereo.Combinatorics.ContactCells",
     "TetraStereo.Combinatorics.ContactCut",
+    "TetraStereo.Combinatorics.ContactDefect",
     "TetraStereo.Combinatorics.ContactDense",
     "TetraStereo.Combinatorics.ContactDictionary",
     "TetraStereo.Combinatorics.ContactEleven",

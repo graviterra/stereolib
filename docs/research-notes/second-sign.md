@@ -20,6 +20,20 @@ Try **EEEZZZZ**. It cannot be one of the eight targets. Yet the equation using t
 
 For the last row, append labels 2, 3, 6 and 7 in that order, repeating four readings in every target. The equation changes along with the labels. The six additional reports can be inspected in the [exact lists](../papers/data/sparse-frontier/reports/signs.json).
 
+## One extra report can force three more
+
+Why does EEEZZZZ come with other answers? In the seven-site equation, take three signed rows that each pass the weighted sum test.
+
+| Row | Signed values | Target |
+| --- | --- | --- |
+| A | 1, 1, 0, 1, 0, 0, −1 | EEZEZZE |
+| B | 1, 0, −1, 0, −1, 0, 1 | EZEZEZE |
+| C | 0, 1, −1, −1, 1, 0, 0 | ZEEEEZZ |
+
+Add the three rows and halve each coordinate. You get **1, 1, −1, 0, 0, 0, 0**, the extra report EEEZZZZ. Now reverse the signs of A, B or both before adding. The results read **ZZEEZZE**, **ZEZZEZE** and **EZZEEZZ** respectively. Each passes the same equation and falls outside the target list.
+
+[ContactDefect](../../TetraStereo/Combinatorics/ContactDefect.lean) proves why the four come together. The target reports must form a binary linear code with E as one. Every target must admit a row of zeros and signed ones in a common real linear subspace, with its E positions exactly the nonzero entries. Choose two such reports and their bitwise exclusive OR. If the half-sum produces an extra report, the four sign choices above give four distinct extra reports. The theorem also propagates this obstruction to triangles in every translate of the four-element plane within the code. Different triangles can produce overlapping sets of extra reports. The [build record](../papers/data/sparse-frontier/checks/defect-verified.txt) covers 14 kernel-only checks.
+
 ## How to verify the counts
 
 [ContactEleven](../../TetraStereo/Combinatorics/ContactEleven.lean) contains eight kernel-only checks. Its two support theorems characterize exactly which sets of E positions are attainable for the specified half-difference equations. A reduction modulo five leaves four free ternary values in each case. The [build record](../papers/data/sparse-frontier/checks/eleven-verified.txt) includes the source hashes. Local paths and temporary process identifiers are abbreviated.
