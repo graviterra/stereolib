@@ -1,0 +1,19 @@
+{
+  "search": {
+    "completion_nodes": 9407,
+    "face_orbits": 14553,
+    "face_pairs": 122344,
+    "face_triples": 8840,
+    "second_faces": 1492,
+    "surviving_pairs": 239,
+    "viable_face_orbits": 82,
+    "viable_faces": 7272
+  },
+  "complete_charts": 477,
+  "charts_by_error_count": {
+    "16": 166,
+    "20": 91,
+    "21": 156,
+    "22": 64
+  }
+}

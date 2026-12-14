@@ -1,0 +1,30 @@
+4fc2c1d471f66cf2ae87bfc2e8c0ef205897d05a876c4d2548495cde5495c72c  TetraStereo/KernelOnly.lean
+f91358dee24e675f3548781209b2d85a898f1319d110c199208e3a273ddda408  TetraStereo/Combinatorics/ContactPuncturedProduct.lean
+e58c35c91abe929b07c2ea537894c28f47219335eefbf4ca5eafc12d1fdb2338  TetraStereo/Combinatorics/ContactPairSpectrum.lean
+5bfe17250904613918caf8500b83b869a79bfe0b02fc20314d73e9b0a4ff718b  .lake/build/lib/lean/TetraStereo/Combinatorics/ContactPairSpectrum.olean
+bounded Lean build: exact topological plan contains 3 modules
+bounded Lean build: dependency selection contains 3 modules
+  TetraStereo.KernelOnly
+  TetraStereo.Combinatorics.ContactPuncturedProduct
+  TetraStereo.Combinatorics.ContactPairSpectrum
+Running as unit: <bounded scope>
+<bounded scope>
+4294967296
+0
+bounded Lean build: exact topological plan contains 3 modules
+bounded Lean build: dependency selection contains 3 modules
+bounded Lean build: [1/3] cached TetraStereo/KernelOnly.lean
+bounded Lean build: [2/3] cached TetraStereo/Combinatorics/ContactPuncturedProduct.lean
+bounded Lean build: [3/3] TetraStereo/Combinatorics/ContactPairSpectrum.lean
+warning: mathlib: repository '<project>/.lake/packages/mathlib' has local changes
+warning: plausible: repository '<project>/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '<project>/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '<project>/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '<project>/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '<project>/.lake/packages/aesop' has local changes
+warning: Qq: repository '<project>/.lake/packages/Qq' has local changes
+warning: batteries: repository '<project>/.lake/packages/batteries' has local changes
+warning: Cli: repository '<project>/.lake/packages/Cli' has local changes
+✔ [1199/1199] Built TetraStereo.Combinatorics.ContactPairSpectrum (2.3s)
+Build completed successfully (1199 jobs).
+bounded Lean build: completed [3/3] modules

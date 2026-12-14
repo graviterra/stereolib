@@ -1,0 +1,18 @@
+{
+  "majority_tests": 8,
+  "off_plane_root": {
+    "deepest": 9,
+    "joined": 309,
+    "nodes": 221236,
+    "representatives": 1484,
+    "survivors": 0
+  },
+  "plane_root": {
+    "deepest": 14,
+    "joined": 344,
+    "nodes": 68774,
+    "representatives": 3283,
+    "survivors": 0
+  },
+  "plane_tuples": 1660
+}

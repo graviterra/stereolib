@@ -1,0 +1,76 @@
+{
+  "4": {
+    "assignments_by_active_size": {
+      "4": 2
+    },
+    "cycle_assignments": 2,
+    "degenerate": 352,
+    "distinct_menus": 28,
+    "extras": 32,
+    "families": 52,
+    "multiplicities": 44,
+    "orders": 28,
+    "singleton": 32,
+    "tilings": 34,
+    "unexcluded": 0
+  },
+  "5": {
+    "assignments_by_active_size": {
+      "4": 8,
+      "5": 2
+    },
+    "cycle_assignments": 10,
+    "degenerate": 5232,
+    "distinct_menus": 178,
+    "extras": 24,
+    "families": 420,
+    "multiplicities": 330,
+    "orders": 224,
+    "singleton": 120,
+    "tilings": 206,
+    "unexcluded": 0
+  },
+  "6": {
+    "assignments_by_active_size": {
+      "5": 24,
+      "6": 4
+    },
+    "cycle_assignments": 28,
+    "degenerate": 55864,
+    "distinct_menus": 960,
+    "extras": 40,
+    "families": 934,
+    "multiplicities": 873,
+    "orders": 1296,
+    "singleton": 160,
+    "tilings": 894,
+    "unexcluded": 0
+  },
+  "7": {
+    "assignments_by_active_size": {
+      "5": 144
+    },
+    "cycle_assignments": 144,
+    "degenerate": 774144,
+    "distinct_menus": 6912,
+    "families": 805,
+    "multiplicities": 1055,
+    "orders": 6912,
+    "tilings": 2054,
+    "unexcluded": 0
+  },
+  "8": {
+    "assignments_by_active_size": {
+      "6": 16
+    },
+    "cycle_assignments": 16,
+    "degenerate": 929728,
+    "distinct_menus": 3632,
+    "families": 304,
+    "multiplicities": 941,
+    "orders": 6144,
+    "singleton": 64,
+    "tilings": 2499,
+    "unexcluded": 0
+  }
+}

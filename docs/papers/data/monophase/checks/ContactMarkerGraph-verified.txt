@@ -1,0 +1,38 @@
+Running as unit: <bounded scope>
+<bounded scope>
+4294967296
+0
+bounded Lean build: exact topological plan contains 4 modules
+bounded Lean build: dependency selection contains 4 modules
+bounded Lean build: [1/4] cached TetraStereo/KernelOnly.lean
+bounded Lean build: [2/4] cached TetraStereo/Combinatorics/ContactCircuitRank.lean
+bounded Lean build: [3/4] cached TetraStereo/Combinatorics/ContactPuncturedProduct.lean
+bounded Lean build: [4/4] TetraStereo/Combinatorics/ContactMarkerGraph.lean
+warning: mathlib: repository '<project>/.lake/packages/mathlib' has local changes
+warning: plausible: repository '<project>/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '<project>/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '<project>/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '<project>/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '<project>/.lake/packages/aesop' has local changes
+warning: Qq: repository '<project>/.lake/packages/Qq' has local changes
+warning: batteries: repository '<project>/.lake/packages/batteries' has local changes
+warning: Cli: repository '<project>/.lake/packages/Cli' has local changes
+✔ [1205/1205] Built TetraStereo.Combinatorics.ContactMarkerGraph (1.8s)
+Build completed successfully (1205 jobs).
+bounded Lean build: completed [4/4] modules
+
+c1cd41c863badb3189a57a5225cc26ba544684922a8041b7e08ad4b1c05652cd  TetraStereo/Combinatorics/ContactMarkerGraph.lean
+f91358dee24e675f3548781209b2d85a898f1319d110c199208e3a273ddda408  TetraStereo/Combinatorics/ContactPuncturedProduct.lean
+2178541b2cad4cdcc72dd85f01fbc06ba72ea7de1d4bdf83f9e0c9a0b22b84f8  TetraStereo/Combinatorics/ContactCircuitRank.lean
+4fc2c1d471f66cf2ae87bfc2e8c0ef205897d05a876c4d2548495cde5495c72c  TetraStereo/KernelOnly.lean
+a2cd3602d1ba70a0595ce719dcba50ae716a2436d877ee89dff1954877bf9d6b  validation/ring-chronology/check_ring_marker_graph.py
+
+bounded Lean build: exact topological plan contains 4 modules
+bounded Lean build: dependency selection contains 4 modules
+  TetraStereo.KernelOnly
+  TetraStereo.Combinatorics.ContactCircuitRank
+  TetraStereo.Combinatorics.ContactPuncturedProduct
+  TetraStereo.Combinatorics.ContactMarkerGraph
+
+c1cd41c863badb3189a57a5225cc26ba544684922a8041b7e08ad4b1c05652cd  TetraStereo/Combinatorics/ContactMarkerGraph.lean
+71da238969794fb1eee8979d96e775654f29a83b3409164910d73db161d29a99  .lake/build/lib/lean/TetraStereo/Combinatorics/ContactMarkerGraph.olean

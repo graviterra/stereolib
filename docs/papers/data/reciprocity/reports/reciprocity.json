@@ -1,0 +1,57 @@
+{
+  "examples": [
+    {
+      "excess": 3,
+      "pass": true,
+      "signs": [
+        0,
+        172,
+        187,
+        39,
+        142,
+        33,
+        57,
+        166
+      ]
+    },
+    {
+      "excess": 3,
+      "pass": false,
+      "signs": [
+        0,
+        175,
+        139,
+        39,
+        130,
+        33,
+        57,
+        153
+      ]
+    }
+  ],
+  "exhaustive": {
+    "1": {
+      "pass": 1
+    },
+    "2": {
+      "no_linear_form": 1,
+      "pass": 8
+    },
+    "3": {
+      "no_linear_form": 44881,
+      "nonorthogonal": 32,
+      "pass": 5712
+    }
+  },
+  "sample": {
+    "4": {
+      "no_linear_form": 768,
+      "nonorthogonal": 6,
+      "pass": 226
+    },
+    "5": {
+      "no_linear_form": 995,
+      "pass": 5
+    }
+  }
+}

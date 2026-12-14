@@ -8,6 +8,23 @@ Extract each archive into a separate directory, open its README or START-HERE fi
 
 These public editions preserve the study data and replay inputs. The guides point to the standalone notes. Local workstation paths in build logs have been abbreviated. The triene format check includes the calibration test from the revised note. The two isotope-transfer downloads cover complementary experiments.
 
+## Sign systems
+
+| Study and PDF | Download | Guide |
+| --- | --- | --- |
+| [Why six witnesses suffice](../rankseven-note.pdf) | [ZIP · 224 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rankseven.zip) | `README.md` and `probe-plans.md` |
+| [When a progression forces a binary counter](../monophase-note.pdf) | [ZIP · 231 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/monophase.zip) | `README.md` |
+| [Why six failures need seven hidden bits](../sixcircuit-note.pdf) | [ZIP · 118 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/sixcircuit.zip) | `README.md` |
+| [When two parity patterns need seven hidden bits](../phasecover-note.pdf) | [ZIP · 171 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/phasecover.zip) | `README.md` |
+| [What half the readings determine](../halfcover-note.pdf) | [ZIP · 157 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/halfcover.zip) | `README.md` |
+| [When half the readings suffice](../tennext-note.pdf) | [ZIP · 181 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/tennext.zip) | `README.md` |
+| [A relation forced by real sign equations](../fibers-note.pdf) | [ZIP · 185 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/fibers.zip) | `README.md` |
+| [When six solutions suffice](../individual-note.pdf) | [ZIP · 225 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/individual.zip) | `README.md` |
+| [When every internal sign is free](../collapse-note.pdf) | [ZIP · 189 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/collapse.zip) | `README.md` |
+| [A finite bound for the last internal sign](../influence-note.pdf) | [ZIP · 185 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/influence.zip) | `README.md` |
+| [Reciprocity in ring signings](../singleton-note.pdf) | [ZIP · 201 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/reciprocity.zip) | `README.md` |
+| [Which signs inside a path can matter?](../spectrum-note.pdf) | [ZIP · 310 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/path-sign.zip) | `README.md` |
+
 ## Geometry
 
 | Study and PDF | Download | Guide |

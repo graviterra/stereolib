@@ -1,0 +1,28 @@
+Running as unit: <bounded scope>
+<bounded scope>
+4294967296
+0
+bounded Lean build: exact topological plan contains 2 modules
+bounded Lean build: dependency selection contains 2 modules
+bounded Lean build: [1/2] cached TetraStereo/KernelOnly.lean
+bounded Lean build: [2/2] TetraStereo/Combinatorics/ContactCircuitRank.lean
+warning: mathlib: repository './.lake/packages/mathlib' has local changes
+warning: plausible: repository './.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository './.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository './.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository './.lake/packages/proofwidgets' has local changes
+warning: aesop: repository './.lake/packages/aesop' has local changes
+warning: Qq: repository './.lake/packages/Qq' has local changes
+warning: batteries: repository './.lake/packages/batteries' has local changes
+warning: Cli: repository './.lake/packages/Cli' has local changes
+✔ [1126/1126] Built TetraStereo.Combinatorics.ContactCircuitRank (1.9s)
+Build completed successfully (1126 jobs).
+bounded Lean build: completed [2/2] modules
+
+bounded Lean build: exact topological plan contains 2 modules
+bounded Lean build: dependency selection contains 2 modules
+  TetraStereo.KernelOnly
+  TetraStereo.Combinatorics.ContactCircuitRank
+
+2178541b2cad4cdcc72dd85f01fbc06ba72ea7de1d4bdf83f9e0c9a0b22b84f8  TetraStereo/Combinatorics/ContactCircuitRank.lean
+c03f9f2c9e9f07796112fefce7abcd902499af7b1f788aeba74a7d2c445666b7  .lake/build/lib/lean/TetraStereo/Combinatorics/ContactCircuitRank.olean

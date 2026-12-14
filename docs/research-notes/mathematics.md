@@ -1,6 +1,6 @@
 # The mathematics behind Stereolib
 
-**189 results, examples and questions across 15 subjects.** An observation can lose information in two ways. Distinct structures can give the same answer. And two different mechanisms can agree on every possible answer. The second kind of ambiguity is harder to detect.
+**219 results, examples and questions across 18 subjects.** An observation can lose information in two ways. Distinct structures can give the same answer. And two different mechanisms can agree on every possible answer. The second kind of ambiguity is harder to detect.
 
 Take seven lamps in a circle. Each lights up when its two switches disagree. The number lit is always even. A second system can give all the same patterns, with the same number of explanations for each, without sharing any switches. [Follow the three-page calculation](columns-note.pdf) or [download the experiment](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip) and open `seven-lamps.html` after extraction.
 
@@ -10,6 +10,9 @@ Take seven lamps in a circle. Each lights up when its two switches disagree. The
 
 | Question | First stop |
 | --- | --- |
+| Can forecasts be almost perfect without being perfect? | [Three rates above 9/16](tennext-note.pdf) and [the stronger fully paired bound](sixcircuit-note.pdf) |
+| How can one long path govern every move? | [A binary counter in subset sums](monophase-note.pdf) |
+| Can two systems agree at every observed position? | [One extra measurement or three](../papers/matched-sign-probes.md) and [the different ranks](rankseven-note.pdf) |
 | Can a linear system reproduce exactly four readings? | [Try every three-site table](../papers/three-sign-tables.md) and [the shared-sign test](port-note.pdf) |
 | How can the same 512 readings and the same group give opposite answers? | [A distinguished element](join-note.pdf), [worked example](../../RING_STATUS.md#when-every-piece-passes) and [the two-bit cut test](two-bit-note.pdf) |
 | Can you infer hidden structure from an exact table? | [The three seven-site families](seven-note.pdf), [the short example](columns-note.pdf) and [what changes if the hidden rules have low degree](algebra-note.pdf) |
@@ -22,7 +25,7 @@ Take seven lamps in a circle. Each lights up when its two switches disagree. The
 
 ## How to read this map
 
-This is a guide to **66 standalone PDFs and 89 top-level papers and guides**, plus selected formal results from the engine. The unit is a mathematical question, so a row can group multiple related claims. The links identify where to check the hypotheses. The count includes familiar tools, computational examples and open questions. It is **not a count of discoveries**.
+This is a guide to **78 standalone PDFs and 90 top-level papers and guides**, plus selected formal results from the engine. The unit is a mathematical question, so a row can group multiple related claims. The links identify where to check the hypotheses. The count includes familiar tools, computational examples and open questions. It is **not a count of discoveries**.
 
 A **Lean component** means part of the result has a formal statement or supporting lemma. A **written argument** may depend on a finite search. **Finite evidence** covers a specified example or enumeration. The labels identify evidence in the cited material and do not certify every sentence in a group. Chemistry statements use the cited model and software versions. Neither general IUPAC completeness nor experimental feasibility follows.
 
@@ -41,6 +44,9 @@ A **Lean component** means part of the result has a formal statement or supporti
 - [From a molecular input to a complete report](#group-e) (12)
 - [What survives a join?](#group-j) (21)
 - [When three sites share a sign](#group-b) (9)
+- [Which sign changes are really free?](#group-q) (7)
+- [How many sign rows certify a class?](#group-f) (11)
+- [Predicting signs and recognizing binary carries](#group-n) (12)
 
 ### Connections to earlier mathematics
 
@@ -1311,5 +1317,209 @@ _Written argument_ · [Port PDF](port-note.pdf) · [Join PDF](join-note.pdf)
 Does every fully observed unique system whose merged graph consists of paths preserve integer parity? Can any four-sign system satisfy the singleton condition? An affirmative answer to the first and a negative answer to the second are jointly equivalent to universal parity preservation in this model.
 
 _Written argument_ · [Port PDF](port-note.pdf)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group Q
+
+**Which sign changes are really free?**
+
+An arm is one sign in a pair. The direct model counts all sign solutions of homogeneous real equations. It allows each even reading once up to reversal and excludes odd readings. The first test asks for an equation modulo eight with odd coefficients.
+
+### Q01 · Interior signs bounded independently of length
+
+For a path forest with t ≥ 2 hidden bits passing the first test, at most 2^(t−1) − 2 internal signs resist independent reversal. The argument pairs Fourier coefficients and excludes the potential equality case of a weaker bound.
+
+_Written argument_ · [Spectrum PDF](spectrum-note.pdf)
+
+### Q02 · One remaining sign and six labels
+
+At three hidden bits at most one internal sign is active. If one remains, simultaneous path reversals have four to six distinct labels. The bound on labels uses a finite exclusion.
+
+_Written argument + Finite evidence_ · [Spectrum PDF](spectrum-note.pdf)
+
+### Q03 · Endpoint reciprocity with several lifts
+
+Under full even coverage and an all-odd form modulo eight, disjoint neutral changes give reciprocal binary responses. Mutual orthogonality and a quadratic linearization give a recognition test. Equal spans alone do not decide it.
+
+_Lean component + Written argument + Finite evidence_ · [Singleton PDF](singleton-note.pdf) · [ContactEndpointReciprocity](../../TetraStereo/Combinatorics/ContactEndpointReciprocity.lean)
+
+### Q04 · Four reversal labels force free interiors
+
+For passing unique path systems with three hidden bits, four distinct reversal labels cannot support the last active interior. This includes the intersection-closed case under the stated hypotheses.
+
+_Lean component + Written argument_ · [Singleton PDF](singleton-note.pdf) · [ContactEndpointReciprocity](../../TetraStereo/Combinatorics/ContactEndpointReciprocity.lean)
+
+### Q05 · A finite bound for five or six labels
+
+A common orientation constrains the score differences. After removal of free interiors there are at most 15 readings at five labels or 19 at six. The local enumeration counts necessary mask conditions only.
+
+_Lean component + Written argument + Finite evidence_ · [Influence PDF](influence-note.pdf) · [ContactCutResponse](../../TetraStereo/Combinatorics/ContactCutResponse.lean)
+
+### Q06 · Independent reversal through three hidden bits
+
+In the direct model passing the first test forces every shared sign to reverse freely through three hidden bits. Removing such interiors preserves the rank difference and parity question at every denominator. It does not prove the first test passes.
+
+_Lean component + Written argument + Finite evidence_ · [Collapse PDF](collapse-note.pdf) · [ContactSignSplice](../../TetraStereo/Combinatorics/ContactSignSplice.lean) · [Proof status](../../RING_STATUS.md#what-happens-inside-a-path)
+
+### Q07 · Sparse odd witnesses at rank difference one
+
+At three hidden bits and rank gap one, an odd-sum integer point implies one supported on at most half the arms with entries 0 and ±1. A divisibility hypothesis limits the extension to larger gaps.
+
+_Written argument_ · [Collapse PDF](collapse-note.pdf)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group F
+
+**How many sign rows certify a class?**
+
+Use Γ for the lattice generated by half-differences of sign rows and L for integer points in their real span. Length here counts rows in a shortest even representative of one class killed by two in L/Γ.
+
+### F01 · Binary codes as kernels with exact lengths
+
+For a binary code of minimum distance at least three the constructed graph realizes that code as the kernel after imposing equal pair sums. A nonzero word of weight w costs w + 2 rows for even w and w + 3 for odd w. A binary construction need not be a full real sign system.
+
+_Written argument + Finite evidence_ · [Individual PDF](individual-note.pdf)
+
+### F02 · A product parametrizing all nonzero words
+
+An additive bijection from a finite product to the nonzero elements of a binary vector space has at most one nonsingleton factor. Lean verifies the finite product theorem.
+
+_Lean component + Written argument_ · [Individual PDF](individual-note.pdf) · [ContactPuncturedProduct](../../TetraStereo/Combinatorics/ContactPuncturedProduct.lean)
+
+### F03 · One representative of every translation pair
+
+If a full real sign table selects one member from each pair under a fixed nonzero translation of its binary span, its reduced core has four product-related signs and one to four majority signs. Its half-difference lattice is saturated.
+
+_Written argument_ · [Individual PDF](individual-note.pdf)
+
+### F04 · Why a shortest eight is excluded under full pairing
+
+At three hidden bits eight cannot be the minimum for a class in the direct model. Failure of a six-row minimum for some nonzero class would force a shortest ten. A 34-point local section and the 36-point extension have different cover problems.
+
+_Written argument + Finite evidence_ · [Individual PDF](individual-note.pdf)
+
+### F05 · Forced additive triples in a corrected slice
+
+Assume the affine prediction works outside a central subspace of codimension at least two, all nonzero corrections occur there and t ≥ 3. The lifted relations include a triple. Their incidence rank ρ satisfies log₂(t) < 84ρ + 36.
+
+_Lean component + Written argument_ · [Fibers PDF](fibers-note.pdf) · [ContactIsolatedCharacter](../../TetraStereo/Combinatorics/ContactIsolatedCharacter.lean)
+
+### F06 · Eliminating correction labels simultaneously
+
+Under the corrected-slice hypotheses every relevant class has a representative on at most min(2ᵗ − 2, 2ᵗ + 2 − ρ) rows. At t = 3 six suffice even with a more general projection on that slice.
+
+_Written argument + Finite evidence_ · [Fibers PDF](fibers-note.pdf)
+
+### F07 · Exactly six at every rank gap under full pairing
+
+At three hidden bits in the direct model each nonzero class killed by two has minimum length six and admits a representative with entries 0 and ±1. The proof includes finite exclusions of the possible ten-row minima. Existence of a nonzero class is open.
+
+_Written argument + Finite evidence_ · [Rankseven PDF](rankseven-note.pdf) · [Tennext PDF](tennext-note.pdf) · [Individual PDF](individual-note.pdf) · [Proof status](../../RING_STATUS.md#how-many-rows-certify-one-class)
+
+### F08 · Full reading rank at a shortest representative
+
+With t ≥ 3 hidden bits a full-reading-rank minimum is at most 2ᵗ + 2 for equal-pair-sum binary lifts. Equality forces an ordered structure with a Hamming kernel. For the full real model the bound becomes 2ᵗ in this rank case.
+
+_Lean component + Written argument + Finite evidence_ · [Rankseven PDF](rankseven-note.pdf) · [ContactPairSpectrum](../../TetraStereo/Combinatorics/ContactPairSpectrum.lean)
+
+### F09 · Spectrum and repeated neighbour colours
+
+A spectral inequality for a cube with equally many colours and coordinates in dimensions divisible by four constrains antipodal differences by neighbour collisions. The maximal-span argument uses additional counting and injection hypotheses.
+
+_Lean component + Written argument_ · [Rankseven PDF](rankseven-note.pdf) · [ContactPairSpectrum](../../TetraStereo/Combinatorics/ContactPairSpectrum.lean)
+
+### F10 · The same ten positions with arbitrarily different quotient sizes
+
+Two 64-sign systems agree on every pattern on the same ten positions, with binary rank eight. The real ranks are twelve and eight. Joining m blocks gives quotient order 16ⁱ with i cubic blocks and unchanged joint observations. Hidden dimension grows with m.
+
+_Written argument + Finite evidence_ · [Rankseven PDF](rankseven-note.pdf)
+
+### F11 · One adaptive comparison or three fixed positions
+
+For the matched 64-sign systems every nonzero pattern can be separated by one extra position chosen afterward. The best pair fixed beforehand covers 14 of 15. Exactly 1,534 triples cover all 15. The unlit row cannot be distinguished.
+
+_Finite evidence_ · [Matched sign probes](../papers/matched-sign-probes.md) · [Rankseven PDF](rankseven-note.pdf)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group N
+
+**Predicting signs and recognizing binary carries**
+
+Agreement counts exact predictions of an entire row after fixing one orientation. The paired model and the more general unique-correction model have different thresholds.
+
+### N01 · A gap in attainable agreement rates
+
+For full real sign systems with a unique hidden correction, agreement strictly above 9/16 is 5/8, 3/4 or 1. The imperfect cases reduce to one point, three points in a plane or a six-point circuit after dropping free coordinates. The threshold itself is attainable in the general model.
+
+_Written argument + Finite evidence_ · [Tennext PDF](tennext-note.pdf)
+
+### N02 · A bound from splitting a prediction mask
+
+For any prediction-space mask inducing binary rank excess r across its cut, agreement α satisfies 2α − 1 ≤ 2⁻ʳ. Recombining two solutions uses completeness of the sign table and uniqueness of the correction.
+
+_Written argument_ · [Tennext PDF](tennext-note.pdf)
+
+### N03 · One affine half forces the cycle
+
+Through four hidden bits in the fully paired direct model, correctness on a reading hyperplane alone forces a cycle at arbitrary length. The size of a subset alone is not the hypothesis.
+
+_Lean component + Written argument + Finite evidence_ · [Halfcover PDF](halfcover-note.pdf) · [ContactCellDiameter](../../TetraStereo/Combinatorics/ContactCellDiameter.lean)
+
+### N04 · Recovering weights from cell sums
+
+Replace free signs by zero in each cell of a subcube partition. Under uniform vertex weighting the coordinates are orthogonal and the active weight is half the difference between the corresponding conditional means. A diameter bound follows.
+
+_Lean component + Written argument_ · [Halfcover PDF](halfcover-note.pdf) · [ContactCellDiameter](../../TetraStereo/Combinatorics/ContactCellDiameter.lean)
+
+### N05 · Six failures require seven hidden dimensions
+
+In the fully paired model a six-point affine circuit of failed predictions times free coordinates needs at least seven hidden dimensions. Through four, agreement strictly over 9/16 forces a cycle and perfect prediction.
+
+_Lean component + Written argument + Finite evidence_ · [Sixcircuit PDF](sixcircuit-note.pdf) · [Halfcover PDF](halfcover-note.pdf) · [ContactCircuitRank](../../TetraStereo/Combinatorics/ContactCircuitRank.lean) · [Proof status](../../RING_STATUS.md#when-prediction-forces-a-cycle)
+
+### N06 · Two parity phases require seven hidden dimensions
+
+Given a correct affine half in the fully paired model, different odd cycles at two maximal ordinary split sets require at least seven hidden bits. The proof includes an exclusion on six to eight active ordinary positions.
+
+_Lean component + Written argument + Finite evidence_ · [Phasecover PDF](phasecover-note.pdf) · [ContactPhaseExchange](../../TetraStereo/Combinatorics/ContactPhaseExchange.lean)
+
+### N07 · Balance across subcube decompositions
+
+With common pointwise counts, for every support maximal across decompositions the excess of positive over negative fixed-sign products is independent of the decomposition. A missing support forces zero imbalance.
+
+_Lean component + Written argument_ · [Phasecover PDF](phasecover-note.pdf) · [ContactPhaseExchange](../../TetraStereo/Combinatorics/ContactPhaseExchange.lean)
+
+### N08 · One saturated progression forces every binary carry
+
+Take all steps of one nonzero increment on subset scores. Assume no repeated score touches an edge. Isolated scores have unrestricted multiplicity. If the masks have binary rank r and one path has 2ʳ vertices, every step is a binary carry on whole blocks with suitably oriented power-of-two weights.
+
+_Written argument_ · [Monophase PDF](monophase-note.pdf)
+
+### N09 · Antichains and bounds for ordinary split sets
+
+In the affine-half ring reduction the directed labels satisfy an antichain restriction. The exclusion of two separate singleton markers limits each ordinary split set to at most one quarter of the outside readings, independently of the hidden dimension.
+
+_Lean component + Written argument + Finite evidence_ · [Monophase PDF](monophase-note.pdf) · [ContactMarkerGraph](../../TetraStereo/Combinatorics/ContactMarkerGraph.lean)
+
+### N10 · Does an affine half always force a cycle?
+
+At five and six hidden bits a noncycle above the agreement threshold would have a correct affine half and a fixed odd cycle at all maximal ordinary split sets. Do these necessary restrictions exclude every such system?
+
+_Written argument_ · [Phasecover PDF](phasecover-note.pdf) · [Monophase PDF](monophase-note.pdf)
+
+### N11 · A local recognition theorem for binary carries
+
+With every step of a specified increment drawn and no edge touching a repeated score, a path component fills its own binary span exactly when the changed sets are nested. Every nested stretch on h distinct masks extends to 2ʰ vertices using only those masks.
+
+_Written argument + Finite evidence_ · [Monophase PDF](monophase-note.pdf)
+
+### N12 · The exceptional progression when only the path scores are unique
+
+After grouping coordinates on an affine r-space with globally unique scores 0 through 2ʳ − 1, the only departure from ordinary digits replaces three weights including the unit by four half-integers with an even-parity condition. Ties then touch an edge off that space.
+
+_Written argument_ · [Monophase PDF](monophase-note.pdf)
 
 [Back to the guide](#how-to-read-this-map)

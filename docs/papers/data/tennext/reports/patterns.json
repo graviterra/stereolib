@@ -1,0 +1,34 @@
+{
+  "shared_1": {
+    "signings_checked": 32,
+    "solutions": 8,
+    "successful_predictions": 6,
+    "hidden_dimensions": 1,
+    "essential_bits": 2,
+    "distinct_errors_after_periods": 1
+  },
+  "shared_2": {
+    "signings_checked": 256,
+    "solutions": 16,
+    "successful_predictions": 10,
+    "hidden_dimensions": 2,
+    "essential_bits": 3,
+    "distinct_errors_after_periods": 3
+  },
+  "shared_3": {
+    "signings_checked": 2048,
+    "solutions": 32,
+    "successful_predictions": 18,
+    "hidden_dimensions": 3,
+    "essential_bits": 4,
+    "distinct_errors_after_periods": 7
+  },
+  "weighted": {
+    "signings_checked": 256,
+    "solutions": 32,
+    "successful_predictions": 20,
+    "hidden_dimensions": 2,
+    "essential_bits": 4,
+    "distinct_errors_after_periods": 6
+  }
+}

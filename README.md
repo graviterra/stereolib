@@ -4,7 +4,21 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse 66 research notes**](docs/research-notes/)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse 78 research notes**](docs/research-notes/)
+
+## One measurement can do the work of three
+
+Imagine two systems with 64 signs each. Five lamps each compare a pair of signs. Every lamp pattern you can see in one system also appears in the other. Even inspecting all ten signs behind the lamps leaves the systems indistinguishable.
+
+**The pattern tells you where to look next.** If any lamp is lit, you can choose one extra sign to tell the two systems apart. Commit to the measurement locations beforehand and you need three. If all the lamps are off, every sign agrees and no measurement on that row can help.
+
+[**Try the five lamps**](https://www.graviterra.org/stereolib#sl-probes) · [Check every measurement plan](docs/papers/matched-sign-probes.md) · [Read the underlying study](docs/research-notes/rankseven-note.pdf) · [Download the replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rankseven.zip)
+
+These are two specific mathematical systems with unobserved signs. In the [fully paired model](RING_STATUS.md#when-prediction-forces-a-cycle), a different result holds at every ring length. With at most four hidden binary dimensions, an affine rule that gets the whole pinned row right on **more than 9 out of 16** of the possible readings must be right on **all** of them.
+
+### A binary counter hiding in subset sums
+
+Give each position a weight and add up the weights of the positions you choose. Draw an arrow for every move that increases the total by one fixed step. Record which positions change on each arrow. If those patterns have binary rank r, a path can visit at most 2ʳ vertices. When no repeated total touches an arrow, **one path attaining that bound forces every arrow in the graph to act like a binary carry**. The [proof and local test](docs/research-notes/monophase-note.pdf) also explain what breaks when ties are allowed. [Reproduce the checks](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/monophase.zip)
 
 ## Can two different systems give every answer in common?
 

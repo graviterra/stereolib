@@ -6,6 +6,38 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 **[The mathematics behind Stereolib](mathematics.md)** connects the notes to the longer papers, formal results and earlier mathematics. Start with a question about symmetry, motion, information or the meaning of a descriptor.
 
+## Where should the next measurement go?
+
+[Try the five lamps](https://www.graviterra.org/stereolib#sl-probes) and [inspect the calculation](../papers/matched-sign-probes.md). For two specific systems one measurement chosen after seeing a nonzero pattern can replace three fixed positions.
+
+**[Why six witnesses suffice](rankseven-note.pdf)** With three hidden bits, every nonzero class killed by two has a shortest certificate of six rows in the fully paired model. Extra unobserved signs allow eight. The two 64-sign examples agree even at all ten observed positions. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rankseven.zip)
+
+**[When six solutions suffice](individual-note.pdf)** A construction from binary codes explains why short generators alone do not bound the cost of representing a particular class. The real sign equations impose further restrictions. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/individual.zip)
+
+**[A relation forced by real sign equations](fibers-note.pdf)** When all corrections occur on a central subspace under the stated slice assumptions, the real equations force an additive relation that can fail in the binary model. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/fibers.zip)
+
+## When does an accurate prediction have to be perfect?
+
+**[Why six failures need seven hidden bits](sixcircuit-note.pdf)** For fully paired systems through four hidden bits, an affine rule predicting the complete pinned row correctly more than nine times in sixteen forces a cycle and perfect prediction. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/sixcircuit.zip)
+
+**[When two parity patterns need seven hidden bits](phasecover-note.pdf)** When an affine prediction works on a hyperplane, a change of the odd cycle between two maximal ordinary split sets needs at least seven hidden bits. The proof also gives a balance law for partitions into subcubes. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/phasecover.zip)
+
+**[When a progression forces a binary counter](monophase-note.pdf)** When no repeated score touches an edge, a path filling the binary span of the step masks forces every allowed move to be a carry on blocks of positions. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/monophase.zip)
+
+**[What half the readings determine](halfcover-note.pdf)** Through four hidden bits, exact affine prediction on one reading hyperplane forces a cycle. A separate identity recovers individual weights from the sums on cells of a cube partition. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/halfcover.zip)
+
+**[When half the readings suffice](tennext-note.pdf)** In the full sign model with a unique correction, an agreement rate strictly above 9/16 is 5/8, 3/4 or perfect. All three possibilities occur in that model. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/tennext.zip)
+
+## Which signs can be removed from a path?
+
+**[When every internal sign is free](collapse-note.pdf)** Through three hidden bits, an all-odd equation modulo eight forces shared signs to reverse independently. Removing them preserves the rank gap and the parity question at every denominator. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/collapse.zip)
+
+**[A finite bound for the last internal sign](influence-note.pdf)** The common orientation argument bounds the reduced search by 15 readings for five reversal labels and 19 for six. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/influence.zip)
+
+**[Reciprocity in ring signings](singleton-note.pdf)** Disjoint changes of zero charge have reciprocal effects under the first parity test, even if a reading has several realizations. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/reciprocity.zip)
+
+**[Which signs inside a path can matter?](spectrum-note.pdf)** The number of internal signs that resist independent reversal is bounded by the hidden dimension alone in path forests passing the first test. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/path-sign.zip)
+
 ## Can linear equations recover the readings exactly?
 
 **[One sign shared by three sites forces odd parity](port-note.pdf)** If one sign is shared at three distinct sites, a short list of signings certifies an odd integer point. With all arms observed, a smallest failure through binary excess three must reduce to paths. [Formal scope](../../RING_STATUS.md#when-three-sites-share-a-sign) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/full-sign.zip)

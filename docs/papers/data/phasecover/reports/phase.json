@@ -1,0 +1,26 @@
+{
+  "6": {
+    "families": 20,
+    "forms": 218,
+    "legal": 3168,
+    "nodes": 362945,
+    "orders": 7152,
+    "valid": 122
+  },
+  "7": {
+    "families": 22,
+    "forms": 200,
+    "legal": 5680,
+    "nodes": 38033,
+    "orders": 24960,
+    "valid": 136
+  },
+  "8": {
+    "families": 2,
+    "forms": 16,
+    "legal": 2400,
+    "nodes": 5032,
+    "orders": 11520,
+    "valid": 16
+  }
+}

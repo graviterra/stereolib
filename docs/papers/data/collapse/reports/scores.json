@@ -1,0 +1,82 @@
+[
+  {
+    "label": null,
+    "mask": 0,
+    "covers": 92571,
+    "nodes": 79941,
+    "balanced": 16,
+    "tested": 3256,
+    "full": 60,
+    "survivors": 0
+  },
+  {
+    "label": 0,
+    "mask": 3,
+    "covers": 11095,
+    "nodes": 60560,
+    "balanced": 0,
+    "tested": 466,
+    "full": 45,
+    "survivors": 0
+  },
+  {
+    "label": 0,
+    "mask": 12,
+    "covers": 28,
+    "nodes": 6238,
+    "balanced": 12,
+    "tested": 10,
+    "full": 0,
+    "survivors": 0
+  },
+  {
+    "label": 1,
+    "mask": 3,
+    "covers": 11095,
+    "nodes": 79597,
+    "balanced": 0,
+    "tested": 466,
+    "full": 45,
+    "survivors": 0
+  },
+  {
+    "label": 1,
+    "mask": 12,
+    "covers": 28,
+    "nodes": 7804,
+    "balanced": 12,
+    "tested": 10,
+    "full": 0,
+    "survivors": 0
+  },
+  {
+    "label": 2,
+    "mask": 3,
+    "covers": 28,
+    "nodes": 4980,
+    "balanced": 108,
+    "tested": 7,
+    "full": 3,
+    "survivors": 0
+  },
+  {
+    "label": 2,
+    "mask": 12,
+    "covers": 11095,
+    "nodes": 242958,
+    "balanced": 245,
+    "tested": 1519,
+    "full": 39,
+    "survivors": 0
+  },
+  {
+    "label": 2,
+    "mask": 48,
+    "covers": 28,
+    "nodes": 4168,
+    "balanced": 20,
+    "tested": 9,
+    "full": 1,
+    "survivors": 0
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "four_cycle": {
+    "available": 1024,
+    "cells": 8,
+    "outside_readings": 128
+  },
+  "local_paths": {
+    "components": 16450,
+    "full": 15583,
+    "multiplicity_above_two": 1350,
+    "nested_stretches": 22612,
+    "strict_extensions": 2298
+  },
+  "normalized_orders": {
+    "orders": 5040,
+    "tie_on_another_edge": 168,
+    "tie_on_progression": 4704,
+    "unique_on_all_edges": 168
+  },
+  "partial_counters": [
+    {
+      "available": 16,
+      "cells": 2,
+      "edges": 2,
+      "outside_readings": 2,
+      "paths_by_vertex_count": {
+        "1": 12,
+        "2": 2
+      },
+      "rank": 1
+    },
+    {
+      "available": 64,
+      "cells": 4,
+      "edges": 10,
+      "outside_readings": 10,
+      "paths_by_vertex_count": {
+        "1": 48,
+        "2": 4,
+        "4": 2
+      },
+      "rank": 2
+    },
+    {
+      "available": 256,
+      "cells": 6,
+      "edges": 42,
+      "outside_readings": 42,
+      "paths_by_vertex_count": {
+        "1": 192,
+        "2": 16,
+        "4": 4,
+        "8": 2
+      },
+      "rank": 3
+    },
+    {
+      "available": 1024,
+      "cells": 8,
+      "edges": 170,
+      "outside_readings": 170,
+      "paths_by_vertex_count": {
+        "1": 768,
+        "2": 64,
+        "4": 16,
+        "8": 4,
+        "16": 2
+      },
+      "rank": 4
+    },
+    {
+      "available": 4096,
+      "cells": 10,
+      "edges": 682,
+      "outside_readings": 682,
+      "paths_by_vertex_count": {
+        "1": 3072,
+        "2": 256,
+        "4": 64,
+        "8": 16,
+        "16": 4,
+        "32": 2
+      },
+      "rank": 5
+    },
+    {
+      "available": 16384,
+      "cells": 12,
+      "edges": 2730,
+      "outside_readings": 2730,
+      "paths_by_vertex_count": {
+        "1": 12288,
+        "2": 1024,
+        "4": 256,
+        "8": 64,
+        "16": 16,
+        "32": 4,
+        "64": 2
+      },
+      "rank": 6
+    }
+  ]
+}

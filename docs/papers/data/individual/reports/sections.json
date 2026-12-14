@@ -1,0 +1,15 @@
+{
+  "gauge_centers_over_stars_and_splits": {
+    "split": 1260,
+    "star": 420
+  },
+  "matching_affine_pairs": 210,
+  "minimum_nonaffine_projection": 4,
+  "through_zero": 1158,
+  "translation_orbits": {
+    "affine": 30,
+    "matching": 105,
+    "split": 35,
+    "star": 1
+  }
+}

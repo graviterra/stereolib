@@ -1,0 +1,30 @@
+4fc2c1d471f66cf2ae87bfc2e8c0ef205897d05a876c4d2548495cde5495c72c  TetraStereo/KernelOnly.lean
+f91358dee24e675f3548781209b2d85a898f1319d110c199208e3a273ddda408  TetraStereo/Combinatorics/ContactPuncturedProduct.lean
+a1b72a4714c4f4bfd142159bf8e362a9e4d913de71210a323e29831a5ffc07c2  TetraStereo/Combinatorics/ContactIsolatedCharacter.lean
+9cfd3bdcd2b717821e16600927a3ea0f311923772d406e3460a36c12d4e94aef  .lake/build/lib/lean/TetraStereo/Combinatorics/ContactIsolatedCharacter.olean
+bounded Lean build: exact topological plan contains 3 modules
+bounded Lean build: dependency selection contains 3 modules
+  TetraStereo.KernelOnly
+  TetraStereo.Combinatorics.ContactPuncturedProduct
+  TetraStereo.Combinatorics.ContactIsolatedCharacter
+Running as unit: <bounded scope>
+<bounded scope>
+4294967296
+0
+bounded Lean build: exact topological plan contains 3 modules
+bounded Lean build: dependency selection contains 3 modules
+bounded Lean build: [1/3] cached TetraStereo/KernelOnly.lean
+bounded Lean build: [2/3] cached TetraStereo/Combinatorics/ContactPuncturedProduct.lean
+bounded Lean build: [3/3] TetraStereo/Combinatorics/ContactIsolatedCharacter.lean
+warning: mathlib: repository '<project>/.lake/packages/mathlib' has local changes
+warning: plausible: repository '<project>/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '<project>/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '<project>/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '<project>/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '<project>/.lake/packages/aesop' has local changes
+warning: Qq: repository '<project>/.lake/packages/Qq' has local changes
+warning: batteries: repository '<project>/.lake/packages/batteries' has local changes
+warning: Cli: repository '<project>/.lake/packages/Cli' has local changes
+✔ [1199/1199] Built TetraStereo.Combinatorics.ContactIsolatedCharacter (1.6s)
+Build completed successfully (1199 jobs).
+bounded Lean build: completed [3/3] modules

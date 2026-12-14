@@ -1,0 +1,38 @@
+{
+  "faces_by_low_pattern": {
+    "0000": [
+      104,
+      104,
+      104
+    ],
+    "0001": [
+      76,
+      34,
+      34
+    ],
+    "0011": [],
+    "0012": [
+      62,
+      62,
+      14
+    ],
+    "0123": [
+      58,
+      58,
+      58
+    ]
+  },
+  "search": {
+    "completion_nodes": 1417,
+    "face_pairs": 940,
+    "face_triples": 367,
+    "surviving_pairs": 198
+  },
+  "complete_charts": 262,
+  "charts_by_error_count": {
+    "16": 150,
+    "20": 52,
+    "21": 42,
+    "22": 18
+  }
+}

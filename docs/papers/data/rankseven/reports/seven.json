@@ -1,0 +1,29 @@
+{
+  "assembly": {
+    "accepted_pair_components": 3947,
+    "accepted_pairs": 14903,
+    "bases": 62,
+    "four_layer_components": 5471,
+    "four_layer_tuples": 35259,
+    "joined": 795,
+    "layers": 5868,
+    "pair_components": 43945,
+    "rebases": 880,
+    "unmarked": 186
+  },
+  "tables_by_base": {
+    "11": 231,
+    "43": 2,
+    "48": 562
+  },
+  "tables_sha256": "27294e732924455634092813daef9494256090744cfdd2fabeedbb5595f6fea7",
+  "completion": {
+    "affine_half": 3036,
+    "branches": 2085,
+    "empty_domain": 198,
+    "pair_rejections": 369,
+    "propagations": 2612,
+    "visits": 8300
+  },
+  "unresolved": 0
+}

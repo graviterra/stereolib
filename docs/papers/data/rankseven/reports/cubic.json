@@ -1,0 +1,74 @@
+{
+  "arms": 64,
+  "pairs_zero_based": [
+    [
+      0,
+      16
+    ],
+    [
+      17,
+      33
+    ],
+    [
+      34,
+      50
+    ],
+    [
+      51,
+      11
+    ],
+    [
+      4,
+      12
+    ]
+  ],
+  "rank_real": 12,
+  "rank_binary_unpinned": 8,
+  "oriented_solutions": 32,
+  "even_words": 16,
+  "minima": {
+    "0": 1,
+    "6": 14,
+    "8": 1
+  },
+  "matched_comparison": {
+    "absolute_minors_original_changed_comparison": [
+      16,
+      16,
+      1
+    ],
+    "two_block_even_words": 512,
+    "arms_each": 64,
+    "pairs_zero_based": [
+      [
+        0,
+        31
+      ],
+      [
+        16,
+        47
+      ],
+      [
+        32,
+        63
+      ],
+      [
+        48,
+        14
+      ],
+      [
+        8,
+        15
+      ]
+    ],
+    "identical_observed_patterns": 32,
+    "ranks_binary": [
+      8,
+      8
+    ],
+    "ranks_real": [
+      12,
+      8
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "seeded_counts": {
+    "0": 343,
+    "1": 92,
+    "2": 29,
+    "3": 1,
+    "4": 16,
+    "6": 1,
+    "8": 10,
+    "16": 3,
+    "32": 1,
+    "64": 3,
+    "128": 1
+  },
+  "partition": {
+    "default": {
+      "readings": 524288,
+      "candidates_per_reading": 2,
+      "minimum": 1,
+      "uniform": null,
+      "spectrum_terms": 382,
+      "binary_rank": 20,
+      "real_rank": 20,
+      "odd_point_sum": null
+    },
+    "rank_19": {
+      "readings": 524288,
+      "candidates_per_reading": 2,
+      "minimum": 1,
+      "uniform": false,
+      "spectrum_terms": 382,
+      "binary_rank": 20,
+      "real_rank": 20,
+      "odd_point_sum": null
+    }
+  },
+  "seven_A": {
+    "readings": 64,
+    "candidates_per_reading": 64,
+    "minimum": 1,
+    "uniform": true,
+    "spectrum_terms": 4096,
+    "binary_rank": 13,
+    "real_rank": 13,
+    "odd_point_sum": null
+  },
+  "seven_B": {
+    "readings": 64,
+    "candidates_per_reading": 64,
+    "minimum": 1,
+    "uniform": true,
+    "spectrum_terms": 4096,
+    "binary_rank": 13,
+    "real_rank": 13,
+    "odd_point_sum": null
+  },
+  "long_A": {
+    "readings": 170141183460469231731687303715884105728,
+    "candidates_per_reading": 64,
+    "minimum": 1,
+    "uniform": true,
+    "spectrum_terms": 4096,
+    "binary_rank": 134,
+    "real_rank": 134,
+    "odd_point_sum": null
+  },
+  "hidden": {
+    "readings": 8,
+    "candidates_per_reading": 8,
+    "minimum": 1,
+    "uniform": true,
+    "spectrum_terms": 64,
+    "binary_rank": 7,
+    "real_rank": 8,
+    "odd_point_sum": -7
+  },
+  "long_hidden": {
+    "readings": 170141183460469231731687303715884105728,
+    "candidates_per_reading": 8,
+    "minimum": 1,
+    "uniform": true,
+    "spectrum_terms": 64,
+    "binary_rank": 131,
+    "real_rank": 132,
+    "odd_point_sum": -7
+  }
+}

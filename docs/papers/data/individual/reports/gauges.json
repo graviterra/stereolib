@@ -1,0 +1,68 @@
+{
+  "multisets": 64,
+  "profiles": [
+    {
+      "labels": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "orbit_size": 8,
+      "cosets_by_domain_size": {
+        "0": 1,
+        "4": 21
+      },
+      "empty_cosets": [
+        7
+      ],
+      "calls_by_depth": [
+        1
+      ],
+      "maximum_depth": 0,
+      "transversals": 0
+    },
+    {
+      "labels": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "orbit_size": 56,
+      "cosets_by_domain_size": {
+        "2": 6,
+        "4": 12,
+        "6": 4
+      },
+      "empty_cosets": [],
+      "calls_by_depth": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        28,
+        52,
+        80,
+        120,
+        72,
+        8
+      ],
+      "maximum_depth": 10,
+      "transversals": 0
+    }
+  ]
+}

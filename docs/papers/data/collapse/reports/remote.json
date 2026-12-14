@@ -1,0 +1,134 @@
+{
+  "partitions": 92571,
+  "masks": [
+    {
+      "mask": 2,
+      "constant": 21759,
+      "fixed_point": 11095
+    },
+    {
+      "mask": 4,
+      "constant": 440,
+      "fixed_point": 0
+    },
+    {
+      "mask": 6,
+      "constant": 96,
+      "fixed_point": 0
+    },
+    {
+      "mask": 12,
+      "constant": 6638,
+      "fixed_point": 76
+    },
+    {
+      "mask": 20,
+      "constant": 364,
+      "fixed_point": 0
+    }
+  ],
+  "joint_with_12": [
+    {
+      "label": 0,
+      "mask": 2,
+      "constant": 4,
+      "fixed_point": 0
+    },
+    {
+      "label": 0,
+      "mask": 48,
+      "constant": 4,
+      "fixed_point": 0
+    },
+    {
+      "label": 1,
+      "mask": 1,
+      "constant": 36,
+      "fixed_point": 0
+    },
+    {
+      "label": 1,
+      "mask": 12,
+      "constant": 76,
+      "fixed_point": 0
+    },
+    {
+      "label": 1,
+      "mask": 48,
+      "constant": 36,
+      "fixed_point": 0
+    },
+    {
+      "label": 2,
+      "mask": 8,
+      "constant": 76,
+      "fixed_point": 0
+    },
+    {
+      "label": 2,
+      "mask": 3,
+      "constant": 1,
+      "fixed_point": 0
+    },
+    {
+      "label": 2,
+      "mask": 48,
+      "constant": 1,
+      "fixed_point": 0
+    },
+    {
+      "label": 3,
+      "mask": 4,
+      "constant": 76,
+      "fixed_point": 0
+    },
+    {
+      "label": 3,
+      "mask": 3,
+      "constant": 1,
+      "fixed_point": 0
+    },
+    {
+      "label": 3,
+      "mask": 48,
+      "constant": 1,
+      "fixed_point": 0
+    },
+    {
+      "label": 4,
+      "mask": 32,
+      "constant": 4,
+      "fixed_point": 0
+    },
+    {
+      "label": 4,
+      "mask": 3,
+      "constant": 1,
+      "fixed_point": 0
+    },
+    {
+      "label": 4,
+      "mask": 12,
+      "constant": 25,
+      "fixed_point": 0
+    },
+    {
+      "label": 5,
+      "mask": 16,
+      "constant": 4,
+      "fixed_point": 0
+    },
+    {
+      "label": 5,
+      "mask": 3,
+      "constant": 1,
+      "fixed_point": 0
+    },
+    {
+      "label": 5,
+      "mask": 12,
+      "constant": 25,
+      "fixed_point": 0
+    }
+  ]
+}

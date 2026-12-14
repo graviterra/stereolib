@@ -1,0 +1,67 @@
+{
+  "first_failure_by_slot_count": [
+    {
+      "joint_signs": 0,
+      "missing_pair": 0,
+      "missing_quartet": 0,
+      "pair_signs": 0,
+      "volume": 1
+    },
+    {
+      "joint_signs": 0,
+      "missing_pair": 0,
+      "missing_quartet": 0,
+      "pair_signs": 0,
+      "volume": 15
+    },
+    {
+      "joint_signs": 0,
+      "missing_pair": 0,
+      "missing_quartet": 0,
+      "pair_signs": 0,
+      "volume": 120
+    },
+    {
+      "joint_signs": 7,
+      "missing_pair": 0,
+      "missing_quartet": 0,
+      "pair_signs": 0,
+      "volume": 673
+    },
+    {
+      "joint_signs": 119,
+      "missing_pair": 0,
+      "missing_quartet": 0,
+      "pair_signs": 21,
+      "volume": 2920
+    },
+    {
+      "joint_signs": 0,
+      "missing_pair": 126,
+      "missing_quartet": 0,
+      "pair_signs": 21,
+      "volume": 11481
+    },
+    {
+      "joint_signs": 0,
+      "missing_pair": 42,
+      "missing_quartet": 0,
+      "pair_signs": 0,
+      "volume": 38718
+    }
+  ],
+  "first_failure_totals": {
+    "joint_signs": 126,
+    "missing_pair": 168,
+    "missing_quartet": 0,
+    "pair_signs": 42,
+    "volume": 53928
+  },
+  "multisets": 54264,
+  "slots_by_active_colors": {
+    "4": 7,
+    "6": 7,
+    "7": 1
+  },
+  "survivors": 0
+}

@@ -1,0 +1,14 @@
+{
+  "1+7": {
+    "labeled_depths": 4347,
+    "support_multisets": 147,
+    "disjoint_assignments": 3948,
+    "surviving_plane_test": 0
+  },
+  "3+5": {
+    "labeled_depths": 225,
+    "support_multisets": 60,
+    "disjoint_assignments": 576,
+    "surviving_plane_test": 0
+  }
+}

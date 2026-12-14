@@ -1,0 +1,492 @@
+{
+  "within_pair": 2,
+  "profiles": [
+    {
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "nodes": 33,
+      "deepest": 2,
+      "phases": [
+        6,
+        23,
+        18
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "nodes": 285,
+      "deepest": 24,
+      "phases": [
+        17,
+        18,
+        29,
+        30,
+        33,
+        34,
+        45,
+        46,
+        6,
+        9,
+        53,
+        58,
+        5,
+        10,
+        54,
+        57,
+        20,
+        23,
+        24,
+        27,
+        36,
+        39,
+        40,
+        43,
+        3
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "nodes": 17,
+      "deepest": 1,
+      "phases": [
+        20,
+        23
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "nodes": 2,
+      "deepest": 1,
+      "phases": [
+        17,
+        20
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "nodes": 5,
+      "deepest": 1,
+      "phases": [
+        6,
+        20
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "nodes": 285,
+      "deepest": 24,
+      "phases": [
+        17,
+        18,
+        29,
+        30,
+        33,
+        34,
+        45,
+        46,
+        6,
+        9,
+        53,
+        58,
+        5,
+        10,
+        54,
+        57,
+        20,
+        23,
+        24,
+        27,
+        36,
+        39,
+        40,
+        43,
+        3
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "nodes": 5,
+      "deepest": 1,
+      "phases": [
+        20,
+        23
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "nodes": 2,
+      "deepest": 1,
+      "phases": [
+        17,
+        23
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "nodes": 3,
+      "deepest": 2,
+      "phases": [
+        23,
+        20,
+        5
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "nodes": 4,
+      "deepest": 2,
+      "phases": [
+        5,
+        6,
+        23
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "empty_phase": 3,
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "nodes": 2,
+      "deepest": 1,
+      "phases": [
+        23,
+        6
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "nodes": 1,
+      "deepest": 0,
+      "phases": [
+        5
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "empty_phase": 3,
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "empty_phase": 23,
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "empty_phase": 23,
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "empty_phase": 3,
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "nodes": 2,
+      "deepest": 1,
+      "phases": [
+        23,
+        5
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "nodes": 1,
+      "deepest": 0,
+      "phases": [
+        5
+      ],
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "empty_phase": 3,
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "empty_phase": 23,
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "empty_phase": 23,
+      "survivors": 0
+    },
+    {
+      "profile": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "empty_phase": 3,
+      "survivors": 0
+    }
+  ]
+}

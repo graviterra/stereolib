@@ -1,0 +1,46 @@
+{
+  "2": {
+    "multisets": 3,
+    "nonzero": 2
+  },
+  "3": {
+    "multisets": 10,
+    "nonzero": 4
+  },
+  "4": {
+    "multisets": 35,
+    "nonzero": 10
+  },
+  "2 x 2": {
+    "multisets": 35,
+    "nonzero": 11
+  },
+  "5": {
+    "multisets": 126,
+    "nonzero": 26
+  },
+  "7": {
+    "multisets": 1716,
+    "nonzero": 246
+  },
+  "8": {
+    "multisets": 6435,
+    "nonzero": 810
+  },
+  "4 x 2": {
+    "multisets": 6435,
+    "nonzero": 819
+  },
+  "2 x 2 x 2": {
+    "multisets": 6435,
+    "nonzero": 835
+  },
+  "9": {
+    "multisets": 24310,
+    "nonzero": 2704
+  },
+  "3 x 3": {
+    "multisets": 24310,
+    "nonzero": 2710
+  }
+}

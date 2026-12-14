@@ -1,0 +1,28 @@
+Running as unit: <bounded scope>
+<bounded scope>
+4294967296
+0
+bounded Lean build: exact topological plan contains 2 modules
+bounded Lean build: dependency selection contains 2 modules
+bounded Lean build: [1/2] cached TetraStereo/KernelOnly.lean
+bounded Lean build: [2/2] TetraStereo/Combinatorics/ContactCellDiameter.lean
+warning: mathlib: repository './.lake/packages/mathlib' has local changes
+warning: plausible: repository './.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository './.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository './.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository './.lake/packages/proofwidgets' has local changes
+warning: aesop: repository './.lake/packages/aesop' has local changes
+warning: Qq: repository './.lake/packages/Qq' has local changes
+warning: batteries: repository './.lake/packages/batteries' has local changes
+warning: Cli: repository './.lake/packages/Cli' has local changes
+✔ [964/964] Built TetraStereo.Combinatorics.ContactCellDiameter (1.3s)
+Build completed successfully (964 jobs).
+bounded Lean build: completed [2/2] modules
+
+bounded Lean build: exact topological plan contains 2 modules
+bounded Lean build: dependency selection contains 2 modules
+  TetraStereo.KernelOnly
+  TetraStereo.Combinatorics.ContactCellDiameter
+
+dac1bb634a71d1d939359ad62f8fb9b0935bd8d9b01aa7bb0a5ca3e23ebbc5f7  TetraStereo/Combinatorics/ContactCellDiameter.lean
+e39d1519ee8ef17afe2260ae77244ba433872f115d8506a0c6830823bcd70bf9  .lake/build/lib/lean/TetraStereo/Combinatorics/ContactCellDiameter.olean

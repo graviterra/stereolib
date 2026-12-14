@@ -1,0 +1,27 @@
+4fc2c1d471f66cf2ae87bfc2e8c0ef205897d05a876c4d2548495cde5495c72c  TetraStereo/KernelOnly.lean
+f91358dee24e675f3548781209b2d85a898f1319d110c199208e3a273ddda408  TetraStereo/Combinatorics/ContactPuncturedProduct.lean
+c42a45a7e18b122c6fc1d46d0c132f85ed6218836553cc7e9e50385d20ec88e9  .lake/build/lib/lean/TetraStereo/Combinatorics/ContactPuncturedProduct.olean
+bounded Lean build: exact topological plan contains 2 modules
+bounded Lean build: dependency selection contains 2 modules
+  TetraStereo.KernelOnly
+  TetraStereo.Combinatorics.ContactPuncturedProduct
+Running as unit: <bounded scope>
+<bounded scope>
+4294967296
+0
+bounded Lean build: exact topological plan contains 2 modules
+bounded Lean build: dependency selection contains 2 modules
+bounded Lean build: [1/2] cached TetraStereo/KernelOnly.lean
+bounded Lean build: [2/2] TetraStereo/Combinatorics/ContactPuncturedProduct.lean
+warning: mathlib: repository '<project>/.lake/packages/mathlib' has local changes
+warning: plausible: repository '<project>/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '<project>/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '<project>/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '<project>/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '<project>/.lake/packages/aesop' has local changes
+warning: Qq: repository '<project>/.lake/packages/Qq' has local changes
+warning: batteries: repository '<project>/.lake/packages/batteries' has local changes
+warning: Cli: repository '<project>/.lake/packages/Cli' has local changes
+✔ [1198/1198] Built TetraStereo.Combinatorics.ContactPuncturedProduct (1.9s)
+Build completed successfully (1198 jobs).
+bounded Lean build: completed [2/2] modules

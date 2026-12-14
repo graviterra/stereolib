@@ -1,0 +1,13 @@
+Lift dimensions 13 and 14, target length 10, missing directions 8 allowed lifts 279
+Maximal projected shapes {20: 32, 24: 48, 28: 14, 30: 4, 32: 99, 33: 4, 34: 4, 36: 1}
+Excluded 39 2827
+Excluded 51 2827
+Excluded 135 2827
+Excluded 147 2827
+Excluded 365 3269
+Excluded 378 3269
+Excluded 462 3269
+Excluded 473 3269
+Remaining covering family 15906
+Calls by sets remaining {2: 13630215, 3: 3411251, 4: 279386, 5: 12104, 6: 153}
+All gauge orbits excluded for the stated witness
