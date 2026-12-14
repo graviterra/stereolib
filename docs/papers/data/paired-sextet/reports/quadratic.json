@@ -1,0 +1,21 @@
+{
+  "binary": {
+    "(2, 8, 8)": 2,
+    "(3, 10, 8)": 3,
+    "(3, 8, 6)": 2,
+    "(3, 8, 7)": 4,
+    "(3, 9, 7)": 4,
+    "(3, 9, 8)": 3,
+    "partitions": 17,
+    "small": 3
+  },
+  "cube": 0,
+  "rectangle": 12,
+  "ternary": {
+    "formal support": 2121,
+    "normalized patterns": 2214,
+    "partitions": 184,
+    "support": 6881,
+    "swaps": 12
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "nodes": 2,
+    "height": 1,
+    "signs_per_table": 256,
+    "real_rank": 30,
+    "binary_rank": 29,
+    "cyclic_order": 2,
+    "parity_on_generator": [
+      0,
+      1
+    ]
+  },
+  {
+    "nodes": 2,
+    "height": 2,
+    "signs_per_table": 256,
+    "real_rank": 30,
+    "binary_rank": 29,
+    "cyclic_order": 4,
+    "parity_on_generator": [
+      0,
+      1
+    ]
+  },
+  {
+    "nodes": 2,
+    "height": 3,
+    "signs_per_table": 1024,
+    "real_rank": 62,
+    "binary_rank": 61,
+    "cyclic_order": 8,
+    "parity_on_generator": [
+      0,
+      1
+    ]
+  },
+  {
+    "nodes": 2,
+    "height": 4,
+    "signs_per_table": 1024,
+    "real_rank": 62,
+    "binary_rank": 61,
+    "cyclic_order": 16,
+    "parity_on_generator": [
+      0,
+      1
+    ]
+  },
+  {
+    "nodes": 3,
+    "height": 2,
+    "signs_per_table": 4096,
+    "real_rank": 60,
+    "binary_rank": 59,
+    "cyclic_order": 4,
+    "parity_on_generator": [
+      0,
+      1
+    ]
+  }
+]

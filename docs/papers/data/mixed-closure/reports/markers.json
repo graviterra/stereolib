@@ -1,0 +1,19 @@
+{
+  "constant": {
+    "1": 1,
+    "4": 2,
+    "zero": 14
+  },
+  "even": {
+    "charts": 141,
+    "formal": 22048,
+    "rays": 1941,
+    "signatures": 1010688
+  },
+  "odd": {
+    "charts": 1,
+    "formal": 1152,
+    "rays": 27,
+    "signatures": 3072
+  }
+}

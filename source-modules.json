@@ -88,6 +88,7 @@
     "TetraStereo.Combinatorics.ContactSeven",
     "TetraStereo.Combinatorics.ContactSevenChain",
     "TetraStereo.Combinatorics.ContactSevenSecond",
+    "TetraStereo.Combinatorics.ContactSextetMatch",
     "TetraStereo.Combinatorics.ContactShadow",
     "TetraStereo.Combinatorics.ContactSimplex",
     "TetraStereo.Combinatorics.ContactSix",

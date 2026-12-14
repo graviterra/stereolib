@@ -4,6 +4,40 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
 
+## When every piece passes
+
+[Research note](docs/research-notes/join-note.pdf) · [Four replays and proof sources](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/join-parity.zip) · [Integer reduction](validation/ring-chronology/check_ring_join_group.py) · [Results](docs/papers/data/join-parity/reports/)
+
+A site reads 1 if its two signs differ. The question concerns the **integer points of the real span** of the sign rows. Does every such point have even coordinate sum? A join matches two signs shared by neighbouring pieces, then removes the shared coordinates. An integral result can require fractional values in the coordinates that were removed.
+
+### The same observations, two different answers
+
+In the depth-four example there are ten observed pairs and additional unobserved arms. Both systems give every even ten-bit word once up to global reversal. A change in the signs at one observed pair leaves its disagreement bit unchanged on every row.
+
+| Measurement | Original pair | Changed pair |
+| --- | ---: | ---: |
+| Even words / oriented signings | 512 / 1,024 | 512 / 1,024 |
+| Real rank / binary difference rank | 62 / 61 | 62 / 61 |
+| Integer points modulo the lattice of sign half-differences | ℤ/16ℤ | ℤ/16ℤ |
+| Distinguished element in the dual group | 0 | 8 |
+| An integer point with odd sum | Impossible | Possible, with shared denominator 16 |
+
+Here is how the test works when every piece passes locally. Restrict the integer equations of each piece to the coordinates it shares with neighbours. Sum the resulting lattices in common edge coordinates to form `K`. Choose one equation with all coefficients odd at each vertex. The sum `b` of their restrictions is even because every shared sign is counted twice. Changing the choices alters `b/2` by an element of `K`. The class **θ = [b/2]** belongs to the torsion subgroup of the quotient by `K`. It vanishes exactly when the joined system preserves parity. For nonzero θ, the least denominator depth is one plus the largest s for which θ is divisible by 2ˢ in this finite group.
+
+For the table above, a basis for `K` is **(1, 15), (0, 16)**. Add the two coordinates modulo 16 to read a class. Section 4 gives the local coefficient sums modulo 32 as 0 and 16 for the two choices. Adding two unchanged restrictions and halving gives 0 modulo 16. Changing one gives 8. Changing both gives 0 again. The [raw row calculation](docs/papers/data/join-parity/reports/group.json) computes the character on a generator independently. Section 3 explains why the two groups in this example are dual and how local indices enter in general.
+
+With hidden arms the [construction](tools/ring_join_depth.py) works on **every finite tree with at least one edge** and every positive depth. An odd number of changed vertices causes failure only on the complete tree. Every proper connected subtree still passes when exposed markers count as exterior arms. These are written theorems. The [tree test](tools/ring_tree_parity.py) and [two-piece test](tools/ring_join_parity.py) have finite replays covering five trees, their 64 nonempty proper connected subtrees, ten selected depths through 16 and 360 seeded joins. No extra sign solution or molecular geometry follows from the odd integer point.
+
+### What full observation changes
+
+Here every arm belongs to an observed pair. The sign solutions of a common homogeneous linear system must give each even word exactly once up to reversal and no odd words. The **binary excess** is the binary difference rank minus the number of sites. A rank gap means the real rank is larger than the binary rank.
+
+* [Two bits across a ring cut](docs/research-notes/two-bit-note.pdf) finds every parity cut from the full sign table. Under uniform sampling the two sides share at least two bits of information. At equality each side’s readings determine its signs up to reversal. The [factorization tool](tools/ring_parity_cuts.py) recovers a tree of pieces. Three fourteen-site wirings were [checked on all 8,191 cuts each](docs/papers/data/mixed-closure/reports/parity-cuts.json).
+* At excess three, if the binary span of differences contains the reversal of the two marked arms alone, the real span contains a vector with **zero on those two arms and signs everywhere else**. Two such sides cannot make a genuine parity cut. Through **parent excess four**, joining two children without a rank gap cannot create a gap. After suppressing freely reversible shared pairs, a cut with at least two sites on each side needs **at least thirteen sites**. Attainment at thirteen remains open. The sixteen-site bound needs the additional partner hypotheses of Section 7.
+* [Six-row failures](docs/research-notes/paired-note.pdf) and [the mixed-product argument](docs/research-notes/mixed-note.pdf) constrain a possible rank gap at excess three to **11–115 sites** after suppression, or **11–92** if the specified redrawing that preserves degree parity is allowed. A rank gap alone does not prove a parity failure. [Six-row computations](docs/papers/data/paired-sextet/reports/) · [Mixed-product computations](docs/papers/data/mixed-closure/reports/)
+
+**Open question.** At a genuine cut with all arms observed and locally passing pieces, can θ be nonzero? An irreducible system without a nontrivial cut needs a separate argument. The general tree and full-observation theorems are written arguments with finite checks. The local Lean statements below cover a narrower part of the six-row argument. Universal chemical correctness remains open.
+
 ## What seven sites can hide
 
 [Mathematical guide](docs/research-notes/mathematics.md) · [Three-page note](docs/research-notes/columns-note.pdf) · [Interactive experiment and study package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip)
@@ -22,6 +56,7 @@ The [coordinate study](validation/ring-chronology/check_seven_sections.py) uses 
 | [ContactSevenSecond](TetraStereo/Combinatorics/ContactSevenSecond.lean) | 10 | B and every two-site extension |
 | [ContactSevenChain](TetraStereo/Combinatorics/ContactSevenChain.lean) | 23 | Switching, inverse chain codes, terminal reversal and derivative product |
 | [ContactSixRows](TetraStereo/Combinatorics/ContactSixRows.lean) | 9 | Six-row halving and a sixteen-arm obstruction under even-weight hypotheses |
+| [ContactSextetMatch](TetraStereo/Combinatorics/ContactSextetMatch.lean) | 10 | Exchanging and repartitioning pairs in a failing sextet and the resulting sign patterns in each cell. [Build record](docs/papers/data/paired-sextet/checks/matching-verified.txt) |
 | [ContactSlices](TetraStereo/Combinatorics/ContactSlices.lean) | 5 | A nonzero function of degree at most d confined to a cube slice forces the defining affine form to use at most 2d coordinates |
 | [ContactReplacement](TetraStereo/Combinatorics/ContactReplacement.lean) | 8 | Exact covers, substitution and zero-level orientations |
 | [ContactArrows](TetraStereo/Combinatorics/ContactArrows.lean) | 7 | Conditional directed-graph bounds |
@@ -30,9 +65,11 @@ The [slice support theorem](https://arxiv.org/pdf/2310.13277#page=2) of Linial a
 
 [Seven-site build records](docs/papers/data/seven-columns/checks/) · [Replacement records](docs/papers/data/rigid-signs/checks/) · [Exact-cover argument](docs/research-notes/rigid-note.pdf) · [Replacement replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rigid-signs.zip)
 
-The lower bound of six sample rows in the note is a written argument about separating columns. The six-row Lean lemma above concerns a different integer-lattice obstruction. Both equations have odd coefficients, so neither loses parity on the integer span test. Whether unique lifts can lose the sole global parity remains open. The [restricted census](validation/ring-chronology/check_seven_extensions.cpp) assumes a missing two-site pattern, which excludes B. The [unrestricted classification](docs/research-notes/seven-note.pdf) covers sign points of real homogeneous linear systems at seven paired sites, with a unique lift up to reversal for every even report and none for any odd report. Up to switches, site permutation and arm exchange, the three families are the cycle, A and B. This result leaves physical stability open.
+The lower bound of six sample rows in the note is a written argument about separating columns. The six-row Lean lemma above concerns a different integer-lattice obstruction. Both equations have odd coefficients, so neither loses parity on the integer span test. Whether unique lifts can lose the sole global parity when every arm is observed remains open. The [restricted census](validation/ring-chronology/check_seven_extensions.cpp) assumes a missing two-site pattern, which excludes B. The [unrestricted classification](docs/research-notes/seven-note.pdf) covers sign points of real homogeneous linear systems at seven paired sites, with a unique lift up to reversal for every even report and none for any odd report. Up to switches, site permutation and arm exchange, the three families are the cycle, A and B. This result leaves physical stability open.
 
-The [census](validation/ring-chronology/check_seven_census.cpp) has 1,900 starting cases. Its [351 terminal outcomes](docs/papers/data/seven-columns/reports/census.txt) include two cycle outcomes, 229 for A and 120 for B. These counts include repetitions. Section 5 gives the reduction without a coefficient cutoff. The [standalone package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/cut-compression.zip) includes every range, the [product test](validation/ring-chronology/check_seven_products.py) and the underlying sources. Both classifications use written and computational arguments. Section 15 identifies the Lean results. Loss of integer parity in this model requires at least eight sites, and through nine it requires binary excess at least four.
+The [census](validation/ring-chronology/check_seven_census.cpp) has 1,900 starting cases. Its [351 terminal outcomes](docs/papers/data/seven-columns/reports/census.txt) include two cycle outcomes, 229 for A and 120 for B. These counts include repetitions. Section 5 gives the reduction without a coefficient cutoff. The [standalone package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/cut-compression.zip) includes every range, the [product test](validation/ring-chronology/check_seven_products.py) and the underlying sources. Both classifications use written and computational arguments. Section 17 identifies the Lean results. Loss of integer parity in this fully observed model requires at least eight sites, and [through ten](docs/research-notes/paired-note.pdf) it requires binary excess at least four.
+
+A stronger observation reveals the complete signing for a chosen even reading. [Section 13](docs/research-notes/seven-note.pdf) proves recovery in as many adaptive observations as the real dimension. At bounded binary excess the optimal expected number grows logarithmically in the number of sites. The [decoder](tools/ring_lift_recovery.py) assumes the model and uniqueness. Its [replay](validation/ring-chronology/check_ring_lift_recovery.py) includes three [4,096-site trials](docs/papers/data/seven-columns/reports/recovery.json) using 31, 105 and 106 observations. Computation time can still be exponential.
 
 ## Four reports and the hidden signs of rings
 
@@ -53,7 +90,7 @@ On B the missing marking `01001111` forces agreement at site 1. Two independent 
 
 [Four-point sums and the uniqueness of ring lifts](docs/research-notes/unique-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/unique-sections.zip)
 
-Assume precisely the even E/Z words occur, each with a unique assignment of depth signs up to simultaneous reversal. Drawing B above allows multiple assignments. In the unique case an integer relaxation that loses parity would require a forest of at least seven trees after merging arms with identical signs, at least three extra independent binary dimensions and real span dimension at least `n+4`. The [integer search](validation/ring-chronology/check_unique_parity.py) through six sites finds only the signed cycle up to symmetry. Its [six-site case](docs/papers/data/unique-sections/reports/unique.json) covers 524,288 normalized matrices in 928 orbits and 493,457 search states. The existence of a unique-lift system that loses this integer parity remains open.
+Assume precisely the even E/Z words occur, each with a unique assignment of depth signs up to simultaneous reversal. Drawing B above allows multiple assignments. In the unique case an integer relaxation that loses parity would require a forest of at least seven trees after merging arms with identical signs, at least three extra independent binary dimensions and real span dimension at least `n+4`. The [integer search](validation/ring-chronology/check_unique_parity.py) through six sites finds only the signed cycle up to symmetry. Its [six-site case](docs/papers/data/unique-sections/reports/unique.json) covers 524,288 normalized matrices in 928 orbits and 493,457 search states. With all arms observed, the existence of a unique-lift system that loses this integer parity remains open.
 
 [Sharp four-point bounds and the hidden signs of rings](docs/research-notes/limit-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/dillon-limit.zip)
 
@@ -1167,8 +1204,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 5,025 maintained Lean modules.
-The original umbrella brings the package total to 5,026 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 5,026 maintained Lean modules.
+The original umbrella brings the package total to 5,027 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

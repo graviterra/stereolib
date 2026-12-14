@@ -1,0 +1,1070 @@
+{
+  "raw": 282475249,
+  "normalized": 1688782,
+  "marked_orbits": 2954,
+  "admissible_marks": 492,
+  "indexed_words": 260725,
+  "graphs": 108,
+  "by_rank": {
+    "2": 1,
+    "3": 107
+  },
+  "witness_histogram": {
+    "4": 1,
+    "6": 2,
+    "8": 5,
+    "10": 3,
+    "12": 7,
+    "14": 6,
+    "16": 25,
+    "18": 6,
+    "20": 9,
+    "22": 8,
+    "24": 17,
+    "26": 2,
+    "28": 13,
+    "30": 4,
+    "32": 27,
+    "40": 4,
+    "48": 13,
+    "64": 4
+  },
+  "projected_ranks": {
+    "1": 1,
+    "2": 1,
+    "3": 4,
+    "4": 19,
+    "5": 50,
+    "6": 33
+  },
+  "marked_projected_ranks": {
+    "1": 1,
+    "2": 1,
+    "3": 7,
+    "4": 42,
+    "5": 180,
+    "6": 261
+  },
+  "representatives": [
+    {
+      "word": "1111222333",
+      "rank": 2,
+      "marks": 1,
+      "projected_rank": 5,
+      "failures": [
+        32
+      ]
+    },
+    {
+      "word": "1111222334",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        24
+      ]
+    },
+    {
+      "word": "1111222344",
+      "rank": 3,
+      "marks": 5,
+      "projected_rank": 5,
+      "failures": [
+        20
+      ]
+    },
+    {
+      "word": "1111222345",
+      "rank": 3,
+      "marks": 5,
+      "projected_rank": 6,
+      "failures": [
+        20
+      ]
+    },
+    {
+      "word": "1111222346",
+      "rank": 3,
+      "marks": 7,
+      "projected_rank": 6,
+      "failures": [
+        22
+      ]
+    },
+    {
+      "word": "1111222444",
+      "rank": 3,
+      "marks": 3,
+      "projected_rank": 4,
+      "failures": [
+        20
+      ]
+    },
+    {
+      "word": "1111222445",
+      "rank": 3,
+      "marks": 4,
+      "projected_rank": 5,
+      "failures": [
+        20
+      ]
+    },
+    {
+      "word": "1111222446",
+      "rank": 3,
+      "marks": 8,
+      "projected_rank": 5,
+      "failures": [
+        24
+      ]
+    },
+    {
+      "word": "1111222447",
+      "rank": 3,
+      "marks": 8,
+      "projected_rank": 4,
+      "failures": [
+        24,
+        24,
+        32
+      ]
+    },
+    {
+      "word": "1111222456",
+      "rank": 3,
+      "marks": 16,
+      "projected_rank": 5,
+      "failures": [
+        28
+      ]
+    },
+    {
+      "word": "1111224433",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 4,
+      "failures": [
+        32
+      ]
+    },
+    {
+      "word": "1111224436",
+      "rank": 3,
+      "marks": 5,
+      "projected_rank": 5,
+      "failures": [
+        28
+      ]
+    },
+    {
+      "word": "1111224466",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 4,
+      "failures": [
+        32
+      ]
+    },
+    {
+      "word": "1111224467",
+      "rank": 3,
+      "marks": 4,
+      "projected_rank": 4,
+      "failures": [
+        40
+      ]
+    },
+    {
+      "word": "1111224477",
+      "rank": 3,
+      "marks": 4,
+      "projected_rank": 3,
+      "failures": [
+        32,
+        32,
+        48
+      ]
+    },
+    {
+      "word": "1111224533",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 4,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1111224534",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1111224536",
+      "rank": 3,
+      "marks": 3,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1111224546",
+      "rank": 3,
+      "marks": 11,
+      "projected_rank": 6,
+      "failures": [
+        22
+      ]
+    },
+    {
+      "word": "1111224566",
+      "rank": 3,
+      "marks": 5,
+      "projected_rank": 5,
+      "failures": [
+        20
+      ]
+    },
+    {
+      "word": "1111224633",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 4,
+      "failures": [
+        16,
+        24,
+        24
+      ]
+    },
+    {
+      "word": "1111224647",
+      "rank": 3,
+      "marks": 5,
+      "projected_rank": 6,
+      "failures": [
+        26
+      ]
+    },
+    {
+      "word": "1111224657",
+      "rank": 3,
+      "marks": 7,
+      "projected_rank": 5,
+      "failures": [
+        30,
+        30,
+        32
+      ]
+    },
+    {
+      "word": "1111246642",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 3,
+      "failures": [
+        32
+      ]
+    },
+    {
+      "word": "1111246643",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 4,
+      "failures": [
+        24
+      ]
+    },
+    {
+      "word": "1111246653",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 4,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1111246753",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 4,
+      "failures": [
+        8
+      ]
+    },
+    {
+      "word": "1111247742",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 2,
+      "failures": [
+        32,
+        32,
+        64
+      ]
+    },
+    {
+      "word": "1112223444",
+      "rank": 3,
+      "marks": 13,
+      "projected_rank": 6,
+      "failures": [
+        22
+      ]
+    },
+    {
+      "word": "1112223455",
+      "rank": 3,
+      "marks": 4,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112223457",
+      "rank": 3,
+      "marks": 7,
+      "projected_rank": 6,
+      "failures": [
+        18
+      ]
+    },
+    {
+      "word": "1112224433",
+      "rank": 3,
+      "marks": 3,
+      "projected_rank": 5,
+      "failures": [
+        24
+      ]
+    },
+    {
+      "word": "1112224436",
+      "rank": 3,
+      "marks": 22,
+      "projected_rank": 6,
+      "failures": [
+        22
+      ]
+    },
+    {
+      "word": "1112224477",
+      "rank": 3,
+      "marks": 8,
+      "projected_rank": 5,
+      "failures": [
+        24
+      ]
+    },
+    {
+      "word": "1112224533",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112224534",
+      "rank": 3,
+      "marks": 4,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112224535",
+      "rank": 3,
+      "marks": 9,
+      "projected_rank": 6,
+      "failures": [
+        18
+      ]
+    },
+    {
+      "word": "1112224536",
+      "rank": 3,
+      "marks": 4,
+      "projected_rank": 6,
+      "failures": [
+        14
+      ]
+    },
+    {
+      "word": "1112224544",
+      "rank": 3,
+      "marks": 7,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112224546",
+      "rank": 3,
+      "marks": 9,
+      "projected_rank": 6,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112224547",
+      "rank": 3,
+      "marks": 22,
+      "projected_rank": 6,
+      "failures": [
+        22
+      ]
+    },
+    {
+      "word": "1112224556",
+      "rank": 3,
+      "marks": 11,
+      "projected_rank": 6,
+      "failures": [
+        22
+      ]
+    },
+    {
+      "word": "1112224566",
+      "rank": 3,
+      "marks": 9,
+      "projected_rank": 6,
+      "failures": [
+        14
+      ]
+    },
+    {
+      "word": "1112224577",
+      "rank": 3,
+      "marks": 13,
+      "projected_rank": 6,
+      "failures": [
+        22
+      ]
+    },
+    {
+      "word": "1112224656",
+      "rank": 3,
+      "marks": 26,
+      "projected_rank": 6,
+      "failures": [
+        26
+      ]
+    },
+    {
+      "word": "1112224667",
+      "rank": 3,
+      "marks": 4,
+      "projected_rank": 6,
+      "failures": [
+        28
+      ]
+    },
+    {
+      "word": "1112224733",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        20,
+        20,
+        32
+      ]
+    },
+    {
+      "word": "1112224734",
+      "rank": 3,
+      "marks": 10,
+      "projected_rank": 6,
+      "failures": [
+        18
+      ]
+    },
+    {
+      "word": "1112224735",
+      "rank": 3,
+      "marks": 8,
+      "projected_rank": 6,
+      "failures": [
+        30
+      ]
+    },
+    {
+      "word": "1112224744",
+      "rank": 3,
+      "marks": 7,
+      "projected_rank": 5,
+      "failures": [
+        18
+      ]
+    },
+    {
+      "word": "1112224746",
+      "rank": 3,
+      "marks": 11,
+      "projected_rank": 6,
+      "failures": [
+        18
+      ]
+    },
+    {
+      "word": "1112224747",
+      "rank": 3,
+      "marks": 14,
+      "projected_rank": 5,
+      "failures": [
+        28
+      ]
+    },
+    {
+      "word": "1112224755",
+      "rank": 3,
+      "marks": 3,
+      "projected_rank": 5,
+      "failures": [
+        32
+      ]
+    },
+    {
+      "word": "1112224766",
+      "rank": 3,
+      "marks": 5,
+      "projected_rank": 6,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112244562",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        24
+      ]
+    },
+    {
+      "word": "1112244563",
+      "rank": 3,
+      "marks": 4,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112244566",
+      "rank": 3,
+      "marks": 9,
+      "projected_rank": 6,
+      "failures": [
+        18
+      ]
+    },
+    {
+      "word": "1112244572",
+      "rank": 3,
+      "marks": 5,
+      "projected_rank": 5,
+      "failures": [
+        32
+      ]
+    },
+    {
+      "word": "1112244573",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        24
+      ]
+    },
+    {
+      "word": "1112244663",
+      "rank": 3,
+      "marks": 7,
+      "projected_rank": 5,
+      "failures": [
+        20
+      ]
+    },
+    {
+      "word": "1112244677",
+      "rank": 3,
+      "marks": 6,
+      "projected_rank": 6,
+      "failures": [
+        22
+      ]
+    },
+    {
+      "word": "1112244772",
+      "rank": 3,
+      "marks": 3,
+      "projected_rank": 4,
+      "failures": [
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "word": "1112245452",
+      "rank": 3,
+      "marks": 3,
+      "projected_rank": 4,
+      "failures": [
+        24
+      ]
+    },
+    {
+      "word": "1112245453",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 4,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112245455",
+      "rank": 3,
+      "marks": 3,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112245456",
+      "rank": 3,
+      "marks": 3,
+      "projected_rank": 4,
+      "failures": [
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "word": "1112245457",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112245473",
+      "rank": 3,
+      "marks": 4,
+      "projected_rank": 5,
+      "failures": [
+        14
+      ]
+    },
+    {
+      "word": "1112245475",
+      "rank": 3,
+      "marks": 8,
+      "projected_rank": 6,
+      "failures": [
+        14
+      ]
+    },
+    {
+      "word": "1112245477",
+      "rank": 3,
+      "marks": 7,
+      "projected_rank": 6,
+      "failures": [
+        14
+      ]
+    },
+    {
+      "word": "1112245673",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112247472",
+      "rank": 3,
+      "marks": 3,
+      "projected_rank": 4,
+      "failures": [
+        24
+      ]
+    },
+    {
+      "word": "1112247475",
+      "rank": 3,
+      "marks": 4,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112247562",
+      "rank": 3,
+      "marks": 3,
+      "projected_rank": 5,
+      "failures": [
+        28
+      ]
+    },
+    {
+      "word": "1112247652",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        12
+      ]
+    },
+    {
+      "word": "1112247653",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 5,
+      "failures": [
+        8
+      ]
+    },
+    {
+      "word": "1112247655",
+      "rank": 3,
+      "marks": 5,
+      "projected_rank": 6,
+      "failures": [
+        10
+      ]
+    },
+    {
+      "word": "1112445455",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112445457",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 6,
+      "failures": [
+        12
+      ]
+    },
+    {
+      "word": "1112445477",
+      "rank": 3,
+      "marks": 3,
+      "projected_rank": 6,
+      "failures": [
+        10
+      ]
+    },
+    {
+      "word": "1112445677",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        10
+      ]
+    },
+    {
+      "word": "1112446756",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112446757",
+      "rank": 3,
+      "marks": 3,
+      "projected_rank": 6,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1112447655",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 5,
+      "failures": [
+        8
+      ]
+    },
+    {
+      "word": "1112447656",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        12
+      ]
+    },
+    {
+      "word": "1112447657",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 6,
+      "failures": [
+        8
+      ]
+    },
+    {
+      "word": "1112456775",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1122344663",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 3,
+      "failures": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "word": "1122345763",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 4,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1122345764",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1122346573",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 1,
+      "failures": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "word": "1122346574",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 4,
+      "failures": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "word": "1122445675",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        12
+      ]
+    },
+    {
+      "word": "1122445677",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        12
+      ]
+    },
+    {
+      "word": "1122445765",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 4,
+      "failures": [
+        12
+      ]
+    },
+    {
+      "word": "1122445767",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        12
+      ]
+    },
+    {
+      "word": "1122446575",
+      "rank": 3,
+      "marks": 3,
+      "projected_rank": 5,
+      "failures": [
+        20
+      ]
+    },
+    {
+      "word": "1122446756",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 4,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1122446757",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        16
+      ]
+    },
+    {
+      "word": "1123426346",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        24
+      ]
+    },
+    {
+      "word": "1123426735",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 5,
+      "failures": [
+        6
+      ]
+    },
+    {
+      "word": "1123426765",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 6,
+      "failures": [
+        6
+      ]
+    },
+    {
+      "word": "1123427346",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 5,
+      "failures": [
+        32
+      ]
+    },
+    {
+      "word": "1123427456",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 6,
+      "failures": [
+        14
+      ]
+    },
+    {
+      "word": "1123446756",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 5,
+      "failures": [
+        8
+      ]
+    },
+    {
+      "word": "1123476765",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 6,
+      "failures": [
+        4
+      ]
+    },
+    {
+      "word": "1124327467",
+      "rank": 3,
+      "marks": 2,
+      "projected_rank": 6,
+      "failures": [
+        30
+      ]
+    },
+    {
+      "word": "1124367675",
+      "rank": 3,
+      "marks": 1,
+      "projected_rank": 3,
+      "failures": [
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ]
+    }
+  ]
+}

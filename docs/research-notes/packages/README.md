@@ -12,7 +12,10 @@ These public editions preserve the study data and replay inputs. The guides poin
 
 | Study and PDF | Download | Guide |
 | --- | --- | --- |
-| [The same ring readings without shared signs](../seven-note.pdf) | [ZIP · 1178 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/cut-compression.zip) | `README.md` |
+| [When every proper piece preserves parity](../join-note.pdf) | [ZIP · 3.46 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/join-parity.zip) | `README.md` |
+| [Two bits across a ring cut](../two-bit-note.pdf) and [Which hidden signs must change together?](../mixed-note.pdf) | [ZIP · 2.72 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/mixed-closure.zip) | `README.md` |
+| [How a six-row failure spreads through a ring](../paired-note.pdf) | [ZIP · 1.85 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/paired-sextet.zip) | `README.md` |
+| [The same ring readings without shared signs](../seven-note.pdf) | [ZIP · 1.26 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/cut-compression.zip) | `README.md` |
 | [Seven readings, fourteen signs and six witnesses](../columns-note.pdf) | [ZIP · 262 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip) | `README.md` |
 | [Replacing part of a ring by its exact covers](../rigid-note.pdf) | [ZIP · 1.94 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rigid-signs.zip) | `README.md` |
 | [Four reports cancel. One site stands out.](../quartets-note.pdf) | [ZIP · 81 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-quartets.zip) | `README.md` |

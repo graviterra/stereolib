@@ -1,0 +1,191 @@
+{
+  "A": {
+    "initial_link_counts": {
+      "0": 182,
+      "1": 182,
+      "2": 84
+    },
+    "stars": 448,
+    "subdivisions": [
+      {
+        "dimension": 13,
+        "observations": 13,
+        "rank_queries": 2,
+        "rejected_links": 0,
+        "replayed_words": 64,
+        "seed": 7,
+        "sites": 7
+      },
+      {
+        "dimension": 16,
+        "observations": 19,
+        "rank_queries": 2,
+        "rejected_links": 0,
+        "replayed_words": 512,
+        "seed": 10,
+        "sites": 10
+      },
+      {
+        "dimension": 20,
+        "observations": 41,
+        "rank_queries": 5,
+        "rejected_links": 1,
+        "replayed_words": 8192,
+        "seed": 34,
+        "sites": 14
+      },
+      {
+        "dimension": 70,
+        "observations": 57,
+        "rank_queries": 1,
+        "rejected_links": 0,
+        "replayed_words": 64,
+        "seed": 64,
+        "sites": 64
+      },
+      {
+        "dimension": 518,
+        "observations": 80,
+        "rank_queries": 0,
+        "rejected_links": 0,
+        "replayed_words": 64,
+        "seed": 512,
+        "sites": 512
+      },
+      {
+        "dimension": 4102,
+        "observations": 105,
+        "rank_queries": 1,
+        "rejected_links": 0,
+        "replayed_words": 64,
+        "seed": 4096,
+        "sites": 4096
+      }
+    ]
+  },
+  "B": {
+    "initial_link_counts": {
+      "0": 392,
+      "1": 56
+    },
+    "stars": 448,
+    "subdivisions": [
+      {
+        "dimension": 13,
+        "observations": 14,
+        "rank_queries": 3,
+        "rejected_links": 0,
+        "replayed_words": 64,
+        "seed": 7,
+        "sites": 7
+      },
+      {
+        "dimension": 16,
+        "observations": 20,
+        "rank_queries": 4,
+        "rejected_links": 0,
+        "replayed_words": 512,
+        "seed": 10,
+        "sites": 10
+      },
+      {
+        "dimension": 20,
+        "observations": 26,
+        "rank_queries": 2,
+        "rejected_links": 1,
+        "replayed_words": 8192,
+        "seed": 4,
+        "sites": 14
+      },
+      {
+        "dimension": 70,
+        "observations": 56,
+        "rank_queries": 0,
+        "rejected_links": 0,
+        "replayed_words": 64,
+        "seed": 64,
+        "sites": 64
+      },
+      {
+        "dimension": 518,
+        "observations": 82,
+        "rank_queries": 2,
+        "rejected_links": 0,
+        "replayed_words": 64,
+        "seed": 512,
+        "sites": 512
+      },
+      {
+        "dimension": 4102,
+        "observations": 106,
+        "rank_queries": 2,
+        "rejected_links": 0,
+        "replayed_words": 64,
+        "seed": 4096,
+        "sites": 4096
+      }
+    ]
+  },
+  "cycle": {
+    "initial_link_counts": {
+      "7": 448
+    },
+    "stars": 448,
+    "subdivisions": [
+      {
+        "dimension": 7,
+        "observations": 11,
+        "rank_queries": 0,
+        "rejected_links": 0,
+        "replayed_words": 64,
+        "seed": 7,
+        "sites": 7
+      },
+      {
+        "dimension": 10,
+        "observations": 13,
+        "rank_queries": 0,
+        "rejected_links": 0,
+        "replayed_words": 512,
+        "seed": 10,
+        "sites": 10
+      },
+      {
+        "dimension": 14,
+        "observations": 13,
+        "rank_queries": 0,
+        "rejected_links": 0,
+        "replayed_words": 8192,
+        "seed": 14,
+        "sites": 14
+      },
+      {
+        "dimension": 64,
+        "observations": 19,
+        "rank_queries": 0,
+        "rejected_links": 0,
+        "replayed_words": 64,
+        "seed": 64,
+        "sites": 64
+      },
+      {
+        "dimension": 512,
+        "observations": 25,
+        "rank_queries": 0,
+        "rejected_links": 0,
+        "replayed_words": 64,
+        "seed": 512,
+        "sites": 512
+      },
+      {
+        "dimension": 4096,
+        "observations": 31,
+        "rank_queries": 0,
+        "rejected_links": 0,
+        "replayed_words": 64,
+        "seed": 4096,
+        "sites": 4096
+      }
+    ]
+  }
+}

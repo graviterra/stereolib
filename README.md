@@ -4,7 +4,7 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse 61 research notes**](docs/research-notes/)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse 65 research notes**](docs/research-notes/)
 
 ## Can two different systems give every answer in common?
 
@@ -17,6 +17,16 @@ Picture seven lamps in a circle. Each lights up when its two neighbouring switch
 [**Download the lamp experiment**](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip) (extract and open `seven-lamps.html`) · [Three-page explanation](docs/research-notes/columns-note.pdf) · [Equations and proof scope](RING_STATUS.md#what-seven-sites-can-hide) · [Replay the calculation](validation/ring-chronology/check_seven_columns.py)
 
 **[Explore the mathematics behind Stereolib](docs/research-notes/mathematics.md)** · Browse by question, from information loss and symmetry to the motion of knots and cages. Each entry identifies the model and the evidence behind the claim.
+
+## What can 512 identical answers hide?
+
+Imagine a lamp that lights when two switches disagree. Flip both switches and the lamp stays the same. Now join two banks of switches and ask a harder question. If we allow any integer values that satisfy the linear constraints on the signs, must their sum stay even?
+
+**Two systems give exactly the same 512 lamp patterns. Only one keeps the even-sum rule.** They even have the same real rank, binary rank and finite group. What distinguishes them is a particular element of that group, **0 or 8 modulo 16**. The odd sum appears only when we allow integer values beyond the signs +1 and −1. There is no extra lamp pattern.
+
+[The general construction](docs/research-notes/join-note.pdf) works on any finite tree with an edge. Every proper connected piece can pass while the whole tree fails. It uses unobserved arms. **Does observing every arm rule out the failure?** That remains open.
+
+[**See the calculation**](RING_STATUS.md#when-every-piece-passes) · [Download the four checks](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/join-parity.zip) · [How two bits identify a cut](docs/research-notes/two-bit-note.pdf)
 
 ## When must four reports agree?
 

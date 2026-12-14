@@ -6,9 +6,19 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 **[The mathematics behind Stereolib](mathematics.md)** connects the notes to the longer papers, formal results and earlier mathematics. Start with a question about symmetry, motion, information or the meaning of a descriptor.
 
+## Can the whole tree fail when every piece passes?
+
+**[When every proper piece preserves parity](join-note.pdf)** Two systems agree on all 512 visible words, both ranks and a cyclic group of order 16. An element of that group is 0 in one system and 8 in the other. It decides whether an integer point can have odd sum. The tree construction uses hidden arms. [Worked comparison and open question](../../RING_STATUS.md#when-every-piece-passes) · [Four replays](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/join-parity.zip)
+
+**[Two bits across a ring cut](two-bit-note.pdf)** When every arm is observed and each even reading lifts uniquely up to reversal, two bits is the least information shared across any split. Equality identifies the splits that allow exact reconstruction from smaller pieces. The same fourteen-site factors admit three wirings with different decompositions. [Replay the factorizations](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/mixed-closure.zip)
+
+**[Which hidden signs must change together?](mixed-note.pdf)** The extended proof bounds the size of a reduced system at binary excess three. The maximum needed for the search is 115 sites, or 92 with the specified redrawing. [Bounds and assumptions](../../RING_STATUS.md#what-full-observation-changes) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/mixed-closure.zip)
+
+**[How a six-row failure spreads through a ring](paired-note.pdf)** At binary excess three the real and binary ranks agree through ten sites. [Ten Lean checks](../../TetraStereo/Combinatorics/ContactSextetMatch.lean) concern local substitutions and patterns. The global exclusion uses a written proof and [finite computations](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/paired-sextet.zip).
+
 ## Can we infer hidden switches from every possible answer?
 
-**[The same ring readings without shared signs](seven-note.pdf)** Under the linear sign model, exactly three seven-site families give one opposite pair of hidden rows per even pattern and none per odd pattern. A computer-assisted proof classifies them up to site permutations, exchanges within sites and sign switches. The note also gives degree bounds for larger systems and explains which integer parity question remains open. [Replay the census](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/cut-compression.zip)
+**[The same ring readings without shared signs](seven-note.pdf)** Under the linear sign model, exactly three seven-site families give one opposite pair of hidden rows per even pattern and none per odd pattern. A computer-assisted proof classifies them up to site permutations, exchanges within sites and sign switches. Section 13 shows how to recover the hidden signs by choosing which full signings to observe. [Replay the census and recovery tests](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/cut-compression.zip)
 
 **[Seven readings, fourteen signs and six witnesses](columns-note.pdf)** Two seven-site equations share the entire answer table of an ordinary cycle. One allows all sign assignments on every pair of sites. The other has two exceptions. [Two sites or seven?](probe-placement.md) · [Download the lamp experiment, replay and coordinates](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip)
 

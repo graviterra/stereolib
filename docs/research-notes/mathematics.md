@@ -1,6 +1,6 @@
 # The mathematics behind Stereolib
 
-**159 results, examples and questions across 13 subjects.** An observation can lose information in two ways. Distinct structures can give the same answer. And two different mechanisms can agree on every possible answer. The second kind of ambiguity is harder to detect.
+**180 results, examples and questions across 14 subjects.** An observation can lose information in two ways. Distinct structures can give the same answer. And two different mechanisms can agree on every possible answer. The second kind of ambiguity is harder to detect.
 
 Take seven lamps in a circle. Each lights up when its two switches disagree. The number lit is always even. A second system can give all the same patterns, with the same number of explanations for each, without sharing any switches. [Follow the three-page calculation](columns-note.pdf) or [download the experiment](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip) and open `seven-lamps.html` after extraction.
 
@@ -10,6 +10,7 @@ Take seven lamps in a circle. Each lights up when its two switches disagree. The
 
 | Question | First stop |
 | --- | --- |
+| How can the same 512 readings and the same group give opposite answers? | [A distinguished element](join-note.pdf), [worked example](../../RING_STATUS.md#when-every-piece-passes) and [the two-bit cut test](two-bit-note.pdf) |
 | Can you infer hidden structure from an exact table? | [The three seven-site families](seven-note.pdf), [the short example](columns-note.pdf) and [what changes if the hidden rules have low degree](algebra-note.pdf) |
 | What do four cancelling binary inputs force? | [A sharp minimum and two dimension penalties](limit-note.pdf) |
 | When can a ring be distinguished from its mirror? | [Seven or eight sites](intrinsic-signs-note.pdf) and [a unique extremal branched pair](intrinsic-forks-note.pdf) |
@@ -20,7 +21,7 @@ Take seven lamps in a circle. Each lights up when its two switches disagree. The
 
 ## How to read this map
 
-This is a guide to **61 standalone PDFs and 88 top-level papers and guides**, plus selected formal results from the engine. The unit is a mathematical question, so a row can group multiple related claims. The links identify where to check the hypotheses. The count includes familiar tools, computational examples and open questions. It is **not a count of discoveries**.
+This is a guide to **65 standalone PDFs and 88 top-level papers and guides**, plus selected formal results from the engine. The unit is a mathematical question, so a row can group multiple related claims. The links identify where to check the hypotheses. The count includes familiar tools, computational examples and open questions. It is **not a count of discoveries**.
 
 A **Lean component** means part of the result has a formal statement or supporting lemma. A **written argument** may depend on a finite search. **Finite evidence** covers a specified example or enumeration. The labels identify evidence in the cited material and do not certify every sentence in a group. Chemistry statements use the cited model and software versions. Neither general IUPAC completeness nor experimental feasibility follows.
 
@@ -37,8 +38,11 @@ A **Lean component** means part of the result has a formal statement or supporti
 - [Inverse problems for ring descriptors](#group-i) (11)
 - [Chemical graph comparisons and formal algorithms](#group-h) (17)
 - [From a molecular input to a complete report](#group-e) (12)
+- [What survives a join?](#group-j) (21)
 
 ### Connections to earlier mathematics
+
+The two-bit result uses the cactus representation of Dinitz and Nutov. The sign argument identifies which splits qualify and computes the information carried by the third pairing. [Dinitz and Nutov on families of bisections](https://www.openu.ac.il/home/nutov/newmod.pdf#page=7)
 
 The minimum range problem asks how few sums are possible. Dillon’s property asks when all sums occur. The notes use this distinction throughout. [Dillon’s property](https://arxiv.org/abs/2302.13922) · [Vanishing flats](https://arxiv.org/abs/2006.01941)
 
@@ -108,15 +112,15 @@ _Lean component + Written argument + Finite evidence_ · [Rigid PDF](rigid-note.
 
 ### S09 · Integer tests for unique lifts
 
-If a unique even-word section loses parity on taking integer points of its span, its reduced forest needs at least seven trees, at least three extra binary dimensions and real dimension at least n+4.
+If a fully observed unique even-word section loses parity on taking integer points of its span, its reduced forest needs at least seven trees, at least three extra binary dimensions and real dimension at least n+4.
 
 _Written argument_ · [Unique PDF](unique-note.pdf) · [Limit PDF](limit-note.pdf)
 
-### S10 · Can unique lifts actually lose the one global parity?
+### S10 · Can unique lifts lose global parity with every arm observed?
 
-The seven-site witness has only odd coefficients. After switching a solution to all plus, the homogeneous equation still forces even parity on integer vectors. The seven-site classification excludes parity loss at that size. Through nine sites, a failure would require binary excess at least four.
+At seven sites the classification excludes parity loss. Through ten sites a failure would require binary excess at least four. A hidden-arm construction loses parity even with unique visible lifts. It does not cover all even words once the hidden arms are paired too.
 
-_Written argument_ · [Columns PDF](columns-note.pdf) · [Seven PDF](seven-note.pdf) · [Unique PDF](unique-note.pdf) · [Direct PDF](direct-note.pdf)
+_Written argument_ · [Columns PDF](columns-note.pdf) · [Seven PDF](seven-note.pdf) · [Unique PDF](unique-note.pdf) · [Direct PDF](direct-note.pdf) · [Paired PDF](paired-note.pdf) · [Join PDF](join-note.pdf)
 
 ### S11 · Six-row obstruction to odd halving
 
@@ -174,11 +178,11 @@ After switching to include the all-positive row, an odd annihilator modulo eight
 
 _Written argument_ · [Seven PDF](seven-note.pdf)
 
-### S20 · No rank gap at excess three through nine sites
+### S20 · No rank gap at excess three through ten sites
 
-The binary excess t is the rank of all negative indicators over the two-element field minus the number n of sites after switching. At t = 3 and n ≤ 9 the real sign span has dimension n+3. Any loss of integer parity through nine sites requires t ≥ 4. Lean covers the six-row lemmas.
+The binary excess t is the rank of all negative indicators over the two-element field minus the number n of sites after switching. At t = 3 and n ≤ 10 the real sign span has dimension n+3. Any loss of integer parity through ten fully observed sites requires t ≥ 4. Lean covers local six-row lemmas. The ten-site exclusion uses the two doubled-label plane types.
 
-_Lean component + Written argument + Finite evidence_ · [Seven PDF](seven-note.pdf) · [ContactSixRows](../../TetraStereo/Combinatorics/ContactSixRows.lean)
+_Lean component + Written argument + Finite evidence_ · [Seven PDF](seven-note.pdf) · [Paired PDF](paired-note.pdf) · [ContactSixRows](../../TetraStereo/Combinatorics/ContactSixRows.lean) · [ContactSextetMatch](../../TetraStereo/Combinatorics/ContactSextetMatch.lean)
 
 ### S21 · A size bound using only free subdivisions
 
@@ -1109,5 +1113,139 @@ _Lean component + Finite evidence_ · [CentresRingSpiroCasing](../../TetraStereo
 Comparing the matched frozen and regenerated procedures yields a necessary downstream witness for disagreement. This concerns the named algorithms and preserves the separation between source equations and chemical approval.
 
 _Lean component_ · [LocalizedChemicalRingExactCertificate](../../TetraStereo/Engine/LocalizedChemicalRingExactCertificate.lean) · [LocalizedChemicalRingFrozenExecution](../../TetraStereo/Engine/LocalizedChemicalRingFrozenExecution.lean) · [Proof status](../../RING_STATUS.md#established-connections)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group J
+
+**What survives a join?**
+
+A site compares two signs. A join matches a pair of shared signs and then removes them. When does every integer point in the real span of the remaining signs have even sum? The first four results also allow unobserved arms.
+
+### J01 · One distinguished element decides parity
+
+On a finite tree with antipodal, even-width tables of constant product exhibiting both readings at each shared pair, suppose every vertex passes. Sum the vertex equation lattices on the shared coordinates to obtain K. Half the sum of the restrictions of any local all-odd equations defines a class θ in the torsion of the quotient by K. It vanishes exactly when parity survives. Otherwise the least depth is one plus the number of times θ can be divided by two in this group.
+
+_Written argument + Finite evidence_ · [Join PDF](join-note.pdf) · [Proof status](../../RING_STATUS.md#when-every-piece-passes)
+
+### J02 · The same 512 words and group, opposite parity
+
+Two ten-pair readouts with hidden arms give the same 512 words up to reversal, with real rank 62, binary rank 61 and a cyclic quotient of order 16. In the group of equation restrictions θ is 0 or 8. One observed pair changes signs without changing its reading. A parity failure adds no sign solution.
+
+_Finite evidence_ · [Join PDF](join-note.pdf) · [Proof status](../../RING_STATUS.md#when-every-piece-passes)
+
+### J03 · Failure can require the entire tree
+
+For any finite tree with an edge and any positive depth h, one can keep all proper connected subtrees passing while the whole tree first fails at denominator 2ʰ. Exposed markers count as exterior. A bit at each vertex changes one pair without changing a reading. The sum of these bits modulo two is the parity on a generator. The model has hidden arms.
+
+_Written argument + Finite evidence_ · [Join PDF](join-note.pdf)
+
+### J04 · Slope precision on one edge
+
+For two locally passing sides, compatibility is intersection of their allowed slope sets. If they miss, the power of two dividing the slope difference gives the exact two-adic denominator exponent of both shared coordinates for every rational lift of every odd point.
+
+_Written argument + Finite evidence_ · [Join PDF](join-note.pdf)
+
+### J05 · A forced zero on two marked arms
+
+In a fully observed unique realization at binary excess three, if the binary span of differences contains reversal of both marked arms alone, the real span contains a vector zero there and equal to ±1 on every other arm. Two such sides cannot form a genuine parity cut.
+
+_Written argument_ · [Join PDF](join-note.pdf) · [Algebra PDF](algebra-note.pdf)
+
+### J06 · When a join cannot create a rank gap
+
+For a fully observed genuine parity cut with parent excess at most four, if both children have equal real and binary ranks, so does the parent. At excess four a reduced split with at least two sites on each side has child excesses two and two. All-odd equations on disjoint blocks give a separate closure criterion at any excess.
+
+_Written argument_ · [Join PDF](join-note.pdf) · [Two Bit PDF](two-bit-note.pdf)
+
+### J07 · Thirteen sites for a nontrivial reduced split
+
+After suppressing freely reversible shared pairs in the fully observed model, a parity cut with at least two sites on each side needs at least thirteen sites. The bound uses the seven-site classification. The bound of sixteen requires a seven-site noncycle and a partner of excess four with the marked reversal in its binary span. Attainment at thirteen is open.
+
+_Written argument + Finite evidence_ · [Join PDF](join-note.pdf) · [Seven PDF](seven-note.pdf)
+
+### J08 · Can a genuine cut have nonzero θ under full coverage?
+
+Every arm must belong to an observed pair. A common homogeneous real system must give every even word exactly once up to reversal and no odd word. Can a genuine cut with locally passing children lose integer parity? Irreducible systems require a separate test.
+
+_Written argument_ · [Join PDF](join-note.pdf) · [Two Bit PDF](two-bit-note.pdf) · [Mixed PDF](mixed-note.pdf)
+
+### J09 · Reading the cut from two bits of information
+
+In a fully observed unique model a uniform oriented signing gives at least two bits of mutual information across every proper nonempty cut. Equality means that the readings on each side determine that side’s signs up to reversal. The mutual information equals the entropy of the signed scalar contribution. Changing just two readings at a time detects all equality cuts.
+
+_Written argument + Finite evidence_ · [Two Bit PDF](two-bit-note.pdf) · [Mixed PDF](mixed-note.pdf)
+
+### J10 · The third pairing of four corners
+
+For two crossing equality cuts all four corners are equality cuts. The third pairing has exactly four bits of mutual information. The cactus representation uses the theorem of Dinitz and Nutov. At excess two or three the cuts are intervals on paths of free links.
+
+_Written argument_ · [Two Bit PDF](two-bit-note.pdf)
+
+### J11 · Canonical tree from a sign table
+
+For at least three sites the strong parity cuts determine a tree whose internal tables are signed cycles or irreducible systems. Matching two signs per edge recovers exactly the full table. Three wirings of the same fourteen-site factors give 18, 14 and 14 equality cuts.
+
+_Written argument + Finite evidence_ · [Two Bit PDF](two-bit-note.pdf) · [Mixed PDF](mixed-note.pdf)
+
+### J12 · Sharp cut count away from cycles
+
+For n sites a cycle has n(n−1)/2 unordered parity cuts. Every noncycle has at most (n−5)(n−6)/2 + 6. Equality expands one site of a seven-site noncycle to a path with freely shared signs. The argument uses the classification through six.
+
+_Written argument_ · [Two Bit PDF](two-bit-note.pdf) · [Seven PDF](seven-note.pdf) · [Unique PDF](unique-note.pdf)
+
+### J13 · Independent replacement inside six rows
+
+When six pinned indicators sum to zero over the binary field but their sum is nonzero modulo twice the solution lattice, any partition into three pairs admits independent replacements preserving the three binary differences. Each cell sees all four relative patterns. Lean checks the local exchange and pattern statements.
+
+_Lean component + Written argument_ · [Paired PDF](paired-note.pdf) · [ContactSextetMatch](../../TetraStereo/Combinatorics/ContactSextetMatch.lean)
+
+### J14 · How often a six-row failure must recur
+
+On M = 2ᵐ inputs with m ≥ 4, a three-bit graph and a character bit satisfying the four-row identity have at least M/2 − 4 failures if they have any. The equality pattern is classified. At excess three a rank gap in a unique direct realization forces at least M − 14 failures for each nonaffine lattice character of the specified kind.
+
+_Written argument + Finite evidence_ · [Paired PDF](paired-note.pdf)
+
+### J15 · A first dependence of arbitrary power-of-two size
+
+For k = 2ᵖ with p ≥ 3 a sign system on k(k−1)/2 + 2p + 6 arms has k sign rows up to reversal and one realization per even word on p+1 observed pairs. Its first nonempty affine dependence of pinned indicators needs all k rows. It has an odd integer point.
+
+_Written argument_ · [Paired PDF](paired-note.pdf)
+
+### J16 · A product with an invisible direction must escape
+
+At binary excess three every failing sextet requires a componentwise product involving a reading-preserving direction outside the binary span of differences. The factors are restricted as in the mixed-product theorem. The calculation uses 492 marked graph types and 108 after forgetting the mark.
+
+_Written argument + Finite evidence_ · [Mixed PDF](mixed-note.pdf) · [Paired PDF](paired-note.pdf)
+
+### J17 · Local affinity versus global affinity
+
+Under closure of the gauge space under products into the binary span at excess three, any lattice character killing the all-ones vector is affine in the sign indicators on each of the specified reading cosets. The affine function can vary between cosets.
+
+_Written argument_ · [Mixed PDF](mixed-note.pdf)
+
+### J18 · A quarter of classes must vary
+
+Under the gauge hypotheses of the mixed-product note, if one class admits two absolute scalar contributions, at least a quarter do. Below one half only two forms are possible. The constant case is characterized by free shared signs. The exterior supplies a separate dimension bound on changes of active blocks.
+
+_Written argument_ · [Mixed PDF](mixed-note.pdf)
+
+### J19 · Weight bound from a covering radius
+
+For a binary linear code, an upper bound on the covering radius bounds the mean of λ raised to the Hamming weight for 0 < λ ≤ 1. The estimate uses the ratio of the ordinary and λ-weighted volumes of the same Hamming ball.
+
+_Written argument_ · [Mixed PDF](mixed-note.pdf)
+
+### J20 · How large can an excess-three obstruction be?
+
+Suppressing free shared pairs reduces the search for a rank gap to 11–115 sites. Permitting the specified redrawing of trees with degree parities preserved gives 11–92. Both reductions preserve the rank gap and integer parity. A rank gap alone need not witness a parity failure in the hidden-arm setting.
+
+_Written argument + Finite evidence_ · [Paired PDF](paired-note.pdf) · [Mixed PDF](mixed-note.pdf)
+
+### J21 · Recovering the signs by choosing whole rows
+
+Under unique lifting, a basis method reconstructs the table with d adaptive probes for real dimension d. With at most R sites after free suppression the randomized method uses O(R² log n) probes in expectation. At bounded binary excess the optimal expected order is logarithmic, while a fixed list for every labelled cycle needs at least n probes. One probe gives a whole signing up to reversal.
+
+_Written argument + Finite evidence_ · [Seven PDF](seven-note.pdf)
 
 [Back to the guide](#how-to-read-this-map)

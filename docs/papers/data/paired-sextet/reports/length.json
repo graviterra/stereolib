@@ -1,0 +1,196 @@
+[
+  {
+    "delta": 0,
+    "rank": 43,
+    "profile": [
+      [
+        6,
+        6
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "cases": [
+      {
+        "k": 0,
+        "blocks": 3,
+        "overlap": 14,
+        "columns": 46,
+        "active": 116,
+        "pairs": 0,
+        "sites": 145
+      }
+    ]
+  },
+  {
+    "delta": 1,
+    "rank": 35,
+    "profile": [
+      [
+        6,
+        6
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "cases": [
+      {
+        "k": 0,
+        "blocks": 4,
+        "overlap": 15,
+        "columns": 40,
+        "active": 110,
+        "pairs": 0,
+        "sites": 141
+      },
+      {
+        "k": 1,
+        "blocks": 3,
+        "overlap": 13,
+        "columns": 38,
+        "active": 105,
+        "pairs": 4,
+        "sites": 138
+      }
+    ]
+  },
+  {
+    "delta": 2,
+    "rank": 26,
+    "profile": [
+      [
+        5,
+        5
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "cases": [
+      {
+        "k": 0,
+        "blocks": 4,
+        "overlap": 16,
+        "columns": 32,
+        "active": 102,
+        "pairs": 0,
+        "sites": 135
+      },
+      {
+        "k": 1,
+        "blocks": 3,
+        "overlap": 13,
+        "columns": 30,
+        "active": 95,
+        "pairs": 4,
+        "sites": 129
+      },
+      {
+        "k": 2,
+        "blocks": 3,
+        "overlap": 11,
+        "columns": 29,
+        "active": 91,
+        "pairs": 9,
+        "sites": 129
+      }
+    ]
+  },
+  {
+    "delta": 3,
+    "rank": 22,
+    "profile": [
+      [
+        6,
+        6
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "cases": [
+      {
+        "k": 0,
+        "blocks": 4,
+        "overlap": 16,
+        "columns": 29,
+        "active": 98,
+        "pairs": 0,
+        "sites": 132
+      },
+      {
+        "k": 1,
+        "blocks": 3,
+        "overlap": 14,
+        "columns": 27,
+        "active": 93,
+        "pairs": 4,
+        "sites": 130
+      },
+      {
+        "k": 2,
+        "blocks": 3,
+        "overlap": 11,
+        "columns": 26,
+        "active": 87,
+        "pairs": 9,
+        "sites": 126
+      },
+      {
+        "k": 3,
+        "blocks": 2,
+        "overlap": 9,
+        "columns": 24,
+        "active": 82,
+        "pairs": 15,
+        "sites": 126
+      }
+    ]
+  }
+]
