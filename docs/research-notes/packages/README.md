@@ -12,6 +12,9 @@ These public editions preserve the study data and replay inputs. The guides poin
 
 | Study and PDF | Download | Guide |
 | --- | --- | --- |
+| [Four reports cancel. One site stands out.](../quartets-note.pdf) | [ZIP · 81 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-quartets.zip) | `README.md` |
+| [Sharp four-point bounds and the hidden signs of rings](../limit-note.pdf) | [ZIP · 816 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/dillon-limit.zip) | `README.md` |
+| [Four-point sums and the uniqueness of ring lifts](../unique-note.pdf) | [ZIP · 357 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/unique-sections.zip) | `README.md` |
 | [Eight questions for 161 depth assignments](../readings-note.pdf) | [ZIP · 72 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/depth-readings.zip) | `README.md` |
 | [Parity on the original ring](../direct-note.pdf) | [ZIP · 2.3 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-sections.zip) | `README.md` |
 | [Which parity checks survive ring closure?](../full-note.pdf) | [ZIP · 2.3 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/full-shadow.zip) | `README.md` |

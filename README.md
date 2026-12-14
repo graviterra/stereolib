@@ -4,7 +4,24 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 54 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 57 research notes**](https://www.graviterra.org/stereolib-research)
+
+## When must four reports agree?
+
+On a drawing of one 96-carbon ring, take four different E/Z reports. In every column below, two letters are E and two are Z. Now look at the depth signs that the flat drawing hides.
+
+| E/Z report | First depth signs at sites 1–8 |
+| --- | --- |
+| `ZZZEZEZZ` | `++++--++` |
+| `ZEZEZEEZ` | `++--+--+` |
+| `EZEZEZZE` | `++--++-+` |
+| `EEEZEZEE` | `++++--++` |
+
+**Only site 6 has an odd number of minus signs.** Mark the sites with odd counts. When the number of E letters at each site must be even, 32 different markings are possible. Requiring an even split of two E and two Z leaves 31.
+
+The exception marks **2, 5, 6, 7 and 8**. All four reports must then agree at site 1. Of the 216 quartets that realize this pattern, 200 start with four E’s and 16 with four Z’s. These counts describe an ideal model in which the first sign of each realization is fixed to +.
+
+[**Try all 32 patterns**](https://www.graviterra.org/stereolib#sl-quartets) · [Three-page argument](docs/research-notes/quartets-note.pdf) · [Check all 85,344 quartets](validation/ring-chronology/check_ring_quartets.py) · [General four-point bounds](docs/research-notes/limit-note.pdf)
 
 ## Can six letters tell us more than eight?
 

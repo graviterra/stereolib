@@ -1,0 +1,868 @@
+{
+  "report_quartets": 85344,
+  "balance": {
+    "balanced_quartets": 8736,
+    "balanced_outcomes": 31,
+    "exception": "01001111",
+    "unanimous_at_first": {
+      "E": 200,
+      "Z": 16
+    },
+    "only_first_unanimous": 40,
+    "difference_classes": {
+      "01001011": [
+        "ZZZZEEZZ",
+        "ZZZZEEEE",
+        "ZZEEEEZZ",
+        "ZZEEEEEE"
+      ],
+      "01010001": [
+        "ZEZEZZZZ",
+        "ZEZEZEEZ",
+        "ZEZEEZEZ",
+        "ZEZEEEZZ"
+      ],
+      "01010101": [
+        "ZZZEZEZZ"
+      ],
+      "01011001": [
+        "EEEZEZEE",
+        "EEEZEEZE",
+        "EEEEZZEE",
+        "EEEEZEZE"
+      ],
+      "01101101": [
+        "EZZZZZEZ",
+        "EZZZEEEZ",
+        "EEEZZZEZ",
+        "EEEZEEEZ"
+      ],
+      "01111011": [
+        "EZZZZZZE",
+        "EZZZZZEZ",
+        "EZZEEZZE",
+        "EZZEEZEZ",
+        "EZEZEZZE",
+        "EZEZEZEZ",
+        "EZEEZZZE",
+        "EZEEZZEZ",
+        "EEZZEZZE",
+        "EEZZEZEZ",
+        "EEZEZZZE",
+        "EEZEZZEZ",
+        "EEEZZZZE",
+        "EEEZZZEZ",
+        "EEEEEZZE",
+        "EEEEEZEZ"
+      ]
+    },
+    "decompositions": [
+      [
+        "00000000",
+        "01001011",
+        "01010001",
+        "01010101"
+      ],
+      [
+        "00000000",
+        "01011001",
+        "01101101",
+        "01111011"
+      ]
+    ],
+    "witnesses": {
+      "00000000": [
+        [
+          "ZZZEZEZZ",
+          "+-+--++-"
+        ],
+        [
+          "ZEZEZEEZ",
+          "+--++---"
+        ],
+        [
+          "EZEZEZZE",
+          "++--++-+"
+        ],
+        [
+          "EEEZEZEE",
+          "++++--++"
+        ]
+      ],
+      "00000100": [
+        [
+          "ZZZEZEZZ",
+          "++++--++"
+        ],
+        [
+          "ZEZEZEEZ",
+          "++--+--+"
+        ],
+        [
+          "EZEZEZZE",
+          "++--++-+"
+        ],
+        [
+          "EEEZEZEE",
+          "++++--++"
+        ]
+      ],
+      "00001000": [
+        [
+          "ZZZEZEZZ",
+          "+-+--++-"
+        ],
+        [
+          "ZEZEZEEZ",
+          "++--+--+"
+        ],
+        [
+          "EZEZEZZE",
+          "++--++-+"
+        ],
+        [
+          "EEEZEZEE",
+          "+-+-+-+-"
+        ]
+      ],
+      "00001100": [
+        [
+          "ZZZEZEZZ",
+          "++++--++"
+        ],
+        [
+          "ZEZEZEEZ",
+          "+--++---"
+        ],
+        [
+          "EZEZEZZE",
+          "++--++-+"
+        ],
+        [
+          "EEEZEZEE",
+          "+-+-+-+-"
+        ]
+      ],
+      "00010010": [
+        [
+          "ZZZZZZZZ",
+          "+-+-+-+-"
+        ],
+        [
+          "ZZZZEEZZ",
+          "+++--+-+"
+        ],
+        [
+          "EEEEZZEE",
+          "+-+---+-"
+        ],
+        [
+          "EEEEEEEE",
+          "++++++++"
+        ]
+      ],
+      "00010110": [
+        [
+          "EZZZZZZE",
+          "+-+-+++-"
+        ],
+        [
+          "EZZZEEEZ",
+          "+-++++-+"
+        ],
+        [
+          "EEEEZZEE",
+          "+++++-++"
+        ],
+        [
+          "EEEEEEZZ",
+          "+++++++-"
+        ]
+      ],
+      "00011010": [
+        [
+          "ZZZZEEZZ",
+          "+++--+-+"
+        ],
+        [
+          "ZEZEZZZZ",
+          "++--+-++"
+        ],
+        [
+          "EZEZZZEE",
+          "++--+-++"
+        ],
+        [
+          "EEEEEEEE",
+          "++++++++"
+        ]
+      ],
+      "00011110": [
+        [
+          "ZZZZEEZZ",
+          "+++--+-+"
+        ],
+        [
+          "ZZZEZEZZ",
+          "++++--++"
+        ],
+        [
+          "EEEZEZEE",
+          "+-+-+-+-"
+        ],
+        [
+          "EEEEZZEE",
+          "+-+---+-"
+        ]
+      ],
+      "00100010": [
+        [
+          "ZZZEZEZZ",
+          "+-+--++-"
+        ],
+        [
+          "ZEZEZEEZ",
+          "+--++---"
+        ],
+        [
+          "EZEZEZZE",
+          "+-++-++-"
+        ],
+        [
+          "EEEZEZEE",
+          "+-+-+-+-"
+        ]
+      ],
+      "00100110": [
+        [
+          "ZZZEZEZZ",
+          "++++--++"
+        ],
+        [
+          "ZEZEZEEZ",
+          "++--+--+"
+        ],
+        [
+          "EZEZEZZE",
+          "+-++-++-"
+        ],
+        [
+          "EEEZEZEE",
+          "+-+-+-+-"
+        ]
+      ],
+      "00101010": [
+        [
+          "ZZZEZEZZ",
+          "+-+--++-"
+        ],
+        [
+          "ZEZEZEEZ",
+          "++--+--+"
+        ],
+        [
+          "EZEZEZZE",
+          "+-++-++-"
+        ],
+        [
+          "EEEZEZEE",
+          "++++--++"
+        ]
+      ],
+      "00101110": [
+        [
+          "ZZZEZEZZ",
+          "++++--++"
+        ],
+        [
+          "ZEZEZEEZ",
+          "+--++---"
+        ],
+        [
+          "EZEZEZZE",
+          "+-++-++-"
+        ],
+        [
+          "EEEZEZEE",
+          "++++--++"
+        ]
+      ],
+      "00110000": [
+        [
+          "ZZZZZZZZ",
+          "+-+-+-+-"
+        ],
+        [
+          "ZZZZEEEE",
+          "+++--+--"
+        ],
+        [
+          "EEEEZEZE",
+          "+++++--+"
+        ],
+        [
+          "EEEEEZEZ",
+          "+----+++"
+        ]
+      ],
+      "00110100": [
+        [
+          "EZZZZZZE",
+          "++-+-+-+"
+        ],
+        [
+          "EZZZEEEZ",
+          "+-++++-+"
+        ],
+        [
+          "EEEEZZEE",
+          "+-+---+-"
+        ],
+        [
+          "EEEEEEZZ",
+          "+++++++-"
+        ]
+      ],
+      "00111000": [
+        [
+          "ZZZZZZEE",
+          "+-+-+-++"
+        ],
+        [
+          "ZZZEZEZZ",
+          "++++--++"
+        ],
+        [
+          "EEEZEEEZ",
+          "+--+++-+"
+        ],
+        [
+          "EEEEEZZE",
+          "++++++-+"
+        ]
+      ],
+      "00111100": [
+        [
+          "ZZZZZZEE",
+          "+-+-+-++"
+        ],
+        [
+          "ZEZEZZZZ",
+          "++--+-++"
+        ],
+        [
+          "EZEEEEZE",
+          "++-----+"
+        ],
+        [
+          "EEEZEEEZ",
+          "+--+++-+"
+        ]
+      ],
+      "01000011": [
+        [
+          "ZZZZZZEE",
+          "+-+-+-++"
+        ],
+        [
+          "ZZZEZEZZ",
+          "++++--++"
+        ],
+        [
+          "EEEZEEEZ",
+          "+--+++-+"
+        ],
+        [
+          "EEEEEZZE",
+          "+----++-"
+        ]
+      ],
+      "01000111": [
+        [
+          "ZZZZZZEE",
+          "+-+-+-++"
+        ],
+        [
+          "ZEZEEEZZ",
+          "++--++++"
+        ],
+        [
+          "EZEEZZZE",
+          "+-+++++-"
+        ],
+        [
+          "EEEZEEEZ",
+          "+--+++-+"
+        ]
+      ],
+      "01001011": [
+        [
+          "ZZZZZZZZ",
+          "+-+-+-+-"
+        ],
+        [
+          "ZZZZEEZZ",
+          "+++--+-+"
+        ],
+        [
+          "EEEEZZEE",
+          "+++++-++"
+        ],
+        [
+          "EEEEEEEE",
+          "++++++++"
+        ]
+      ],
+      "01001111": [
+        [
+          "EZZZZZZE",
+          "+-+-+++-"
+        ],
+        [
+          "EZZZEEEZ",
+          "+-++++-+"
+        ],
+        [
+          "EEEEZZEE",
+          "+-+---+-"
+        ],
+        [
+          "EEEEEEZZ",
+          "+++++++-"
+        ]
+      ],
+      "01010001": [
+        [
+          "ZZZEZEZZ",
+          "+-+--++-"
+        ],
+        [
+          "ZEZEZEEZ",
+          "++--+--+"
+        ],
+        [
+          "EZEZEZZE",
+          "++--++-+"
+        ],
+        [
+          "EEEZEZEE",
+          "++++--++"
+        ]
+      ],
+      "01010101": [
+        [
+          "ZZZEZEZZ",
+          "++++--++"
+        ],
+        [
+          "ZEZEZEEZ",
+          "+--++---"
+        ],
+        [
+          "EZEZEZZE",
+          "++--++-+"
+        ],
+        [
+          "EEEZEZEE",
+          "++++--++"
+        ]
+      ],
+      "01011001": [
+        [
+          "ZZZEZEZZ",
+          "+-+--++-"
+        ],
+        [
+          "ZEZEZEEZ",
+          "+--++---"
+        ],
+        [
+          "EZEZEZZE",
+          "++--++-+"
+        ],
+        [
+          "EEEZEZEE",
+          "+-+-+-+-"
+        ]
+      ],
+      "01011101": [
+        [
+          "ZZZEZEZZ",
+          "++++--++"
+        ],
+        [
+          "ZEZEZEEZ",
+          "++--+--+"
+        ],
+        [
+          "EZEZEZZE",
+          "++--++-+"
+        ],
+        [
+          "EEEZEZEE",
+          "+-+-+-+-"
+        ]
+      ],
+      "01100001": [
+        [
+          "ZZZZEZZE",
+          "+-+-++-+"
+        ],
+        [
+          "ZZZEZEZZ",
+          "++++--++"
+        ],
+        [
+          "EEEZEEEZ",
+          "+--+++-+"
+        ],
+        [
+          "EEEEZZEE",
+          "+-+---+-"
+        ]
+      ],
+      "01100101": [
+        [
+          "ZZZZEEEE",
+          "+++--+--"
+        ],
+        [
+          "ZZZEZEZZ",
+          "++++--++"
+        ],
+        [
+          "EEEZZZZE",
+          "+---+++-"
+        ],
+        [
+          "EEEEEZEZ",
+          "++++++--"
+        ]
+      ],
+      "01101001": [
+        [
+          "ZZZZZZZZ",
+          "+-+-+-+-"
+        ],
+        [
+          "ZZZZEEEE",
+          "+++--+--"
+        ],
+        [
+          "EEEEZEZE",
+          "+-+-----"
+        ],
+        [
+          "EEEEEZEZ",
+          "+----+++"
+        ]
+      ],
+      "01101101": [
+        [
+          "EZZZZZZE",
+          "++-+-+-+"
+        ],
+        [
+          "EZZZEEEZ",
+          "+-++++-+"
+        ],
+        [
+          "EEEEZZEE",
+          "+++++-++"
+        ],
+        [
+          "EEEEEEZZ",
+          "+++++++-"
+        ]
+      ],
+      "01110011": [
+        [
+          "ZZZEZEZZ",
+          "+-+--++-"
+        ],
+        [
+          "ZEZEZEEZ",
+          "++--+--+"
+        ],
+        [
+          "EZEZEZZE",
+          "+-++-++-"
+        ],
+        [
+          "EEEZEZEE",
+          "+-+-+-+-"
+        ]
+      ],
+      "01110111": [
+        [
+          "ZZZEZEZZ",
+          "++++--++"
+        ],
+        [
+          "ZEZEZEEZ",
+          "+--++---"
+        ],
+        [
+          "EZEZEZZE",
+          "+-++-++-"
+        ],
+        [
+          "EEEZEZEE",
+          "+-+-+-+-"
+        ]
+      ],
+      "01111011": [
+        [
+          "ZZZEZEZZ",
+          "+-+--++-"
+        ],
+        [
+          "ZEZEZEEZ",
+          "+--++---"
+        ],
+        [
+          "EZEZEZZE",
+          "+-++-++-"
+        ],
+        [
+          "EEEZEZEE",
+          "++++--++"
+        ]
+      ],
+      "01111111": [
+        [
+          "ZZZEZEZZ",
+          "++++--++"
+        ],
+        [
+          "ZEZEZEEZ",
+          "++--+--+"
+        ],
+        [
+          "EZEZEZZE",
+          "+-++-++-"
+        ],
+        [
+          "EEEZEZEE",
+          "++++--++"
+        ]
+      ]
+    }
+  },
+  "sign_choices": 212391,
+  "mask_counts": {
+    "00000000": 94647,
+    "00000100": 260,
+    "00001000": 1016,
+    "00001100": 268,
+    "00010010": 1012,
+    "00010110": 3998,
+    "00011010": 1044,
+    "00011110": 286,
+    "00100010": 4048,
+    "00100110": 1012,
+    "00101010": 4033,
+    "00101110": 1012,
+    "00110000": 4032,
+    "00110100": 1042,
+    "00111000": 268,
+    "00111100": 1008,
+    "01000011": 126,
+    "01000111": 264,
+    "01001011": 11224,
+    "01001111": 264,
+    "01010001": 11224,
+    "01010101": 2811,
+    "01011001": 11224,
+    "01011101": 264,
+    "01100001": 272,
+    "01100101": 128,
+    "01101001": 272,
+    "01101101": 11194,
+    "01110011": 272,
+    "01110111": 128,
+    "01111011": 43610,
+    "01111111": 128
+  },
+  "quartets_by_range_size": {
+    "1": 27840,
+    "2": 38484,
+    "3": 2302,
+    "4": 14017,
+    "6": 994,
+    "8": 1563,
+    "12": 94,
+    "16": 48,
+    "24": 2
+  },
+  "distinct_ranges": 60,
+  "best_coverage_by_quartet_count": [
+    24,
+    28,
+    32
+  ],
+  "covering_triples": 480,
+  "punctured_cubes": 1511808,
+  "three_quartet_example": [
+    [
+      "ZZZEZEZZ",
+      "ZZEEEEZZ",
+      "ZEZEZZZZ",
+      "ZEEEEZZZ"
+    ],
+    [
+      "ZZEEEEZZ",
+      "ZEZEZZZZ",
+      "EZZZZZEZ",
+      "EEEZEEEZ"
+    ],
+    [
+      "ZZEEEEEE",
+      "ZEZEZZZZ",
+      "EZZZZZEZ",
+      "EEEZEEZE"
+    ]
+  ],
+  "minimum_supports": [
+    {
+      "reports": [
+        "ZZZZEEEE",
+        "ZZZEZEZZ",
+        "ZEZZEZEE",
+        "ZEZEZZZZ",
+        "EZEZEZEZ",
+        "EEEZEEEZ",
+        "EEEEZEZE"
+      ],
+      "fewest_quartets": 6
+    },
+    {
+      "reports": [
+        "ZZZZEEEE",
+        "ZZZEZEZZ",
+        "ZEZZEZEE",
+        "ZEZEZZZZ",
+        "EZEEZZZE",
+        "EEEZEEEZ",
+        "EEEEZEZE"
+      ],
+      "fewest_quartets": 6
+    },
+    {
+      "reports": [
+        "ZZZZEEEE",
+        "ZZZEZEZZ",
+        "ZEZEZZZZ",
+        "EZEZEZEZ",
+        "EZEEZZZE",
+        "EEEZEEEZ",
+        "EEEEZEZE"
+      ],
+      "fewest_quartets": 5
+    },
+    {
+      "reports": [
+        "ZZZEZEZZ",
+        "ZZEEEEEE",
+        "ZEZEZZZZ",
+        "ZEEEEZEE",
+        "EZZZZZEZ",
+        "EZEZEZZE",
+        "EEEZEEZE"
+      ],
+      "fewest_quartets": 4
+    },
+    {
+      "reports": [
+        "ZZZEZEZZ",
+        "ZZEEEEEE",
+        "ZEZEZZZZ",
+        "EZZZZZEZ",
+        "EZEZEZZE",
+        "EEZZZEEZ",
+        "EEEZEEZE"
+      ],
+      "fewest_quartets": 4
+    },
+    {
+      "reports": [
+        "ZZZEZEZZ",
+        "ZZEEEEEE",
+        "ZEZEZEEZ",
+        "ZEEEEEZE",
+        "EZZZZZEZ",
+        "EZEZEZZE",
+        "EEEZEZEE"
+      ],
+      "fewest_quartets": 4
+    },
+    {
+      "reports": [
+        "ZZZEZEZZ",
+        "ZZEEEEEE",
+        "ZEZEZEEZ",
+        "EZZZZZEZ",
+        "EZEZEZZE",
+        "EEZZZZZZ",
+        "EEEZEZEE"
+      ],
+      "fewest_quartets": 4
+    }
+  ],
+  "four_quartet_example": [
+    [
+      "ZZZEZEZZ",
+      "ZZEEEEEE",
+      "EEZZZZZZ",
+      "EEEZEZEE"
+    ],
+    [
+      "ZZZEZEZZ",
+      "ZEZEZEEZ",
+      "EZEZEZZE",
+      "EEEZEZEE"
+    ],
+    [
+      "ZZEEEEEE",
+      "ZEZEZEEZ",
+      "EZZZZZEZ",
+      "EEEZEZEE"
+    ],
+    [
+      "EZZZZZEZ",
+      "EZEZEZZE",
+      "EEZZZZZZ",
+      "EEEZEZEE"
+    ]
+  ],
+  "first_signs": {
+    "ZZZEZEZZ": [
+      "+-+--++-",
+      "++++--++"
+    ],
+    "ZZEEEEEE": [
+      "+-++++++",
+      "++++-+--"
+    ],
+    "ZEZEZEEZ": [
+      "+--++---",
+      "++--+--+"
+    ],
+    "EZZZZZEZ": [
+      "+-+-++++",
+      "+-+++--+",
+      "++-+-+--"
+    ],
+    "EZEZEZZE": [
+      "+-++-++-",
+      "++--++-+"
+    ],
+    "EEZZZZZZ": [
+      "+++-+-+-"
+    ],
+    "EEEZEZEE": [
+      "+-+-+-+-",
+      "++++--++"
+    ]
+  }
+}

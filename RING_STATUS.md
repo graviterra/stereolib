@@ -4,6 +4,47 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
 
+## Four reports and the hidden signs of rings
+
+[Try all 32 outcomes](https://www.graviterra.org/stereolib#sl-quartets) · [Worked example and proof](docs/research-notes/quartets-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-quartets.zip)
+
+In the [two eight-site drawings](docs/research-notes/direct-note.pdf), take four distinct reports with even E counts at each site. Normalize the first sign at site 1 to + in each realization. Mark sites with an odd number of negative first signs. Using second signs gives exactly the same marks because each E changes which sign we see.
+
+| Observation | Drawing A | Drawing B |
+| --- | ---: | ---: |
+| Distinct sets of four reports with even E counts | 85,344 | 85,344 |
+| Choices including compatible depth assignments | 85,344 | 212,391 |
+| Possible markings | 1 | 32 |
+| Markings among the 8,736 quartets with two E and two Z at every site | 1 | 31 |
+
+On B the missing marking `01001111` forces agreement at site 1. Two independent counts group [the recorded assignments](docs/papers/data/direct-sections/examples/) by quartets and by disjoint pairs. A separate search gives all seven sets of seven reports that cover all 32 markings while allowing different compatible assignments at each trial. Checking 1,511,808 subsets of affine cubes recovers the same list. One quartet covers at most 24 markings, two cover at most 28, and three can cover all 32 using eight reports. With seven reports at least four quartets are necessary. [Checker](validation/ring-chronology/check_ring_quartets.py) · [Witnesses and counts](docs/papers/data/ring-quartets/reports/quartets.json)
+
+### The question under unique depth assignments
+
+[Four-point sums and the uniqueness of ring lifts](docs/research-notes/unique-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/unique-sections.zip)
+
+Assume precisely the even E/Z words occur, each with a unique assignment of depth signs up to simultaneous reversal. Drawing B above allows multiple assignments. In the unique case an integer relaxation that loses parity would require a forest of at least seven trees after merging arms with identical signs, at least three extra independent binary dimensions and real span dimension at least `n+4`. The [integer search](validation/ring-chronology/check_unique_parity.py) through six sites finds only the signed cycle up to symmetry. Its [six-site case](docs/papers/data/unique-sections/reports/unique.json) covers 524,288 normalized matrices in 928 orbits and 493,457 search states. The unrestricted existence question remains open.
+
+[Sharp four-point bounds and the hidden signs of rings](docs/research-notes/limit-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/dillon-limit.zip)
+
+For a binary map with `m` input bits and `k` output bits independent modulo affine functions, choose four inputs whose bitwise sum modulo two is zero. Repetition is allowed. How many different output sums must appear? Put `N = 1 + k + k(k−1)/2`. The written proof gives these exact minima for `k ≥ 5`.
+
+| Number of input bits | Minimum | Five output bits | Ten output bits |
+| --- | ---: | ---: | ---: |
+| At least k + 1 | N | 16 | 56 |
+| k | N + 1 | 17 | 57 |
+| k − 1 | N + 5 | 21 | 61 |
+
+The study also gives a finite reduction at each fixed binary excess. The bound is too large for practical enumeration. [Incidence check](validation/ring-chronology/check_vanishing_flats.py) · [Small dimensions](docs/papers/data/unique-sections/reports/flats.json) · [Range census](validation/ring-chronology/check_dillon_range.py) · [Counts by rank](docs/papers/data/dillon-limit/reports/range.json)
+
+| Lean module and build record | Kernel-only checks | Scope |
+| --- | ---: | --- |
+| [ContactFourPoint](TetraStereo/Combinatorics/ContactFourPoint.lean) · [record](docs/papers/data/unique-sections/checks/fourpoint-verified.txt) | 9 | Four-solution halving, the integer lattice and overlap identities |
+| [ContactDillon](TetraStereo/Combinatorics/ContactDillon.lean) · [record](docs/papers/data/dillon-limit/checks/dillon-verified.txt) | 10 | Construction attaining the first bound, its full range, size and absence of affine components |
+| [ContactWedge](TetraStereo/Combinatorics/ContactWedge.lean) · [record](docs/papers/data/algebra-rings/checks/defect-verified.txt) | 13 | Symmetry, multiplication and associativity under the stated spanning, defect and separation hypotheses |
+
+[Algebra examples](validation/ring-chronology/check_defect_algebra.py) · [Independent calculations](docs/papers/data/algebra-rings/reports/defects.json). The 32 checks cover the local statements in the table. The general classifications are written proofs. The 32 markings on drawing B come from finite calculations, with no claim about experimental stability.
+
 ## Eight questions for 161 depth assignments
 
 [Interactive demonstration](https://www.graviterra.org/stereolib#sl-readings) · [Two-page argument](docs/research-notes/readings-note.pdf) · [Eight-question replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/depth-readings.zip) · [Parity on the original ring](docs/research-notes/direct-note.pdf) · [Geometry replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-sections.zip)
@@ -1079,8 +1120,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 5,015 maintained Lean modules.
-The original umbrella brings the package total to 5,016 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 5,018 maintained Lean modules.
+The original umbrella brings the package total to 5,019 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

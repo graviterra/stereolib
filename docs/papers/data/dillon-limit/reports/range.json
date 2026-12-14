@@ -1,0 +1,180 @@
+{
+  "exterior": {
+    "minimum_pairs": 10,
+    "size": 36
+  },
+  "families": {
+    "1": {
+      "minimum": 2
+    },
+    "2": {
+      "minimum": 4
+    },
+    "3": {
+      "equal_input_output": 8,
+      "extra_freiman_bit": 8,
+      "minimum": 7
+    },
+    "4": {
+      "equal_input_output": 12,
+      "extra_freiman_bit": 13,
+      "minimum": 11
+    },
+    "5": {
+      "equal_input_output": 17,
+      "extra_freiman_bit": 19,
+      "minimum": 16,
+      "one_more_output": 21
+    },
+    "6": {
+      "equal_input_output": 23,
+      "extra_freiman_bit": 26,
+      "minimum": 22,
+      "one_more_output": 27
+    },
+    "7": {
+      "equal_input_output": 30,
+      "minimum": 29,
+      "one_more_output": 34
+    }
+  },
+  "four_inputs": {
+    "rank_five_through_21_size_projections_count": [
+      [
+        21,
+        21,
+        1260
+      ]
+    ],
+    "spaces": {
+      "2": {
+        "size_minpairs_count": [
+          [
+            4,
+            2,
+            698027
+          ]
+        ],
+        "total": 698027
+      },
+      "3": {
+        "size_minpairs_count": [
+          [
+            7,
+            3,
+            840
+          ],
+          [
+            8,
+            4,
+            50955131
+          ]
+        ],
+        "total": 50955971
+      },
+      "4": {
+        "size_minpairs_count": [
+          [
+            12,
+            4,
+            140
+          ],
+          [
+            13,
+            5,
+            840
+          ],
+          [
+            14,
+            6,
+            210840
+          ],
+          [
+            15,
+            7,
+            5619070
+          ],
+          [
+            16,
+            8,
+            860420617
+          ]
+        ],
+        "total": 866251507
+      }
+    },
+    "two_space_orbit_sizes": [
+      56,
+      105,
+      120,
+      210,
+      280,
+      420,
+      448,
+      560,
+      560,
+      840,
+      1260,
+      1680,
+      1680,
+      1680,
+      2688,
+      3360,
+      3360,
+      3360,
+      3360,
+      3360,
+      3360,
+      4480,
+      5040,
+      5040,
+      5040,
+      5040,
+      6720,
+      6720,
+      6720,
+      8960,
+      10080,
+      10080,
+      10080,
+      10080,
+      10080,
+      10080,
+      20160,
+      20160,
+      26880,
+      26880,
+      26880,
+      26880,
+      40320,
+      40320,
+      40320,
+      40320,
+      80640,
+      80640,
+      80640
+    ]
+  },
+  "local": {
+    "4": {
+      "pairs_at_4": 4,
+      "size": 12
+    },
+    "5": {
+      "pairs_at_4": 4,
+      "size": 20
+    },
+    "6": {
+      "pairs_at_4": 4,
+      "size": 32
+    },
+    "7": {
+      "pairs_at_4": 4,
+      "size": 48
+    },
+    "8": {
+      "pairs_at_4": 4,
+      "size": 68
+    }
+  }
+}

@@ -4,6 +4,14 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 [**Download research packages**](packages/) · [Project home](../../README.md) · [Full proof status](../../RING_STATUS.md) · [All molecular reports](../papers/) · [Evaluator guide](../ring-evaluator.md)
 
+## What can four reports tell us together?
+
+**[Four reports cancel. One site stands out.](quartets-note.pdf)** On a 96-carbon ring, 31 of 32 depth outcomes allow an even split of E and Z at every site. One forces all four reports to agree at site 1. [Try it](https://www.graviterra.org/stereolib#sl-quartets) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-quartets.zip)
+
+**[Sharp four-point bounds and the hidden signs of rings](limit-note.pdf)** How many output sums are possible when four binary inputs cancel? The exact minimum for five output bits can be 16, 17 or 21 depending on input dimension. [Assumptions and table](../../RING_STATUS.md#the-question-under-unique-depth-assignments) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/dillon-limit.zip)
+
+**[Four-point sums and the uniqueness of ring lifts](unique-note.pdf)** If each report fixes its depth signs up to reversal, a parity failure requires a forest of at least seven trees. The six-site classification uses 493,457 search states. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/unique-sections.zip)
+
 ## Can six E/Z letters and two comparisons reveal the whole pattern?
 
 **[Eight questions for 161 depth assignments](readings-note.pdf)** Three patterns share all eight letters. Keeping six and comparing depth signs twice identifies every pattern on this drawing. [Try the example](https://www.graviterra.org/stereolib#sl-readings) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/depth-readings.zip)

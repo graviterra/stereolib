@@ -1,0 +1,26 @@
+{
+  "three_inputs": {
+    "planes": 14,
+    "ordered_independent_triples": 2520,
+    "range_size": 8
+  },
+  "four_inputs": {
+    "planes": 140,
+    "output_spaces_by_dimension": [
+      1,
+      2047,
+      698027
+    ],
+    "binary_ranks": {
+      "8": 840,
+      "9": 697187,
+      "10": 2047,
+      "11": 1
+    }
+  },
+  "witness": {
+    "planes": 140,
+    "range_size": 7,
+    "missing": "111"
+  }
+}

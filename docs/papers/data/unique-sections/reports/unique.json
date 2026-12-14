@@ -1,0 +1,54 @@
+[
+  {
+    "sites": 3,
+    "normalized_matrices": 2,
+    "states_by_depth": [
+      2
+    ],
+    "completions": {
+      "0": 1
+    }
+  },
+  {
+    "sites": 4,
+    "normalized_matrices": 32,
+    "states_by_depth": [
+      6,
+      9,
+      5,
+      2
+    ],
+    "completions": {
+      "0": 1
+    }
+  },
+  {
+    "sites": 5,
+    "normalized_matrices": 2048,
+    "states_by_depth": [
+      36,
+      161,
+      344,
+      262,
+      24
+    ],
+    "completions": {
+      "0": 1
+    }
+  },
+  {
+    "sites": 6,
+    "normalized_matrices": 524288,
+    "states_by_depth": [
+      928,
+      10087,
+      56917,
+      189283,
+      218715,
+      17527
+    ],
+    "completions": {
+      "0": 1
+    }
+  }
+]
