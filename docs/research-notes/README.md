@@ -6,6 +6,12 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 **[The mathematics behind Stereolib](mathematics.md)** connects the notes to the longer papers, formal results and earlier mathematics. Start with a question about symmetry, motion, information or the meaning of a descriptor.
 
+## Can linear equations recover the readings exactly?
+
+**[One sign shared by three sites forces odd parity](port-note.pdf)** If one sign is shared at three distinct sites, a short list of signings certifies an odd integer point. With all arms observed, a smallest failure through binary excess three must reduce to paths. [Formal scope](../../RING_STATUS.md#when-three-sites-share-a-sign) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/full-sign.zip)
+
+**[The same four readings lead to 8, 12 or 16 signings](../papers/three-sign-tables.md)** Explore all 256 three-site tables. In 192 cases the readings survive but the number of explanations changes. [Try it](https://www.graviterra.org/stereolib#sl-three) · [Check the counts](../../validation/ring-chronology/check_three_sign_tables.py)
+
 ## Can the whole tree fail when every piece passes?
 
 **[When every proper piece preserves parity](join-note.pdf)** Two systems agree on all 512 visible words, both ranks and a cyclic group of order 16. An element of that group is 0 in one system and 8 in the other. It decides whether an integer point can have odd sum. The tree construction uses hidden arms. [Worked comparison and open question](../../RING_STATUS.md#when-every-piece-passes) · [Four replays](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/join-parity.zip)

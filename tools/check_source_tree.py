@@ -21,6 +21,8 @@ TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.p
 ASSET_FILES = {'assets/chair-and-boat.svg', 'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
+    'docs/research-notes/port-note.pdf': 'ce0b47f6c4b197c08fa9d0528ca73c4ed96b7407e83762c9f7535097a9bdf0f8',
+    'docs/research-notes/packages/full-sign.zip': 'db44986671d88bbb915b123756e9f99df1621d9ba96fd2a50b21bc4d77347d68',
     'docs/research-notes/two-bit-note.pdf': 'e3259a00e9dc860dbb81916807eff904090e02e5b87ee80451db800fe44bb64c',
     'docs/research-notes/paired-note.pdf': '8a5cfb6e731c44b3a51e89a955164782b14153ff4a47ee99949e1080802d78b8',
     'docs/research-notes/packages/paired-sextet.zip': '912559294a5f4aaf41668b2d207f2d12448b4a7aaa43f811d671af1dbd2c04d4',
@@ -87,7 +89,7 @@ BINARY_EVIDENCE = {
     'docs/research-notes/packages/metric-lift.zip': 'ef8d664244ef702731a79550334f658b34997004f71703038c9aff641ad1dff3',
     'docs/research-notes/packages/oriented-fiber.zip': 'c53dd7f2a06f83fe85925f737170380d8b6ac9afd571b66c84b8a1e208fc5e05',
     'docs/research-notes/fiber-note.pdf': 'a4a960224828f94b15f1a347c3931175ddbe176371b344b57039a30a3ce78724',
-    'docs/research-notes/packages/SHA256SUMS': 'e237ec6a08c8ecca5cf716fd7940b36926db515a06a924f54f97609834cb98ea',
+    'docs/research-notes/packages/SHA256SUMS': '1c1f5c0615a0a7226c4aca5ec9da2b4c169adb3140618e9bf796abeee4a57e99',
     'docs/research-notes/packages/alkene-orbit.zip': '23d678d766acc942297bf6c68888ea33af0c49032495fe30903c4b9fb8a75f68',
     'docs/research-notes/packages/common-frame-transport.zip': '53daae686c26e7b9286766d03e03f7651556a940eb2a1bd7cbbfd575727c6ccf',
     'docs/research-notes/packages/composite-rings.zip': '1c6fb41862010e426493de8c65df9aafd9e4881a2d26e8332906907aecdac5f1',
@@ -192,6 +194,17 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'docs/papers/data/full-sign/checks/branch-verified.txt',
+    'docs/papers/data/full-sign/reports/centers.json',
+    'docs/papers/data/full-sign/reports/matchings.json',
+    'docs/papers/data/full-sign/reports/tables.json',
+    'docs/papers/data/full-sign/reports/triangles.json',
+    'docs/papers/three-sign-tables.md',
+    'tools/ring_branch_parity.py',
+    'validation/ring-chronology/check_ring_branch_parity.py',
+    'validation/ring-chronology/check_ring_port_matchings.py',
+    'validation/ring-chronology/check_ring_port_triangles.py',
+    'validation/ring-chronology/check_three_sign_tables.py',
     'docs/papers/data/join-parity/reports/depth.json',
     'docs/papers/data/join-parity/reports/group.json',
     'docs/papers/data/join-parity/reports/joins.json',

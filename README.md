@@ -4,7 +4,7 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse 65 research notes**](docs/research-notes/)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse 66 research notes**](docs/research-notes/)
 
 ## Can two different systems give every answer in common?
 
@@ -17,6 +17,14 @@ Picture seven lamps in a circle. Each lights up when its two neighbouring switch
 [**Download the lamp experiment**](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip) (extract and open `seven-lamps.html`) · [Three-page explanation](docs/research-notes/columns-note.pdf) · [Equations and proof scope](RING_STATUS.md#what-seven-sites-can-hide) · [Replay the calculation](validation/ring-chronology/check_seven_columns.py)
 
 **[Explore the mathematics behind Stereolib](docs/research-notes/mathematics.md)** · Browse by question, from information loss and symmetry to the motion of knots and cages. Each entry identifies the model and the evidence behind the claim.
+
+### The same four readings can hide 8, 12 or 16 signings
+
+Try three lamps. The list of readings is always **000, 011, 101, 110**. Each lamp compares two signs. Reverse both signs behind a lamp and the reading stays the same. What happens when you ask linear equations to reproduce the list?
+
+Across all **256** ways to fill in the hidden signs up to reversal, 32 tables work exactly. In 192 the equations allow extra ways to make two of the readings. In the remaining 32, one sign is shared across all three sites and the equations also admit **every odd reading**.
+
+[**Try all 256 tables**](https://www.graviterra.org/stereolib#sl-three) · [See why there are three cases](docs/papers/three-sign-tables.md) · [What sharing a sign implies at any size](RING_STATUS.md#when-three-sites-share-a-sign)
 
 ## What can 512 identical answers hide?
 

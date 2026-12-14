@@ -42,6 +42,7 @@
     "TetraStereo.Combinatorics.ConfigurationSpaceCells",
     "TetraStereo.Combinatorics.ContactArrows",
     "TetraStereo.Combinatorics.ContactBranch",
+    "TetraStereo.Combinatorics.ContactBranchParity",
     "TetraStereo.Combinatorics.ContactBridge",
     "TetraStereo.Combinatorics.ContactCells",
     "TetraStereo.Combinatorics.ContactChannels",

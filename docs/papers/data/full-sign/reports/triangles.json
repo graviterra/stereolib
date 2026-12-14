@@ -1,0 +1,12 @@
+{
+  "triangles": 24,
+  "partitions": 23,
+  "four": {
+    "rectangles": 0,
+    "survivors": 0
+  },
+  "three": {
+    "rectangles": 40896,
+    "survivors": 0
+  }
+}
