@@ -37,6 +37,21 @@ For a binary map with `m` input bits and `k` output bits independent modulo affi
 
 The study also gives a finite reduction at each fixed binary excess. The bound is too large for practical enumeration. [Incidence check](validation/ring-chronology/check_vanishing_flats.py) · [Small dimensions](docs/papers/data/unique-sections/reports/flats.json) · [Range census](validation/ring-chronology/check_dillon_range.py) · [Counts by rank](docs/papers/data/dillon-limit/reports/range.json)
 
+### How far from a cycle?
+
+[The algebra of four-point sums and hidden signs in rings](docs/research-notes/algebra-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/algebra-rings.zip)
+
+Use the direct sign model. Take all sign assignments that satisfy a common system of real homogeneous linear equations. Assume the allowed reports are exactly the even words and each has a unique signing up to global reversal. Switch one solution to all positive. Write each minus sign as a one and include global reversal when computing the binary rank. The excess is this rank minus the number of sites.
+
+A cycle has excess zero. The note proves two necessary conditions for a different structure, each with its own hypothesis. The quadratic argument uses the classification through six sites. The affine-half argument is independent of that search.
+
+| Additional assumption | Minimum excess required of a noncycle |
+| --- | ---: |
+| Each pinned sign bit is a polynomial of degree at most two in the readings | 5 |
+| The pinned signings contain an affine space of half their size | 4 |
+
+These are lower bounds. Existence of a noncycle remains open. For general binary maps the study also identifies the dependencies among the plane equations. A nonzero dependency requires at least 14 sums above the basic bound N. A nonzero product in the associated algebra requires at least 889 above it. Examples attain both thresholds separately. These are counts of binary sums.
+
 | Lean module and build record | Kernel-only checks | Scope |
 | --- | ---: | --- |
 | [ContactFourPoint](TetraStereo/Combinatorics/ContactFourPoint.lean) · [record](docs/papers/data/unique-sections/checks/fourpoint-verified.txt) | 9 | Four-solution halving, the integer lattice and overlap identities |

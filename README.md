@@ -4,7 +4,7 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 57 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 58 research notes**](https://www.graviterra.org/stereolib-research)
 
 ## When must four reports agree?
 
@@ -22,6 +22,8 @@ On a drawing of one 96-carbon ring, take four different E/Z reports. In every co
 The exception marks **2, 5, 6, 7 and 8**. All four reports must then agree at site 1. Of the 216 quartets that realize this pattern, 200 start with four E’s and 16 with four Z’s. These counts describe an ideal model in which the first sign of each realization is fixed to +.
 
 [**Try all 32 patterns**](https://www.graviterra.org/stereolib#sl-quartets) · [Three-page argument](docs/research-notes/quartets-note.pdf) · [Check all 85,344 quartets](validation/ring-chronology/check_ring_quartets.py) · [General four-point bounds](docs/research-notes/limit-note.pdf)
+
+**What if every report fixes its hidden signs up to reversal?** Put six signs around a loop. Compare each with the next. Flipping one sign changes two comparisons. Flipping all six changes none. For three to six sites, the cycle is the only structure in the linear sign model that gives every even report, each with just two opposite signings, up to symmetry. [Try the six signs](https://www.graviterra.org/stereolib#sq-ring) · [What an alternative would require](docs/research-notes/algebra-note.pdf) · [Model and proof scope](RING_STATUS.md#how-far-from-a-cycle)
 
 ## Can six letters tell us more than eight?
 

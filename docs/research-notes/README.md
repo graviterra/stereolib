@@ -8,6 +8,8 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 **[Four reports cancel. One site stands out.](quartets-note.pdf)** On a 96-carbon ring, 31 of 32 depth outcomes allow an even split of E and Z at every site. One forces all four reports to agree at site 1. [Try it](https://www.graviterra.org/stereolib#sl-quartets) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-quartets.zip)
 
+**[The algebra of four-point sums and hidden signs in rings](algebra-note.pdf)** Could linear constraints other than a cycle reproduce the same even reports with a unique signing up to reversal? The study rules out small departures under two separate assumptions. [The two bounds](../../RING_STATUS.md#how-far-from-a-cycle) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/algebra-rings.zip)
+
 **[Sharp four-point bounds and the hidden signs of rings](limit-note.pdf)** How many output sums are possible when four binary inputs cancel? The exact minimum for five output bits can be 16, 17 or 21 depending on input dimension. [Assumptions and table](../../RING_STATUS.md#the-question-under-unique-depth-assignments) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/dillon-limit.zip)
 
 **[Four-point sums and the uniqueness of ring lifts](unique-note.pdf)** If each report fixes its depth signs up to reversal, a parity failure requires a forest of at least seven trees. The six-site classification uses 493,457 search states. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/unique-sections.zip)
