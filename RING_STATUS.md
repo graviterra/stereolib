@@ -12,6 +12,8 @@ A site compares its two arm signs. Over all solutions to either of the displayed
 
 The [measurement replay](validation/ring-chronology/check_seven_columns.py) compares **signed A and positive B on fixed slots**, counting opposite rows separately. A measurement reads both signs at one site. Each of the 256 rows has a certificate on four sites. The best fixed five distinguish only 250 answers. Sites 2–5 followed when needed by 6 or 7 suffice. A decision-tree recurrence excludes four adaptive questions. [Fixed counts and strategy](docs/papers/data/seven-columns/reports/seven-columns.json)
 
+The [sensor placement theorem](docs/research-notes/probe-placement.md) lets the decoder see the lamp pattern in both cases. Switching the two signs together at sites 2, 5, 6 and 7 of B gives B′. For A and B′, choosing sites after seeing the lamps requires two, while a fixed installation requires all seven. This is the only relative switch with that gap among 64 choices modulo reversal. The [replay](validation/ring-chronology/check_seven_placement.py) also finds shortest certificates of size three for 84 rows and four for 172 in the original no-lamp experiment. These conclusions use finite enumeration and a written argument.
+
 The [coordinate study](validation/ring-chronology/check_seven_sections.py) uses **positive A**. Switching its eight affected slots flips four report bits and preserves the even table. It changes the registration between the two equations. The 256-row calculation applies only to the signed convention above. A cycle and both positive equations give the same 64 indexed E/Z words in three ideal drawings of one 84-carbon ring. [Coordinates](docs/papers/data/seven-columns/examples/) · [RDKit 2025.09.6](docs/papers/data/seven-columns/reports/rdkit-2025.json) · [RDKit 2026.09.3](docs/papers/data/seven-columns/reports/rdkit-2026.json)
 
 | Formal component | Kernel-only checks | What they cover |
@@ -23,6 +25,8 @@ The [coordinate study](validation/ring-chronology/check_seven_sections.py) uses 
 | [ContactSlices](TetraStereo/Combinatorics/ContactSlices.lean) | 5 | A nonzero function of degree at most d confined to a cube slice forces the defining affine form to use at most 2d coordinates |
 | [ContactReplacement](TetraStereo/Combinatorics/ContactReplacement.lean) | 8 | Exact covers, substitution and zero-level orientations |
 | [ContactArrows](TetraStereo/Combinatorics/ContactArrows.lean) | 7 | Conditional directed-graph bounds |
+
+The [slice support theorem](https://arxiv.org/pdf/2310.13277#page=2) of Linial and Radhakrishnan implies the bound formalized in ContactSlices. Fix unused coordinates at a point of nonvanishing and apply their result to the remaining hyperplane.
 
 [Seven-site build records](docs/papers/data/seven-columns/checks/) · [Replacement records](docs/papers/data/rigid-signs/checks/) · [Exact-cover argument](docs/research-notes/rigid-note.pdf) · [Replacement replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rigid-signs.zip)
 

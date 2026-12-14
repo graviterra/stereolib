@@ -8,7 +8,7 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 ## Can we infer hidden switches from every possible answer?
 
-**[Seven readings, fourteen signs and six witnesses](columns-note.pdf)** Two seven-site equations share the entire answer table of an ordinary cycle. One allows all sign assignments on every pair of sites. The other has two exceptions. [Download the lamp experiment, replay and coordinates](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip)
+**[Seven readings, fourteen signs and six witnesses](columns-note.pdf)** Two seven-site equations share the entire answer table of an ordinary cycle. One allows all sign assignments on every pair of sites. The other has two exceptions. [Two sites or seven?](probe-placement.md) · [Download the lamp experiment, replay and coordinates](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip)
 
 **[Replacing part of a ring by its exact covers](rigid-note.pdf)** A fragment can be replaced when its partial sums cover the compatible readings exactly once. The proof rules out a four-site fragment in a smallest exception. The seven-site examples above settle the existence question left open in this note. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rigid-signs.zip)
 

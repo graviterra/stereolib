@@ -1,6 +1,6 @@
 # The mathematics behind Stereolib
 
-**147 results, examples and questions across 13 subjects.** An observation can lose information in two ways. Distinct structures can give the same answer. And two different mechanisms can agree on every possible answer. The second kind of ambiguity is harder to detect.
+**148 results, examples and questions across 13 subjects.** An observation can lose information in two ways. Distinct structures can give the same answer. And two different mechanisms can agree on every possible answer. The second kind of ambiguity is harder to detect.
 
 Take seven lamps in a circle. Each lights up when its two switches disagree. The number lit is always even. A second system can give all the same patterns, with the same number of explanations for each, without sharing any switches. [Follow the three-page calculation](columns-note.pdf) or [download the experiment](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip) and open `seven-lamps.html` after extraction.
 
@@ -13,6 +13,7 @@ Take seven lamps in a circle. Each lights up when its two switches disagree. The
 | Can you infer hidden structure from an exact table? | [Two counterexamples](columns-note.pdf) and [what changes if the hidden rules have low degree](algebra-note.pdf) |
 | What do four cancelling binary inputs force? | [A sharp minimum and two dimension penalties](limit-note.pdf) |
 | When can a ring be distinguished from its mirror? | [Seven or eight sites](intrinsic-signs-note.pdf) and [a unique extremal branched pair](intrinsic-forks-note.pdf) |
+| Can the pattern decide where to measure even if it cannot identify the system? | [Two sites after seeing it, all seven before](probe-placement.md) |
 | How many joint observations determine a probability law? | [Sharp bounds with one shared ring registration](ring-populations.md) |
 | Which drawings can move into one another? | [Six vertices](../papers/six-vertex-subgraphs.md) and [bends near a convex polygon](puckering-note.pdf) |
 | Can every final letter agree and the configurations still differ? | [An exact collision criterion](../papers/sparse-ring-inverse.md) |
@@ -29,7 +30,7 @@ A **Lean component** means part of the result has a formal statement or supporti
 - [Symmetry, correlations and common registration](#group-r) (11)
 - [Graph actions and counting complexity](#group-g) (9)
 - [Distances, shapes and music](#group-m) (8)
-- [Reconstruction, precision and choosing what to observe](#group-v) (13)
+- [Reconstruction, precision and choosing what to observe](#group-v) (14)
 - [Local shape, contacts and subdivision](#group-p) (6)
 - [Straight-edge motion and embedded graphs](#group-t) (13)
 - [Linked rings and alkene circuits](#group-l) (8)
@@ -125,9 +126,11 @@ _Lean component_ · [ContactSixRows](../../TetraStereo/Combinatorics/ContactSixR
 
 ### S12 · How wide can one slice be?
 
-A nonzero function of Walsh degree at most d supported on one affine slice of a sign cube forces the defining equation to involve at most 2d coordinates. Thus a plane in a k-plane cover with a point covered only by that plane uses at most 2(k−1) coordinates.
+A nonzero function of Walsh degree at most d supported on one affine slice of a sign cube forces the defining equation to involve at most 2d coordinates. Thus a plane in a k-plane cover with a point covered only by that plane uses at most 2(k−1) coordinates. This bound follows from the Linial–Radhakrishnan theorem. Fix the unused coordinates where the function is nonzero. The remaining polynomial has degree at most d and lies on a hyperplane with every coefficient nonzero. Apply the theorem in those coordinates. For the cover, multiply the other k−1 forms.
 
 _Lean component_ · [ContactSlices](../../TetraStereo/Combinatorics/ContactSlices.lean)
+
+See the earlier theorem in [Linial–Radhakrishnan, restated as Theorem 4](https://arxiv.org/pdf/2310.13277#page=2) · [Linial and Radhakrishnan (2005)](https://doi.org/10.1016/j.jcta.2004.07.012)
 
 [Back to the guide](#how-to-read-this-map)
 
@@ -515,9 +518,9 @@ _Lean component + Finite evidence_ · [Columns PDF](columns-note.pdf) · [Contac
 
 ### V02 · Four witnesses, five adaptive questions, six fixed sites
 
-For the union of signed A and positive B on fixed slots, a question reads both ordered signs at one site. Every signed row has a four-site certificate. Choosing sites adaptively needs five in the worst case. A fixed list needs six. Known model needs four.
+For the union of signed A and positive B on fixed slots, a question reads both ordered signs at one site. The shortest certificates use three sites for 84 rows and four for 172. Choosing sites adaptively needs five in the worst case. A fixed list needs six. Knowing the model in advance takes four in the worst case.
 
-_Finite evidence_ · [Columns PDF](columns-note.pdf)
+_Finite evidence_ · [Columns PDF](columns-note.pdf) · [Probe placement](probe-placement.md)
 
 ### V03 · One flexible reading saves six
 
@@ -584,6 +587,12 @@ _Written argument + Finite evidence_ · [Polyene Symmetry Depth PDF](polyene-sym
 Joint constraints on the same realization can disagree even when sitewise marginals agree. One five-ring example has 471 constraint records and 470 distinct completion sets over 3,131 tested assignments.
 
 _Written argument + Finite evidence_ · [Shared Junctions PDF](shared-junctions-note.pdf) · [Common Realization PDF](common-realization-note.pdf) · [Registration and ring names](../papers/registration-and-ring-names.md)
+
+### V14 · Two sites after seeing the report, all seven before
+
+Each of two systems realizes each even lamp pattern in two opposite rows. Seeing the lamps first lets you choose two sites to recover the system and the entire signed row. If the locations must be fixed in advance, one explicit relative switch of the two equations forces all seven, even though the same lamp pattern is available for decoding. Each site has a witness pair agreeing everywhere else.
+
+_Written argument + Finite evidence_ · [Probe placement](probe-placement.md) · [Columns PDF](columns-note.pdf)
 
 [Back to the guide](#how-to-read-this-map)
 

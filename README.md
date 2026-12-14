@@ -12,7 +12,7 @@ Picture seven lamps in a circle. Each lights up when its two neighbouring switch
 
 **You can reproduce every one of those 64 patterns without sharing a single switch.** Even the number of explanations stays the same. Each pattern has two, obtained by reversing every sign. In the linear sign model, seven is the first size where the cycle can be imitated this way. The [smaller cases](docs/research-notes/unique-note.pdf) use a separate classification.
 
-What if you could look behind the lamps? In two specified systems with 256 possible signed rows, you can point to four sites that identify any particular row. To find out which row you have, you need **five** sites if you can adapt, or **six** if you must pick them in advance.
+**The lamps can tell you where to look even when they can’t tell you which system is running.** In [one exact example](docs/research-notes/probe-placement.md), seeing the lamp pattern first lets you choose **two** sites that settle it. Install sensors before the lamps come on and you need **all seven**. Whichever site you leave out, two rows agree at the six sensors and light exactly the same lamps.
 
 [**Download the lamp experiment**](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip) (extract and open `seven-lamps.html`) · [Three-page explanation](docs/research-notes/columns-note.pdf) · [Equations and proof scope](RING_STATUS.md#what-seven-sites-can-hide) · [Replay the calculation](validation/ring-chronology/check_seven_columns.py)
 
