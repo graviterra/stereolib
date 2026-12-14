@@ -179,12 +179,15 @@ def balanced_test(exact, full, by_quartet, target):
     }
     assert unanimous == {0: 16, 1: 200} and len(only_first) == 40
 
-    # Store one witness per outcome for the interactive example.
+    # Show a split in every column whenever it is possible. The example
+    # with agreement at site 1 can also realize other outcomes.
     shown = {}
     for q in [(20, 86, 169, 235), only_first[0], *balanced]:
         for signs in product(*(full[w] for w in q)):
             a, b, c, d = signs
             mask = bits(a ^ b ^ c ^ d)
+            if q not in balanced and mask != bits(special):
+                continue
             shown.setdefault(
                 mask,
                 [
@@ -195,6 +198,9 @@ def balanced_test(exact, full, by_quartet, target):
         if len(shown) == 32:
             break
     assert set(shown) == {bits(v) for v in target}
+    for outcome, rows in shown.items():
+        counts = [col.count("E") for col in zip(*(w for w, _ in rows), strict=True)]
+        assert counts == ([4] + [2] * 7 if outcome == bits(special) else [2] * 8)
     return {
         "balanced_quartets": len(balanced),
         "balanced_outcomes": len(target) - 1,

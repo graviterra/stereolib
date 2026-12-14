@@ -23,7 +23,7 @@ ASSET_FILES = {'assets/chair-and-boat.svg', 'assets/ring-shapes.svg', 'assets/ri
 BINARY_EVIDENCE = {
     'docs/research-notes/limit-note.pdf': '641edac37a0513d3d9c17a29c3d7472d293235b011df74e285b850a0ba8e32b4',
     'docs/research-notes/packages/dillon-limit.zip': 'dbe202bdce77502f3d22d86c5154f21c9ce72312b623e55614e81feba0e2d69a',
-    'docs/research-notes/packages/ring-quartets.zip': 'eca1ecbeae72be93a846d57431d3eeb182703e75f40020b1c7c746621a9d92b6',
+    'docs/research-notes/packages/ring-quartets.zip': 'f99f686cf240f99724768b7be5fb03c6f0fc77911f7618d1c93bbdb04fad254b',
     'docs/research-notes/packages/unique-sections.zip': '2bbc8b036e5034f5053d3a5e70cb3f5d3d16df5c2fd9227633f390b87f18f8eb',
     'docs/research-notes/quartets-note.pdf': 'f79d91cc5896d9df6a454019585965ff1bac7fb41681d388c290ef6c2747ae58',
     'docs/research-notes/unique-note.pdf': '94530eb50624a3d7bb7d58dc040ed5ff57039660d7a2cf806ac92a933b247730',
@@ -69,7 +69,7 @@ BINARY_EVIDENCE = {
     'docs/research-notes/packages/metric-lift.zip': 'ef8d664244ef702731a79550334f658b34997004f71703038c9aff641ad1dff3',
     'docs/research-notes/packages/oriented-fiber.zip': 'c53dd7f2a06f83fe85925f737170380d8b6ac9afd571b66c84b8a1e208fc5e05',
     'docs/research-notes/fiber-note.pdf': 'a4a960224828f94b15f1a347c3931175ddbe176371b344b57039a30a3ce78724',
-    'docs/research-notes/packages/SHA256SUMS': '393aac35d5c5eabccb3fa41dc637b0ab2a72a367c01772d6235d8e50478ae216',
+    'docs/research-notes/packages/SHA256SUMS': '222f18cccc2335d5145e167b9c9aedea74bceb226f073ed076f4b03d8aba403d',
     'docs/research-notes/packages/alkene-orbit.zip': '23d678d766acc942297bf6c68888ea33af0c49032495fe30903c4b9fb8a75f68',
     'docs/research-notes/packages/common-frame-transport.zip': '53daae686c26e7b9286766d03e03f7651556a940eb2a1bd7cbbfd575727c6ccf',
     'docs/research-notes/packages/composite-rings.zip': '1c6fb41862010e426493de8c65df9aafd9e4881a2d26e8332906907aecdac5f1',
