@@ -1,0 +1,79 @@
+{
+  "class_shapes": [
+    [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      2,
+      2,
+      4
+    ],
+    [
+      2,
+      2,
+      4,
+      4
+    ],
+    [
+      2,
+      2,
+      2,
+      6
+    ]
+  ],
+  "complement_size_bounds": {
+    "nonpairable": 224,
+    "pairable": 192,
+    "required": 256
+  },
+  "label_distributions": 868,
+  "normalized_counts": [
+    108,
+    96,
+    264,
+    96,
+    512
+  ],
+  "profiles": [
+    {
+      "counts_by_shape": [
+        2,
+        4,
+        2,
+        0
+      ],
+      "lists": 320,
+      "subfamilies_per_list": 20
+    },
+    {
+      "counts_by_shape": [
+        2,
+        0,
+        2,
+        4
+      ],
+      "lists": 184,
+      "subfamilies_per_list": 0
+    },
+    {
+      "counts_by_shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "lists": 172,
+      "subfamilies_per_list": 0
+    }
+  ],
+  "rank_eight_lists_with_sixteen_signs": 676,
+  "singular_directions": 30,
+  "total_candidates": 1076
+}

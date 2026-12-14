@@ -4,13 +4,13 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse 60 research notes**](docs/research-notes/)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse 61 research notes**](docs/research-notes/)
 
 ## Can two different systems give every answer in common?
 
 Picture seven lamps in a circle. Each lights up when its two neighbouring switches disagree. The number lit must be even, because one lap brings you back to the starting switch.
 
-**You can reproduce every one of those 64 patterns without sharing a single switch.** Even the number of explanations stays the same. Each pattern has two, obtained by reversing every sign. In the linear sign model, seven is the first size where the cycle can be imitated this way. The [smaller cases](docs/research-notes/unique-note.pdf) use a separate classification.
+**You can reproduce every one of those 64 patterns without sharing a single switch.** Even the number of explanations stays the same. Each pattern has two, obtained by reversing every sign. In the linear sign model, seven is the first size where the cycle can be imitated this way. A [computer-assisted classification](docs/research-notes/seven-note.pdf) gives **exactly three families** at seven sites, counting rearrangements, exchanges within sites and sign changes together. The [smaller cases](docs/research-notes/unique-note.pdf) force a cycle.
 
 **The lamps can tell you where to look even when they can’t tell you which system is running.** In [one exact example](docs/research-notes/probe-placement.md), seeing the lamp pattern first lets you choose **two** sites that settle it. Install sensors before the lamps come on and you need **all seven**. Whichever site you leave out, two rows agree at the six sensors and light exactly the same lamps.
 

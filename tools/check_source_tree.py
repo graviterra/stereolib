@@ -21,6 +21,8 @@ TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.p
 ASSET_FILES = {'assets/chair-and-boat.svg', 'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
+    'docs/research-notes/seven-note.pdf': 'e0f062c328d4f4ec8bcd2da0fdd3ef47de844394abf62470793941fd12a715bc',
+    'docs/research-notes/packages/cut-compression.zip': 'cdeddf72257679c1c884b5090400b076bd4c51c0adfd05805f5215c861112e0c',
     'docs/papers/data/seven-columns/examples/cycle/7-models.sdf.gz': '8473b03e0c31703bf635d57cc35732d4ca2096ac83cbbfd1fb29647296d5e0c7',
     'docs/papers/data/seven-columns/examples/first/7-models.sdf.gz': 'fa650db5aa12d3868e834d3a230c32588ea7822b990eaab9990a72cbc6c841ab',
     'docs/papers/data/seven-columns/examples/second/7-models.sdf.gz': '3806a73381922f87fe80eb00a3be28602dfa5df847c9240afaaba65af6325118',
@@ -78,7 +80,7 @@ BINARY_EVIDENCE = {
     'docs/research-notes/packages/metric-lift.zip': 'ef8d664244ef702731a79550334f658b34997004f71703038c9aff641ad1dff3',
     'docs/research-notes/packages/oriented-fiber.zip': 'c53dd7f2a06f83fe85925f737170380d8b6ac9afd571b66c84b8a1e208fc5e05',
     'docs/research-notes/fiber-note.pdf': 'a4a960224828f94b15f1a347c3931175ddbe176371b344b57039a30a3ce78724',
-    'docs/research-notes/packages/SHA256SUMS': 'f022b97dbcf10998b922f541a86d8ad943ca967334fdb052b50e9589f7efa8cd',
+    'docs/research-notes/packages/SHA256SUMS': '20267200e3a81b3955b5cd4b7f62b8b6839de0a997360656a96798b3e48c9fd9',
     'docs/research-notes/packages/alkene-orbit.zip': '23d678d766acc942297bf6c68888ea33af0c49032495fe30903c4b9fb8a75f68',
     'docs/research-notes/packages/common-frame-transport.zip': '53daae686c26e7b9286766d03e03f7651556a940eb2a1bd7cbbfd575727c6ccf',
     'docs/research-notes/packages/composite-rings.zip': '1c6fb41862010e426493de8c65df9aafd9e4881a2d26e8332906907aecdac5f1',
@@ -183,6 +185,10 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'validation/ring-chronology/check_seven_products.py',
+    'validation/ring-chronology/check_seven_census.cpp',
+    'docs/papers/data/seven-columns/reports/products.json',
+    'docs/papers/data/seven-columns/reports/census.txt',
     'docs/research-notes/probe-placement.md',
     'validation/ring-chronology/check_seven_placement.py',
     'docs/papers/data/seven-columns/checks/seven-slices-verified.txt',

@@ -1,6 +1,6 @@
 # The mathematics behind Stereolib
 
-**148 results, examples and questions across 13 subjects.** An observation can lose information in two ways. Distinct structures can give the same answer. And two different mechanisms can agree on every possible answer. The second kind of ambiguity is harder to detect.
+**159 results, examples and questions across 13 subjects.** An observation can lose information in two ways. Distinct structures can give the same answer. And two different mechanisms can agree on every possible answer. The second kind of ambiguity is harder to detect.
 
 Take seven lamps in a circle. Each lights up when its two switches disagree. The number lit is always even. A second system can give all the same patterns, with the same number of explanations for each, without sharing any switches. [Follow the three-page calculation](columns-note.pdf) or [download the experiment](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip) and open `seven-lamps.html` after extraction.
 
@@ -10,7 +10,7 @@ Take seven lamps in a circle. Each lights up when its two switches disagree. The
 
 | Question | First stop |
 | --- | --- |
-| Can you infer hidden structure from an exact table? | [Two counterexamples](columns-note.pdf) and [what changes if the hidden rules have low degree](algebra-note.pdf) |
+| Can you infer hidden structure from an exact table? | [The three seven-site families](seven-note.pdf), [the short example](columns-note.pdf) and [what changes if the hidden rules have low degree](algebra-note.pdf) |
 | What do four cancelling binary inputs force? | [A sharp minimum and two dimension penalties](limit-note.pdf) |
 | When can a ring be distinguished from its mirror? | [Seven or eight sites](intrinsic-signs-note.pdf) and [a unique extremal branched pair](intrinsic-forks-note.pdf) |
 | Can the pattern decide where to measure even if it cannot identify the system? | [Two sites after seeing it, all seven before](probe-placement.md) |
@@ -20,11 +20,11 @@ Take seven lamps in a circle. Each lights up when its two switches disagree. The
 
 ## How to read this map
 
-This is a guide to **60 standalone PDFs and 88 top-level papers and guides**, plus selected formal results from the engine. The unit is a mathematical question, so a row can group multiple related claims. The links identify where to check the hypotheses. The count includes familiar tools, computational examples and open questions. It is **not a count of discoveries**.
+This is a guide to **61 standalone PDFs and 88 top-level papers and guides**, plus selected formal results from the engine. The unit is a mathematical question, so a row can group multiple related claims. The links identify where to check the hypotheses. The count includes familiar tools, computational examples and open questions. It is **not a count of discoveries**.
 
 A **Lean component** means part of the result has a formal statement or supporting lemma. A **written argument** may depend on a finite search. **Finite evidence** covers a specified example or enumeration. The labels identify evidence in the cited material and do not certify every sentence in a group. Chemistry statements use the cited model and software versions. Neither general IUPAC completeness nor experimental feasibility follows.
 
-- [Hidden signs and the first failure of a cycle](#group-s) (12)
+- [Hidden signs and the first failure of a cycle](#group-s) (23)
 - [Four-point sums in binary algebra](#group-d) (6)
 - [What one closed projection can encode](#group-c) (21)
 - [Symmetry, correlations and common registration](#group-r) (11)
@@ -114,9 +114,9 @@ _Written argument_ · [Unique PDF](unique-note.pdf) · [Limit PDF](limit-note.pd
 
 ### S10 · Can unique lifts actually lose the one global parity?
 
-The seven-site witness has only odd coefficients. After switching a solution to all plus, the homogeneous equation still forces even parity on integer vectors. The witness settles cycle rigidity only.
+The seven-site witness has only odd coefficients. After switching a solution to all plus, the homogeneous equation still forces even parity on integer vectors. The seven-site classification excludes parity loss at that size. Through nine sites, a failure would require binary excess at least four.
 
-_Written argument_ · [Columns PDF](columns-note.pdf) · [Unique PDF](unique-note.pdf) · [Direct PDF](direct-note.pdf)
+_Written argument_ · [Columns PDF](columns-note.pdf) · [Seven PDF](seven-note.pdf) · [Unique PDF](unique-note.pdf) · [Direct PDF](direct-note.pdf)
 
 ### S11 · Six-row obstruction to odd halving
 
@@ -131,6 +131,72 @@ A nonzero function of Walsh degree at most d supported on one affine slice of a 
 _Lean component_ · [ContactSlices](../../TetraStereo/Combinatorics/ContactSlices.lean)
 
 See the earlier theorem in [Linial–Radhakrishnan, restated as Theorem 4](https://arxiv.org/pdf/2310.13277#page=2) · [Linial and Radhakrishnan (2005)](https://doi.org/10.1016/j.jcta.2004.07.012)
+
+### S13 · All seven-site families
+
+On seven paired sites, sign points of real linear subspaces giving one opposite pair per even report and none per odd report fall into exactly three classes under switches, arm exchanges and site permutations. These are the cycle and two hyperplanes. The classification uses a written reduction and exhaustive search, with no cutoff on coefficient size.
+
+_Written argument + Finite evidence_ · [Seven PDF](seven-note.pdf) · [Columns PDF](columns-note.pdf)
+
+### S14 · Can you recover the pairing from just the weights?
+
+For each of the two exceptional lists of fourteen magnitudes exactly sixteen matchings of labelled arms fit. They differ by exchanging equal weights. The unordered weight pairs are forced in each example.
+
+_Finite evidence_ · [Seven PDF](seven-note.pdf)
+
+### S15 · An Euler trail forces the cycle
+
+Make a graph with coefficient magnitudes as vertices and paired sites as edges. An Euler trail forces a signed cycle under the unique parity assumption. With two trails and four distinct endpoint magnitudes the two nontrivial rows force at least four common links between maximal fixed sets.
+
+_Written argument_ · [Seven PDF](seven-note.pdf)
+
+### S16 · Sharp degree under composition
+
+Pair independent antipodal factors of at least four rows each into n sites. Assuming unique even reports up to reversal, m factors force degree at most n−2m+1 for every pinned arm in independent report bits. A chain of m seven-site copies reaches 5m+1. Lean checks the local functions and chain identities.
+
+_Lean component + Written argument_ · [Seven PDF](seven-note.pdf) · [ContactSevenChain](../../TetraStereo/Combinatorics/ContactSevenChain.lean)
+
+### S17 · One circuit decides which connections work
+
+A four-port block has two fixed transitions. After pairing ports across copies, unique even lifting is equivalent to one alternating circuit of transitions and pairs. Every connected four-regular multigraph can occur. The span has dimension 13 per copy.
+
+_Written argument_ · [Seven PDF](seven-note.pdf)
+
+### S18 · Interlacing changes the inverse degree
+
+Follow that single circuit. Each block name appears twice. If any two names alternate, the maximum pinned degree is exactly eight. If none do, it is exactly six.
+
+_Written argument_ · [Seven PDF](seven-note.pdf)
+
+### S19 · Detecting loss of parity by congruences
+
+After switching to include the all-positive row, an odd annihilator modulo eight exists exactly when half the weight modulo two is linear on the negative indicators. A failure gives an explicit odd integer point. Passing modulo eight alone is inconclusive. Existence modulo every power of two suffices.
+
+_Written argument_ · [Seven PDF](seven-note.pdf)
+
+### S20 · No rank gap at excess three through nine sites
+
+The binary excess t is the rank of all negative indicators over the two-element field minus the number n of sites after switching. At t = 3 and n ≤ 9 the real sign span has dimension n+3. Any loss of integer parity through nine sites requires t ≥ 4. Lean covers the six-row lemmas.
+
+_Lean component + Written argument + Finite evidence_ · [Seven PDF](seven-note.pdf) · [ContactSixRows](../../TetraStereo/Combinatorics/ContactSixRows.lean)
+
+### S21 · A size bound using only free subdivisions
+
+With unique even lifting and fixed binary excess t, at most 240t² − 40t + 28·2ᵗ − 10 sites remain after suppressing freely reversible shared signs. Suppression preserves the integer parity question. At t = 3 the bound is 2,254. Lean supports a cover lemma used in the argument.
+
+_Lean component + Written argument_ · [Seven PDF](seven-note.pdf) · [ContactSlices](../../TetraStereo/Combinatorics/ContactSlices.lean)
+
+### S22 · A product constraint for two lists
+
+Every site joins two independent antipodal linear sign families A and B. If their componentwise products cover one parity class uniquely up to reversal and A has 2k rows, the length is at most 2k. At k = 8 and length at least twelve, only identity and global reversal preserve B by sign changes.
+
+_Written argument + Finite evidence_ · [Seven PDF](seven-note.pdf)
+
+### S23 · A twelve-arm obstruction
+
+For two independent antipodal linear sections with corresponding arms paired across the two lists, suppose every even twelve-bit reading lifts uniquely up to reversal and no odd reading occurs. If the first list has sixteen rows, every integer point in its real span has even sum.
+
+_Written argument + Finite evidence_ · [Seven PDF](seven-note.pdf)
 
 [Back to the guide](#how-to-read-this-map)
 
