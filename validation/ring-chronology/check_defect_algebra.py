@@ -7,8 +7,9 @@ of the squarefree monomial indexed by subset i, including bit 0 for the unit.
 
 import json
 from collections import Counter
+from fractions import Fraction
 from functools import cache
-from itertools import combinations, pairwise
+from itertools import combinations, pairwise, product
 from math import comb
 from random import Random
 
@@ -353,6 +354,107 @@ def tetrads():
     return len(codes)
 
 
+def assignment_spaces(m):
+    """Enumerate affine families of onto assignments in one-hot coordinates."""
+    large = {}
+    for word in product(range(3), repeat=m):
+        if len(set(word)) != 3:
+            continue
+        code = sum(1 << (3 * i + value) for i, value in enumerate(word))
+        large[code] = {i for i, value in enumerate(word) if word.count(value) == 3}
+
+    # The smallest point is the base. The least point outside each smaller
+    # flat is the next generator, so every flat is visited exactly once.
+    counts = Counter()
+    common = Counter()
+    candidates = sorted(large)
+
+    def extend(flat, remaining):
+        rank = len(flat).bit_length() - 1
+        counts[rank] += 1
+        if set.intersection(*(large[x] for x in flat)):
+            common[rank] += 1
+        for index, point in enumerate(remaining):
+            direction = point ^ flat[0]
+            translate = [x ^ direction for x in flat]
+            if min(translate) != point or not all(x in large for x in translate):
+                continue
+            if any(x in flat for x in translate):
+                continue
+            extend(flat + translate, remaining[index + 1 :])
+
+    for index, base in enumerate(candidates):
+        extend([base], candidates[index + 1 :])
+    assert max(counts) == m - 2
+    if m == 5:
+        assert max(common) == 2
+    return {"all": dict(counts), "common_large_site": dict(common)}
+
+
+def real_span(rows):
+    """Produce reduced equations over the rationals in six coordinates."""
+    matrix = [list(map(Fraction, row)) for row in rows]
+    rank = 0
+    for col in range(6):
+        pivot = next((i for i in range(rank, len(matrix)) if matrix[i][col]), None)
+        if pivot is None:
+            continue
+        matrix[rank], matrix[pivot] = matrix[pivot], matrix[rank]
+        divisor = matrix[rank][col]
+        row = matrix[rank] = [x / divisor for x in matrix[rank]]
+        for i, other in enumerate(matrix):
+            if i != rank:
+                matrix[i] = [
+                    x - other[col] * y for x, y in zip(other, row, strict=True)
+                ]
+        rank += 1
+    return matrix[:rank]
+
+
+def cell_signs():
+    """All normalized signs for four positions of a single outside site."""
+    result = {}
+    unit = [[int(i == j) for i in range(6)] for j in range(6)]
+    for a, b in product(range(2), repeat=2):
+        keep = []
+        for d, e, f, g in product(range(2), repeat=4):
+            rows = []
+            for s, t in product(range(2), repeat=2):
+                row = unit[s][:]
+                row[t + 2] = (-1) ** (d * s * t)
+                row[4] = (-1) ** (0, e, f, g)[2 * s + t]
+                row[5] = row[4] * (-1) ** (a * s + b * t)
+                rows.append(row)
+            basis = real_span(rows)
+
+            def forced(vector, basis=basis):
+                return len(real_span([*basis, vector])) == len(basis)
+
+            if any(forced(row) for row in unit):
+                continue
+            if any(
+                forced([x + sign * y for x, y in zip(u, v, strict=True)])
+                for u, v in combinations(unit, 2)
+                for sign in (-1, 1)
+            ):
+                continue
+            if (a, b) == (0, 1):
+                assert forced([0, 0, 0, 1, -1, -1])
+            elif (a, b) == (1, 0):
+                assert forced([0, 1, 0, 0, -1, -1])
+            else:
+                assert (a, b) == (1, 1) and forced([1, 1, 1, 1, 0, 0])
+            keep.append(f"{d}{e}{f}{g}")
+        result[f"{a}{b}"] = keep
+    assert result == {
+        "00": [],
+        "01": ["1010", "1111"],
+        "10": ["1101", "1110"],
+        "11": ["0011", "0101"],
+    }
+    return result
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run without -O to enable the checks.")
@@ -365,6 +467,8 @@ def main():
                 "triangle_maxima_five_vertices": triangles(),
                 "eight_arm_chains": chains(),
                 "eight_arm_codes": tetrads(),
+                "triangle_assignments": {m: assignment_spaces(m) for m in (4, 5)},
+                "single_block_signs": cell_signs(),
             },
             indent=2,
             sort_keys=True,

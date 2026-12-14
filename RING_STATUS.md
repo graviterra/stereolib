@@ -47,8 +47,10 @@ A cycle has excess zero. The note proves two necessary conditions for a differen
 
 | Additional assumption | Minimum excess required of a noncycle |
 | --- | ---: |
-| Each pinned sign bit is a polynomial of degree at most two in the readings | 5 |
+| Each pinned sign bit is a polynomial of degree at most two in the readings | 6 |
 | The pinned signings contain an affine space of half their size | 4 |
+
+A quadratic counterexample with excess at most five would have a minimal representative on seven or eight sites. The triangle argument excludes both sizes at that cap. The [finite replay](validation/ring-chronology/check_defect_algebra.py) checks the local ingredients. Of 64 normalized choices for a single block, six survive the first test. Each forces a relation that contradicts parity or uniqueness in the seven-site argument.
 
 These are lower bounds. Existence of a noncycle remains open. For general binary maps the study also identifies the dependencies among the plane equations. A nonzero dependency requires at least 14 sums above the basic bound N. A nonzero product in the associated algebra requires at least 889 above it. Examples attain both thresholds separately. These are counts of binary sums.
 
