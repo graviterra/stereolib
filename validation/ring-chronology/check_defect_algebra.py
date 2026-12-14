@@ -10,7 +10,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import cache
 from itertools import combinations, pairwise, product
-from math import comb
+from math import comb, isqrt
 from random import Random
 
 
@@ -455,6 +455,95 @@ def cell_signs():
     return result
 
 
+def forests(remaining, first=""):
+    """Disjoint unions of paths and the permitted forks, up to order."""
+    for family, smallest in (("A", 1), ("D", 4), ("E", 6)):
+        for size in range(smallest, remaining + 1):
+            name = f"{family}{size}"
+            if name < first:
+                continue
+            if size == remaining:
+                yield (name,)
+            else:
+                for tail in forests(remaining - size, name):
+                    yield (name, *tail)
+
+
+def gram_inverse(components):
+    """Build 2I minus adjacency from fork arm lengths and invert exactly."""
+    vertices = 0
+    rows = [
+        [Fraction(2 * (i == j)) for j in range(8)]
+        + [Fraction(i == j) for j in range(8)]
+        for i in range(8)
+    ]
+    for name in components:
+        n = int(name[1:])
+        lengths = {"A": (n - 1,), "D": (1, 1, n - 3), "E": (1, 2, n - 4)}[name[0]]
+        center = vertices
+        vertices += 1
+        for length in lengths:
+            parent = center
+            for _ in range(length):
+                rows[parent][vertices] = rows[vertices][parent] = Fraction(-1)
+                parent = vertices
+                vertices += 1
+    assert vertices == 8
+    determinant = Fraction(1)
+    for i in range(8):
+        pivot = rows[i][i]
+        assert pivot > 0
+        determinant *= pivot
+        row = rows[i] = [value / pivot for value in rows[i]]
+        for j, other in enumerate(rows):
+            if j != i and other[i]:
+                rows[j] = [x - other[i] * y for x, y in zip(other, row, strict=True)]
+    assert determinant.denominator == 1
+    return int(determinant), [row[8:] for row in rows]
+
+
+def gram_candidates():
+    """Necessary metric tests for the signed rows of a four-site class."""
+    records = {}
+    targets = {}
+    for components in forests(8):
+        det, inverse = gram_inverse(components)
+        if isqrt(det) ** 2 != det:
+            continue
+        name = "+".join(components)
+        scaled = [[int(x * det) for x in row] for row in inverse]
+        assert all(
+            x * det == u
+            for row, r in zip(inverse, scaled, strict=True)
+            for x, u in zip(row, r, strict=True)
+        )
+        values = set()
+        for tail in product((-1, 1), repeat=7):
+            z = (1, *tail)
+            image = [sum(x * y for x, y in zip(z, row, strict=True)) for row in scaled]
+            if sum(x * y for x, y in zip(z, image, strict=True)) == 4 * det:
+                values.add(abs(sum(image)))
+        values.discard(0)
+        records[name] = len(values)
+        if len(values) >= 8:
+            targets[name] = sum(map(sum, inverse))
+    assert len(records) == 17
+    assert targets == {
+        "A1+A1+D6": 56,
+        "A1+A7": Fraction(85, 2),
+        "A1+E7": 200,
+        "D8": 140,
+    }
+    for a, b in combinations(targets.values(), 2):
+        ratio = a / b
+        test = ratio.numerator * ratio.denominator
+        assert isqrt(test) ** 2 != test
+    return {
+        "candidate_norms": {k: str(v) for k, v in targets.items()},
+        "distinct_values": records,
+    }
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run without -O to enable the checks.")
@@ -469,6 +558,7 @@ def main():
                 "eight_arm_codes": tetrads(),
                 "triangle_assignments": {m: assignment_spaces(m) for m in (4, 5)},
                 "single_block_signs": cell_signs(),
+                "gram_matrices": gram_candidates(),
             },
             indent=2,
             sort_keys=True,

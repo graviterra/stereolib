@@ -4,11 +4,19 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 [**Download research packages**](packages/) · [Project home](../../README.md) · [Full proof status](../../RING_STATUS.md) · [All molecular reports](../papers/) · [Evaluator guide](../ring-evaluator.md)
 
+**[The mathematics behind Stereolib](mathematics.md)** connects the notes to the longer papers, formal results and earlier mathematics. Start with a question about symmetry, motion, information or the meaning of a descriptor.
+
+## Can we infer hidden switches from every possible answer?
+
+**[Seven readings, fourteen signs and six witnesses](columns-note.pdf)** Two seven-site equations share the entire answer table of an ordinary cycle. One allows all sign assignments on every pair of sites. The other has two exceptions. [Choose your sites](https://www.graviterra.org/stereolib#sl-seven) · [Replay and coordinate files](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip)
+
+**[Replacing part of a ring by its exact covers](rigid-note.pdf)** A fragment can be replaced when its partial sums cover the compatible readings exactly once. The proof rules out a four-site fragment in a smallest exception. The seven-site examples above settle the existence question left open in this note. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rigid-signs.zip)
+
 ## What can four reports tell us together?
 
 **[Four reports cancel. One site stands out.](quartets-note.pdf)** On a 96-carbon ring, 31 of 32 depth outcomes allow an even split of E and Z at every site. One forces all four reports to agree at site 1. [Try it](https://www.graviterra.org/stereolib#sl-quartets) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-quartets.zip)
 
-**[The algebra of four-point sums and hidden signs in rings](algebra-note.pdf)** Could linear constraints other than a cycle reproduce the same even reports with a unique signing up to reversal? The study rules out small departures under two separate assumptions. [The two bounds](../../RING_STATUS.md#how-far-from-a-cycle) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/algebra-rings.zip)
+**[The algebra of four-point sums and hidden signs in rings](algebra-note.pdf)** Quadratic sign rules force a cycle through eight sites. The seven-site counterexamples have higher degree. [The two bounds](../../RING_STATUS.md#how-far-from-a-cycle) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/algebra-rings.zip)
 
 **[Sharp four-point bounds and the hidden signs of rings](limit-note.pdf)** How many output sums are possible when four binary inputs cancel? The exact minimum for five output bits can be 16, 17 or 21 depending on input dimension. [Assumptions and table](../../RING_STATUS.md#the-question-under-unique-depth-assignments) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/dillon-limit.zip)
 

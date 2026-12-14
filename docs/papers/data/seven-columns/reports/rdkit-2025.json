@@ -1,0 +1,271 @@
+{
+  "cycle": {
+    "degree": 1,
+    "difference_rank": 7,
+    "four_sites": {
+      "32": 7,
+      "64": 21,
+      "128": 7
+    },
+    "pinned": 64,
+    "projection": {
+      "arm_error_units": 1255,
+      "axis_and_join_drift_units": 36205257655827,
+      "box_radius_denominator": 10000000000000000000000000000,
+      "carbons": 84,
+      "centre_translation_bound_ticks": 254,
+      "clearance_lower_1e-4_A_CC_CH_HH": [
+        41001,
+        25034,
+        20736
+      ],
+      "coordinate_readbacks": 64,
+      "first_recovered_coefficients": [
+        1,
+        -2
+      ],
+      "first_word": "EEEEEEZ",
+      "first_xy": [
+        -4091111213924638841865191,
+        3822104084136226748446972
+      ],
+      "hydrogens": 154,
+      "interval_scale": 1461501637330902918203684832716283019655932542976,
+      "max_contraction_ratio_below_trillionths": 158,
+      "recovered_pairs": 7,
+      "rise_ticks_per_angstrom": 1000000,
+      "sites": 7,
+      "total_error_units": 36205257657082,
+      "units_per_tick": 1000000000000000000,
+      "witnesses": 64,
+      "xy_error_units": 1,
+      "xy_units_per_angstrom": 1000000000000000000000000
+    },
+    "signings": 128,
+    "three_sites": {
+      "16": 7,
+      "32": 21,
+      "64": 7
+    },
+    "two_sites": {
+      "8": 7,
+      "16": 14
+    },
+    "weights": [
+      1,
+      -2,
+      2,
+      -4,
+      4,
+      -8,
+      8,
+      -16,
+      16,
+      -32,
+      32,
+      -64,
+      64,
+      -1
+    ]
+  },
+  "first": {
+    "degree": 6,
+    "degrees_two_copies": {
+      "chain": 11,
+      "interlaced": 8,
+      "separate_visits": 6
+    },
+    "difference_rank": 13,
+    "four_sites": {
+      "48": 1,
+      "52": 2,
+      "66": 2,
+      "70": 1,
+      "72": 1,
+      "76": 1,
+      "80": 1,
+      "84": 2,
+      "88": 5,
+      "92": 2,
+      "96": 2,
+      "100": 1,
+      "108": 1,
+      "112": 4,
+      "120": 4,
+      "128": 5
+    },
+    "labelled_matchings": 16,
+    "pinned": 64,
+    "ports": {
+      "derivative_weight": 3,
+      "h_weight": 33,
+      "local_bit_weight": 27,
+      "pinned_minor": -20480
+    },
+    "projection": {
+      "arm_error_units": 1233,
+      "axis_and_join_drift_units": 36205257655827,
+      "box_radius_denominator": 10000000000000000000000000000,
+      "carbons": 84,
+      "centre_translation_bound_ticks": 324,
+      "clearance_lower_1e-4_A_CC_CH_HH": [
+        41000,
+        25034,
+        20735
+      ],
+      "coordinate_readbacks": 64,
+      "first_recovered_coefficients": [
+        5,
+        13
+      ],
+      "first_word": "EEEEEEZ",
+      "first_xy": [
+        -4091111213924638841865191,
+        3822104084136226748446972
+      ],
+      "hydrogens": 154,
+      "interval_scale": 1461501637330902918203684832716283019655932542976,
+      "max_contraction_ratio_below_trillionths": 158,
+      "recovered_pairs": 7,
+      "rise_ticks_per_angstrom": 1000000,
+      "sites": 7,
+      "total_error_units": 36205257657060,
+      "units_per_tick": 1000000000000000000,
+      "witnesses": 64,
+      "xy_error_units": 1,
+      "xy_units_per_angstrom": 1000000000000000000000000
+    },
+    "signings": 128,
+    "three_sites": {
+      "26": 1,
+      "30": 1,
+      "36": 1,
+      "38": 1,
+      "40": 4,
+      "44": 3,
+      "46": 2,
+      "48": 6,
+      "50": 1,
+      "52": 3,
+      "56": 1,
+      "60": 2,
+      "64": 9
+    },
+    "two_sites": {
+      "14": 2,
+      "16": 19
+    },
+    "weights": [
+      5,
+      13,
+      31,
+      9,
+      9,
+      5,
+      19,
+      45,
+      33,
+      13,
+      59,
+      7,
+      43,
+      33
+    ]
+  },
+  "rdkit": "2025.09.6",
+  "second": {
+    "degree": 6,
+    "difference_rank": 13,
+    "four_sites": {
+      "52": 1,
+      "66": 1,
+      "70": 1,
+      "78": 1,
+      "80": 2,
+      "82": 2,
+      "84": 1,
+      "86": 1,
+      "88": 2,
+      "90": 1,
+      "92": 3,
+      "94": 2,
+      "98": 2,
+      "100": 1,
+      "104": 3,
+      "112": 1,
+      "114": 3,
+      "128": 7
+    },
+    "labelled_matchings": 16,
+    "pinned": 64,
+    "projection": {
+      "arm_error_units": 1250,
+      "axis_and_join_drift_units": 36205257655827,
+      "box_radius_denominator": 10000000000000000000000000000,
+      "carbons": 84,
+      "centre_translation_bound_ticks": 316,
+      "clearance_lower_1e-4_A_CC_CH_HH": [
+        41000,
+        25034,
+        20735
+      ],
+      "coordinate_readbacks": 64,
+      "first_recovered_coefficients": [
+        1,
+        13
+      ],
+      "first_word": "EEEEEEZ",
+      "first_xy": [
+        -4091111213924638841865191,
+        3822104084136226748446972
+      ],
+      "hydrogens": 154,
+      "interval_scale": 1461501637330902918203684832716283019655932542976,
+      "max_contraction_ratio_below_trillionths": 158,
+      "recovered_pairs": 7,
+      "rise_ticks_per_angstrom": 1000000,
+      "sites": 7,
+      "total_error_units": 36205257657077,
+      "units_per_tick": 1000000000000000000,
+      "witnesses": 64,
+      "xy_error_units": 1,
+      "xy_units_per_angstrom": 1000000000000000000000000
+    },
+    "signings": 128,
+    "three_sites": {
+      "34": 1,
+      "38": 2,
+      "40": 1,
+      "42": 2,
+      "44": 1,
+      "46": 1,
+      "48": 2,
+      "50": 3,
+      "52": 7,
+      "54": 3,
+      "56": 3,
+      "60": 1,
+      "62": 1,
+      "64": 7
+    },
+    "two_sites": {
+      "16": 21
+    },
+    "weights": [
+      1,
+      13,
+      3,
+      27,
+      7,
+      13,
+      15,
+      41,
+      15,
+      67,
+      19,
+      35,
+      19,
+      41
+    ]
+  }
+}

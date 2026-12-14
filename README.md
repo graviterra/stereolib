@@ -4,7 +4,19 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 58 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 60 research notes**](https://www.graviterra.org/stereolib-research)
+
+## Can two different systems give every answer in common?
+
+Picture seven lamps in a circle. Each lights up when its two neighbouring switches disagree. The number lit must be even, because one lap brings you back to the starting switch.
+
+**You can reproduce every one of those 64 patterns without sharing a single switch.** Even the number of explanations stays the same. Each pattern has two, obtained by reversing every sign. In the linear sign model, seven is the first size where the cycle can be imitated this way. The [smaller cases](docs/research-notes/unique-note.pdf) use a separate classification.
+
+What if you could look behind the lamps? In two specified systems with 256 possible signed rows, you can point to four sites that identify any particular row. To find out which row you have, you need **five** sites if you can adapt, or **six** if you must pick them in advance.
+
+[**Choose the measurements**](https://www.graviterra.org/stereolib#sl-seven) · [Three-page explanation](docs/research-notes/columns-note.pdf) · [Equations and proof scope](RING_STATUS.md#what-seven-sites-can-hide) · [Replay the calculation](validation/ring-chronology/check_seven_columns.py)
+
+**[Explore the mathematics behind Stereolib](docs/research-notes/mathematics.md)** · Browse by question, from information loss and symmetry to the motion of knots and cages. Each entry identifies the model and the evidence behind the claim.
 
 ## When must four reports agree?
 
@@ -23,7 +35,7 @@ The exception marks **2, 5, 6, 7 and 8**. All four reports must then agree at si
 
 [**Try all 32 patterns**](https://www.graviterra.org/stereolib#sl-quartets) · [Three-page argument](docs/research-notes/quartets-note.pdf) · [Check all 85,344 quartets](validation/ring-chronology/check_ring_quartets.py) · [General four-point bounds](docs/research-notes/limit-note.pdf)
 
-**What if every report fixes its hidden signs up to reversal?** Put six signs around a loop. Compare each with the next. Flipping one sign changes two comparisons. Flipping all six changes none. For three to six sites, the cycle is the only structure in the linear sign model that gives every even report, each with just two opposite signings, up to symmetry. [Try the six signs](https://www.graviterra.org/stereolib#sq-ring) · [What an alternative would require](docs/research-notes/algebra-note.pdf) · [Model and proof scope](RING_STATUS.md#how-far-from-a-cycle)
+**What if every report fixes its hidden signs up to reversal?** Put six signs around a loop. Compare each with the next. Flipping one sign changes two comparisons. Flipping all six changes none. For three to six sites, the cycle is the only structure in the linear sign model that gives every even report, each with just two opposite signings, up to symmetry. [Try the six signs](https://www.graviterra.org/stereolib#sq-ring) · [The special case of quadratic signs](docs/research-notes/algebra-note.pdf) · [Model and proof scope](RING_STATUS.md#how-far-from-a-cycle)
 
 ## Can six letters tell us more than eight?
 

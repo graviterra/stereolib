@@ -1,0 +1,951 @@
+# The mathematics behind Stereolib
+
+**134 results, examples and questions across 12 subjects.** An observation can lose information in two ways. Distinct structures can give the same answer. And two different mechanisms can agree on every possible answer. The second kind of ambiguity is harder to detect.
+
+Take seven lamps in a circle. Each lights up when its two switches disagree. The number lit is always even. A second system can give all the same patterns, with the same number of explanations for each, without sharing any switches. [Follow the three-page calculation](columns-note.pdf) or [try it](https://www.graviterra.org/stereolib#sl-seven).
+
+[Research library](README.md) · [Reproduction packages](packages/) · [Chemical scope](../../RING_STATUS.md) · [Project](../../README.md)
+
+## Where to begin
+
+| Question | First stop |
+| --- | --- |
+| Can you infer hidden structure from an exact table? | [Two counterexamples](columns-note.pdf) and [what changes if the hidden rules have low degree](algebra-note.pdf) |
+| What do four cancelling binary inputs force? | [A sharp minimum and two dimension penalties](limit-note.pdf) |
+| When can a ring be distinguished from its mirror? | [Seven or eight sites](intrinsic-signs-note.pdf) and [a unique extremal branched pair](intrinsic-forks-note.pdf) |
+| How many joint observations determine a probability law? | [Sharp bounds with one shared ring registration](ring-populations.md) |
+| Which drawings can move into one another? | [Six vertices](../papers/six-vertex-subgraphs.md) and [bends near a convex polygon](puckering-note.pdf) |
+| Can every final letter agree and the configurations still differ? | [An exact collision criterion](../papers/sparse-ring-inverse.md) |
+
+## How to read this map
+
+This is a guide to **60 standalone PDFs and 88 top-level papers and guides**, plus selected formal results from the engine. The unit is a mathematical question, so a row can group multiple related claims. The links identify where to check the hypotheses. The count includes familiar tools, computational examples and open questions. It is **not a count of discoveries**.
+
+A **Lean component** means part of the result has a formal statement or supporting lemma. A **written argument** may depend on a finite search. **Finite evidence** covers a specified example or enumeration. The labels identify evidence in the cited material and do not certify every sentence in a group. Chemistry statements use the cited model and software versions. Neither general IUPAC completeness nor experimental feasibility follows.
+
+- [Hidden signs and the first failure of a cycle](#group-s) (11)
+- [Four-point sums in binary algebra](#group-d) (6)
+- [What one closed projection can encode](#group-c) (21)
+- [Symmetry, correlations and common registration](#group-r) (11)
+- [Graph actions and counting complexity](#group-g) (9)
+- [Distances, shapes and music](#group-m) (8)
+- [Reconstruction, precision and choosing what to observe](#group-v) (13)
+- [Local shape, contacts and subdivision](#group-p) (6)
+- [Straight-edge motion and embedded graphs](#group-t) (13)
+- [Linked rings and alkene circuits](#group-l) (8)
+- [Inverse problems for ring descriptors](#group-i) (11)
+- [Chemical graph comparisons and formal algorithms](#group-h) (17)
+
+### Connections to earlier mathematics
+
+The minimum range problem asks how few sums are possible. Dillon’s property asks when all sums occur. The notes use this distinction throughout. [Dillon’s property](https://arxiv.org/abs/2302.13922) · [Vanishing flats](https://arxiv.org/abs/2006.01941)
+
+The cyclic deck argument credits a candidate proof for one binary subset. Read that dependency alongside the statements on several features, reversal and mirrors. [Babanskyy, candidate argument for one binary subset](https://hexagonmath.org/pdf/2610.00616v1) · [Cyclic triple correlations](https://arxiv.org/abs/math/0603415) · [Simon on reconstruction of colourings](https://publications.rwth-aachen.de/record/698365)
+
+The joint population theorem concerns rational reference weights on arbitrary finite actions. Generic reconstruction and reconstruction on cyclic groups provide useful comparisons. [Pebody on finite abelian groups](https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/reconstructibility-of-finite-abelian-groups/AC34CE37E4EADC905C023A24E93C9951) · [Reconstructing under group actions](https://math.unl.edu/faculty/Radcliffe/Group.pdf) · [Generic dihedral orbit recovery](https://arxiv.org/abs/2408.09599)
+
+The six-vertex argument combines two earlier types of invariants. The proposed count of 28 needs comparison with the published bound of 30 for the same graph convention. [Calvo on polygonal isotopy](https://arxiv.org/abs/math/9904037) · [Shinjo and Taniyama on graph homology](https://doi.org/10.1016/S0166-8641(03)00101-9) · [Glushak, page 2, item m](https://www.mathnet.ru/links/7437846a519f593567f379fb4b7da624/rm9227_eng.pdf#page=2)
+
+The convex-ring converse adds length constraints and exact zeros to a question about sign variation. The local tetrahedral routing test uses an earlier graph embedding theorem. [Sign variation and total positivity](https://arxiv.org/abs/1503.05622) · [Tabachnikov on polygonal four-vertex theorems](https://jasoncantarella.com/downloads/The%20American%20Mathematical%20Monthly%202000%20Tabachnikov.pdf) · [Rubber bands and convex embeddings](https://www.math.ias.edu/~avi/PUBLICATIONS/ABSTRACT/LLW88.pdf)
+
+A cycle product is familiar in signed graph theory. The molecular constructions specify which switches are permitted. The directional-bond study builds on a documented example in the format specification. [Signed graph switching](https://people.math.binghamton.edu/zaslav/Tpapers/vvs.pdf) · [OpenSMILES](https://opensmiles.org/opensmiles.html)
+
+## Group S
+
+**Hidden signs and the first failure of a cycle**
+
+Can two mechanisms agree on every observation and even on how many explanations it has?
+
+### S01 · A cycle can be imitated starting at seven
+
+One equation on 14 signs gives every even seven-bit reading exactly twice, with the two solutions related by a simultaneous flip. Every pair of slots can agree and disagree. The cycle classification through six makes seven minimal for at least three sites.
+
+_Lean component + Written argument + Finite evidence_ · [Columns PDF](columns-note.pdf) · [Unique PDF](unique-note.pdf) · [ContactSeven](../../TetraStereo/Combinatorics/ContactSeven.lean)
+
+### S02 · Six rows are necessary and sufficient
+
+Six solutions distinguish all 14 columns up to sign. Five would omit two distinct four-bit columns whose XOR must vanish. The obstruction works for 2ᵈ−2 columns with even rows.
+
+_Written argument + Finite evidence_ · [Columns PDF](columns-note.pdf)
+
+### S03 · Composing the exception
+
+The chain code has a two-sided inverse retaining a terminal sign. Dropping it identifies exactly global reversals. One terminal-bit difference factors as a product along the chain.
+
+_Lean component_ · [ContactSevenChain](../../TetraStereo/Combinatorics/ContactSevenChain.lean) · [Columns PDF](columns-note.pdf)
+
+### S04 · Classification through six
+
+For paired readings of a real sign section with unique lifts up to reversal, only signed cycles occur at 3–6 sites. The six-site reduction has 928 orbits and 493,457 search states.
+
+_Written argument + Finite evidence_ · [Unique PDF](unique-note.pdf)
+
+### S05 · Quadratic rigidity through eight
+
+After switching and pinning, quadratic arm bits force a cycle through eight sites. A quadratic exception needs at least nine sites and binary excess at least six. The seven-site example has a degree-six arm.
+
+_Written argument_ · [Algebra PDF](algebra-note.pdf) · [Columns PDF](columns-note.pdf)
+
+### S06 · A bounded search for simple sign rules
+
+A reduced quadratic exception with excess t has n ≤ 3t−3. A smallest one under a fixed cap has n ≤ 2t−2. An affine half of the arms forces excess at least four in a noncycle.
+
+_Written argument_ · [Algebra PDF](algebra-note.pdf) · [Limit PDF](limit-note.pdf)
+
+### S07 · Local replacement by exact covers
+
+At a cut, matching magnitudes need only cover compatible readings exactly once. The unique distinct-magnitude four-site block giving one parity class at one nonzero level admits two incompatible shortenings in a minimal exception.
+
+_Lean component + Written argument + Finite evidence_ · [Rigid PDF](rigid-note.pdf) · [ContactReplacement](../../TetraStereo/Combinatorics/ContactReplacement.lean)
+
+### S08 · How an exception can repeat weights
+
+In a smallest noncycle a magnitude can occur on at most n−2 sites. Three identical magnitude pairs need at least eleven sites. Related cuts need at least four common levels, or eight in the stated distinct 3-by-4 case.
+
+_Lean component + Written argument + Finite evidence_ · [Rigid PDF](rigid-note.pdf) · [ContactArrows](../../TetraStereo/Combinatorics/ContactArrows.lean)
+
+### S09 · Integer tests for unique lifts
+
+If a unique even-word section loses parity on taking integer points of its span, its reduced forest needs at least seven trees, at least three extra binary dimensions and real dimension at least n+4.
+
+_Written argument_ · [Unique PDF](unique-note.pdf) · [Limit PDF](limit-note.pdf)
+
+### S10 · Can unique lifts actually lose the one global parity?
+
+The seven-site witness has only odd coefficients. After switching a solution to all plus, the homogeneous equation still forces even parity on integer vectors. The witness settles cycle rigidity only.
+
+_Written argument_ · [Columns PDF](columns-note.pdf) · [Unique PDF](unique-note.pdf) · [Direct PDF](direct-note.pdf)
+
+### S11 · Six-row obstruction to odd halving
+
+When every pinned solution has even weight, six rows with even columns and total weight not divisible by four require at least sixteen arms. A missing antipodal class allows a signed half-sum. This is separate from the six sample rows in the seven-site example.
+
+_Lean component_ · [ContactSixRows](../../TetraStereo/Combinatorics/ContactSixRows.lean) · [Unique PDF](unique-note.pdf)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group D
+
+**Four-point sums in binary algebra**
+
+What must survive when four inputs cancel? The same problem can be asked of any vector-valued binary function.
+
+### D01 · A sharp lower bound on the range
+
+For k effective output bits, no nonzero combination affine, the outputs on four inputs of XOR zero have at least N = 1+k(k+1)/2 distinct sums. Equality is attainable for m ≥ k+1 input bits.
+
+_Lean component + Written argument_ · [Limit PDF](limit-note.pdf) · [ContactDillon](../../TetraStereo/Combinatorics/ContactDillon.lean)
+
+### D02 · The price of one or two fewer inputs
+
+For k ≥ 5 the exact minima at m=k and m=k−1 are N+1 and N+5. Five effective outputs give 16, 17 and 21 across the three regimes.
+
+_Written argument + Finite evidence_ · [Limit PDF](limit-note.pdf)
+
+### D03 · The missing eighth value
+
+Three effective outputs miss at most one four-point sum. Missing one forces a specific pattern on a four-dimensional input slice after the allowed changes. Four lifted solutions also give a lattice halving test.
+
+_Lean component + Written argument + Finite evidence_ · [Unique PDF](unique-note.pdf) · [ContactFourPoint](../../TetraStereo/Combinatorics/ContactFourPoint.lean)
+
+### D04 · Algebra of dependencies between plane equations
+
+The dual defect is a quotient of the cube of an augmentation ideal. The note characterizes its trilinear forms, relates the product to a common radical and detects defects using linear and quadratic components.
+
+_Lean component + Written argument_ · [Algebra PDF](algebra-note.pdf) · [ContactWedge](../../TetraStereo/Combinatorics/ContactWedge.lean)
+
+### D05 · First possible defects and products
+
+A nonzero defect needs at least 4 inputs, 6 effective outputs and 14 extra sums above N. A nonzero product first needs 5, 20 and 889 respectively. The last two optima need different examples.
+
+_Written argument + Finite evidence_ · [Algebra PDF](algebra-note.pdf)
+
+### D06 · Four balanced reports can force unanimity
+
+On one eight-site drawing, four distinct reports of even column parity produce 32 hidden patterns. Requiring two E and two Z in every column leaves 31. The omitted case forces agreement at site 1 in all 216 quartets.
+
+_Finite evidence_ · [Quartets PDF](quartets-note.pdf) · [Direct PDF](direct-note.pdf)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group C
+
+**What one closed projection can encode**
+
+A letter compares two signs locally. Their depths must also sum to zero around the whole ring.
+
+### C01 · Prescribing every word and its multiplicity
+
+For any list of nonnegative counts on p-bit words, one ideal projected perimeter realizes twice each count, paired by depth reversal, with additional output sites fixed to Z. All-zero counts mean inconsistency.
+
+_Written argument_ · [Lift PDF](lift-note.pdf) · [Projected Alkene PDF](projected-alkene-note.pdf)
+
+### C02 · The first single forbidden word
+
+Without extra sites, a single missing word is possible exactly from six sites onward. At five the largest proper support is 30. A 72-carbon example realizes 63 words in 206 reversal pairs.
+
+_Written argument + Finite evidence_ · [Lift PDF](lift-note.pdf)
+
+### C03 · Cost of universal closure
+
+For N = 2ᵖ requested words the worst required number of sites grows between (1−o(1))√N and (2+o(1))√N. Separate bounds control the largest integer coefficient.
+
+_Written argument_ · [Lift PDF](lift-note.pdf)
+
+### C04 · Pairwise constraints versus one perimeter
+
+For an affine table, the least number of hidden switches per reading in the pairwise model is the generator basis load b(C). A two-edge parity description has the dual criterion b(C⊥) ≤ 4.
+
+_Written argument_ · [Code PDF](code-note.pdf)
+
+### C05 · A linear separation of local and global models
+
+Simplex words of rank r require arity r in the pairwise model yet admit one reversal pair per word on a single ring. A separate family has exponentially many words and linearly growing required arity.
+
+_Written argument + Finite evidence_ · [Code PDF](code-note.pdf)
+
+### C06 · When a single difference per site suffices
+
+A linear table can be the support of one homogeneous equation on ternary differences exactly when its generator matroid is regular. Equivalently its systematic generator can be signed to a totally unimodular matrix.
+
+_Written argument + Finite evidence_ · [Sparse PDF](sparse-note.pdf)
+
+### C07 · The cost of nonregularity
+
+A difference-only cover of a nonregular code needs at least six false positives. The first optimum has length 11 and a unique target up to permutation. The seven-site simplex alone needs seven extras. Two signs remove them.
+
+_Written argument + Finite evidence_ · [Sparse PDF](sparse-note.pdf)
+
+### C08 · Sparse label sets still close directly
+
+A difference-basis construction gives an equation on the original arms for affine tables with n at least a constant times (1+k)·2^(5k/11)/log₂(2+k), where k is rank. The argument includes a Sidon-set covering bound.
+
+_Written argument_ · [Sparse PDF](sparse-note.pdf)
+
+### C09 · How much four-site information is necessary?
+
+For binary labels including zero of density 1/2+ε, put m=floor(log₂(1/ε)). Beyond all triples, at most 2^(m−1)−m independent four-site checks suffice, sharply. The first two thresholds are 5/8 and 9/16.
+
+_Written argument_ · [Span PDF](span-note.pdf)
+
+### C10 · Completing by independent missing labels
+
+Above half density, max(0,m−2) independent missing labels suffice to generate all checks by triples, sharply at each size. At half density a spanning set needs at most k−2, sharp for k ≥ 4. Temporary labels can be eliminated.
+
+_Written argument_ · [Span PDF](span-note.pdf)
+
+### C11 · Reusing sites to enforce many checks
+
+Disjoint reservations leaving at most two endpoints per check permit direct closure under the stated odd-size condition. Any syndrome with d independent checks works once n ≥ C d log(2d).
+
+_Written argument_ · [Span PDF](span-note.pdf)
+
+### C12 · Perfect codes on one ring
+
+Every affine binary perfect code and every translate of the extended binary Golay code has a realization on exactly its original sites. So do affine tables of rank or codimension at most six, including lengths through 13.
+
+_Written argument + Finite evidence_ · [Flow PDF](flow-note.pdf)
+
+### C13 · Extremal check congestion
+
+Over all generator ranks five and six the respective worst minimum column loads of a parity-check basis are three and four. The note also isolates the exceptional sign-discrepancy cases.
+
+_Written argument + Finite evidence_ · [Flow PDF](flow-note.pdf)
+
+### C14 · How complex must each hidden function be?
+
+For random linear tables of fixed rate, total Walsh support of the lift functions has order n²/log n even with unrestricted extra sites. The note also gives degree and support bounds for particular constructions.
+
+_Written argument_ · [Walsh PDF](walsh-note.pdf)
+
+### C15 · Twelve frequencies instead of eleven
+
+A rank-nine example uses twelve frequencies to cover 32 site labels and proves eleven insufficient. The 512 allowed coordinate models have unrestricted three-site readings.
+
+_Written argument + Finite evidence_ · [Walsh PDF](walsh-note.pdf)
+
+### C16 · How long a list can always fit?
+
+For fixed c < 3/11 with c positive and large n, any list of up to (1+c)n distinct words is the exact output of a real linear section of paired signs. There is also a rational subspace covering argument.
+
+_Written argument_ · [Entropy PDF](entropy-note.pdf)
+
+### C17 · All possible surviving parity checks with free sites
+
+For an arbitrary nonempty table, its attainable projected integer spans with a free extension are exactly the subspaces between the span of word differences and the space vanishing at fixed sites. The maximal choice controls all large subsets together.
+
+_Written argument_ · [Full PDF](full-note.pdf)
+
+### C18 · Prescribing loss on the original coordinates
+
+A direct realization can retain any intermediate parity space for affine tables with n ≥ C d log(2d). A separate block construction permits arbitrary combinations of lost checks when participating blocks have size at least eight.
+
+_Written argument_ · [Direct PDF](direct-note.pdf)
+
+### C19 · Same observations, radically different integer tests
+
+Two eight-site sections give exactly the same 128 even words. Integer relaxation gives 128 versus 256. One drawing has multiple lifts. On another 32-site pair unique lifts coexist with 32 versus 8,192 parity words.
+
+_Written argument + Finite evidence_ · [Direct PDF](direct-note.pdf) · [Entropy PDF](entropy-note.pdf)
+
+### C20 · Asymptotically large loss survives local tests
+
+At fixed positive rate, connected codes can have unique lifts and strikingly different projected integer spans. Further constructions give linear dual distance and an asymptotically full projection on every large subset under the stated bounds.
+
+_Written argument_ · [Full PDF](full-note.pdf) · [Entropy PDF](entropy-note.pdf)
+
+### C21 · One edit can flip a four-kind constraint
+
+Changing three projected methylene positions interchanges the two parity classes of a tetrahedron, alkene, allene and cumulene. Every three-site table agrees. The note treats mixed alphabets and shared depth choices.
+
+_Written argument + Finite evidence_ · [Mix PDF](mix-note.pdf)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group R
+
+**Symmetry, correlations and common registration**
+
+How many features have to be compared using one choice of origin, direction or atom correspondence?
+
+### R01 · How many draws identify a ring population?
+
+For a rational reference distribution on any finite dihedral action, exact joint orbit laws identify it against real competitors. Sharp worst-case orders are 10 over all sizes, 8 over odd sizes and 4 over odd prime powers. These are moment orders, not sample sizes.
+
+_Written argument + Finite evidence_ · [Dihedral Populations PDF](dihedral-populations-note.pdf) · [Ring populations](ring-populations.md)
+
+### R02 · A mirror needs seven signs, a pair eight
+
+For the specified signed dihedral action, a mirror can require order seven and an arbitrary pair order eight. A 720-site mirror attains seven. Ordinary binary decks up to rotations and reflections also have sharp universal order eight in the reconstruction study.
+
+_Written argument + Finite evidence_ · [Intrinsic Signs PDF](intrinsic-signs-note.pdf) · [Orient PDF](orient-note.pdf) · [Symmetry and counting](symmetry-and-counting.md)
+
+### R03 · Odd observations and simultaneous cyclic recovery
+
+Odd cyclic correlations through three detect a shift to the mirror. Through seven they recover a binary array unless both admit mirror shifts, with the precise alternative in Theorem 3. All correlations through four align multiple features by one shift.
+
+_Written argument_ · [Intrinsic Signs PDF](intrinsic-signs-note.pdf)
+
+### R04 · A unique hardest pair on a branched substituent
+
+On a complete binary fork of height h, the largest first separating order is h+1. Exactly one unordered pair attains it. Its ordered leaves are a Thue–Morse prefix and complement. Path averages become Walsh coefficients.
+
+_Written argument + Finite evidence_ · [Intrinsic Forks PDF](intrinsic-forks-note.pdf)
+
+### R05 · Composing local and global orders
+
+For the specified cells of order p, cyclic outer registration gives sharp pair and mirror bounds 4p and 4p−1. Two cosets give 8p for a pair. The mirror bound is 8p−1 for even p and max(7p,8p−5) for odd p.
+
+_Written argument_ · [Composite Rings PDF](composite-rings-note.pdf)
+
+### R06 · When four entire features are indispensable
+
+The least worst-case number of scalar tracks proving nonregistration is 1 for one site, 2 for primes, 3 for higher prime powers or twice an odd prime, 4 otherwise. Binary tracks suffice. Twelve is the first four-track length.
+
+_Written argument + Finite evidence_ · [Cyclic Registration PDF](cyclic-registration-note.pdf)
+
+### R07 · Spacing can delay the first local difference
+
+If unoriented window multisets first differ at width d, uniformly spacing old symbols k apart with one common filler moves the first difference to 1+k(d−1). The filler can already occur.
+
+_Written argument + Finite evidence_ · [Registration Distance PDF](registration-distance-note.pdf)
+
+### R08 · Generic and exact reconstruction are different tests
+
+The population questions quantify over rational inputs, including exceptional ones, while the binary questions constrain the alphabet. Generic recovery for real signals cannot alone settle the sharp worst cases.
+
+_Written argument_ · [Dihedral Populations PDF](dihedral-populations-note.pdf) · [Intrinsic Signs PDF](intrinsic-signs-note.pdf)
+
+### R09 · The smallest isotope support on cubane
+
+In the binary vertex-layer model, chirality requiring all four distance layers needs ten marks. A 4+2+2+2 distribution attains it. Erasing any entire layer restores a mirror match.
+
+_Written argument + Finite evidence_ · [Cubane Isotope Chirality PDF](cubane-isotope-chirality-note.pdf)
+
+### R10 · Large order of a mirror correspondence
+
+Directed cyclic branched glucans admit mirror tests via residue and branch types. In families of alternating D/L rings even the shortest order of a returning mirror correspondence grows without bound.
+
+_Written argument + Finite evidence_ · [Glycan Mirror PDF](glycan-mirror.pdf)
+
+### R11 · Graph-to-name inversion for cyclic sugars
+
+For two decorated aldohexopyranose residues the reader treats 128 choices per residue and 8,256 unordered pairs. The substantive test is round-trip discrimination of the configurations, beyond the elementary orbit count.
+
+_Finite evidence_ · [Cyclic Glucan Names PDF](cyclic-glucan-names.pdf) · [Glucan prefix scope](../papers/glucan-prefix-scope.md)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group G
+
+**Graph actions and counting complexity**
+
+When can a chemical skeleton implement an arbitrary symmetry or force a hard counting problem?
+
+### G01 · Realizing every binary exchange space in carbon
+
+For any binary matrix B a bridgeless degree-two-or-three carbon graph realizes exactly im B on individually fixed CH sites. Size is linear in output sites plus nonzero entries, with no isotope tags.
+
+_Written argument_ · [Composite Rings PDF](composite-rings-note.pdf) · [Moving Sites PDF](moving-sites-note.pdf)
+
+### G02 · Which moving actions can be built?
+
+A local subgroup and stabilizer test characterizes the specified global signed permutation actions on sites. The note gives sharing costs for odd abelian actions and bounds when heavy degree is three.
+
+_Written argument_ · [Moving Sites PDF](moving-sites-note.pdf)
+
+### G03 · Smallest trivalent S₆ action
+
+With only CH readings, an effective S₆ requires at least 15 measured and 30 heavy vertices at maximum degree three. Equality forces the Tutte–Coxeter graph with one part measured. Compare the 30-site census of 746,708 orbits.
+
+_Written argument + Finite evidence_ · [Moving Sites PDF](moving-sites-note.pdf)
+
+### G04 · Odd index and amplification
+
+The all-sign mirror invariant u is unchanged on passage to a subgroup of odd index. Block iteration produces bridgeless degree-three families with the two orders growing as 3ᵏ and 5ᵏ on 6ᵏ sites.
+
+_Written argument_ · [Moving Sites PDF](moving-sites-note.pdf)
+
+### G05 · A finite action inside an alkene library
+
+Every finite group action is represented on an invariant library of binary alkene relations on one connected graph under the specified labeling convention.
+
+_Written argument_ · [Finite Actions PDF](finite-actions-note.pdf)
+
+### G06 · Only maps matching occupied states are needed
+
+Under polynomial enumeration of transporters on occupied states one can determine the separating order efficiently. A separate extremal formula gives the largest order and smallest attaining group for a multiplicity profile.
+
+_Written argument_ · [Finite Actions PDF](finite-actions-note.pdf)
+
+### G07 · Exact cover in the first detectable difference
+
+Twin-path populations recover indexed exact-cover counts at a prescribed order. Even three sites per class and three classes per site give an NP-complete difference decision and #P-hard exact total variation under Turing reductions.
+
+_Written argument + Finite evidence_ · [Twin Branches PDF](twin-branches-note.pdf)
+
+### G08 · Covers from fixed, moving and linked sites
+
+A scaled squared mirror difference on fixed sites counts covers. With all measured sites moving, covers correspond to rotation classes of products. Linked chairs give unique extensions after one reference is fixed.
+
+_Written argument + Finite evidence_ · [Composite Rings PDF](composite-rings-note.pdf) · [Moving Sites PDF](moving-sites-note.pdf) · [Diamond PDF](diamond-note.pdf)
+
+### G09 · The price of reversing local frames
+
+In the ternary route construction the fixed-phase cost of a check of size d is 2d plus six for odd d, minimized over distinguishing checks. One fixed library changes its first difference from 12 to 16 when reversal permissions change.
+
+_Written argument + Finite evidence_ · [Ternary Rings PDF](ternary-rings-note.pdf)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group M
+
+**Distances, shapes and music**
+
+What survives if the observer receives a histogram of pairs or triples and loses the indexing?
+
+### M01 · Equal musical intervals
+
+The two all-interval tetrachords 4-Z15 and 4-Z29 are an established example of homometry. The demonstration also uses a separate 24-position pair with all 253 triple counts equal.
+
+_Finite evidence_ · [Music and rings](music-and-rings.md) · [Fiber PDF](fiber-note.pdf)
+
+### M02 · Transporting deck ambiguity into three-dimensional geometry
+
+On one backbone, equal indexed uppercase assignments and even identical three-atom shape inventories including hydrogens can coexist with distinct four-atom counts. Families exhibit increasing numbers of possibilities resolved at order four.
+
+_Written argument + Finite evidence_ · [Fiber PDF](fiber-note.pdf) · [Music and rings](music-and-rings.md)
+
+### M03 · Realizing every hand word on one backbone
+
+For every even m ≥ 8 an unknotted 3m-carbon backbone supports all 2ᵐ indexed hand words in the template. This makes the abstract correlation examples comparable on the same ring.
+
+_Written argument_ · [Fiber PDF](fiber-note.pdf) · [Orient PDF](orient-note.pdf)
+
+### M04 · Preserving the full order of detection
+
+The template transfers population comparisons to carbon shape counts at every order from two onward. Eight is sharp for recovery of a decoration for both distance and proper-motion shapes, even with the indexed uppercase data supplied.
+
+_Written argument_ · [Orient PDF](orient-note.pdf)
+
+### M05 · A cut polytope inside pair histograms
+
+A face of the carbon pair-count polytope represents cut data with polynomial overhead. Separate zero-or-one distance constraints encode indexed exact cover.
+
+_Written argument_ · [Orient PDF](orient-note.pdf)
+
+### M06 · A population invisible to all triples
+
+Two disjoint tetraene populations agree on every registered triple of 40 atoms. Four-carbon volume separates them. Pair-distance means leave a free combination recoverable by a fluctuation measurement.
+
+_Written argument + Finite evidence_ · [Stereo Populations PDF](stereo-populations-note.pdf)
+
+### M07 · Matching every donor marginal can lose the mixture
+
+Two disjoint octahedral populations have identical trans fractions for all donor pairs. Joint observations on one configuration can separate them.
+
+_Written argument + Finite evidence_ · [Coordination Observation PDF](coordination-observation-note.pdf)
+
+### M08 · Registration across bridged metal centres
+
+One atom map must carry every local reference frame modulo its template group. Bridge constraints can reject a match even if each metal separately admits it.
+
+_Written argument + Finite evidence_ · [Common Frame Transport PDF](common-frame-transport-note.pdf) · [Coordination Observation PDF](coordination-observation-note.pdf)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group V
+
+**Reconstruction, precision and choosing what to observe**
+
+The experiment may be fixed in advance, depend on earlier answers or have to certify only one object.
+
+### V01 · A noncycle with complete two-site projections
+
+A second positive equation gives all 64 even seven-site words uniquely up to reversal. Every assignment of the four signs on any two sites extends. The first equation fails this at two pairs, proving inequivalence under switching and site permutation. The two positive-weight versions and a cycle have the same output table on three ideal 84-carbon drawings.
+
+_Lean component + Finite evidence_ · [Columns PDF](columns-note.pdf) · [ContactSevenSecond](../../TetraStereo/Combinatorics/ContactSevenSecond.lean)
+
+### V02 · Four witnesses, five adaptive questions, six fixed sites
+
+For the union of signed A and positive B on fixed slots, a question reads both ordered signs at one site. Every signed row has a four-site certificate. Choosing sites adaptively needs five in the worst case. A fixed list needs six. Known model needs four.
+
+_Finite evidence_ · [Columns PDF](columns-note.pdf)
+
+### V03 · One flexible reading saves six
+
+For two possible 32-site drawings, 16 fixed sites are necessary and sufficient. Nine fixed answers can choose the tenth reading to finish. A different drawing has a decisive eight-site window while another 21-site window fails.
+
+_Written argument + Finite evidence_ · [Last PDF](last-note.pdf) · [Window PDF](window-note.pdf)
+
+### V04 · Seeing fewer letters to recover more depth
+
+Six E/Z readings and two comparisons distinguish all 161 normalized depth states of one eight-site drawing. Even a full eight-letter report can leave three. Eight binary questions are optimal by counting.
+
+_Finite evidence_ · [Readings PDF](readings-note.pdf)
+
+### V05 · An exact graph threshold for every viewing direction
+
+For a generic placement of N ≥ d+2 points, recovery from every registered projection and specified distances is equivalent to (d+1)-vertex connectivity of the measurement graph. For connectivity κ ≤ d the exceptional axes have dimension d−κ.
+
+_Lean component + Written argument_ · [View PDF](view-note.pdf)
+
+### V06 · Two centroid distances handle all views
+
+For a fixed connected placement, at most two carefully weighted centroid distances distinguish every compatible realization across viewing directions modulo depth shift and reflection. The sugar case separates fixed and view-dependent lists.
+
+_Written argument + Finite evidence_ · [View PDF](view-note.pdf)
+
+### V07 · Exactly which products of hands survive?
+
+Under generic common-view comparison a product is invariant exactly when each sign block contributes evenly. Sequences of partial reflections realize independent block flips. Link topology gives exact distance counts for trees and cycles.
+
+_Lean component + Written argument_ · [Atom PDF](atom-note.pdf)
+
+### V08 · One chord can read a path of reflections
+
+In a generic tree of pieces a distance reads the choices on the path between occurrence subtrees. At bounded diameter, one spiro-chain distance can have optimal minimum gaps of order 4⁻ᵐ for shapes and 2⁻ᵐ for relative junction words.
+
+_Written argument + Finite evidence_ · [Atom PDF](atom-note.pdf)
+
+### V09 · When adapting is worth paying for
+
+Under the finite full-support and sufficiency assumptions, a state certificate insufficient globally characterizes possible strict expected savings for some positive prices. In an ordered 27-site chain four adaptive versus 14 fixed distances are sharp.
+
+_Lean component + Written argument + Finite evidence_ · [Atom PDF](atom-note.pdf) · [Adaptive PDF](adaptive-note.pdf) · [Atom distances](atom-distances.md)
+
+### V10 · Local contacts, global observability
+
+In the pairwise binary constraint model the majority and affine-hull results characterize sufficient fixed observations and the parity equations shared by all survivors.
+
+_Lean component_ · [ContactMajority](../../TetraStereo/Combinatorics/ContactMajority.lean) · [ContactHull](../../TetraStereo/Combinatorics/ContactHull.lean) · [Atom distances](atom-distances.md)
+
+### V11 · Independent disorder and the support of a joint record
+
+Two binary tethers realize triene parity. Three-state assemblies can realize a particular 16-word support impossible with binary groups in the stated model. The least word mass is at most 1/27 with at most three settings, versus uniform 1/16 with four.
+
+_Written argument + Finite evidence_ · [Triene Observation Design PDF](triene-observation-design-note.pdf) · [Tetrahedral Tethers PDF](tetrahedral-tethers-note.pdf)
+
+### V12 · Symmetry expands one written collection
+
+For the symmetric five-site polyene, four indexed choices cover all 16 even words modulo allowed maps. A mark removes that expansion. For four sites one collection can give all odd words but at most six of the eight even words.
+
+_Written argument + Finite evidence_ · [Polyene Symmetry Depth PDF](polyene-symmetry-depth-note.pdf) · [Common Realization PDF](common-realization-note.pdf)
+
+### V13 · Records as sets of possible completions
+
+Joint constraints on the same realization can disagree even when sitewise marginals agree. One five-ring example has 471 constraint records and 470 distinct completion sets over 3,131 tested assignments.
+
+_Written argument + Finite evidence_ · [Shared Junctions PDF](shared-junctions-note.pdf) · [Common Realization PDF](common-realization-note.pdf) · [Registration and ring names](../papers/registration-and-ring-names.md)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group P
+
+**Local shape, contacts and subdivision**
+
+Changing which lengths, angles or clearances are fixed changes the theorem.
+
+### P01 · Every allowable bend-sign pattern near a convex ring
+
+At fixed edge lengths near any strictly convex planar polygon, the exact ternary patterns are all zero or at least four cyclic changes after deleting zeros. Zeros are maintained exactly. One may fix up to n−3 bond angles, or all diagonals of one triangulation.
+
+_Written argument_ · [Puckering PDF](puckering-note.pdf)
+
+### P02 · Mirror paths and a sharp count of signed measurements
+
+For the parallel-arm systems the local minimum is b−1+min rᵢ. Nonplanar paths to the mirror exist exactly from two such measurements. On a five-site model an isotope removes the exchange making an intermediate achiral.
+
+_Written argument + Finite evidence_ · [Puckering PDF](puckering-note.pdf)
+
+### P03 · A sharp clearance transition on the diamond lattice
+
+Above the stated H–H threshold, the rigid model permits one junction word and its complement and has polynomial recognition. With free methyls at strict clearance there are at most 12 terminal methyls and 16 words, both attained.
+
+_Written argument + Finite evidence_ · [Diamond PDF](diamond-note.pdf)
+
+### P04 · Eight sites can be jointly impossible
+
+One staggered ring has 1,088 indexed placements and 254 of 256 words though every seven-site pattern works. The two exclusions survive free methyl rotation. A chair construction yields a not-all-equal relation on a specified free-torsion interval.
+
+_Written argument + Finite evidence_ · [Diamond PDF](diamond-note.pdf) · [Flex PDF](flex-note.pdf)
+
+### P05 · Minimum backbones as a covering problem
+
+For H from 188.8 to 200.5 pm in the specified flexible model one backbone carries at most 192 words, and two suffice for all 256. For separated pairs at the narrower interval the first six cover numbers are 2, 3, 4, 7, 10 and 15.
+
+_Written argument + Finite evidence_ · [Flex PDF](flex-note.pdf)
+
+### P06 · Subdivision with prescribed local hands and spatial type
+
+At the lattice threshold every sufficiently large even uniform length works for graphs of maximum degree four. With flexible torsion and the note’s clearance hypotheses, arbitrary sufficiently large independent lengths preserve any given tame embedding and prescribed junction signs.
+
+_Written argument_ · [Diamond PDF](diamond-note.pdf) · [Flex PDF](flex-note.pdf)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group T
+
+**Straight-edge motion and embedded graphs**
+
+Here motion means continuous paths of embeddings with straight edges, variable lengths and angles and only the indicated local restrictions.
+
+### T01 · Specify the allowed space before asking about completeness
+
+Configurations are path components modulo one allowed relabeling. With effective semialgebraic data, one can ask whether an encoding merges or splits classes. Lean proves the reduction to connectivity and transport under stated assumptions.
+
+_Lean component + Written argument_ · [ConfigurationSpaceCells](../../TetraStereo/Combinatorics/ConfigurationSpaceCells.lean) · [Registration and ring names](../papers/registration-and-ring-names.md) · [Proof status](../../RING_STATUS.md#testing-an-encoding-against-allowed-motions)
+
+### T02 · All six-vertex simple graphs
+
+Spatial-graph homology plus the ordered polygon type of every six-cycle suffices for labelled straight-edge motion. The replay covers 156 graph types × 3,120 order types. Classical invariants are inputs to this sufficiency statement.
+
+_Written argument + Finite evidence_ · [Six vertex subgraphs](../papers/six-vertex-subgraphs.md) · [Six vertex ring motion](../papers/six-vertex-ring-motion.md) · [Six vertex motion census](../papers/six-vertex-motion-census.md)
+
+### T03 · The disputed count of 28
+
+K₅ with one vertex added adjacent to two clique vertices has 28 labelled motion components by the proposed certificate with 3,092 motions. An earlier paper reports a lower bound of 30. This is a reconciliation target.
+
+_Written argument + Finite evidence_ · [Six vertex 28 certificate](../papers/six-vertex-28-certificate.md)
+
+### T04 · Hand without knots or disjoint rings
+
+In a subdivided edge of K₅ the specified mirror pair has unknotted cycles and no disjoint cycles. Two colours never distinguish it among 24 patterns, while three work for 9 of 180. The criterion specifies which sites differ.
+
+_Written argument + Finite evidence_ · [Six vertex cage colours](../papers/six-vertex-cage-colours.md)
+
+### T05 · Removing side trees from a motion test
+
+Retain the full allowable atom correspondences. At four retained bonds keep the full tetrahedral constraint, at three keep one signed volume, and at two the hand can be restored along a suitable core path. Adjacent centres and branched trees are included.
+
+_Lean component + Written argument_ · [Tetrahedral ring core](../papers/tetrahedral-ring-core.md) · [Straight bond ring configurations](../papers/straight-bond-ring-configurations.md)
+
+### T06 · What a short unicyclic name must retain
+
+With the side-tree reduction one polygon decides the motion. The 3–7 edge classifier transports ordered knot, curl and traversal data under the permitted correspondence. A reversed heptagon and its mirror illustrate why the action matters.
+
+_Written argument + Finite evidence_ · [Short ring motion names](../papers/short-ring-motion-names.md) · [Heptagon motion](../papers/heptagon-motion.md)
+
+### T07 · A diether with 36 classes, 46 including mirrors
+
+For the 48 deposited structures, 30 certified motions with all 210 bonds straight close the gap between separation bounds and equivalences. Reflections give six self-mirror classes and twenty pairs. A 20-element group detects end exchange.
+
+_Written argument + Finite evidence_ · [Straight bond ring configurations](../papers/straight-bond-ring-configurations.md) · [Diether affine meridians](../papers/diether-affine-meridians.md) · [Saturated diether end exchange](../papers/saturated-diether-end-exchange.md) · [Saturated diether topology](../papers/saturated-diether-topology.md) · [Ring motion replays](../papers/ring-motion-replays.md)
+
+### T08 · Two poles and an extra invariant
+
+Parallel two-bond paths between two unconstrained poles have connected labelled motion space, with or without the direct edge. Two strict bridgeheads can introduce a third invariant already on bicyclo[1.1.1]pentane.
+
+_Written argument + Finite evidence_ · [Two pole ring motion](../papers/two-pole-ring-motion.md) · [Marked bicyclopentane](../papers/marked-bicyclopentane.md)
+
+### T09 · Motion of K₃,ₙ from pairs and triples
+
+With apices off the base plane, record sides, majority comparisons and the dissenting coordinate on each edge of directed triangles. These decide the component. Permitting plane crossings leads to an oriented circular sequence of components with crossing restrictions.
+
+_Written argument_ · [Three pole majority theory](../papers/three-pole-majority-theory.md) · [Three pole base crossings](../papers/three-pole-base-crossings.md) · [Three pole molecular examples](../papers/three-pole-molecular-examples.md)
+
+### T10 · A shared tetrahedron yields linear inequalities
+
+For K₄,ₙ with all apices strictly inside one common tetrahedron, a gap among barycentric ratios classifies pair contacts. Log coordinates turn the component test into strict linear inequalities. Three apices give 276 labelled components and five classes after exchanges.
+
+_Written argument + Finite evidence_ · [Common tetrahedron ring motion](../papers/common-tetrahedron-ring-motion.md)
+
+### T11 · Strict interiors at all seven sites
+
+The strict K₄,₃ carbon model with four pendant hydrogens has 1,248 labelled components, reducing to twelve classes in six mirror pairs. Every class is chiral under those rules.
+
+_Written argument + Finite evidence_ · [Strict seven site cage](../papers/strict-seven-site-cage.md)
+
+### T12 · Testing straight chords along conformal motion
+
+For the specified conformal family a quadratic equation locates candidate crossings of initially noncoplanar quadruples. A second test filters actual segment contacts. Related determinants detect changes of local hand.
+
+_Written argument_ · [Conformal straight bond motion](../papers/conformal-straight-bond-motion.md)
+
+### T13 · Boundary routing and simultaneous graphs
+
+Disjoint boundary paths give the strict tetrahedral feasibility test. For piecewise-linear embeddings the local and spatial comparisons must use the same graph map.
+
+_Written argument_ · [Tetrahedral boundary routing](../papers/tetrahedral-boundary-routing.md) · [Spatial graph recognition](../papers/spatial-graph-recognition.md)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group L
+
+**Linked rings and alkene circuits**
+
+The topology can survive even when local letters, and sometimes other invariants, agree.
+
+### L01 · Unbounded multiplicity at fixed E or Z
+
+For each M ≥ 0 a labelled constitution with 12M+10 carbons per ring has at least 2M+1 polygonal embeddings at each fixed letter. One C₆₄ skeleton has at least 49 per letter. A Whitehead example uses more than linking number.
+
+_Lean component + Written argument + Finite evidence_ · [Alkene whitehead stereochemistry](../papers/alkene-whitehead-stereochemistry.md) · [Alkene oriented ring linking](../papers/alkene-oriented-ring-linking.md)
+
+### L02 · Beyond Jones and Conway
+
+For each m positive at least m+1 embeddings on one specified labelled graph agree on the alkene letter, signed linking number, oriented Jones and Conway polynomials, including the individual ring polynomials.
+
+_Written argument_ · [Mutant ring polynomials](../papers/mutant-ring-polynomials.md)
+
+### L03 · Higher linking and the carrier of a thread
+
+Borromean and four-ring Brunnian examples can require all components. A related model distinguishes which local centre carries a thread when local assignments match. Explicit isotopies test which labels obstruct mirror exchange.
+
+_Written argument + Finite evidence_ · [Borromean alkene configurations](../papers/borromean-alkene-configurations.md) · [Brunnian alkene chains](../papers/brunnian-alkene-chains.md) · [Correlated ring stereochemistry](../papers/correlated-ring-stereochemistry.md) · [Linked ring mirror isotopies](../papers/linked-ring-mirror-isotopies.md)
+
+### L04 · A signal need not track the topological hand
+
+Linked-ring computations give opposite circular-dichroism signals without changing the indicated hand. Relaxed conformers are a control. This concerns a proposed observable, not an invariant theorem.
+
+_Finite evidence_ · [Alkene link ecd](../papers/alkene-link-ecd.md) · [Alkene link ecd minima](../papers/alkene-link-ecd-minima.md)
+
+### L05 · One shared parity for any circuit length
+
+Two equivalent chains between successive alkenes give exactly two switching classes. Forgetting a single frame permits both. Isotope reading needs corrections if priority changes along a chain.
+
+_Lean component + Written argument + Finite evidence_ · [Alkene circuit parity](../papers/alkene-circuit-parity.md) · [Betweenanene bridge stereochemistry](../papers/betweenanene-bridge-stereochemistry.md)
+
+### L06 · Paired networks with fixed endpoints
+
+For connected paired networks use cycle signs and paths between anchors. The theta cage has four outcomes with fixed hands and 40 allowing all hands. Two suitable isotope marks make all three spoke readings accessible.
+
+_Lean component + Written argument + Finite evidence_ · [Alkene network switching](../papers/alkene-network-switching.md)
+
+### L07 · When two partial records forbid one another
+
+Two theta-cage observations each permit 20 of the 40 configurations with empty intersection. Ordinary conversion can merge them. The repair preserved all 621 tested observations using the original identifier.
+
+_Lean component + Finite evidence_ · [Partial ring stereochemistry](../papers/partial-ring-stereochemistry.md)
+
+### L08 · Exact hydrogen cost of directional SMILES
+
+In the alternating CH and two-coordinate N model, even cis count needs no explicit H. Odd needs exactly two on a CH–CH single bond. Without a suitable bond the requested directional pattern is impossible.
+
+_Lean component + Written argument_ · [Cyclic directional smiles](../papers/cyclic-directional-smiles.md)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group I
+
+**Inverse problems for ring descriptors**
+
+Assume the named reader, constitution and indexing. Which assignments can be recovered from its output?
+
+### I01 · A constitutional tie is a reflection
+
+In the admitted saturated ring model, two directions tie exactly when the decorated cycle admits the relevant focus-fixing reflection. Local orientation then depends on transported pendant and donor ranks.
+
+_Written argument_ · [Unicyclic constitutional priority](../papers/unicyclic-constitutional-priority.md) · [Substituted ring priority](../papers/substituted-ring-priority.md) · [Branched cycloalkane stereo](../papers/branched-cycloalkane-stereo.md)
+
+### I02 · The exact threshold for a collision
+
+For the eight specified simple substituents, some inequivalent assignments have identical indexed output exactly when at least eight sites are active and at least two distinct constitutional reflections fix active sites. Uniform halogen collisions start at eight and persist at every larger size.
+
+_Written argument_ · [Sparse ring inverse](../papers/sparse-ring-inverse.md) · [Every size uniform collision](../papers/every-size-uniform-collision.md) · [Subdivided ring inverse](../papers/subdivided-ring-inverse.md) · [Complete ring descriptor collisions](../papers/complete-ring-descriptor-collisions.md)
+
+### I03 · What survives branching?
+
+Primitive cyclic colour words give recovery up to symmetry. The converse direction of the sparse result fails for general pendant trees. A nine-axis example still has full recovery. Uniform branched rings have only quadratically many inverse-map types.
+
+_Written argument + Finite evidence_ · [Primitive ring recovery](../papers/primitive-ring-recovery.md) · [Branched axis transfer](../papers/branched-axis-transfer.md) · [Uniform branch rank window](../papers/uniform-branch-rank-window.md)
+
+### I04 · An inverse by disjoint binary linear systems
+
+For the admitted saturated C/O/S monocycle reader, an indexed complete output splits into disjoint affine solution sets. The heterocycle study recovers the five aldohexopyranose hands. Partial inputs require retaining joint conditions.
+
+_Written argument + Finite evidence_ · [Ring affine inverse](../papers/ring-affine-inverse.md) · [Heterocycle ring recovery](../papers/heterocycle-ring-recovery.md) · [Partial branched ring stereo](../papers/partial-branched-ring-stereo.md)
+
+### I05 · Lowercase exactly detects achirality on odd active counts
+
+In this C/O/S domain with A odd and at least three, achirality is equivalent to a lowercase entry. Its count equals the rotation stabilizer order for achiral configurations. A reflection of the constitution gives exactly 2^((A−1)/2) achiral classes, otherwise none.
+
+_Written argument_ · [Odd ring chirality](../papers/odd-ring-chirality.md)
+
+### I06 · One auxiliary bit per site leaves at most sixteen words
+
+With at least five active sites each fixed by some constitutional reflection, every attainable second-donor trace has 2ᵏ indexed preimages, where k is one plus one for even size plus two for divisibility by three. With the complete letters it gives recovery for size coprime to six.
+
+_Written argument_ · [Ring second donor trace](../papers/ring-second-donor-trace.md)
+
+### I07 · Recovering what final letters omit
+
+One focus and a complete occurrence arm recover an admitted monocycle. Two suitable carbon roots recover tagged hands under outward-tree conditions. A bicyclic study identifies the paths that carry the missing observations.
+
+_Written argument + Finite evidence_ · [One arm ring certificate](../papers/one-arm-ring-certificate.md) · [Two root ring recovery](../papers/two-root-ring-recovery.md) · [Multiple cycle occurrences](../papers/multiple-cycle-occurrences.md)
+
+### I08 · How many extra relative readings suffice?
+
+One absolute orientation plus a connected set of face relations can recover a configuration. Some uniform octagon outputs need two extra relations. A 48-site output permits 1,287 configurations requiring eleven observations. A weight-constrained 210-case family needs eight.
+
+_Written argument + Finite evidence_ · [Ring configuration recovery](../papers/ring-configuration-recovery.md) · [Minimum octagon face observations](../papers/minimum-octagon-face-observations.md) · [Exact 48 ring descriptor inverse](../papers/exact-48-ring-descriptor-inverse.md) · [Weight constrained ring observations](../papers/weight-constrained-ring-observations.md)
+
+### I09 · Chirality and remote bits can disappear
+
+Complete uppercase sequences can span achiral and chiral configurations. A fixed 16-carbon ring can lose arbitrarily many pendant bits as the side chains grow. In a two-ring family the central alkene retains a twofold donor ambiguity.
+
+_Written argument + Finite evidence_ · [Chirality from ring descriptors](../papers/chirality-from-ring-descriptors.md) · [Stereogenic pendant ring inverse](../papers/stereogenic-pendant-ring-inverse.md) · [Two ring alkene inverse](../papers/two-ring-alkene-inverse.md)
+
+### I10 · Pairwise feasibility and fixed local hand both mislead
+
+Every pair of three specified fluorocyclobutane requirements can occur while all three cannot. A fixed pentachlorocyclopentane hand can give R, S, r, s or no descriptor as other hands change.
+
+_Written argument + Finite evidence_ · [Joint branched ring stereo](../papers/joint-branched-ring-stereo.md) · [Five descriptors at one ring carbon](../papers/five-descriptors-at-one-ring-carbon.md)
+
+### I11 · Reading an alkene word with a tetrahedral probe
+
+For the repeating polyene model the two directions at a halogen probe differ under Rule 3 precisely when the two directional geometry words differ. The mixed-site reader orders arms with multiple stereochemical rules on one cycle.
+
+_Written argument + Finite evidence_ · [Ring alkene geometry words](../papers/ring-alkene-geometry-words.md) · [Mixed rule ring order](../papers/mixed-rule-ring-order.md)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group H
+
+**Chemical graph comparisons and formal algorithms**
+
+These are mathematical claims about specified rules, graphs and programs. They do not establish universal IUPAC correctness.
+
+### H01 · An isotope selects a pairing by an interval
+
+In the four-arc cage family a label t bonds along a long arc of length u selects its endpoints exactly when abs(2t−u) < v for short length v. Equality selects the short pairing. Odd u and v=1 need two labels for the long pairing.
+
+_Lean component + Written argument + Finite evidence_ · [Crosslinked alkene equal arrivals](../papers/crosslinked-alkene-equal-arrivals.md) · [Crosslinked alkene single isotope](../papers/crosslinked-alkene-single-isotope.md) · [Shared isotope paths](../papers/shared-isotope-paths.md)
+
+### H02 · Isotopic geometry when both ends tie
+
+Balanced cages can turn an enantiomer pair into diastereomers while both ends tie. The betweenanene extension identifies which isotope patterns change the readout on a fixed bridge arrangement.
+
+_Written argument + Finite evidence_ · [Balanced cage isotope pairing](../papers/balanced-cage-isotope-pairing.md) · [Betweenanene isotope patterns](../papers/betweenanene-isotope-patterns.md)
+
+### H03 · Prism and cage priority algorithms
+
+Two isotope words determine every site on ideal outward-H prisms in linear time. Joint carbon and hydrogen rankings can reverse one descriptor. Dodecahedrane tests the role of a shared map across paths.
+
+_Written argument + Finite evidence_ · [Isotope Cage PDF](isotope-cage-note.pdf) · [Joint Isotope PDF](joint-isotope-note.pdf) · [Prism Mass PDF](prism-mass-note.pdf)
+
+### H04 · Early isotope decisions require remote context
+
+A sphere-two mass comparison can require unbounded constitutional lookahead. One methyl or methylene change can switch distant outputs or the entire ring’s assignments. A remote branch can select the donor that matters.
+
+_Written argument + Finite evidence_ · [Isotope parent horizon](../papers/isotope-parent-horizon.md) · [Antipodal pendant crossover](../papers/antipodal-pendant-crossover.md) · [Halocycloalkane priority](../papers/halocycloalkane-priority.md) · [Addressed ring donors](../papers/addressed-ring-donors.md)
+
+### H05 · A cycle in priority is a tournament problem
+
+Four-way ranking with strict antisymmetric but nontransitive comparisons makes output depend on ordering. A fixed tetrahedron gives a 12-to-12 split across 24 equivalent serializations under the specified labeller.
+
+_Lean component + Finite evidence_ · [Isotope Priority PDF](isotope-priority-note.pdf) · [TetrahedralPriorityTournament](../../TetraStereo/Combinatorics/TetrahedralPriorityTournament.lean)
+
+### H06 · Equivariance as a test of assignment
+
+Symmetry-related alkene sites can receive different letters after canonical round trips. Five independently adjustable constitutional controls generate all 32 output words while retaining the designated geometries.
+
+_Lean component + Written argument + Finite evidence_ · [Alkene Orbit PDF](alkene-orbit-note.pdf) · [Programmable Ring Priorities PDF](programmable-ring-priorities-note.pdf) · [EquivariantWinners](../../TetraStereo/Combinatorics/EquivariantWinners.lean)
+
+### H07 · Fresh roots, repeated returns and transfer
+
+Rebuilding both comparisons can change either or both priorities. The saturated transfer transports the two fresh comparisons. Additional cycle conditions delimit a polycyclic extension. Duplicate origins alone can separate polycyclic ligands.
+
+_Lean component + Written argument_ · [First Return Correction PDF](first-return-correction-note.pdf) · [Alkene end root sources](../papers/alkene-end-root-sources.md) · [Alkene tetrahedral transfer](../papers/alkene-tetrahedral-transfer.md) · [Double ended alkene return](../papers/double-ended-alkene-return.md) · [Polycyclic alkene transfer](../papers/polycyclic-alkene-transfer.md) · [Polycyclic alkene rule1b](../papers/polycyclic-alkene-rule1b.md) · [Octylcyclooctene root assignment](../papers/octylcyclooctene-root-assignment.md)
+
+### H08 · When a fork overturns a priority
+
+Constitutionally ordered children with identical auxiliary labels can give opposite results. Parent ranks and order inheritance matter even with three children in two Rule 4a classes or no isotope mark.
+
+_Lean component + Written argument + Finite evidence_ · [Tied Child Rule4A PDF](tied-child-rule4a-note.pdf) · [Three Child Rule4A PDF](three-child-rule4a-note.pdf) · [Unmarked Fork PDF](unmarked-fork-note.pdf) · [Late Isotope PDF](late-isotope-note.pdf) · [EndpointRankSeparation](../../TetraStereo/Combinatorics/EndpointRankSeparation.lean)
+
+### H09 · Activation inside nested branches
+
+Inverting one hand can activate a chain of comparisons. Higher forks separate rooted mirror symmetry from descriptor case. Twin chains and stereogenic pendants give distinct realizations of these mechanisms.
+
+_Written argument + Finite evidence_ · [Nested fork activation](../papers/nested-fork-activation.md) · [Fork class priority](../papers/fork-class-priority.md) · [Twin fork order](../papers/twin-fork-order.md) · [Stereogenic side chain priority](../papers/stereogenic-side-chain-priority.md) · [SingleLeafForkActivation](../../TetraStereo/Combinatorics/SingleLeafForkActivation.lean)
+
+### H10 · Kekulé independence and copy identity
+
+On admitted perfectly matched components, feasible-partner means make the prepared graph invariant to allowed changes of drawing. A separate theorem characterizes recovery of copy flags from ancestor labels and gives an unbounded obstruction.
+
+_Lean component_ · [Proof status](../../RING_STATUS.md#constitutional-priorities-across-alternative-ring-drawings)
+
+### H11 · When does the priority policy matter?
+
+Valence recovers real versus duplicate status on a specified domain. For retained trees an exact decision tree lists shared-policy outcomes, and a finite extension test characterizes global transitivity on two infinite distance orders.
+
+_Lean component_ · [Proof status](../../RING_STATUS.md#which-ambiguity-can-affect-a-constitutional-result)
+
+### H12 · Path reversal and arbitrary-order interactions
+
+A bridge characterizes unique neighboring occurrences under path reversal. In a separate cumulene family the descriptor changes exactly on suppressing every interior duplicate pair. A Boolean expansion reconstructs the result at all orders.
+
+_Lean component_ · [Proof status](../../RING_STATUS.md#coupled-oxime-readings-and-reconstructed-roots) · [Proof status](../../RING_STATUS.md#cumulene-interactions-at-every-positive-order)
+
+### H13 · From eligible promotions to report membership
+
+Pairing parity gives exact two-pair casing and consensus in the specified regenerated evaluator. Other results give cancellation for immediate-slot-only changes and localize policy disagreements. Strict constitutional roots ignore auxiliary differences.
+
+_Lean component_ · [Proof status](../../RING_STATUS.md#established-connections) · [Proof status](../../RING_STATUS.md#full-path-graph-derivation-and-recursive-report)
+
+### H14 · Witnesses against representation independence
+
+Atom numbering, bond order in an input file, stereocentre perception and auxiliary policies can change program results. The propellane and fluorospiro studies provide controls. A disagreement at a remote occurrence alone need not change a final letter.
+
+_Lean component + Finite evidence_ · [Propellane bridgehead geometry](../papers/propellane-bridgehead-geometry.md) · [Proof status](../../RING_STATUS.md#repaired-chemical-controls-and-remaining-rule-1b-question) · [Proof status](../../RING_STATUS.md#verification-boundary)
+
+### H15 · Canonical records for positive tests
+
+For positive conjunctions of a finite test menu, retain the inclusion-maximal accepted test sets in each descriptor fibre. A query must be witnessed by a single realization. Translation-invariant observation problems also admit a no-adaptive-gain criterion.
+
+_Lean component_ · [PositiveConjunctionProfiles](../../TetraStereo/Combinatorics/PositiveConjunctionProfiles.lean) · [AdaptiveOrbit](../../TetraStereo/Combinatorics/AdaptiveOrbit.lean) · [Common Realization PDF](common-realization-note.pdf)
+
+### H16 · Root deletion and recovering component multiplicities
+
+A simple-path occurrence tree retains ancestor-return flags. Deleting its root decomposes the entries, and the inverse counting law recovers component multiplicities under the classification hypotheses.
+
+_Lean component_ · [RootDeletionDeck](../../TetraStereo/Combinatorics/RootDeletionDeck.lean)
+
+### H17 · The remaining chemical question
+
+No single argument here proves every admitted ring receives the intended IUPAC assignment. Source interpretation, recursive priorities, observation domains and the meaning of permitted motion remain distinct obligations.
+
+_Written argument_ · [Proof status](../../RING_STATUS.md#domain-and-remaining-work) · [Proof status](../../RING_STATUS.md#verification-boundary)
+
+[Back to the guide](#how-to-read-this-map)

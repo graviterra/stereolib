@@ -4,6 +4,29 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
 
+## What seven sites can hide
+
+[Mathematical guide](docs/research-notes/mathematics.md) · [Three-page note](docs/research-notes/columns-note.pdf) · [Interactive experiment](https://www.graviterra.org/stereolib#sl-seven) · [Standalone package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip)
+
+A site compares its two arm signs. Over all solutions to either of the displayed scalar equations in the note, every even seven-bit report occurs twice, with opposite signings, and no odd report occurs. Both examples have binary difference rank 13, compared with seven for a cycle. No pair of arms is locked to a fixed ratio. The [through-six classification](docs/research-notes/unique-note.pdf) and these witnesses make seven the first exception for three or more sites. A and B are inequivalent even after switches and site permutation. Only B admits all sixteen sign assignments on every pair of sites.
+
+The [measurement replay](validation/ring-chronology/check_seven_columns.py) compares **signed A and positive B on fixed slots**, counting opposite rows separately. A measurement reads both signs at one site. Each of the 256 rows has a certificate on four sites. The best fixed five distinguish only 250 answers. Sites 2–5 followed when needed by 6 or 7 suffice. A decision-tree recurrence excludes four adaptive questions. [Fixed counts and strategy](docs/papers/data/seven-columns/reports/seven-columns.json)
+
+The [coordinate study](validation/ring-chronology/check_seven_sections.py) uses **positive A**. Switching its eight affected slots flips four report bits and preserves the even table. It changes the registration between the two equations. The 256-row calculation applies only to the signed convention above. A cycle and both positive equations give the same 64 indexed E/Z words in three ideal drawings of one 84-carbon ring. [Coordinates](docs/papers/data/seven-columns/examples/) · [RDKit 2025.09.6](docs/papers/data/seven-columns/reports/rdkit-2025.json) · [RDKit 2026.09.3](docs/papers/data/seven-columns/reports/rdkit-2026.json)
+
+| Formal component | Kernel-only checks | What they cover |
+| --- | ---: | --- |
+| [ContactSeven](TetraStereo/Combinatorics/ContactSeven.lean) | 15 | Pinned and physical lifts for A, all 91 pair witnesses |
+| [ContactSevenSecond](TetraStereo/Combinatorics/ContactSevenSecond.lean) | 10 | B and every two-site extension |
+| [ContactSevenChain](TetraStereo/Combinatorics/ContactSevenChain.lean) | 23 | Switching, inverse chain codes, terminal reversal and derivative product |
+| [ContactSixRows](TetraStereo/Combinatorics/ContactSixRows.lean) | 9 | Six-row halving and a sixteen-arm obstruction under even-weight hypotheses |
+| [ContactReplacement](TetraStereo/Combinatorics/ContactReplacement.lean) | 8 | Exact covers, substitution and zero-level orientations |
+| [ContactArrows](TetraStereo/Combinatorics/ContactArrows.lean) | 7 | Conditional directed-graph bounds |
+
+[Seven-site build records](docs/papers/data/seven-columns/checks/) · [Replacement records](docs/papers/data/rigid-signs/checks/) · [Exact-cover argument](docs/research-notes/rigid-note.pdf) · [Replacement replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rigid-signs.zip)
+
+The lower bound of six sample rows in the note is a written argument about separating columns. The six-row Lean lemma above concerns a different integer-lattice obstruction. Both equations have odd coefficients, so neither loses parity on the integer span test. Whether unique lifts can lose the sole global parity remains open. The [restricted census](validation/ring-chronology/check_seven_extensions.cpp) assumes a missing two-site pattern, which excludes B. There is no claim that the examples exhaust seven-site systems or that the ideal drawings are stable molecules.
+
 ## Four reports and the hidden signs of rings
 
 [Try all 32 outcomes](https://www.graviterra.org/stereolib#sl-quartets) · [Worked example and proof](docs/research-notes/quartets-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-quartets.zip)
@@ -23,7 +46,7 @@ On B the missing marking `01001111` forces agreement at site 1. Two independent 
 
 [Four-point sums and the uniqueness of ring lifts](docs/research-notes/unique-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/unique-sections.zip)
 
-Assume precisely the even E/Z words occur, each with a unique assignment of depth signs up to simultaneous reversal. Drawing B above allows multiple assignments. In the unique case an integer relaxation that loses parity would require a forest of at least seven trees after merging arms with identical signs, at least three extra independent binary dimensions and real span dimension at least `n+4`. The [integer search](validation/ring-chronology/check_unique_parity.py) through six sites finds only the signed cycle up to symmetry. Its [six-site case](docs/papers/data/unique-sections/reports/unique.json) covers 524,288 normalized matrices in 928 orbits and 493,457 search states. The unrestricted existence question remains open.
+Assume precisely the even E/Z words occur, each with a unique assignment of depth signs up to simultaneous reversal. Drawing B above allows multiple assignments. In the unique case an integer relaxation that loses parity would require a forest of at least seven trees after merging arms with identical signs, at least three extra independent binary dimensions and real span dimension at least `n+4`. The [integer search](validation/ring-chronology/check_unique_parity.py) through six sites finds only the signed cycle up to symmetry. Its [six-site case](docs/papers/data/unique-sections/reports/unique.json) covers 524,288 normalized matrices in 928 orbits and 493,457 search states. The existence of a unique-lift system that loses this integer parity remains open.
 
 [Sharp four-point bounds and the hidden signs of rings](docs/research-notes/limit-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/dillon-limit.zip)
 
@@ -50,9 +73,9 @@ A cycle has excess zero. The note proves two necessary conditions for a differen
 | Each pinned sign bit is a polynomial of degree at most two in the readings | 6 |
 | The pinned signings contain an affine space of half their size | 4 |
 
-A quadratic counterexample with excess at most five would have a minimal representative on seven or eight sites. The triangle argument excludes both sizes at that cap. The [finite replay](validation/ring-chronology/check_defect_algebra.py) checks the local ingredients. Of 64 normalized choices for a single block, six survive the first test. Each forces a relation that contradicts parity or uniqueness in the seven-site argument.
+The quadratic argument rules out every noncycle through eight sites, including higher excess at those sizes. The [finite replay](validation/ring-chronology/check_defect_algebra.py) checks local ingredients including the eight-row Gram matrices. In the seven-site example a pinned arm has degree six.
 
-These are lower bounds. Existence of a noncycle remains open. For general binary maps the study also identifies the dependencies among the plane equations. A nonzero dependency requires at least 14 sums above the basic bound N. A nonzero product in the associated algebra requires at least 889 above it. Examples attain both thresholds separately. These are counts of binary sums.
+These are conditional lower bounds. The [seven-site exceptions](#what-seven-sites-can-hide) are outside the quadratic hypothesis. For general binary maps the study also identifies the dependencies among the plane equations. A nonzero dependency requires at least 14 sums above the basic bound N. A nonzero product in the associated algebra requires at least 889 above it. Examples attain both thresholds separately. These are counts of binary sums.
 
 | Lean module and build record | Kernel-only checks | Scope |
 | --- | ---: | --- |
@@ -1137,8 +1160,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 5,018 maintained Lean modules.
-The original umbrella brings the package total to 5,019 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 5,024 maintained Lean modules.
+The original umbrella brings the package total to 5,025 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.
