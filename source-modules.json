@@ -93,6 +93,7 @@
     "TetraStereo.Combinatorics.ContactSix",
     "TetraStereo.Combinatorics.ContactSixRows",
     "TetraStereo.Combinatorics.ContactSlack",
+    "TetraStereo.Combinatorics.ContactSlices",
     "TetraStereo.Combinatorics.ContactSpan",
     "TetraStereo.Combinatorics.ContactSynchronize",
     "TetraStereo.Combinatorics.ContactTetrad",

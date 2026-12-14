@@ -26,7 +26,7 @@ BINARY_EVIDENCE = {
     'docs/papers/data/seven-columns/examples/second/7-models.sdf.gz': '3806a73381922f87fe80eb00a3be28602dfa5df847c9240afaaba65af6325118',
     'docs/research-notes/columns-note.pdf': 'fb23d5f3f82ee58d5687c794851eb6267a483b7600cefbc648ae7ab33dabdd54',
     'docs/research-notes/packages/rigid-signs.zip': '6fc72f039657a794e894bf09b678984b3a6b7bf3442e5bc3984b84059fa5fb3d',
-    'docs/research-notes/packages/seven-columns.zip': '28a96b5a4fe233980874498ffef633ec00bdfd2d1a62b091773c07fa37ca3237',
+    'docs/research-notes/packages/seven-columns.zip': '709e30570a5fe6f7b1cf0a8f7717795bf01ac734d569aab68edad222cd552272',
     'docs/research-notes/rigid-note.pdf': 'e1cf6126b0485f4409ca2de88a8b72c1a6f42775c975e68a0a7fe19e1ae2476d',
     'docs/research-notes/algebra-note.pdf': '619b5b3e2877a18f0f4edc4f7c3f64d23b61ca46647979a851040c2000aa2ce3',
     'docs/research-notes/packages/algebra-rings.zip': '0e15344550946769cebc633b6a0f97b43c57167cc1c985585bf078efd13b31d1',
@@ -78,7 +78,7 @@ BINARY_EVIDENCE = {
     'docs/research-notes/packages/metric-lift.zip': 'ef8d664244ef702731a79550334f658b34997004f71703038c9aff641ad1dff3',
     'docs/research-notes/packages/oriented-fiber.zip': 'c53dd7f2a06f83fe85925f737170380d8b6ac9afd571b66c84b8a1e208fc5e05',
     'docs/research-notes/fiber-note.pdf': 'a4a960224828f94b15f1a347c3931175ddbe176371b344b57039a30a3ce78724',
-    'docs/research-notes/packages/SHA256SUMS': '9cd668a267f499dae5fd866007dfa908eee96a927e77284e62343c3efda42dce',
+    'docs/research-notes/packages/SHA256SUMS': '2d187f3100a5657f99f71f0b1dc0ca300fcace893291ad3391bdc65c62bd6a6f',
     'docs/research-notes/packages/alkene-orbit.zip': '23d678d766acc942297bf6c68888ea33af0c49032495fe30903c4b9fb8a75f68',
     'docs/research-notes/packages/common-frame-transport.zip': '53daae686c26e7b9286766d03e03f7651556a940eb2a1bd7cbbfd575727c6ccf',
     'docs/research-notes/packages/composite-rings.zip': '1c6fb41862010e426493de8c65df9aafd9e4881a2d26e8332906907aecdac5f1',
@@ -183,6 +183,7 @@ BINARY_EVIDENCE = {
 }
 AUXILIARY_FILES = {
     *BINARY_EVIDENCE,
+    'docs/papers/data/seven-columns/checks/seven-slices-verified.txt',
     'docs/papers/data/rigid-signs/checks/arrows-verified.txt',
     'docs/papers/data/rigid-signs/checks/replacement-verified.txt',
     'docs/papers/data/rigid-signs/reports/identical-sites.txt',

@@ -4,7 +4,7 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Search 60 research notes**](https://www.graviterra.org/stereolib-research)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse 60 research notes**](docs/research-notes/)
 
 ## Can two different systems give every answer in common?
 
@@ -14,7 +14,7 @@ Picture seven lamps in a circle. Each lights up when its two neighbouring switch
 
 What if you could look behind the lamps? In two specified systems with 256 possible signed rows, you can point to four sites that identify any particular row. To find out which row you have, you need **five** sites if you can adapt, or **six** if you must pick them in advance.
 
-[**Choose the measurements**](https://www.graviterra.org/stereolib#sl-seven) · [Three-page explanation](docs/research-notes/columns-note.pdf) · [Equations and proof scope](RING_STATUS.md#what-seven-sites-can-hide) · [Replay the calculation](validation/ring-chronology/check_seven_columns.py)
+[**Download the lamp experiment**](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip) (extract and open `seven-lamps.html`) · [Three-page explanation](docs/research-notes/columns-note.pdf) · [Equations and proof scope](RING_STATUS.md#what-seven-sites-can-hide) · [Replay the calculation](validation/ring-chronology/check_seven_columns.py)
 
 **[Explore the mathematics behind Stereolib](docs/research-notes/mathematics.md)** · Browse by question, from information loss and symmetry to the motion of knots and cages. Each entry identifies the model and the evidence behind the claim.
 

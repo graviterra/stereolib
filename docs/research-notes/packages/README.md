@@ -12,7 +12,7 @@ These public editions preserve the study data and replay inputs. The guides poin
 
 | Study and PDF | Download | Guide |
 | --- | --- | --- |
-| [Seven readings, fourteen signs and six witnesses](../columns-note.pdf) | [ZIP · 249 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip) | `README.md` |
+| [Seven readings, fourteen signs and six witnesses](../columns-note.pdf) | [ZIP · 256 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip) | `README.md` |
 | [Replacing part of a ring by its exact covers](../rigid-note.pdf) | [ZIP · 1.94 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rigid-signs.zip) | `README.md` |
 | [Four reports cancel. One site stands out.](../quartets-note.pdf) | [ZIP · 81 KB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-quartets.zip) | `README.md` |
 | [The algebra of four-point sums and hidden signs in rings](../algebra-note.pdf) | [ZIP · 1.43 MB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/algebra-rings.zip) | `README.md` |

@@ -6,7 +6,7 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 ## What seven sites can hide
 
-[Mathematical guide](docs/research-notes/mathematics.md) · [Three-page note](docs/research-notes/columns-note.pdf) · [Interactive experiment](https://www.graviterra.org/stereolib#sl-seven) · [Standalone package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip)
+[Mathematical guide](docs/research-notes/mathematics.md) · [Three-page note](docs/research-notes/columns-note.pdf) · [Interactive experiment and study package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip)
 
 A site compares its two arm signs. Over all solutions to either of the displayed scalar equations in the note, every even seven-bit report occurs twice, with opposite signings, and no odd report occurs. Both examples have binary difference rank 13, compared with seven for a cycle. No pair of arms is locked to a fixed ratio. The [through-six classification](docs/research-notes/unique-note.pdf) and these witnesses make seven the first exception for three or more sites. A and B are inequivalent even after switches and site permutation. Only B admits all sixteen sign assignments on every pair of sites.
 
@@ -20,6 +20,7 @@ The [coordinate study](validation/ring-chronology/check_seven_sections.py) uses 
 | [ContactSevenSecond](TetraStereo/Combinatorics/ContactSevenSecond.lean) | 10 | B and every two-site extension |
 | [ContactSevenChain](TetraStereo/Combinatorics/ContactSevenChain.lean) | 23 | Switching, inverse chain codes, terminal reversal and derivative product |
 | [ContactSixRows](TetraStereo/Combinatorics/ContactSixRows.lean) | 9 | Six-row halving and a sixteen-arm obstruction under even-weight hypotheses |
+| [ContactSlices](TetraStereo/Combinatorics/ContactSlices.lean) | 5 | A nonzero function of degree at most d confined to a cube slice forces the defining affine form to use at most 2d coordinates |
 | [ContactReplacement](TetraStereo/Combinatorics/ContactReplacement.lean) | 8 | Exact covers, substitution and zero-level orientations |
 | [ContactArrows](TetraStereo/Combinatorics/ContactArrows.lean) | 7 | Conditional directed-graph bounds |
 
@@ -1160,8 +1161,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 5,024 maintained Lean modules.
-The original umbrella brings the package total to 5,025 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 5,025 maintained Lean modules.
+The original umbrella brings the package total to 5,026 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

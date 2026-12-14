@@ -1,8 +1,8 @@
 # The mathematics behind Stereolib
 
-**134 results, examples and questions across 12 subjects.** An observation can lose information in two ways. Distinct structures can give the same answer. And two different mechanisms can agree on every possible answer. The second kind of ambiguity is harder to detect.
+**147 results, examples and questions across 13 subjects.** An observation can lose information in two ways. Distinct structures can give the same answer. And two different mechanisms can agree on every possible answer. The second kind of ambiguity is harder to detect.
 
-Take seven lamps in a circle. Each lights up when its two switches disagree. The number lit is always even. A second system can give all the same patterns, with the same number of explanations for each, without sharing any switches. [Follow the three-page calculation](columns-note.pdf) or [try it](https://www.graviterra.org/stereolib#sl-seven).
+Take seven lamps in a circle. Each lights up when its two switches disagree. The number lit is always even. A second system can give all the same patterns, with the same number of explanations for each, without sharing any switches. [Follow the three-page calculation](columns-note.pdf) or [download the experiment](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip) and open `seven-lamps.html` after extraction.
 
 [Research library](README.md) · [Reproduction packages](packages/) · [Chemical scope](../../RING_STATUS.md) · [Project](../../README.md)
 
@@ -23,7 +23,7 @@ This is a guide to **60 standalone PDFs and 88 top-level papers and guides**, pl
 
 A **Lean component** means part of the result has a formal statement or supporting lemma. A **written argument** may depend on a finite search. **Finite evidence** covers a specified example or enumeration. The labels identify evidence in the cited material and do not certify every sentence in a group. Chemistry statements use the cited model and software versions. Neither general IUPAC completeness nor experimental feasibility follows.
 
-- [Hidden signs and the first failure of a cycle](#group-s) (11)
+- [Hidden signs and the first failure of a cycle](#group-s) (12)
 - [Four-point sums in binary algebra](#group-d) (6)
 - [What one closed projection can encode](#group-c) (21)
 - [Symmetry, correlations and common registration](#group-r) (11)
@@ -35,6 +35,7 @@ A **Lean component** means part of the result has a formal statement or supporti
 - [Linked rings and alkene circuits](#group-l) (8)
 - [Inverse problems for ring descriptors](#group-i) (11)
 - [Chemical graph comparisons and formal algorithms](#group-h) (17)
+- [From a molecular input to a complete report](#group-e) (12)
 
 ### Connections to earlier mathematics
 
@@ -121,6 +122,12 @@ _Written argument_ · [Columns PDF](columns-note.pdf) · [Unique PDF](unique-not
 When every pinned solution has even weight, six rows with even columns and total weight not divisible by four require at least sixteen arms. A missing antipodal class allows a signed half-sum. This is separate from the six sample rows in the seven-site example.
 
 _Lean component_ · [ContactSixRows](../../TetraStereo/Combinatorics/ContactSixRows.lean) · [Unique PDF](unique-note.pdf)
+
+### S12 · How wide can one slice be?
+
+A nonzero function of Walsh degree at most d supported on one affine slice of a sign cube forces the defining equation to involve at most 2d coordinates. Thus a plane in a k-plane cover with a point covered only by that plane uses at most 2(k−1) coordinates.
+
+_Lean component_ · [ContactSlices](../../TetraStereo/Combinatorics/ContactSlices.lean)
 
 [Back to the guide](#how-to-read-this-map)
 
@@ -947,5 +954,85 @@ _Lean component_ · [RootDeletionDeck](../../TetraStereo/Combinatorics/RootDelet
 No single argument here proves every admitted ring receives the intended IUPAC assignment. Source interpretation, recursive priorities, observation domains and the meaning of permitted motion remain distinct obligations.
 
 _Written argument_ · [Proof status](../../RING_STATUS.md#domain-and-remaining-work) · [Proof status](../../RING_STATUS.md#verification-boundary)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group E
+
+**From a molecular input to a complete report**
+
+Where can the same printed letter hide a different derivation? These are formal results about the stated procedures.
+
+### E01 · An acyclic whole-report specification
+
+For finite single-bond acyclic requests meeting the formal domain conditions, the actual centre inventory has no duplicates. Every detected centre has the specified final outcome including allowed failures of strict ranking. The specification uses the evaluator’s intermediate auxiliary descriptors.
+
+_Lean component_ · [LocalizedOrderedPhysicalMoleculeDomain](../../TetraStereo/OneCenter/LocalizedOrderedPhysicalMoleculeDomain.lean) · [LocalizedOrderedPhysicalMoleculeCorrectness](../../TetraStereo/OneCenter/LocalizedOrderedPhysicalMoleculeCorrectness.lean)
+
+### E02 · All-ligand duplicate-mass cancellation
+
+Rebuilding priorities with zero mass at ring duplicates preserves the three-way result on every admitted pair of directions. A tie is also preserved. This leaves the separate distance observer untouched.
+
+_Lean component_ · [RingZeroDuplicateMass](../../TetraStereo/Engine/RingZeroDuplicateMass.lean) · [RingZeroMassReport](../../TetraStereo/Engine/RingZeroMassReport.lean) · [Proof status](../../RING_STATUS.md#repaired-chemical-controls-and-remaining-rule-1b-question)
+
+### E03 · When promotion can be skipped
+
+A simple path between root neighbours avoiding the root yields returning occurrences. At the original root, fewer than three origin-zero duplicates suffice to avoid promotion in the grouped procedure. An unresolved tie then gives a refusal.
+
+_Lean component_ · [RingRootReturnPath](../../TetraStereo/Engine/RingRootReturnPath.lean) · [RingRootReturn](../../TetraStereo/Engine/RingRootReturn.lean) · [RingPromotionCut](../../TetraStereo/Engine/RingPromotionCut.lean)
+
+### E04 · Canonical words across equally ranked occurrences
+
+Sorting a full sphere by entire path keys gives the same reference word under every legal ordering of equal keys, including across parents. A recursive derivation of the full-path report is independent of invoking the publication table.
+
+_Lean component_ · [RingFullPathReport](../../TetraStereo/Engine/RingFullPathReport.lean) · [Proof status](../../RING_STATUS.md#full-path-graph-derivation-and-recursive-report)
+
+### E05 · Replacing ordered paths by signed inventories
+
+For applicable tied pairs in the public recursive store, reference populations agree with the four-list contest. Ordinary ties admit an unordered path-inventory characterization, and a separate evaluator reconstructs the whole report.
+
+_Lean component_ · [RingPopulationReport](../../TetraStereo/Engine/RingPopulationReport.lean) · [RingStereoInventoryReport](../../TetraStereo/Engine/RingStereoInventoryReport.lean)
+
+### E06 · A parent-by-parent traversal can change an assignment
+
+In the 41-atom case the same eight frozen auxiliaries produce an R/S outcome by grouped traversal and refusal by full-path traversal. A separate 48-atom comparison opposes a whole-population 5-to-4 vote to a per-parent majority.
+
+_Lean component + Finite evidence_ · [Proof status](../../RING_STATUS.md#full-path-graph-derivation-and-recursive-report) · [RingPopulationReport](../../TetraStereo/Engine/RingPopulationReport.lean)
+
+### E07 · Consensus over uncertain hydrogen placements
+
+Under the public model every placement must be admitted and yield the same requested report. One agreed refusal remains a successful row. Incompatible reports fail the outer request. The domain theorem also covers order and repetition of requested sites.
+
+_Lean component_ · [RingHydrogenReport](../../TetraStereo/Engine/RingHydrogenReport.lean) · [RingHydrogenReportDomain](../../TetraStereo/Engine/RingHydrogenReportDomain.lean)
+
+### E08 · Bond-record permutation invariance
+
+The public raw result is invariant under reordering bonds, through implicit hydrogen preparation and independent pyramidal placements. This is one precise input transformation. It does not settle arbitrary atom renumbering in other programs.
+
+_Lean component_ · [RingBondImplicitReport](../../TetraStereo/Engine/RingBondImplicitReport.lean) · [Proof status](../../RING_STATUS.md#runtime-and-coordinate-controls)
+
+### E09 · Metric independence from graph order
+
+If removing one edge leaves a forest, the stated origin metrics agree on stores and reports under the domain assumptions. A stronger sufficient test uses the ordering of actual closure origins at eligible occurrences.
+
+_Lean component_ · [RingOriginOrderGraph](../../TetraStereo/Engine/RingOriginOrderGraph.lean) · [RingOriginMetricReport](../../TetraStereo/Engine/RingOriginMetricReport.lean)
+
+### E10 · A single change can witness disagreement
+
+A raw report difference implies a pivotal occurrence with identical incoming stores. A strict constitutional root is insulated. A 13-atom example isolates exactly two relevant occurrences among twelve, across all 4,096 policies.
+
+_Lean component + Finite evidence_ · [RingOriginCausal](../../TetraStereo/Engine/RingOriginCausal.lean) · [RingOriginTwinStore](../../TetraStereo/Engine/RingOriginTwinStore.lean) · [Proof status](../../RING_STATUS.md#repaired-chemical-controls-and-remaining-rule-1b-question)
+
+### E11 · Casing can depend on numbering
+
+A neutral fluorospiro example switches uppercase S to lowercase s under renumbering in the pinned release. Reflection takes the corresponding cases to R and r. The independent calculation keeps the spatial hand classification consistent.
+
+_Lean component + Finite evidence_ · [CentresRingSpiroCasing](../../TetraStereo/Examples/CentresRingSpiroCasing.lean) · [RingSourceComparisonAgreement](../../TetraStereo/Examples/RingSourceComparisonAgreement.lean) · [Proof status](../../RING_STATUS.md#runtime-and-coordinate-controls)
+
+### E12 · Tracing disagreement to a regenerated auxiliary
+
+Comparing the matched frozen and regenerated procedures yields a necessary downstream witness for disagreement. This concerns the named algorithms and preserves the separation between source equations and chemical approval.
+
+_Lean component_ · [LocalizedChemicalRingExactCertificate](../../TetraStereo/Engine/LocalizedChemicalRingExactCertificate.lean) · [LocalizedChemicalRingFrozenExecution](../../TetraStereo/Engine/LocalizedChemicalRingFrozenExecution.lean) · [Proof status](../../RING_STATUS.md#established-connections)
 
 [Back to the guide](#how-to-read-this-map)
