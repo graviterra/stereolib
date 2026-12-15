@@ -1042,6 +1042,7 @@
     "TetraStereo.Combinatorics.UniversalModeHand",
     "TetraStereo.Combinatorics.UniversalModeLiftBit",
     "TetraStereo.Combinatorics.UniversalModeLiftClasses",
+    "TetraStereo.Combinatorics.UniversalModeLiftWindow",
     "TetraStereo.Combinatorics.UniversalModeMeter",
     "TetraStereo.Combinatorics.UniversalModeOrbit",
     "TetraStereo.Combinatorics.UniversalModePower",

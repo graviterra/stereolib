@@ -82,6 +82,16 @@ PY
 
 </details>
 
+## One fixed pattern needs five positions
+
+Choose one set of positions on the twelve-cell circle before you learn the lag profile. Move it around the circle. At each origin, record which sampled signs disagree with the origin. Pool those readings over all twelve translations. You may keep separate clockwise and counterclockwise histograms, up to interchanging the two. Add this observation to the lag profile.
+
+**Four positions can fail even with every bin retained.** For each fixed set of offsets, either 107 and 151 or 283 and 313 have the same profile and the same two relative histograms up to interchange. The theorem [`four_fail`](../../../../TetraStereo/Combinatorics/UniversalModeLiftWindow.lean) covers all sets of the form {0, a, b, c} with 0 ≤ a ≤ b ≤ c < 12. Repeated offsets cover smaller sets.
+
+**Five suffice with one bit.** Use offsets {0, 1, 2, 5, 6}. Count the placements with all five signs alike over twelve origins and two directions. Ask whether the count is **one or two**. The counts for the four pairs above are (1, 3), (0, 1), (1, 0) and (2, 0). Lean proves `five_resolves` for every word, including words outside those pairs.
+
+The lower bound is for one fixed set of offsets. A statistic combining many sets of four sites, such as the earlier path count, has more information available. The result concerns binary cells, each of which represents a group of atoms. For a focused replay use the [bounded build instructions](../../../../BUILDING.md) with `TetraStereo.Combinatorics.UniversalModeLiftWindow`.
+
 ## Original study
 
 TetraStereo research note · 15 December 2026
