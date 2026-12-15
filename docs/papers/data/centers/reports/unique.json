@@ -1,0 +1,77 @@
+{
+  "chambers": {
+    "u<v<w, w<u+v": {
+      "centered": 771,
+      "fit_accepted": 15,
+      "profiles": 3781,
+      "unresolved": 0,
+      "usable_scores": 8
+    },
+    "u<v<w, w=u+v": {
+      "centered": 51,
+      "fit_accepted": 0,
+      "profiles": 194,
+      "unresolved": 0,
+      "usable_scores": 6
+    },
+    "u<v<w, w>u+v": {
+      "centered": 1686,
+      "fit_accepted": 106,
+      "profiles": 3781,
+      "unresolved": 0,
+      "usable_scores": 8
+    },
+    "u<v=w": {
+      "centered": 2,
+      "fit_accepted": 0,
+      "profiles": 4,
+      "unresolved": 0,
+      "usable_scores": 4
+    },
+    "u=v<w, w<2u": {
+      "centered": 1,
+      "fit_accepted": 0,
+      "profiles": 4,
+      "unresolved": 0,
+      "usable_scores": 4
+    },
+    "u=v<w, w=2u": {
+      "centered": 0,
+      "fit_accepted": 0,
+      "profiles": 0,
+      "unresolved": 0,
+      "usable_scores": 2
+    },
+    "u=v<w, w>2u": {
+      "centered": 3,
+      "fit_accepted": 0,
+      "profiles": 4,
+      "unresolved": 0,
+      "usable_scores": 4
+    },
+    "u=v=w": {
+      "centered": 0,
+      "fit_accepted": 0,
+      "profiles": 0,
+      "unresolved": 0,
+      "usable_scores": 2
+    }
+  },
+  "totals": {
+    "centered": 2514,
+    "fit_accepted": 121,
+    "profiles": 7768,
+    "unresolved": 0
+  },
+  "witness_counts": {
+    "four_hidden": {
+      "0": 384,
+      "1": 128
+    },
+    "three_hidden": {
+      "0": 384,
+      "1": 72,
+      "2": 56
+    }
+  }
+}

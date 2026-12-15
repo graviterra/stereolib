@@ -1,0 +1,99 @@
+{
+  "midpoints": {
+    "counts": {
+      "accepted_lists": 2547,
+      "accepted_splits": 32468,
+      "lists": 14892,
+      "splits": 686400,
+      "tied_lists": 871,
+      "tied_splits": 9348,
+      "ties_by_list": 2389,
+      "ties_by_split": 22294
+    },
+    "example": {
+      "left_mask": 2,
+      "rank": 2,
+      "weights": [
+        1,
+        2,
+        4,
+        7,
+        13
+      ],
+      "witnesses": [
+        {
+          "score": 7,
+          "scores": [
+            2,
+            12
+          ],
+          "tie": [
+            7,
+            8
+          ],
+          "vertices": [
+            2,
+            13
+          ]
+        },
+        {
+          "score": 13,
+          "scores": [
+            0,
+            26
+          ],
+          "tie": [
+            14,
+            16
+          ],
+          "vertices": [
+            0,
+            30
+          ]
+        },
+        {
+          "score": 14,
+          "scores": [
+            1,
+            27
+          ],
+          "tie": [
+            15,
+            17
+          ],
+          "vertices": [
+            1,
+            31
+          ]
+        },
+        {
+          "score": 20,
+          "scores": [
+            15,
+            25
+          ],
+          "tie": [
+            23,
+            24
+          ],
+          "vertices": [
+            18,
+            29
+          ]
+        }
+      ]
+    },
+    "lists_by_tie_rank": {
+      "0": 1676,
+      "1": 561,
+      "2": 247,
+      "3": 50,
+      "4": 10,
+      "5": 3
+    }
+  },
+  "pin_holes": {
+    "antichains": 166,
+    "equalities": 31
+  }
+}

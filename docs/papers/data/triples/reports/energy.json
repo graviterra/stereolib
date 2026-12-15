@@ -1,0 +1,45 @@
+{
+  "energy": {
+    "2": {
+      "n_zero_only": false,
+      "required": 4,
+      "upper": "63/16"
+    },
+    "3": {
+      "n_zero_only": false,
+      "required": 8,
+      "upper": "231/32"
+    },
+    "4": {
+      "n_zero_only": false,
+      "required": 16,
+      "upper": "473/32"
+    },
+    "5": {
+      "n_zero_only": false,
+      "required": 32,
+      "upper": "4089/128"
+    },
+    "6": {
+      "n_zero_only": true,
+      "required": 64,
+      "upper": "2045/32"
+    }
+  },
+  "sign_sums": {
+    "2": 36,
+    "3": 120,
+    "4": 330,
+    "5": 792,
+    "6": 1716
+  },
+  "tetrahedra": {
+    "checked": 1140,
+    "outside_condition": 876
+  },
+  "uncompressed": {
+    "pairs": 1144705036,
+    "scores": 11264,
+    "threshold": 1073741824
+  }
+}

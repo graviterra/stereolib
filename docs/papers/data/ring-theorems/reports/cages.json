@@ -1,0 +1,197 @@
+{
+  "registry": {
+    "CID": 14980261,
+    "SMILES": "C1CC2C3C4CCC5C3C1C6C2C7C4C5C6CC7",
+    "order": "MNCUPLKWAXBVQRDYST",
+    "edges": 24
+  },
+  "cases": {
+    "bicyclo222": {
+      "status": "yes",
+      "hexagons": 3,
+      "cover": 3,
+      "model": "saturated",
+      "boats": 3,
+      "min_pm2": {
+        "CC": "189728/3",
+        "CH": "140363/3",
+        "HH": "462400/9"
+      },
+      "labelled_orbits_SO3": 2,
+      "bare_SO3": 2
+    },
+    "bicyclo331": {
+      "status": "no",
+      "hexagons": 2,
+      "cover": 2,
+      "model": "saturated",
+      "reason": "CH contact 3,2",
+      "bare_SO3": 8
+    },
+    "adamantane": {
+      "status": "yes",
+      "hexagons": 4,
+      "cover": 4,
+      "model": "saturated",
+      "boats": 0,
+      "min_pm2": {
+        "CC": "189728/3",
+        "CH": "140363/3",
+        "HH": "185816/3"
+      },
+      "labelled_orbits_SO3": 2,
+      "bare_SO3": 2
+    },
+    "mixed11": {
+      "status": "yes",
+      "hexagons": 4,
+      "cover": 4,
+      "model": "saturated",
+      "boats": 3,
+      "min_pm2": {
+        "CC": "189728/3",
+        "CH": "140363/3",
+        "HH": "35656"
+      },
+      "labelled_orbits_SO3": 2,
+      "bare_SO3": 4
+    },
+    "iceane": {
+      "status": "no",
+      "hexagons": 5,
+      "cover": 5,
+      "model": "saturated",
+      "reason": "inconsistent position for 4",
+      "bare_SO3": 2
+    },
+    "dibarrelane": {
+      "status": "yes",
+      "hexagons": 6,
+      "cover": 6,
+      "model": "saturated",
+      "boats": 6,
+      "min_pm2": {
+        "CC": "189728/3",
+        "CH": "140363/3",
+        "HH": "996872/27"
+      },
+      "labelled_orbits_SO3": 2,
+      "bare_SO3": 2
+    },
+    "mixed14": {
+      "status": "no",
+      "hexagons": 7,
+      "cover": 7,
+      "model": "saturated",
+      "reason": "inconsistent position for 6",
+      "bare_SO3": 2
+    },
+    "bridged18": {
+      "status": "yes",
+      "hexagons": 11,
+      "cover": 11,
+      "model": "saturated",
+      "boats": 9,
+      "min_pm2": {
+        "CC": "189728/3",
+        "CH": "140363/3",
+        "HH": "462400/9"
+      },
+      "labelled_orbits_SO3": 2,
+      "bare_SO3": 2
+    }
+  },
+  "contact_rows": {
+    "chair": [
+      "5400",
+      "2025",
+      "2025",
+      "0"
+    ],
+    "flagpole": [
+      "33856",
+      "30361",
+      "30361",
+      "23716"
+    ],
+    "mixed": [
+      "35656",
+      "30361",
+      "30361",
+      "23716"
+    ],
+    "double": [
+      "996872/27",
+      "924467/27",
+      "924467/27",
+      "758912/27"
+    ]
+  },
+  "nonane": [
+    {
+      "boats": [
+        0,
+        0
+      ],
+      "CD2": "8/3",
+      "pm2": {
+        "CC": "189728/3",
+        "CH": "30361",
+        "HH": "5400"
+      }
+    },
+    {
+      "boats": [
+        0,
+        1
+      ],
+      "CD2": "16/3",
+      "pm2": {
+        "CC": "189728/3",
+        "CH": "140363/3",
+        "HH": "33856"
+      }
+    },
+    {
+      "boats": [
+        1,
+        0
+      ],
+      "CD2": "16/3",
+      "pm2": {
+        "CC": "189728/3",
+        "CH": "140363/3",
+        "HH": "33856"
+      }
+    },
+    {
+      "boats": [
+        1,
+        1
+      ],
+      "CD2": "200/27",
+      "pm2": {
+        "CC": "189728/3",
+        "CH": "140363/3",
+        "HH": "33856"
+      }
+    }
+  ],
+  "relabelings": 96,
+  "open_strip_SO3": {
+    "3": 8,
+    "4": 16,
+    "5": 30,
+    "6": 54,
+    "7": 88,
+    "8": 146
+  },
+  "five_hands_all_then_omit_one": [
+    0,
+    2,
+    4,
+    4,
+    4,
+    2
+  ]
+}

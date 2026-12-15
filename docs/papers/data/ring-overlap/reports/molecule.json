@@ -1,0 +1,92 @@
+{
+  "alkene_angles_degrees": [
+    119.791417,
+    120.367637
+  ],
+  "locally_feasible": 17,
+  "new_words_by_error_through_0.015_angstrom": {
+    "independent": {
+      "0": 16,
+      "1/200": 32,
+      "1/300": 16
+    },
+    "matched": {
+      "0": 16,
+      "1/100": 37,
+      "1/200": 6,
+      "1/300": 1,
+      "3/200": 4
+    }
+  },
+  "pair_words": {
+    "AB": {
+      "EEEE": 4,
+      "EEZZ": 8,
+      "ZZEE": 8,
+      "ZZZZ": 16
+    },
+    "AC": {
+      "EEEEEE": 2,
+      "EEEEZZ": 16,
+      "EEEZEZ": 16,
+      "EEZEEZ": 16,
+      "EEZZZZ": 32,
+      "ZZEEZZ": 32,
+      "ZZEZEZ": 32,
+      "ZZZEEZ": 32,
+      "ZZZZZZ": 64
+    },
+    "BC": {
+      "EEEEEE": 6,
+      "EEEEZZ": 16,
+      "EEEZEZ": 16,
+      "EEEZZE": 8,
+      "EEZEEZ": 16,
+      "EEZEZE": 8,
+      "EEZZEE": 8,
+      "EEZZZZ": 32,
+      "ZZEEZZ": 32,
+      "ZZEZEZ": 32,
+      "ZZZEEZ": 32,
+      "ZZZZZZ": 64
+    }
+  },
+  "readbacks": 1988,
+  "remote_cutoff_382": {
+    "EEEEEEZZ": 32,
+    "EEEEEZEZ": 32,
+    "EEEEZEEZ": 32,
+    "EEEEZZZZ": 64,
+    "ZZEEEEZZ": 64,
+    "ZZEEEZEZ": 64,
+    "ZZEEZEEZ": 64,
+    "ZZEEZZZZ": 128
+  },
+  "remote_min_squared_counts": {
+    "145483712336": 960,
+    "146924451136": 480
+  },
+  "shoulder_lengths_angstrom": [
+    1.483543,
+    1.509495
+  ],
+  "total_lifts": 1440,
+  "words": {
+    "EEEEEEZZ": 32,
+    "EEEEEZEZ": 32,
+    "EEEEZEEZ": 32,
+    "EEEEZZZZ": 64,
+    "EEZZEEZZ": 64,
+    "EEZZEZEZ": 64,
+    "EEZZZEEZ": 64,
+    "EEZZZZZZ": 128,
+    "ZZEEEEZZ": 64,
+    "ZZEEEZEZ": 64,
+    "ZZEEZEEZ": 64,
+    "ZZEEZZZZ": 128,
+    "ZZZZEEZZ": 128,
+    "ZZZZEZEZ": 128,
+    "ZZZZZEEZ": 128,
+    "ZZZZZZZZ": 256
+  }
+}

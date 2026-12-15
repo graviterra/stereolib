@@ -1,0 +1,451 @@
+{
+  "deformations": {
+    "lists_by_deficit": {
+      "0": 1,
+      "2": 1,
+      "4": 2,
+      "6": 2,
+      "8": 4,
+      "10": 4,
+      "12": 6,
+      "14": 6,
+      "16": 10,
+      "18": 10
+    },
+    "rank": 12
+  },
+  "near_third": [
+    {
+      "cells": 5,
+      "label": 2,
+      "outside": 128,
+      "rank": 4,
+      "readings": 41,
+      "vertices": 14
+    },
+    {
+      "cells": 5,
+      "label": 4,
+      "outside": 128,
+      "rank": 4,
+      "readings": 41,
+      "vertices": 14
+    },
+    {
+      "cells": 4,
+      "label": 6,
+      "outside": 256,
+      "rank": 4,
+      "readings": 85,
+      "vertices": 16
+    },
+    {
+      "cells": 5,
+      "label": 8,
+      "outside": 128,
+      "rank": 4,
+      "readings": 41,
+      "vertices": 14
+    },
+    {
+      "cells": 4,
+      "label": 10,
+      "outside": 256,
+      "rank": 4,
+      "readings": 85,
+      "vertices": 16
+    },
+    {
+      "cells": 4,
+      "label": 12,
+      "outside": 256,
+      "rank": 4,
+      "readings": 85,
+      "vertices": 16
+    },
+    {
+      "cells": 5,
+      "label": 14,
+      "outside": 128,
+      "rank": 4,
+      "readings": 41,
+      "vertices": 14
+    },
+    {
+      "cells": 7,
+      "label": 2,
+      "outside": 512,
+      "rank": 5,
+      "readings": 169,
+      "vertices": 30
+    },
+    {
+      "cells": 7,
+      "label": 4,
+      "outside": 512,
+      "rank": 5,
+      "readings": 169,
+      "vertices": 30
+    },
+    {
+      "cells": 5,
+      "label": 6,
+      "outside": 1024,
+      "rank": 5,
+      "readings": 341,
+      "vertices": 32
+    },
+    {
+      "cells": 7,
+      "label": 8,
+      "outside": 512,
+      "rank": 5,
+      "readings": 169,
+      "vertices": 30
+    },
+    {
+      "cells": 5,
+      "label": 10,
+      "outside": 1024,
+      "rank": 5,
+      "readings": 341,
+      "vertices": 32
+    },
+    {
+      "cells": 5,
+      "label": 12,
+      "outside": 1024,
+      "rank": 5,
+      "readings": 341,
+      "vertices": 32
+    },
+    {
+      "cells": 7,
+      "label": 14,
+      "outside": 512,
+      "rank": 5,
+      "readings": 169,
+      "vertices": 30
+    },
+    {
+      "cells": 9,
+      "label": 2,
+      "outside": 2048,
+      "rank": 6,
+      "readings": 681,
+      "vertices": 62
+    },
+    {
+      "cells": 9,
+      "label": 4,
+      "outside": 2048,
+      "rank": 6,
+      "readings": 681,
+      "vertices": 62
+    },
+    {
+      "cells": 6,
+      "label": 6,
+      "outside": 4096,
+      "rank": 6,
+      "readings": 1365,
+      "vertices": 64
+    },
+    {
+      "cells": 9,
+      "label": 8,
+      "outside": 2048,
+      "rank": 6,
+      "readings": 681,
+      "vertices": 62
+    },
+    {
+      "cells": 6,
+      "label": 10,
+      "outside": 4096,
+      "rank": 6,
+      "readings": 1365,
+      "vertices": 64
+    },
+    {
+      "cells": 6,
+      "label": 12,
+      "outside": 4096,
+      "rank": 6,
+      "readings": 1365,
+      "vertices": 64
+    },
+    {
+      "cells": 9,
+      "label": 14,
+      "outside": 2048,
+      "rank": 6,
+      "readings": 681,
+      "vertices": 62
+    }
+  ],
+  "partial": [
+    {
+      "cells": 5,
+      "label": 2,
+      "outside": 512,
+      "rank": 4,
+      "readings": 41,
+      "vertices": 14
+    },
+    {
+      "cells": 5,
+      "label": 4,
+      "outside": 512,
+      "rank": 4,
+      "readings": 41,
+      "vertices": 14
+    },
+    {
+      "cells": 5,
+      "label": 6,
+      "outside": 256,
+      "rank": 4,
+      "readings": 41,
+      "vertices": 14
+    },
+    {
+      "cells": 5,
+      "label": 8,
+      "outside": 512,
+      "rank": 4,
+      "readings": 41,
+      "vertices": 14
+    },
+    {
+      "cells": 5,
+      "label": 10,
+      "outside": 256,
+      "rank": 4,
+      "readings": 41,
+      "vertices": 14
+    },
+    {
+      "cells": 5,
+      "label": 12,
+      "outside": 256,
+      "rank": 4,
+      "readings": 41,
+      "vertices": 14
+    },
+    {
+      "cells": 5,
+      "label": 14,
+      "outside": 512,
+      "rank": 4,
+      "readings": 41,
+      "vertices": 14
+    },
+    {
+      "cells": 7,
+      "label": 2,
+      "outside": 2048,
+      "rank": 5,
+      "readings": 169,
+      "vertices": 30
+    },
+    {
+      "cells": 7,
+      "label": 4,
+      "outside": 2048,
+      "rank": 5,
+      "readings": 169,
+      "vertices": 30
+    },
+    {
+      "cells": 7,
+      "label": 6,
+      "outside": 1024,
+      "rank": 5,
+      "readings": 169,
+      "vertices": 30
+    },
+    {
+      "cells": 7,
+      "label": 8,
+      "outside": 2048,
+      "rank": 5,
+      "readings": 169,
+      "vertices": 30
+    },
+    {
+      "cells": 7,
+      "label": 10,
+      "outside": 1024,
+      "rank": 5,
+      "readings": 169,
+      "vertices": 30
+    },
+    {
+      "cells": 7,
+      "label": 12,
+      "outside": 1024,
+      "rank": 5,
+      "readings": 169,
+      "vertices": 30
+    },
+    {
+      "cells": 7,
+      "label": 14,
+      "outside": 2048,
+      "rank": 5,
+      "readings": 169,
+      "vertices": 30
+    },
+    {
+      "cells": 9,
+      "label": 2,
+      "outside": 8192,
+      "rank": 6,
+      "readings": 681,
+      "vertices": 62
+    },
+    {
+      "cells": 9,
+      "label": 4,
+      "outside": 8192,
+      "rank": 6,
+      "readings": 681,
+      "vertices": 62
+    },
+    {
+      "cells": 9,
+      "label": 6,
+      "outside": 4096,
+      "rank": 6,
+      "readings": 681,
+      "vertices": 62
+    },
+    {
+      "cells": 9,
+      "label": 8,
+      "outside": 8192,
+      "rank": 6,
+      "readings": 681,
+      "vertices": 62
+    },
+    {
+      "cells": 9,
+      "label": 10,
+      "outside": 4096,
+      "rank": 6,
+      "readings": 681,
+      "vertices": 62
+    },
+    {
+      "cells": 9,
+      "label": 12,
+      "outside": 4096,
+      "rank": 6,
+      "readings": 681,
+      "vertices": 62
+    },
+    {
+      "cells": 9,
+      "label": 14,
+      "outside": 8192,
+      "rank": 6,
+      "readings": 681,
+      "vertices": 62
+    }
+  ],
+  "scan": {
+    "components": 128759,
+    "dense_proper": 8,
+    "graphs": 41772,
+    "independent": 124256,
+    "one_check": 6,
+    "one_missing": 2
+  },
+  "sharp": [
+    {
+      "groups": 5,
+      "linear": false,
+      "scores": [
+        8,
+        14,
+        20,
+        26,
+        32,
+        38
+      ],
+      "step": 6,
+      "vertices": [
+        2,
+        16,
+        12,
+        11,
+        25,
+        23
+      ],
+      "weights": [
+        7,
+        8,
+        9,
+        11,
+        14
+      ]
+    },
+    {
+      "groups": 4,
+      "linear": true,
+      "scores": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15
+      ],
+      "step": 3,
+      "vertices": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15
+      ],
+      "weights": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "groups": 4,
+      "linear": false,
+      "scores": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "step": 2,
+      "vertices": [
+        1,
+        2,
+        8,
+        5,
+        6,
+        12,
+        11
+      ],
+      "weights": [
+        3,
+        5,
+        6,
+        7
+      ]
+    }
+  ]
+}

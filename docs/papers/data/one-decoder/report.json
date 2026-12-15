@@ -1,0 +1,463 @@
+[
+  {
+    "checks_per_gap": {
+      "1": 1
+    },
+    "cycle_types_checked": 1,
+    "degree_preserving_edges": 5,
+    "full_width_smith_forms": 1,
+    "gap_one": {
+      "binary_rank": 7,
+      "classes": 2,
+      "components": 3,
+      "edges": 5,
+      "ones": 7,
+      "real_rank": 8,
+      "twos": 1
+    },
+    "h": 4,
+    "largest_gap": {
+      "binary_rank": 7,
+      "classes": 2,
+      "components": 3,
+      "edges": 5,
+      "ones": 7,
+      "real_rank": 8,
+      "twos": 1
+    },
+    "permutations_available": 1,
+    "smaller_widths": []
+  },
+  {
+    "checks_per_gap": {
+      "1": 1,
+      "2": 1
+    },
+    "cycle_types_checked": 2,
+    "degree_preserving_edges": 13,
+    "full_width_smith_forms": 2,
+    "gap_one": {
+      "binary_rank": 15,
+      "classes": 2,
+      "components": 3,
+      "edges": 13,
+      "ones": 15,
+      "real_rank": 16,
+      "twos": 1
+    },
+    "h": 8,
+    "largest_gap": {
+      "binary_rank": 14,
+      "classes": 4,
+      "components": 4,
+      "edges": 13,
+      "ones": 14,
+      "real_rank": 16,
+      "twos": 2
+    },
+    "permutations_available": 2,
+    "smaller_widths": []
+  },
+  {
+    "checks_per_gap": {
+      "1": 24,
+      "2": 50,
+      "3": 35,
+      "4": 10,
+      "5": 1
+    },
+    "cycle_types_checked": 7,
+    "degree_preserving_edges": 29,
+    "full_width_smith_forms": 120,
+    "gap_one": {
+      "binary_rank": 31,
+      "classes": 2,
+      "components": 3,
+      "edges": 29,
+      "ones": 31,
+      "real_rank": 32,
+      "twos": 1
+    },
+    "h": 16,
+    "largest_gap": {
+      "binary_rank": 27,
+      "classes": 32,
+      "components": 7,
+      "edges": 29,
+      "ones": 27,
+      "real_rank": 32,
+      "twos": 5
+    },
+    "permutations_available": 120,
+    "smaller_widths": [
+      {
+        "edges": 25,
+        "gaps": [
+          5
+        ]
+      },
+      {
+        "edges": 27,
+        "gaps": [
+          3,
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "checks_per_gap": {
+      "1": 1,
+      "2": 6,
+      "3": 12,
+      "4": 15,
+      "5": 13,
+      "6": 11,
+      "7": 7,
+      "8": 5,
+      "9": 3,
+      "10": 2,
+      "11": 1,
+      "12": 1
+    },
+    "cycle_types_checked": 77,
+    "degree_preserving_edges": 61,
+    "full_width_smith_forms": 77,
+    "gap_one": {
+      "binary_rank": 63,
+      "classes": 2,
+      "components": 3,
+      "edges": 61,
+      "ones": 63,
+      "real_rank": 64,
+      "twos": 1
+    },
+    "h": 32,
+    "largest_gap": {
+      "binary_rank": 52,
+      "classes": 4096,
+      "components": 14,
+      "edges": 61,
+      "ones": 52,
+      "real_rank": 64,
+      "twos": 12
+    },
+    "permutations_available": 479001600,
+    "smaller_widths": [
+      {
+        "edges": 51,
+        "gaps": [
+          11,
+          12
+        ]
+      },
+      {
+        "edges": 53,
+        "gaps": [
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "edges": 55,
+        "gaps": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "edges": 57,
+        "gaps": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "edges": 59,
+        "gaps": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "checks_per_gap": {
+      "1": 1,
+      "2": 12,
+      "3": 52,
+      "4": 120,
+      "5": 192,
+      "6": 235,
+      "7": 248,
+      "8": 230,
+      "9": 201,
+      "10": 164,
+      "11": 131,
+      "12": 100,
+      "13": 77,
+      "14": 56,
+      "15": 42,
+      "16": 30,
+      "17": 22,
+      "18": 15,
+      "19": 11,
+      "20": 7,
+      "21": 5,
+      "22": 3,
+      "23": 2,
+      "24": 1,
+      "25": 1
+    },
+    "cycle_types_checked": 1958,
+    "degree_preserving_edges": 125,
+    "full_width_smith_forms": 1958,
+    "gap_one": {
+      "binary_rank": 127,
+      "classes": 2,
+      "components": 3,
+      "edges": 125,
+      "ones": 127,
+      "real_rank": 128,
+      "twos": 1
+    },
+    "h": 64,
+    "largest_gap": {
+      "binary_rank": 103,
+      "classes": 33554432,
+      "components": 27,
+      "edges": 125,
+      "ones": 103,
+      "real_rank": 128,
+      "twos": 25
+    },
+    "permutations_available": 15511210043330985984000000,
+    "smaller_widths": [
+      {
+        "edges": 101,
+        "gaps": [
+          25
+        ]
+      },
+      {
+        "edges": 103,
+        "gaps": [
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "edges": 105,
+        "gaps": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "edges": 107,
+        "gaps": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "edges": 109,
+        "gaps": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "edges": 111,
+        "gaps": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "edges": 113,
+        "gaps": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "edges": 115,
+        "gaps": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "edges": 117,
+        "gaps": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "edges": 119,
+        "gaps": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "edges": 121,
+        "gaps": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "edges": 123,
+        "gaps": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      }
+    ]
+  }
+]

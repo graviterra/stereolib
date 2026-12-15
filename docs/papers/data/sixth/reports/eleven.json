@@ -1,0 +1,134 @@
+{
+  "19": {
+    "extensions": 0,
+    "last_combinations": {
+      "28": 23,
+      "32": 2,
+      "33": 2
+    },
+    "permitted_coordinates": 3674,
+    "records": [
+      {
+        "additional_frames": 25,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 25,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 24,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 25,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 25,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 24,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 24,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 26,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 25,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 25,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 28,
+        "last_combination": 33
+      },
+      {
+        "additional_frames": 27,
+        "last_combination": 32
+      },
+      {
+        "additional_frames": 24,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 25,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 25,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 24,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 25,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 24,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 25,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 27,
+        "last_combination": 32
+      },
+      {
+        "additional_frames": 25,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 26,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 24,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 29,
+        "last_combination": 33
+      },
+      {
+        "additional_frames": 26,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 25,
+        "last_combination": 28
+      },
+      {
+        "additional_frames": 25,
+        "last_combination": 28
+      }
+    ]
+  },
+  "31": {
+    "extensions": 0,
+    "last_combinations": {
+      "23": 1
+    },
+    "permitted_coordinates": 11858,
+    "records": [
+      {
+        "additional_frames": 21,
+        "last_combination": 23
+      }
+    ]
+  }
+}

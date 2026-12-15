@@ -1,0 +1,198 @@
+{
+  "common_layout": {
+    "arms": 1182,
+    "instances": 10,
+    "representatives": 256,
+    "visible_positions": 20
+  },
+  "full_smith": [
+    {
+      "arms": 314,
+      "orders": [],
+      "points": 1,
+      "representatives": 64,
+      "smith": [],
+      "total": 0,
+      "visible": [
+        0,
+        0
+      ]
+    },
+    {
+      "arms": 314,
+      "orders": [
+        2
+      ],
+      "points": 2,
+      "representatives": 64,
+      "smith": [
+        2
+      ],
+      "total": 1,
+      "visible": [
+        1,
+        1
+      ]
+    },
+    {
+      "arms": 604,
+      "orders": [
+        3
+      ],
+      "points": 3,
+      "representatives": 128,
+      "smith": [
+        3
+      ],
+      "total": 0,
+      "visible": [
+        0,
+        0
+      ]
+    },
+    {
+      "arms": 604,
+      "orders": [
+        4
+      ],
+      "points": 4,
+      "representatives": 128,
+      "smith": [
+        4
+      ],
+      "total": 0,
+      "visible": [
+        0,
+        1
+      ]
+    },
+    {
+      "arms": 604,
+      "orders": [
+        5
+      ],
+      "points": 5,
+      "representatives": 128,
+      "smith": [
+        5
+      ],
+      "total": 0,
+      "visible": [
+        0,
+        0
+      ]
+    },
+    {
+      "arms": 1182,
+      "orders": [
+        6,
+        10
+      ],
+      "points": 60,
+      "representatives": 256,
+      "smith": [
+        2,
+        30
+      ],
+      "total": 1,
+      "visible": [
+        1,
+        2
+      ]
+    },
+    {
+      "arms": 1182,
+      "orders": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "points": 16,
+      "representatives": 256,
+      "smith": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "total": 15,
+      "visible": [
+        5,
+        10
+      ]
+    },
+    {
+      "arms": 1182,
+      "orders": [
+        3,
+        4,
+        6
+      ],
+      "points": 72,
+      "representatives": 256,
+      "smith": [
+        6,
+        12
+      ],
+      "total": 2,
+      "visible": [
+        0,
+        6
+      ]
+    },
+    {
+      "arms": 1182,
+      "orders": [
+        7,
+        8
+      ],
+      "points": 56,
+      "representatives": 256,
+      "smith": [
+        56
+      ],
+      "total": 2,
+      "visible": [
+        2,
+        0
+      ]
+    },
+    {
+      "arms": 1182,
+      "orders": [
+        16,
+        4,
+        9,
+        2
+      ],
+      "points": 1152,
+      "representatives": 256,
+      "smith": [
+        2,
+        4,
+        144
+      ],
+      "total": 11,
+      "visible": [
+        1,
+        10
+      ]
+    }
+  ],
+  "large_certificate_only": {
+    "arms": 9252,
+    "orders": [
+      1099511627776,
+      59049,
+      10
+    ],
+    "points": 32,
+    "representatives": 2048,
+    "total": 5,
+    "visible": [
+      1,
+      4
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "visible": 3,
+  "minimum": 1,
+  "lower_bound": 1,
+  "upper_bound": 1,
+  "representatives": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "basis": [
+    15
+  ],
+  "equations": [
+    [
+      -1,
+      1,
+      1,
+      1,
+      -2
+    ]
+  ],
+  "unique_witnesses": true
+}

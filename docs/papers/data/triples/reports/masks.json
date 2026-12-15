@@ -1,0 +1,81 @@
+{
+  "designs": {
+    "3": {
+      "ambiguous_appearances": 7,
+      "centers": 16,
+      "joint_count_per_word": 23
+    },
+    "4": {
+      "ambiguous_appearances": 82,
+      "centers": 256,
+      "joint_count_per_word": 338
+    },
+    "5": {
+      "ambiguous_appearances": 61,
+      "centers": 256,
+      "joint_count_per_word": 317
+    },
+    "6": {
+      "ambiguous_appearances": 730,
+      "centers": 4096,
+      "joint_count_per_word": 4826
+    }
+  },
+  "geometry": {
+    "distinct_masks": 64,
+    "unordered_intersections": {
+      "10": 864,
+      "12": 864,
+      "18": 288
+    }
+  },
+  "scores": {
+    "counts": {
+      "accepting_profiles": 186,
+      "centered": 2813,
+      "profiles": 9109
+    },
+    "surviving_candidates": [
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          3,
+          3,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          2
+        ]
+      ]
+    ]
+  }
+}

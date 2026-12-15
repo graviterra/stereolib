@@ -1,6 +1,10 @@
 # The mathematics behind Stereolib
 
-**219 results, examples and questions across 18 subjects.** An observation can lose information in two ways. Distinct structures can give the same answer. And two different mechanisms can agree on every possible answer. The second kind of ambiguity is harder to detect.
+**277 results, examples and questions across 23 subjects.** How much can a few observations tell you about a whole structure?
+
+On [one 21-carbon model](cages-note.pdf), five local orientations force two atoms to coincide. Release any one of the five and the structure fits. With longer strips the number of orientations you must check together can grow without bound. Require every nonbonded carbon pair to stay more than one bond length apart, and checks of two orientation signs at a time suffice. [See the exact thresholds](#group-w) or [download the strip experiment](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-theorems.zip) and open `turns.html`.
+
+Even a perfect decoder can miss a distinction. In a [125-edge family](one-decoder.pdf), swapping two endpoints keeps the decoder output on every input while doubling or halving the number of integer lattice classes. [Download the experiment](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/one-decoder.zip) and open `swap.html` after extraction.
 
 Take seven lamps in a circle. Each lights up when its two switches disagree. The number lit is always even. A second system can give all the same patterns, with the same number of explanations for each, without sharing any switches. [Follow the three-page calculation](columns-note.pdf) or [download the experiment](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip) and open `seven-lamps.html` after extraction.
 
@@ -10,6 +14,12 @@ Take seven lamps in a circle. Each lights up when its two switches disagree. The
 
 | Question | First stop |
 | --- | --- |
+| Can every ring close separately while the whole structure fails? | [A forced Z and a graph criterion](overlap-note.pdf) and [shared references in bridged rings](../papers/pascal-bridges.md) |
+| When are checks on pairs of orientations enough? | [Two sharp distance thresholds](cages-note.pdf) and [the formal statements](../../TetraStereo/Combinatorics/HexagonResults.lean) |
+| Can the same sign readings hide any finite abelian group? | [Prescribing all visible columns](mate-note.pdf), [the bipartite case](seam-note.pdf) and [permuting the endpoints](one-decoder.pdf) |
+| Why can 64 legal inputs give 92 solutions? | [The first cost of uniqueness](centers-note.pdf), [28 unavoidable duplicates](triples-note.pdf) and [a graph on coefficient lengths](lengths-note.pdf) |
+| Which groups fit inside an empty lattice simplex? | [Residues and cyclicity rank](reslift-note.pdf), [mixed prime powers](nine-note.pdf) and [the dimension-nine proof](sixth-note.pdf) |
+| What remains when a progression nearly fills a binary cube? | [The three-quarter threshold](nonnested-note.pdf) and [gaps in a complete reading table](joint-note.pdf) |
 | Can forecasts be almost perfect without being perfect? | [Three rates above 9/16](tennext-note.pdf) and [the stronger fully paired bound](sixcircuit-note.pdf) |
 | How can one long path govern every move? | [A binary counter in subset sums](monophase-note.pdf) |
 | Can two systems agree at every observed position? | [One extra measurement or three](../papers/matched-sign-probes.md) and [the different ranks](rankseven-note.pdf) |
@@ -25,7 +35,7 @@ Take seven lamps in a circle. Each lights up when its two switches disagree. The
 
 ## How to read this map
 
-This is a guide to **78 standalone PDFs and 90 top-level papers and guides**, plus selected formal results from the engine. The unit is a mathematical question, so a row can group multiple related claims. The links identify where to check the hypotheses. The count includes familiar tools, computational examples and open questions. It is **not a count of discoveries**.
+This is a guide to **91 standalone PDFs and 91 top-level papers and guides**, plus selected formal results from the engine. The unit is a mathematical question, so a row can group multiple related claims. The links identify where to check the hypotheses. The count includes familiar tools, computational examples and open questions. Historical priority needs a separate literature review. For a reading path through the overlapping simplex results, [the mixed-order ranges](nine-note.pdf) leave dimension nine open and [the ten-site argument](sixth-note.pdf) supplies that case.
 
 A **Lean component** means part of the result has a formal statement or supporting lemma. A **written argument** may depend on a finite search. **Finite evidence** covers a specified example or enumeration. The labels identify evidence in the cited material and do not certify every sentence in a group. Chemistry statements use the cited model and software versions. Neither general IUPAC completeness nor experimental feasibility follows.
 
@@ -46,9 +56,20 @@ A **Lean component** means part of the result has a formal statement or supporti
 - [When three sites share a sign](#group-b) (9)
 - [Which sign changes are really free?](#group-q) (7)
 - [How many sign rows certify a class?](#group-f) (11)
-- [Predicting signs and recognizing binary carries](#group-n) (12)
+- [Predicting signs and recognizing binary carries](#group-n) (19)
+- [What an observed table reveals about an integer lattice](#group-k) (12)
+- [How many hidden signs a real equation needs](#group-a) (12)
+- [Residues, empty simplices and short zero sums](#group-u) (11)
+- [When separate rings close but the whole structure cannot](#group-o) (7)
+- [Ideal six-rings and the limits of local orientation tests](#group-w) (9)
 
 ### Connections to earlier mathematics
+
+The simplex notes start from the barycentric subgroup description and an earlier question about cyclicity rank. The ten-site argument relies on a separate classification and finite computations. Check the support thresholds and the mixed-order construction separately. [Batyrev and Hofscheier on lattice polytopes and codes](https://arxiv.org/pdf/1309.5312#page=7) · [Abend and Schymura, Question 5.2](https://escholarship.org/content/qt49g6g85x/qt49g6g85x.pdf#page=16) · [Iglesias-Valiño and Santos, classification input](https://arxiv.org/pdf/1908.08933#page=3)
+
+The ring tables use established algorithms on acyclic families of relations. The claims to examine are which cycle bases support those algorithms and what can fail when a shared witness is discarded. [Beeri, Fagin, Maier and Yannakakis on acyclic schemes](https://doi.org/10.1145/2402.322389) · [Yannakakis on acyclic queries](https://www.vldb.org/conf/1981/P082.PDF) · [Brault-Baron on acyclicity](https://doi.org/10.4230/LIPIcs.CSL.2012.137)
+
+The strip constructions address a classical question about recovering a relation from small projections. They impose ideal bond lengths and angles throughout the exact model. [Gottlob on decomposability](https://www.cs.ox.ac.uk/files/4802/GottlobMinimalAIJ.pdf) · [Global rigidity](https://arxiv.org/abs/1403.3742)
 
 The two-bit result uses the cactus representation of Dinitz and Nutov. The sign argument identifies which splits qualify and computes the information carried by the third pairing. [Dinitz and Nutov on families of bisections](https://www.openu.ac.il/home/nutov/newmod.pdf#page=7)
 
@@ -1521,5 +1542,393 @@ _Written argument + Finite evidence_ · [Monophase PDF](monophase-note.pdf)
 After grouping coordinates on an affine r-space with globally unique scores 0 through 2ʳ − 1, the only departure from ordinary digits replaces three weights including the unit by four half-integers with an even-parity condition. Ties then touch an edge off that space.
 
 _Written argument_ · [Monophase PDF](monophase-note.pdf)
+
+### N13 · Three quarters is the threshold for a single parity check
+
+Take a progression of globally unique subset scores. If its vertices fill more than three quarters of their binary affine span, grouping positions that change together leaves independent bits or exactly one even-parity check. A bit toggling on every step forces independence. Both conclusions can fail at equality.
+
+_Written argument + Finite evidence_ · [Dense progressions PDF](nonnested-note.pdf)
+
+### N14 · A full step component cannot miss just one vertex at rank four or above
+
+Draw all edges for a fixed nonzero increment, with no repeated score touching any edge. A component of binary rank r ≥ 4 either fills its span or misses at least two vertices. Two missing vertices are attainable. At rank three, seven vertices require grouped weights (3, 5, 6, 7) in half-step units up to the stated symmetries.
+
+_Written argument + Finite evidence_ · [Dense progressions PDF](nonnested-note.pdf) · [Monophase PDF](monophase-note.pdf)
+
+### N15 · Small deficits are governed by binary partitions
+
+In the same component model, let g count the missing vertices out of 2ʳ. If g√r/2ʳ tends to zero with increasing r, eventually the groups are independent, g is even and their oriented weights are 2ʲ(1 + 2bⱼ) in step units. The nonnegative integers bⱼ satisfy Σ 2ʲbⱼ = g/2. Every such list occurs for even g below 2ʳ/4. Lean checks supporting period and counting lemmas.
+
+_Lean component + Written argument + Finite evidence_ · [Dense progressions PDF](nonnested-note.pdf) · [ContactDenseProgression](../../TetraStereo/Combinatorics/ContactDenseProgression.lean)
+
+### N16 · A sharp one-third bound for five ring differences
+
+In the two-cycle reduction with an affine half, five of the seven nonzero differences change a cycle parity. With a component above three quarters spanning that difference’s masks, and either both parities changing or only one odd group weight, its contribution is strictly below one third of outside readings. Partial rings approach the bound.
+
+_Written argument + Finite evidence_ · [Dense progressions PDF](nonnested-note.pdf)
+
+### N17 · Which progressions fit a partial ring?
+
+A rational subset list with distinct sums and at least one unit step embeds for either parity-preserving difference in the two-cycle model. For each of the other five differences a common changing position suffices. These constructions allow missing readings.
+
+_Written argument + Finite evidence_ · [Dense progressions PDF](nonnested-note.pdf)
+
+### N18 · A perfect reading table can miss sign patterns
+
+In a fully paired noncycle with an affine half, fixing one of four reference arms must reveal both omitted and repeated sign patterns for at least one choice of arm. The energy and counting tests allow ties. Every tied score is midway between untied scores that differ within the tie-mask span.
+
+_Lean component + Written argument + Finite evidence_ · [Pairwise measurements PDF](joint-note.pdf) · [ContactSignEnergy](../../TetraStereo/Combinatorics/ContactSignEnergy.lean)
+
+### N19 · At least seventeen hidden dimensions in a four-difference case
+
+In the affine-half reduction, take three two-position supports on one cycle and restrict the nonzero differences, up to sign, to Y ± Z and X ± Y in the note’s coordinates. All four must occur. Removing inactive groups leaves real codimension one, binary excess at least 17 and at least 18 active ordinary positions. Attainment is open.
+
+_Lean component + Written argument + Finite evidence_ · [Pairwise measurements PDF](joint-note.pdf) · [ContactExteriorPartition](../../TetraStereo/Combinatorics/ContactExteriorPartition.lean) · [ContactExteriorIncidence](../../TetraStereo/Combinatorics/ContactExteriorIncidence.lean)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group K
+
+**What an observed table reveals about an integer lattice**
+
+For a sign table closed under reversal, take the integer points of its real span modulo the lattice generated by half-differences of rows. These classes measure which integer changes the rows cannot generate. Total parity is a separate test on the classes.
+
+### K01 · A narrow cut cannot separate a smallest failure
+
+In the fully paired direct model, separate the sign coordinates into connected covariance components. For each of three failures minimized separately, every nontrivial cut splits at least eight sites. A smallest failure on at most ten sites has connected covariance. The three tests concern an odd point whose double lies in the generated lattice, an odd integer point in the span, and a rank gap.
+
+_Lean component + Written argument_ · [Lattice gaps PDF](seam-note.pdf) · [ContactFactorSeam](../../TetraStereo/Combinatorics/ContactFactorSeam.lean)
+
+### K02 · The same vector space gives the missing classes and the rank gap
+
+In the bipartite family, select indexing components with even vertex totals on both sides. Subject to the note’s exclusion of selections with total two in either part, this binary space gives the quotient and the affine relations on pinned rows. Its dimension is the real rank minus the binary rank. The sign covariance graph is connected.
+
+_Written argument + Finite evidence_ · [Lattice gaps PDF](seam-note.pdf)
+
+### K03 · Exactly how large a gap can hide behind binary coverage?
+
+For h vertices per side, a power of two at least four, the maximum gap in this family is ⌊(2h − 3)/5⌋. A single binary complement gives exact coverage at either internal reading. At h = 64 the 101-edge example has ranks 128 and 103 and 33,554,432 quotient classes.
+
+_Written argument + Finite evidence_ · [Lattice gaps PDF](seam-note.pdf) · [One decoder PDF](one-decoder.pdf)
+
+### K04 · One decoder can coexist with every rank gap
+
+At 2h − 3 edges put D = ⌊(2h − 3)/5⌋. Permute the right endpoints of D selected edges. The decoder output for each input, degrees and real rank stay fixed. The lattice quotient is the binary fixed space of the permutation. The gap counts cycles, including fixed points. Port signs can change.
+
+_Written argument + Finite evidence_ · [One decoder PDF](one-decoder.pdf) · [Lattice gaps PDF](seam-note.pdf)
+
+### K05 · The least number of edges for each gap
+
+In the bipartite family the least edge count for gap g is the smallest odd integer at least 2h − g − 2. At h = 64, 101 edges force gap 25, while 125 edges permit every gap from 1 to 25. Uniformly permuting all 25 endpoints gives 26 classes on average.
+
+_Written argument + Finite evidence_ · [One decoder PDF](one-decoder.pdf)
+
+### K06 · What would the opposite real equations need to hide?
+
+For the specified sharp constructions, no opposite real factor on the exposed ports alone can work. With extra internal sites it must itself fail the first parity test. For h ≥ 8 the number of internal sites k obeys 2ᵏ ≥ max(h/2, h − ν), where ν is the indexing graph’s maximum matching size.
+
+_Written argument_ · [Lattice gaps PDF](seam-note.pdf)
+
+### K07 · All finite abelian groups with identical observed columns
+
+Allow hidden arms in the real sign model. For any finite collection of finite abelian groups, each can occur as the entire quotient with the observed sign columns, positions and row labels held fixed. Total parity and two observed parity characters can be prescribed independently. Worst-case size grows logarithmically in the largest group order.
+
+_Written argument + Finite evidence_ · [Observed signs PDF](mate-note.pdf)
+
+### K08 · Binary simplices with only their own vertices in the cube
+
+The pinned rows give a binary simplex with any prescribed finite abelian edge quotient. Its entire affine span meets the binary cube exactly in the vertices. The ambient dimension can exceed the dimension of the simplex.
+
+_Written argument_ · [Observed signs PDF](mate-note.pdf)
+
+### K09 · The exact cost of a law on selected sites
+
+Record both signs at each of m sites with at least one further site and allow unpaired arms. Exactly the reversal-invariant dyadic laws with jointly uniform pair products occur. If the least common denominator is 2^q, the minimum total site count is q. The note gives sufficient conditions to prescribe the hidden group at that minimum.
+
+_Written argument + Finite evidence_ · [Observed signs PDF](mate-note.pdf)
+
+### K10 · A basis made of differences of disjoint pairs
+
+For d labels affinely spanning r binary dimensions, repetitions allowed, d ≥ 2r + 1 guarantees r disjoint pairs whose differences form a basis. At d = 2r with r positive, this holds exactly when the sum of all labels is nonzero. The latter boundary is a written proof.
+
+_Lean component + Written argument_ · [Observed signs PDF](mate-note.pdf) · [ContactPairExchange](../../TetraStereo/Combinatorics/ContactPairExchange.lean)
+
+### K11 · Four exposed signs control arbitrary codes and distributions
+
+The four-port problem B₄ asks for a real homogeneous system with four exposed signs and one internal signing for each compatible prescription of exposed signs and internal pair products. Its existence is equivalent to realizing all eligible fixed binary code directions up to translation, or every reversal-invariant dyadic law on distinct positions under full pairing. A three-site test law already suffices.
+
+_Written argument_ · [Observed signs PDF](mate-note.pdf)
+
+### K12 · Can a fully paired real system realize the four ports?
+
+A positive answer to B₄ would let every finite abelian group occur as a direct summand of a fully paired quotient. A separate five-edge analysis excludes a complement with just one internal site. Neither the binary decoder nor a construction with hidden arms settles B₄.
+
+_Written argument_ · [Observed signs PDF](mate-note.pdf) · [Lattice gaps PDF](seam-note.pdf) · [Hidden signs PDF](centers-note.pdf)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group A
+
+**How many hidden signs a real equation needs**
+
+The visible words must be exactly the projection of all sign solutions. Requiring one hidden assignment per accepted word changes the optimization problem. The unpaired auxiliary signs here differ from the hidden dimensions in the fully paired model.
+
+### A01 · When covariance recovers an entire finite table
+
+For all points of a known finite product satisfying real affine equations, the mean plus the covariance image recovers the affine hull. Intersect it with the product to recover the table. Under uniform sampling, connected components of the nonzero cross-covariance graph give the finest independent factors.
+
+_Written argument_ · [Pairwise measurements PDF](joint-note.pdf)
+
+### A02 · The minimum cost of one parity constraint
+
+For n ≥ 3 visible signs with prescribed product, the minimum number of auxiliary bits is ⌈log₂ ⌈n/2⌉⌉ even with unique witnesses. At the minimum every equation is a multiple of one scalar equation. Visible columns of rational rank d ≥ 2 require at least 2^(d − 2)(n − d + 2) settings, with sharpness for settings used.
+
+_Written argument + Finite evidence_ · [Pairwise measurements PDF](joint-note.pdf)
+
+### A03 · A counter bit can be invisible to every visible sign
+
+For the note’s canonical counter and uniform sampling of accepted words, bit j starting at zero has zero covariance with every visible sign exactly at n congruent to 2^(j + 1) modulo 2^(j + 2). One such bit occurs at each even length that is not a power of two. The full covariance graph is connected.
+
+_Written argument + Finite evidence_ · [Pairwise measurements PDF](joint-note.pdf)
+
+### A04 · The first price of unique witnesses
+
+Among nonempty binary affine relations, the first difference in the two minimum bit budgets occurs at eight visible signs. Up to switches and permutations the products on disjoint blocks of sizes 2, 3 and 3 must agree. Existence costs three hidden signs and uniqueness costs four. The census finds 1,120 such relations out of 7,866,259 at eight signs.
+
+_Written argument + Finite evidence_ · [Hidden signs PDF](centers-note.pdf) · [Equal products PDF](triples-note.pdf)
+
+### A05 · Bounding the search for a hidden representation
+
+The note classifies the possible reduced codes through three hidden signs. For a lift using m ≥ 1 hidden signs, reduction leaves fewer than 15 times 2ᵐ essential visible coordinates. This gives a finite decision procedure in principle. The constructor implements the small cases and may leave larger minima unresolved.
+
+_Written argument + Finite evidence_ · [Hidden signs PDF](centers-note.pdf)
+
+### A06 · Identical group and decoder, different costs of testing parity
+
+With D marked endpoints in the permutation family and g cycles, consider the masks having even sum on each cycle. The least hidden cost over those permutations is ⌈log₂ max(1, 1 + ⌈D/2⌉ − g)⌉. For D ≤ 3g + 3 all integers up to ⌊(D − g)/2⌋ from that minimum occur and none higher. At D = 25 and g = 19 the costs are 0, 1, 2 and 3.
+
+_Written argument + Finite evidence_ · [Hidden signs PDF](centers-note.pdf) · [One decoder PDF](one-decoder.pdf)
+
+### A07 · Twelve smaller parity tests restrict one four-port table
+
+In the abstract four-port model, if all twelve middle sections pass the first denominator test, at least twelve of sixteen two-pattern sections have strictly smaller binary excess. All exceptions have a common direction. An abstract example passes all middle tests and has an odd point in the combined table.
+
+_Lean component + Written argument + Finite evidence_ · [Hidden signs PDF](centers-note.pdf) · [ContactPortCenters](../../TetraStereo/Combinatorics/ContactPortCenters.lean)
+
+### A08 · The 28 extra witnesses are unavoidable
+
+For k disjoint triples with equal products, k hidden signs suffice and are necessary for k ≥ 2. For 3 ≤ k ≤ 6 every minimum system gives the same joint solutions up to the allowed relabellings and switches. Unique witnesses cost one more. With one sign pinned there are 4ᵏ words and 1 + 3ᵏ doubles, giving 92 solutions over 64 words at k = 3.
+
+_Written argument + Finite evidence_ · [Equal products PDF](triples-note.pdf) · [Hidden signs PDF](centers-note.pdf)
+
+### A09 · Recovering projected counts from repeated witnesses
+
+The shared residual construction counts witnesses by an interval of integer shifts even for overlapping or repeated positions. Reciprocal weights recover counts under visible filters. For the pinned three-triple example, summing 16 switched counts and dividing by 23 works. Sixteen is minimal under the specified nonnegative averaging rule.
+
+_Lean component + Written argument + Finite evidence_ · [Equal products PDF](triples-note.pdf) · [ContactSharedResidual](../../TetraStereo/Combinatorics/ContactSharedResidual.lean)
+
+### A10 · Convex constraints force the same residual
+
+For independent signs in disjoint blocks of any lengths, a convex residual constraint containing both canonical constant vectors and projecting exactly to equal products forces equality of the accepted residuals. The overlap case requires closure of the attainable set. Lean checks supporting descent and equality lemmas.
+
+_Lean component + Written argument_ · [Residues PDF](reslift-note.pdf) · [ContactResidueDescent](../../TetraStereo/Combinatorics/ContactResidueDescent.lean)
+
+### A11 · Rigidity from a graph of coefficient lengths
+
+For k ≥ 3 disjoint triples and a scalar lift with k hidden signs, choose two coefficient magnitudes a and b per block. Connect their absolute difference to their sum. A connected graph forces the standard joint solutions. Exactly two positive tree components with no zero component are impossible.
+
+_Written argument + Finite evidence_ · [Length graphs PDF](lengths-note.pdf) · [Equal products PDF](triples-note.pdf)
+
+### A12 · Do all larger minimum lifts have the standard witnesses?
+
+For more than six disjoint triples, the rigidity proof covers lifts with at most five exceptional blocks under the specified within-block equality, plus the graph cases in the companion note. General rigidity at the minimum budget remains open.
+
+_Written argument_ · [Equal products PDF](triples-note.pdf) · [Length graphs PDF](lengths-note.pdf)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group U
+
+**Residues, empty simplices and short zero sums**
+
+Translate a lattice simplex vertex to zero. Its edge quotient compares all lattice points in its linear span with the integer span of its edges. An empty simplex has no lattice points besides its vertices. A restriction on selected faces can be weaker.
+
+### U01 · One representative per occupied residue class
+
+Fix a convex set containing integer points. An arbitrary representative from each occupied class modulo m ≥ 2 recovers their real affine span. The representative difference lattice has index coprime to m in the full difference lattice. The associated saturation quotients agree on the primary parts at primes dividing m.
+
+_Lean component + Written argument_ · [Residues PDF](reslift-note.pdf) · [ContactResidueDescent](../../TetraStereo/Combinatorics/ContactResidueDescent.lean)
+
+### U02 · Every real dimension and binary primary quotient at fixed residues
+
+Now vary the convex set but fix q distinct binary residues of affine rank r in n coordinates. The possible real dimensions d run from r to min(n, q − 1). The 2-primary quotient has exactly d − r nontrivial factors, of arbitrary power-of-two orders. The construction uses exactly q integer points.
+
+_Written argument + Finite evidence_ · [Residues PDF](reslift-note.pdf)
+
+### U03 · The logarithmic deficit for empty lattice simplices
+
+The deficit of the maximum cyclicity rank from dimension d equals the smallest affine rank of d + 1 points over some prime field with only constant zero sums of prime length, repetitions allowed. This puts the deficit between ⌈log₄(d + 1)⌉ and ⌈log₂(d + 1)⌉. The note addresses Abend and Schymura’s Question 5.2 using Zakharov’s bound.
+
+_Written argument_ · [Residues PDF](reslift-note.pdf)
+
+### U04 · Twenty dimensions with exact maximum cyclicity rank
+
+The maximum number of generators for the quotient of an empty d-simplex is d − 4 for d from 10 through 19 and d − 5 for d from 35 through 44. The proof combines a polynomial estimate with finite cap data. The separate ten-site argument handles d = 9.
+
+_Written argument + Finite evidence_ · [Residues PDF](reslift-note.pdf) · [Dimension nine PDF](sixth-note.pdf)
+
+### U05 · Realizing arbitrary exponents together
+
+The group theorem gives necessary and sufficient prime-rank bounds for empty simplices in dimensions 1–8, 10–19 and 35–41. Arbitrary exponents are allowed and the bounds are attained simultaneously. In dimension eight the limits are four for the 2-rank and five at every odd prime.
+
+_Written argument + Finite evidence_ · [Simplex groups PDF](nine-note.pdf)
+
+### U06 · The prismatic nines
+
+For every odd prime through 419, nine sites of affine rank three with only constant zero sums of prime length are exactly the prismatic nines of the note. A four-four-one slice criterion characterizes the prismatic case at every odd prime among qualifying nines. Classifying all extremal nines beyond 419 is separate.
+
+_Written argument + Finite evidence_ · [Simplex groups PDF](nine-note.pdf)
+
+### U07 · Ten sites give a sharp support bound at every modulus
+
+For ten labels in (ℤ/n)³ with n ≥ 2, seek a zero sum of n entries, with repetitions and at least two distinct labels. The worst-case minimum support is two at even n, three at odd multiples of three, six at 19 and 31, and five elsewhere. The proof uses exhaustive finite checks, symbolic reductions and an external classification.
+
+_Written argument + Finite evidence_ · [Dimension nine PDF](sixth-note.pdf) · [Simplex groups PDF](nine-note.pdf)
+
+### U08 · The group classification in dimension nine
+
+An empty lattice 9-simplex admits exactly the finite abelian groups requiring at most five generators. The same group classification follows from emptiness of all five-dimensional faces alone. The ten-site proof uses the finite classification through 419 and symbolic arguments for larger primes.
+
+_Written argument + Finite evidence_ · [Dimension nine PDF](sixth-note.pdf) · [Simplex groups PDF](nine-note.pdf) · [Residues PDF](reslift-note.pdf)
+
+### U09 · An exact zero-sum test for prescribed empty faces
+
+In dimension d, take invariant factors qᵢ dividing a common n. A quotient with those factors occurs with specified faces empty exactly when d + 1 labels in the product of cyclic groups of orders n/qᵢ avoid nonconstant length-n zero sums on those faces. The labels need not generate the product.
+
+_Written argument_ · [Dimension nine PDF](sixth-note.pdf)
+
+### U10 · Which exceptional odd ranks can coexist with binary rank?
+
+For lattice 9-simplices with all four-dimensional faces empty, fixing odd prime rank six allows 2-rank at most five at 19 and four at 31. Both maxima are attained. Testing 43 binary and 28 exceptional odd configurations gives 1,204 pairs. A weight enumerator alone can miss the distinction.
+
+_Written argument + Finite evidence_ · [Dimension nine PDF](sixth-note.pdf)
+
+### U11 · How large can a set with only constant zero sums be?
+
+For length-n sums in (ℤ/n)³, allowing repetitions, the largest set with no nonconstant zero sum has size eight at every even n ≥ 2 and nine at every odd n ≥ 3. This weak zero-sum statement concerns sets with unrestricted repetition in the test.
+
+_Written argument + Finite evidence_ · [Dimension nine PDF](sixth-note.pdf) · [Simplex groups PDF](nine-note.pdf)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group O
+
+**When separate rings close but the whole structure cannot**
+
+Several paths can agree on a visible letter while requiring incompatible depths. These questions concern a specified projection or graph of constraints. The examples with labelled alkene steps are synthetic.
+
+### O01 · A forced Z that every separate ring test misses
+
+On three bridges, setting all eight sites to E forces absolute cap-depth differences of 0, 5.12 and 5.20 Å in the three pair tests. Each test passes by itself. The full projection allows 16 words and 1,440 anchored lifts. Every full word has Z at site eight. With flat bonds held flat the exact independent shoulder-error threshold for a new signing is 1/300 Å.
+
+_Written argument + Finite evidence_ · [Overlapping rings PDF](overlap-note.pdf)
+
+### O02 · A ring basis whose tables can be joined exactly
+
+For any finite constraint graph use an undirected depth-first spanning forest. Its fundamental cycle vertex sets, bridge pairs and isolated vertices admit a running-intersection tree and contain every constraint scope. Two passes removing rows without support on the shared variables leave exactly the global projections.
+
+_Written argument_ · [Overlapping rings PDF](overlap-note.pdf)
+
+### O03 · Exactly which spanning trees work for independent signed jumps?
+
+Pairwise agreement on intersections of nonempty fundamental-cycle tables suffices universally exactly when their tree paths have no cyclic obstruction to β-acyclicity. The converse needs only magnitudes 0, 1 and 2. Bridge choices must also be nonempty.
+
+_Written argument_ · [Overlapping rings PDF](overlap-note.pdf)
+
+### O04 · Signed counts on cycles reconstruct actual edge signs
+
+Heights with prescribed absolute edge differences exist exactly when additive signed counts by positive size can be assigned to the integer cycle lattice. Each simple cycle must have zero weighted sum, counts bounded by its multiplicities and the matching parities. Every such map comes from individual edge steps.
+
+_Written argument_ · [Overlapping rings PDF](overlap-note.pdf)
+
+### O05 · Which graphs or measurement sets make independent cycle tests exact?
+
+For finite simple graphs with labels from 0 through m, separate closure always suffices at m = 1, exactly on graphs without a K₄ minor at m = 2, and exactly on cyclically orientable graphs for m ≥ 3. With a fixed finite positive size set and zero allowed, universal sufficiency requires and is implied by rational independence. On graphs without a K₄ minor, each minimal dependence must have primitive coefficient length three, which also suffices.
+
+_Written argument_ · [Overlapping rings PDF](overlap-note.pdf)
+
+### O06 · No fixed number of rings suffices to detect every forced letter
+
+For any k a planar junction graph can force one Z even though changing it to E admits a simultaneous realization on every union of at most k simple cycles. Two positive jump magnitudes as close in ratio as desired suffice when path length can grow.
+
+_Written argument_ · [Overlapping rings PDF](overlap-note.pdf)
+
+### O07 · An inward assignment needs a shared reference
+
+A signed ratio using an arm triangle and opposing reference is affine invariant under the stated nondegeneracy assumptions. One phosphorus refinement has entries with opposite local volume signs and the same inward assignment relative to the basal ring. Four coordinate replays separate printed, calculated and crystal geometries.
+
+_Written argument + Finite evidence_ · [Overlapping rings PDF](overlap-note.pdf) · [Pascal bridges](../papers/pascal-bridges.md)
+
+[Back to the guide](#how-to-read-this-map)
+
+## Group W
+
+**Ideal six-rings and the limits of local orientation tests**
+
+Use straight unit carbon bonds in three dimensions with ideal tetrahedral angles and free torsions. The signs are indexed orientations. Distance cutoffs and hydrogen saturation are additional hypotheses. None of these models assigns CIP priorities.
+
+### W01 · Two shared bonds make the local geometry discrete
+
+Two six-rings sharing a two-bond path obey a sum-of-squares identity that forces parallel translated spans. In three dimensions the far sites have only the chair or specified boat choices. For open strips this gives a planar walk with turn cosine 1/3 and an explicit reconstruction. The alignment bound has formal support.
+
+_Lean component + Written argument_ · [Six-ring strip PDF](cages-note.pdf) · [HexagonResults](../../TetraStereo/Combinatorics/HexagonResults.lean)
+
+### W02 · Five hands are impossible together and any four can fit
+
+On the seven-rung, 21-carbon strip, the interior word −+++− in the note’s order forces two sites to coincide. Dropping one sign gives 2, 4, 4, 4 or 2 labelled placements up to proper rigid motion. The best minimum over all distinct sites is 1/9 for either outer release and 1 for the others. Lean checks the obstruction, releases, thresholds and planar counts. The spatial orbit interpretation is written.
+
+_Lean component + Written argument + Finite evidence_ · [Six-ring strip PDF](cages-note.pdf) · [HexagonStripThreshold](../../TetraStereo/Combinatorics/HexagonStripThreshold.lean) · [HexagonEnumeration](../../TetraStereo/Combinatorics/HexagonEnumeration.lean)
+
+### W03 · No fixed bound on signs per test
+
+For every k a strip with L = 132(k + 2) steps per rail has an impossible assignment whose every restriction to at most k recorded signs extends on that same graph. Thus no conjunction of bounded-size tests on those signs can decide feasibility at all lengths. Auxiliary state can still help.
+
+_Lean component + Written argument_ · [Six-ring strip PDF](cages-note.pdf) · [HexagonEmbedded](../../TetraStereo/Combinatorics/HexagonEmbedded.lean) · [HexagonResults](../../TetraStereo/Combinatorics/HexagonResults.lean)
+
+### W04 · A positive tolerance for every strip size
+
+For the unbounded family, errors up to (12L²)⁻² in each squared bond length and each local bond dot product preserve the obstruction at minimum nonbonded distance 4/5. The permitted error shrinks with the length. Exact repairs remain feasible.
+
+_Lean component + Written argument_ · [Six-ring strip PDF](cages-note.pdf) · [HexagonStability](../../TetraStereo/Combinatorics/HexagonStability.lean)
+
+### W05 · A sharp change from arbitrarily large tests to pairs
+
+On strips with L ≥ 5, include all nonbonded carbon pairs, even at graph distance two. For inclusive minimum distance r ≤ 1, test size is unbounded over lengths. For 1 < r ≤ √(8/3), exactly eight words remain, with alternating interior and free ends. Pair tests suffice. Above √(8/3) no placement exists. A strict inequality moves each boundary to the next case.
+
+_Lean component + Written argument_ · [Six-ring strip PDF](cages-note.pdf) · [HexagonClearance](../../TetraStereo/Combinatorics/HexagonClearance.lean) · [HexagonResults](../../TetraStereo/Combinatorics/HexagonResults.lean)
+
+### W06 · A finite reconstruction test for a covering family of six-rings
+
+Join six-cycles sharing at least two consecutive bonds. If a component of two or more cycles covers every carbon site, there is a search using one binary choice per undecided ring and exact rational operations. With f undecided rings the cost is 2^f times a polynomial in graph size. Every bond need not be covered.
+
+_Written argument_ · [Six-ring strip PDF](cages-note.pdf)
+
+### W07 · When contacts force a boat, a cage or a unique realization
+
+With the specified hydrogen saturation and strict contact bounds, a boat in a nonsingleton component is characterized by sharing three successive bonds with another six-ring. A covering component permits a polynomial test and at most one realization up to all isometries and exchange of hydrogens on one parent. Stronger cutoffs force a two-edge overlap to contain adamantane or the specified 18-carbon bridged iceane cage.
+
+_Written argument_ · [Six-ring strip PDF](cages-note.pdf)
+
+### W08 · One-sided bounds force an ideal adamantane cell
+
+On a tetrahedron with every edge subdivided once, bond lengths at most one and two-step squared spans at least 8/3 force the ideal cell. For arbitrary data let S be four times the squared-bond sum minus the squared two-step-span sum. Each squared bridge deviation from its predicted sum of centred vertices is at most 5S/16, sharply.
+
+_Lean component + Written argument_ · [Six-ring strip PDF](cages-note.pdf) · [HexagonStress](../../TetraStereo/Combinatorics/HexagonStress.lean) · [ContactAdamantane](../../TetraStereo/Combinatorics/ContactAdamantane.lean)
+
+### W09 · A handedness test summing six directed paths
+
+On the dibarrelane core, a sum of scalar triple products over six graph-defined paths is invariant under relabelling and changes sign under reflection. The ideal model gives zero. The deposited acid 9 coordinates give a nonzero value that keeps its sign through the stated 0.037 Å displacement bound. This is a sufficient test on that geometry.
+
+_Written argument + Finite evidence_ · [Six-ring strip PDF](cages-note.pdf)
 
 [Back to the guide](#how-to-read-this-map)

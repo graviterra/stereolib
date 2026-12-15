@@ -1,0 +1,741 @@
+{
+  "prime_strictly_above": 419,
+  "records": [
+    {
+      "edges": 3,
+      "index": 149,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 9
+    },
+    {
+      "edges": 8,
+      "index": 151,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 12
+    },
+    {
+      "edges": 3,
+      "index": 184,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 991,
+      "vertices": 8
+    },
+    {
+      "edges": 8,
+      "index": 189,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 14
+    },
+    {
+      "edges": 8,
+      "index": 193,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 12
+    },
+    {
+      "edges": 3,
+      "index": 194,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 988,
+      "vertices": 6
+    },
+    {
+      "edges": 4,
+      "index": 203,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 999,
+      "vertices": 10
+    },
+    {
+      "edges": 14,
+      "index": 204,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 908,
+      "vertices": 9
+    },
+    {
+      "edges": 4,
+      "index": 211,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 9
+    },
+    {
+      "covered": 2,
+      "curves": 1,
+      "edges": 4,
+      "exceptional_factors": 15,
+      "index": 240,
+      "point_branches": 25217,
+      "replays": 27,
+      "vertices": 24
+    },
+    {
+      "edges": 1,
+      "index": 243,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 952,
+      "vertices": 5
+    },
+    {
+      "curves": 1,
+      "edges": 49,
+      "exceptional_factors": 28,
+      "index": 260,
+      "point_branches": 28356,
+      "replays": 28,
+      "vertices": 154
+    },
+    {
+      "curves": 1,
+      "edges": 66,
+      "exceptional_factors": 29,
+      "index": 263,
+      "point_branches": 29308,
+      "replays": 29,
+      "vertices": 141
+    },
+    {
+      "edges": 1,
+      "index": 277,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 977,
+      "vertices": 5
+    },
+    {
+      "edges": 4,
+      "index": 282,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 8
+    },
+    {
+      "edges": 0,
+      "index": 283,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 972,
+      "vertices": 2
+    },
+    {
+      "edges": 4,
+      "index": 284,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 994,
+      "vertices": 10
+    },
+    {
+      "edges": 3,
+      "index": 327,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 9
+    },
+    {
+      "edges": 3,
+      "index": 332,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 10
+    },
+    {
+      "edges": 4,
+      "index": 337,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 999,
+      "vertices": 8
+    },
+    {
+      "edges": 3,
+      "index": 338,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 8
+    },
+    {
+      "edges": 10,
+      "index": 342,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 899,
+      "vertices": 9
+    },
+    {
+      "edges": 0,
+      "index": 347,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 989,
+      "vertices": 2
+    },
+    {
+      "edges": 3,
+      "index": 348,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 994,
+      "vertices": 6
+    },
+    {
+      "edges": 7,
+      "index": 353,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 991,
+      "vertices": 7
+    },
+    {
+      "edges": 2,
+      "index": 354,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 6
+    },
+    {
+      "edges": 8,
+      "index": 525,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 14
+    },
+    {
+      "edges": 3,
+      "index": 528,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 10
+    },
+    {
+      "edges": 4,
+      "index": 536,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 996,
+      "vertices": 9
+    },
+    {
+      "edges": 2,
+      "index": 537,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 991,
+      "vertices": 6
+    },
+    {
+      "covered": 1,
+      "index": 545,
+      "isolated_factors": 1,
+      "isolated_seeds": 1
+    },
+    {
+      "curves": 1,
+      "edges": 49,
+      "exceptional_factors": 28,
+      "index": 563,
+      "point_branches": 28352,
+      "replays": 28,
+      "vertices": 154
+    },
+    {
+      "curves": 1,
+      "edges": 68,
+      "exceptional_factors": 31,
+      "index": 572,
+      "point_branches": 31279,
+      "replays": 31,
+      "vertices": 147
+    },
+    {
+      "edges": 10,
+      "index": 576,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 894,
+      "vertices": 9
+    },
+    {
+      "edges": 7,
+      "index": 577,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 962,
+      "vertices": 7
+    },
+    {
+      "curves": 1,
+      "edges": 78,
+      "exceptional_factors": 31,
+      "index": 607,
+      "point_branches": 31450,
+      "replays": 31,
+      "vertices": 240
+    },
+    {
+      "covered": 1,
+      "index": 609,
+      "isolated_factors": 1,
+      "isolated_seeds": 1
+    },
+    {
+      "curves": 1,
+      "edges": 61,
+      "exceptional_factors": 28,
+      "index": 610,
+      "point_branches": 28476,
+      "replays": 28,
+      "vertices": 104
+    },
+    {
+      "covered": 1,
+      "index": 611,
+      "isolated_factors": 1,
+      "isolated_seeds": 1
+    },
+    {
+      "edges": 0,
+      "index": 987,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 999,
+      "vertices": 4
+    },
+    {
+      "edges": 0,
+      "index": 989,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 994,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 992,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 994,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 1005,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 3
+    },
+    {
+      "edges": 0,
+      "index": 1007,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 3
+    },
+    {
+      "edges": 0,
+      "index": 1008,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 934,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 1009,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 0
+    },
+    {
+      "edges": 0,
+      "index": 1014,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 994,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 1016,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 4
+    },
+    {
+      "edges": 0,
+      "index": 1017,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 0
+    },
+    {
+      "edges": 0,
+      "index": 1018,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 0
+    },
+    {
+      "edges": 0,
+      "index": 1020,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 3
+    },
+    {
+      "edges": 0,
+      "index": 1024,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 2
+    },
+    {
+      "edges": 4,
+      "index": 1052,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 896,
+      "vertices": 4
+    },
+    {
+      "edges": 0,
+      "index": 1053,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 0
+    },
+    {
+      "edges": 0,
+      "index": 1078,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 2
+    },
+    {
+      "edges": 0,
+      "index": 1079,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 999,
+      "vertices": 6
+    },
+    {
+      "edges": 0,
+      "index": 1081,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 0
+    },
+    {
+      "edges": 0,
+      "index": 1082,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "reordered": 1,
+      "vertices": 0
+    },
+    {
+      "edges": 0,
+      "index": 1094,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 0
+    },
+    {
+      "edges": 0,
+      "index": 1095,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 2
+    },
+    {
+      "edges": 0,
+      "index": 1097,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 965,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 1100,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 0
+    },
+    {
+      "edges": 0,
+      "index": 1110,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 952,
+      "vertices": 0
+    },
+    {
+      "edges": 0,
+      "index": 1111,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 999,
+      "vertices": 6
+    },
+    {
+      "edges": 0,
+      "index": 1115,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 0
+    },
+    {
+      "edges": 0,
+      "index": 1127,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 3
+    },
+    {
+      "edges": 0,
+      "index": 1150,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 979,
+      "vertices": 4
+    },
+    {
+      "edges": 1,
+      "index": 1151,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 937,
+      "vertices": 5
+    },
+    {
+      "curves": 1,
+      "edges": 5,
+      "exceptional_factors": 30,
+      "index": 1153,
+      "point_branches": 30707,
+      "replays": 30,
+      "vertices": 55
+    },
+    {
+      "edges": 3,
+      "index": 1164,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 3
+    },
+    {
+      "edges": 0,
+      "index": 1258,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 999,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 1263,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 2
+    },
+    {
+      "edges": 0,
+      "index": 1266,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 999,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 1270,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 994,
+      "vertices": 5
+    },
+    {
+      "edges": 0,
+      "index": 1271,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 0
+    },
+    {
+      "edges": 0,
+      "index": 1273,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 1287,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 999,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 1292,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 997,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 1296,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 996,
+      "vertices": 2
+    },
+    {
+      "edges": 0,
+      "index": 1340,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 4
+    },
+    {
+      "edges": 0,
+      "index": 1348,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 964,
+      "vertices": 2
+    },
+    {
+      "edges": 0,
+      "index": 1351,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 0
+    },
+    {
+      "edges": 0,
+      "index": 1431,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 976,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 1433,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 988,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 1434,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 978,
+      "vertices": 1
+    },
+    {
+      "edges": 0,
+      "index": 1436,
+      "isolated_factors": 1,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 1
+    },
+    {
+      "curves": 1,
+      "edges": 0,
+      "exceptional_factors": 31,
+      "index": 1437,
+      "point_branches": 31573,
+      "replays": 31,
+      "vertices": 22
+    },
+    {
+      "covered": 1,
+      "edges": 0,
+      "index": 1441,
+      "isolated_factors": 2,
+      "isolated_seeds": 1,
+      "point_branches": 1000,
+      "vertices": 0
+    },
+    {
+      "covered": 1,
+      "index": 1493,
+      "isolated_factors": 1,
+      "isolated_seeds": 1
+    }
+  ],
+  "totals": {
+    "covered": 7,
+    "curves": 9,
+    "edges": 522,
+    "exceptional_factors": 251,
+    "isolated_factors": 82,
+    "isolated_seeds": 81,
+    "point_branches": 340707,
+    "reordered": 1,
+    "replays": 263,
+    "vertices": 1364
+  }
+}

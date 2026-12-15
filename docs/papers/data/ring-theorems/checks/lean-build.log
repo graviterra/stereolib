@@ -1,0 +1,74 @@
+Running as unit: <bounded scope>
+<bounded scope>
+4294967296
+0
+bounded Lean build: exact topological plan contains 45 modules
+bounded Lean build: dependency selection contains 45 modules
+bounded Lean build: [1/45] cached TetraStereo/KernelOnly.lean
+bounded Lean build: [2/45] cached TetraStereo/Combinatorics/ContactAdamantane.lean
+bounded Lean build: [3/45] cached TetraStereo/Combinatorics/HexagonAlignment.lean
+bounded Lean build: [4/45] cached TetraStereo/Combinatorics/HexagonStrip.lean
+bounded Lean build: [5/45] cached TetraStereo/Combinatorics/HexagonNormal.lean
+bounded Lean build: [6/45] cached TetraStereo/Combinatorics/HexagonApprox.lean
+bounded Lean build: [7/45] cached TetraStereo/Combinatorics/HexagonWords.lean
+bounded Lean build: [8/45] cached TetraStereo/Combinatorics/HexagonCollision.lean
+bounded Lean build: [9/45] cached TetraStereo/Combinatorics/HexagonRealizeBasis.lean
+bounded Lean build: [10/45] cached TetraStereo/Combinatorics/HexagonRealizeLocal.lean
+bounded Lean build: [11/45] cached TetraStereo/Combinatorics/HexagonSpacing.lean
+bounded Lean build: [12/45] cached TetraStereo/Combinatorics/HexagonRealize.lean
+bounded Lean build: [13/45] cached TetraStereo/Combinatorics/HexagonStripTransfer.lean
+bounded Lean build: [14/45] cached TetraStereo/Combinatorics/HexagonProjection.lean
+bounded Lean build: [15/45] cached TetraStereo/Combinatorics/HexagonStripEdges.lean
+bounded Lean build: [16/45] cached TetraStereo/Combinatorics/HexagonRealizeEdges.lean
+bounded Lean build: [17/45] cached TetraStereo/Combinatorics/HexagonEmbedded.lean
+bounded Lean build: [18/45] cached TetraStereo/Combinatorics/HexagonRealizeStrictData.lean
+bounded Lean build: [19/45] cached TetraStereo/Combinatorics/HexagonStrictSpacing.lean
+bounded Lean build: [20/45] cached TetraStereo/Combinatorics/HexagonRealizeSmall.lean
+bounded Lean build: [21/45] cached TetraStereo/Combinatorics/HexagonStripGrid.lean
+bounded Lean build: [22/45] cached TetraStereo/Combinatorics/HexagonReleaseEdges.lean
+bounded Lean build: [23/45] cached TetraStereo/Combinatorics/HexagonStripSmall.lean
+bounded Lean build: [24/45] cached TetraStereo/Combinatorics/HexagonStripThreshold.lean
+bounded Lean build: [25/45] cached TetraStereo/Combinatorics/HexagonStripStrict.lean
+bounded Lean build: [26/45] cached TetraStereo/Combinatorics/HexagonStripGap.lean
+bounded Lean build: [27/45] cached TetraStereo/Combinatorics/HexagonBoundary.lean
+bounded Lean build: [28/45] cached TetraStereo/Combinatorics/HexagonRealizeStrictWalk.lean
+bounded Lean build: [29/45] cached TetraStereo/Combinatorics/HexagonRealizeStrict.lean
+bounded Lean build: [30/45] cached TetraStereo/Combinatorics/HexagonStripEight.lean
+bounded Lean build: [31/45] cached TetraStereo/Combinatorics/HexagonCutoff.lean
+bounded Lean build: [32/45] cached TetraStereo/Combinatorics/HexagonOptimalEnds.lean
+bounded Lean build: [33/45] cached TetraStereo/Combinatorics/HexagonOptimalGap.lean
+bounded Lean build: [34/45] cached TetraStereo/Combinatorics/HexagonOptimalPlan.lean
+bounded Lean build: [35/45] cached TetraStereo/Combinatorics/HexagonOptimalSpan.lean
+bounded Lean build: [36/45] cached TetraStereo/Combinatorics/HexagonOptimalWalk.lean
+bounded Lean build: [37/45] TetraStereo/Combinatorics/HexagonClearance.lean
+warning: mathlib: repository '<project>/.lake/packages/mathlib' has local changes
+warning: plausible: repository '<project>/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '<project>/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '<project>/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '<project>/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '<project>/.lake/packages/aesop' has local changes
+warning: Qq: repository '<project>/.lake/packages/Qq' has local changes
+warning: batteries: repository '<project>/.lake/packages/batteries' has local changes
+warning: Cli: repository '<project>/.lake/packages/Cli' has local changes
+✔ [2421/2421] Built TetraStereo.Combinatorics.HexagonClearance (3.6s)
+Build completed successfully (2421 jobs).
+bounded Lean build: [38/45] cached TetraStereo/Combinatorics/HexagonDrift.lean
+bounded Lean build: [39/45] cached TetraStereo/Combinatorics/HexagonEnumeration.lean
+bounded Lean build: [40/45] cached TetraStereo/Combinatorics/HexagonTolerance.lean
+bounded Lean build: [41/45] cached TetraStereo/Combinatorics/HexagonPerturbed.lean
+bounded Lean build: [42/45] cached TetraStereo/Combinatorics/HexagonRobust.lean
+bounded Lean build: [43/45] cached TetraStereo/Combinatorics/HexagonStability.lean
+bounded Lean build: [44/45] cached TetraStereo/Combinatorics/HexagonStress.lean
+bounded Lean build: [45/45] TetraStereo/Combinatorics/HexagonResults.lean
+warning: mathlib: repository '<project>/.lake/packages/mathlib' has local changes
+warning: plausible: repository '<project>/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '<project>/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '<project>/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '<project>/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '<project>/.lake/packages/aesop' has local changes
+warning: Qq: repository '<project>/.lake/packages/Qq' has local changes
+warning: batteries: repository '<project>/.lake/packages/batteries' has local changes
+warning: Cli: repository '<project>/.lake/packages/Cli' has local changes
+✔ [2432/2432] Built TetraStereo.Combinatorics.HexagonResults (7.2s)
+Build completed successfully (2432 jobs).
+bounded Lean build: completed [45/45] modules

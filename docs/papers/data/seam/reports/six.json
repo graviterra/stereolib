@@ -1,0 +1,19 @@
+{
+  "gadget": {
+    "conditioned_fibers": 1920,
+    "readings_per_fiber": 16,
+    "tilings": 960
+  },
+  "graphs": {
+    "matching": 15,
+    "tetrahedron": 105,
+    "triangle": 20
+  },
+  "pairs": {
+    "four_leaves": 15,
+    "meeting_every_matching": 7279,
+    "nonempty_unions": 18679,
+    "three_leaves": 60,
+    "unordered_pairs": 75
+  }
+}

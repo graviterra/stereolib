@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>When every ring closes · TetraStereo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#13354a;font:16px/1.48 system-ui,sans-serif}main{width:min(1100px,94%);margin:28px auto}header,nav,footer,.line,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header,footer{border-bottom:1px solid #c7cec8;padding:8px 0 14px;font-size:12px;letter-spacing:.09em;font-weight:650}header span{color:#076957}h1{font:normal clamp(32px,4vw,52px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:25px 0 12px}p{margin:8px 0 18px}section{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:22px}
+article,aside{padding:20px;background:#fff;border:1px solid #d9dfdb;border-radius:15px;min-width:0}h2{font-size:18px;margin:0 0 6px}button,select{background:white;border:1px solid #c0d3d2;border-radius:7px;color:inherit;padding:9px 11px;cursor:pointer;font:600 14px system-ui}
+button:hover{background:#eff7f5}button[aria-pressed=true]{background:#15394d;color:#fff;border-color:#15394d}nav{justify-content:flex-start}button:focus-visible,select:focus-visible{outline:3px solid #c64a16}input{accent-color:#066b5c;max-width:45%}input:disabled{opacity:.3}
+.line{border-top:1px solid #e3eae8;padding:11px 0} .line strong{font:600 14px system-ui} .line span{font-size:14px;font-variant-numeric:tabular-nums}.sites{display:flex;gap:5px}.sites button{display:flex;align-items:center;padding:7px 8px;gap:5px;color:#046652;background:#f3f9f6}
+.sites button.z{background:#193b50;color:white}.sites small{font-weight:400;opacity:.86}.sites button:last-child.special{box-shadow:inset 0 0 0 1.6px #bd4219}
+svg{display:block;width:100%;height:auto;max-height:415px;margin:6px auto}
+#result{border-radius:9px;padding:12px 16px;margin:12px 0 14px;background:#e6f4ef;color:#045449}#result.no{background:#fff0e9;color:#983413}#result p{font-size:14px;min-height:42px;margin:4px 0 0}
+#message{font-size:14px;margin:0 auto;color:#516571} #word{font-weight:700;letter-spacing:.08em;font-size:16px}
+footer{margin:20px auto 0;letter-spacing:0;padding-top:12px;border-top:1px solid #c7cec8;border-bottom:none;font-weight:400;font-size:13px}fieldset{border:0;padding:0;margin:0}legend{padding:8px 0 12px;color:#556b76;font-size:14px}select{width:100%;font-variant-numeric:tabular-nums}
+@media(max-width:830px){section{grid-template-columns:1fr}main{width:min(96%,560px);margin:12px auto}article,aside{padding:13px}svg{max-height:300px}.line span{font-size:13px}button{padding:8px}nav{gap:5px}.sites button{padding:7px}.line{gap:5px}h1{margin-top:18px}#result p{min-height:0}}
+</style></head>
+<body><main>
+<header><span>TETRASTEREO &nbsp; / &nbsp; RING CLOSURE</span><div>C₆₈H₁₀₂ &nbsp; · &nbsp; FIXED PROJECTION</div></header>
+<h1>Can all three paths meet?</h1>
+<p>Start with eight E alkenes. Inspect each pair of paths, then try all three. The same two benzene rings must have one depth difference in a common structure.</p>
+<section>
+<article>
+<nav id="views" aria-label="Paths to test"></nav>
+<svg id="plot" viewBox="-13 -10.6 26 22.7" aria-label="Measured carbon projection" role="img"></svg>
+<div class="tools"><label for="angle">Rotate the lift</label><input type="range" id="angle" min="-65" max="65" value="0"><output for="angle" id="degrees">0°</output></div>
+<p id="message"></p>
+</article>
+<aside>
+<div class="tools"><span id="word"></span><button id="reset">Reset to all E</button></div>
+<div id="result" aria-live="polite"><strong id="headline"></strong><p id="why"></p></div>
+<fieldset><legend>Switch E/Z at any site. Values on the right are possible absolute cap separations in Å along the viewing axis.</legend><div id="rows"></div></fieldset>
+<div class="line"><strong>Shared by the selected paths</strong><span id="shared"></span></div>
+<h2><label for="examples">Try a complete solution</label></h2>
+<select id="examples"></select>
+</aside></section>
+<footer>Each E adds a rise or fall. Each Z has zero net change and two shoulder orientations. Counts keep both depth directions and fix the left cap. This synthetic model imposes registered positions and bond lengths. It makes no prediction of stability.</footer>
+</main>
+<script>
+"use strict";
+const data={"units_per_angstrom":100000,"atoms":"carbon","xy":[[0,0],[-70000,121240],[-210000,121240],[-280000,0],[-210000,-121240],[-70000,-121240],[1628000,0],[1558000,121240],[1418000,121240],[1348000,0],[1418000,-121240],[1558000,-121240],[156000,0],[234000,135096],[309000,135096],[443000,135096],[518000,135096],[596000,0],[752000,0],[830000,135096],[905000,135096],[1039000,135096],[1114000,135096],[1192000,0],[-285000,251140],[-210000,381040],[-60000,381040],[15000,510940],[90000,510940],[224000,510940],[299000,510940],[374000,640840],[524000,640840],[599000,770740],[749000,770740],[824000,640840],[974000,640840],[1049000,510940],[1124000,510940],[1258000,510940],[1333000,510940],[1408000,381040],[1558000,381040],[1633000,251140],[-285000,-251140],[-210000,-381040],[-60000,-381040],[-22500,-445990],[44500,-562034],[82000,-626984],[232000,-626984],[269500,-691934],[336500,-807978],[374000,-872928],[524000,-872928],[599000,-1002828],[749000,-1002828],[824000,-872928],[974000,-872928],[1011500,-807978],[1078500,-691934],[1116000,-626984],[1266000,-626984],[1303500,-562034],[1370500,-445990],[1408000,-381040],[1558000,-381040],[1633000,-251140]],"bond_columns":["i","j","order","length_squared"],"bonds":[[0,1,1,19599137600],[1,2,2,19600000000],[2,3,1,19599137600],[3,4,2,19599137600],[4,5,1,19600000000],[5,0,2,19599137600],[6,7,1,19599137600],[7,8,2,19600000000],[8,9,1,19599137600],[9,10,2,19599137600],[10,11,1,19600000000],[11,6,2,19599137600],[0,12,1,24336000000],[12,13,1,24334929216],[13,14,1,22009000000],[14,15,2,17956000000],[15,16,1,22009000000],[16,17,1,24334929216],[17,18,1,24336000000],[18,19,1,24334929216],[19,20,1,22009000000],[20,21,2,17956000000],[21,22,1,22009000000],[22,23,1,24334929216],[23,9,1,24336000000],[2,24,1,22499010000],[24,25,1,22499010000],[25,26,1,22500000000],[26,27,1,22499010000],[27,28,1,22525000000],[28,29,2,17956000000],[29,30,1,22525000000],[30,31,1,22499010000],[31,32,1,22500000000],[32,33,1,22499010000],[33,34,1,22500000000],[34,35,1,22499010000],[35,36,1,22500000000],[36,37,1,22499010000],[37,38,1,22525000000],[38,39,2,17956000000],[39,40,1,22525000000],[40,41,1,22499010000],[41,42,1,22500000000],[42,43,1,22499010000],[43,7,1,22499010000],[4,44,1,22499010000],[44,45,1,22499010000],[45,46,1,22500000000],[46,47,1,22265752500],[47,48,2,17955209936],[48,49,1,22265752500],[49,50,1,22500000000],[50,51,1,22265752500],[51,52,2,17955209936],[52,53,1,22265752500],[53,54,1,22500000000],[54,55,1,22499010000],[55,56,1,22500000000],[56,57,1,22499010000],[57,58,1,22500000000],[58,59,1,22265752500],[59,60,2,17955209936],[60,61,1,22265752500],[61,62,1,22500000000],[62,63,1,22785752500],[63,64,2,17955209936],[64,65,1,22785752500],[65,66,1,22500000000],[66,67,1,22499010000],[67,11,1,22499010000]],"paths":[[0,12,13,14,15,16,17,18,19,20,21,22,23,9],[2,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,7],[4,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,11]]};
+const $=id=>document.getElementById(id);
+const ids=["A","B","C"], colors=["#00796b","#335989","#77558e"];
+const xy=data.xy.map(pt=>pt.map(v=>v/data.units_per_angstrom));
+const paths=data.paths.map((path,p)=>{
+  const segments=[];
+  for(let i=0;i+1<path.length;i++){
+    const x=path[i],y=path[i+1];
+    const bond=data.bonds.find(([a,b])=>a===x && b===y);
+    if(bond[2]===2){
+      const l=path[i-1],r=path[i+2];
+      const u=data.xy[l],v=data.xy[x];
+      const sq=data.bonds.find(([a,b])=>a===l && b===x)[3];
+      const w=Math.sqrt(sq-(u[0]-v[0])**2-(u[1]-v[1])**2)/1000;
+      segments.push({l,x,y,r,w,site:[0,2,4][p]+segments.length});
+    }
+  }
+  return {path,segments};
+});
+function lifts(word,p){
+  let rows=[{sum:0,signs:[]}];
+  for(const {w,site} of paths[p].segments){
+    rows=rows.flatMap(({sum,signs})=>[1,-1].map(sign=>({
+       sum:sum+(word[site]==="E"?w*sign:0), signs:signs.concat(sign)
+    })));
+  }
+  const totals=new Map();
+  for(const row of rows){
+    if(!totals.has(row.sum)) totals.set(row.sum,[]);
+    totals.get(row.sum).push(row);
+  }
+  return totals;
+}
+function solveWord(word,active){
+  const tables=ids.map((_,p)=>lifts(word,p));
+  const allowed=[...tables[active[0]].keys()].filter(v=>active.every(i=>tables[i].has(v)));
+  const count=allowed.reduce((n,v)=>n+active.reduce((m,i)=>m*tables[i].get(v).length,1),0);
+  return {tables,allowed,count};
+}
+const full=[0,1,2];
+let word="EEEEEEEE",selected="ABC",state,active;
+const words=[];
+for(let i=0;i<256;i++){
+  const s=i.toString(2).padStart(8,"0").replaceAll("1","E").replaceAll("0","Z");
+  const n=solveWord(s,full).count;
+  if(n)words.push([s,n]);
+}
+function elem(tag,text){const node=document.createElement(tag);node.textContent=text;return node;}
+function button(text,fn){const b=elem("button",text);b.onclick=fn;return b;}
+function field(name,attrs){
+  const node=document.createElementNS("http://www.w3.org/2000/svg",name);
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+  $("plot").append(node);return node;
+}
+const num=v=>(Math.abs(v)*.02).toFixed(2);
+const display=set=>[...new Set([...set].map(Math.abs))].sort((a,b)=>a-b).map(num).join(" · ") || "None";
+function render(){
+  const ok=state.count>0,delta=state.allowed[0]??0;
+  const angle=ok?Number($("angle").value):0;
+  $("degrees").textContent=angle+"°";
+  const rad=angle*Math.PI/180;
+  const z=Array(12).fill(0);for(let i=6;i<12;i++)z[i]=delta*.02;
+  for(const p of active){
+    const {path,segments}=paths[p];
+    let h=0;
+    const steps=new Map();
+    if(ok)segments.forEach(({l,x,y,r,w,site},i)=>{
+      const v=state.tables[p].get(delta)[0].signs[i]*w*.01;
+      steps.set(x,v);steps.set(r,word[site]==="E"?v:-v);
+    });
+    for(const i of path){h+=steps.get(i)??0;z[i]=h;}
+  }
+  const points=xy.map(([x,y],i)=>[(x-6.74)*Math.cos(rad)+((z[i]??0)-delta*.01)*Math.sin(rad),-y]);
+  $("plot").replaceChildren();
+  for(const [a,b,order] of data.bonds){
+    if(z[a]===undefined||z[b]===undefined)continue;
+    const p=paths.findIndex(t=>t.path.includes(a)&&t.path.includes(b));
+    const [x,y]=points[a],[u,v]=points[b], w=Math.hypot(u-x,v-y);
+    const color=p<0?"#193b50":colors[p];
+    for(const off of (order===2?[-.085,.085]:[0])){
+      const dx=off*(v-y)/(w||1),dy=off*(x-u)/(w||1);
+      field("line",{x1:x+dx,y1:y+dy,x2:u+dx,y2:v+dy,stroke:color,"stroke-width":.109,"stroke-linecap":"round"});
+    }
+  }
+  if(!angle)for(const p of active)for(const {x,y,site} of paths[p].segments){
+    const a=(points[x][0]+points[y][0])/2+(p===2?(site<6?-1.18:1.18):0);
+    const b=(points[x][1]+points[y][1])/2+(p===2?.52:-1.08);
+    const color=site===7?"#b1401a":colors[p];
+    field("circle",{cx:a,cy:b,r:.62,fill:color});
+    field("text",{x:a,y:b+.25,"font-size":.72,"text-anchor":"middle",fill:"white", "font-weight":700}).textContent=site+1;
+  }
+  $("message").textContent=ok?"One compatible 3D lift. Rotate to reveal the depth along each selected path.":"Only the measured projection is shown. The selected paths have no common lift.";
+}
+function update(){
+  active=full.filter(i=>selected.includes(ids[i]));
+  state=solveWord(word,active);
+  const {tables,count,allowed}=state;
+  $("angle").disabled=!count;$("angle").value=0;
+  $("plot").setAttribute("aria-label","Paths "+selected+" for "+word+(count?", one compatible lift":", measured projection only"));
+  $("word").textContent=word.slice(0,2)+" "+word.slice(2,4)+" "+word.slice(4);
+  $("result").className=count?"":"no";
+  $("headline").textContent=count?selected+" admits "+count+" lifts":selected+" cannot close";
+  $("why").textContent=count?(selected==="ABC"?"All paths share a cap separation. Every complete solution has Z at site 8.":"These paths agree at "+display(allowed)+" Å. The omitted path has no constraints in this view."):(word==="EEEEEEEE"?"AB needs 0.00 Å, AC needs 5.12 Å and BC needs 5.20 Å. Try each pair above the drawing.":"No cap separation works for these paths. Toggle a site or choose a solution below.");
+  $("shared").textContent=display(allowed);
+  for(const b of $("views").children)b.setAttribute("aria-pressed",b.dataset.key===selected);
+  for(const p of full){
+    $("d"+p).textContent=display(tables[p].keys());
+    for(const {site} of paths[p].segments){
+      const b=$("s"+site);b.lastChild.textContent=word[site];b.classList.toggle("z",word[site]==="Z");
+      b.setAttribute("aria-label","Site "+(site+1)+" is "+word[site]+". Switch letter");
+    }
+  }
+  $("examples").value=selected==="ABC"&&count?word:"";
+  render();
+}
+for(const key of ["AB","AC","BC","ABC"]){
+  const b=button(key==="ABC"?"All three":key,()=>{selected=key;update();});b.dataset.key=key;$("views").append(b);
+}
+for(const p of full){
+  const line=elem("div","");line.className="line";
+  const label=elem("strong",ids[p]);label.style.color=colors[p];
+  const group=elem("div","");group.className="sites";
+  for(const {site} of paths[p].segments){
+    const b=button("",()=>{word=word.slice(0,site)+(word[site]==="E"?"Z":"E")+word.slice(site+1);update();});
+    b.id="s"+site;if(site===7)b.className="special";
+    b.append(elem("small",site+1),elem("b",""));group.append(b);
+  }
+  const spans=elem("span","");spans.id="d"+p;line.append(label,group,spans);$("rows").append(line);
+}
+$("examples").add(new Option("Select one of "+words.length+" feasible words",""));
+for(const [s,n] of words)$("examples").add(new Option(s+"   ·   "+n+" lifts",s));
+$("examples").onchange=e=>{if(e.target.value){word=e.target.value;selected="ABC";update();}};
+$("angle").oninput=render;
+$("reset").onclick=()=>{word="EEEEEEEE";selected="ABC";update();};
+update();
+</script></body></html>

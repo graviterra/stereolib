@@ -1,0 +1,26 @@
+{
+  "four_vertices": {
+    "all_cycles_separately": 3208,
+    "basis_candidates": 5163,
+    "global": 3199,
+    "graphs": 15625,
+    "reconstructed_period_maps": 4279
+  },
+  "random_seed_1137": {
+    "all_cycles_separately": 77,
+    "basis_candidates": 132,
+    "global": 77,
+    "graphs": 512,
+    "reconstructed_period_maps": 106
+  },
+  "theta": {
+    "all_cycles_separately": 17,
+    "basis_candidates": 20,
+    "global": 16,
+    "graphs": 256,
+    "reconstructed_period_maps": 16
+  },
+  "theta_local_only": [
+    "EEEEEEEE"
+  ]
+}

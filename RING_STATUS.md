@@ -4,6 +4,50 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
 
+## When five turns cannot coexist
+
+In a strip of overlapping six-rings, two parallel rails are connected by two-bond rungs. A turn sign records the orientation of the previous rail atom, the next rail atom and the rung centre at a rail site. The signs depend on that order. They are independent of CIP priority.
+
+[Try the 21-carbon example](https://www.graviterra.org/stereolib#sl-turns). The five interior signs **− + + + −** force the two rung centres X₁ and X₅ to coincide. Each four-sign restriction extends to an embedding on the same graph. The [Lean proof](TetraStereo/Combinatorics/HexagonStripThreshold.lean) treats the spatial impossibility and each release. The [finite count](TetraStereo/Combinatorics/HexagonEnumeration.lean) accepts 88 of 128 planar candidates including the two end choices. The [note](docs/research-notes/cages-note.pdf) supplies the connection to spatial placements.
+
+For strips with at least five rail steps, fix unit carbon bonds and ideal tetrahedral angles. Require distance at least r for **every** nonbonded carbon pair, including those two bonds apart. The test inputs are only the indexed turns on one rail.
+
+| Inclusive minimum r, in bond lengths | Consequence |
+| --- | --- |
+| 0 ≤ r ≤ 1 | For every k there is an impossible assignment whose restrictions to any k or fewer sites all extend on the same strip. |
+| 1 < r ≤ √(8/3) | Exactly eight words occur at each length. Interior turns alternate and the two ends are free. Pair tests suffice. |
+| r > √(8/3) | No placement exists. Each rung already puts its two ends at distance √(8/3). |
+
+For a strict lower bound, equality at either threshold belongs to the next row. The [clearance theorem](TetraStereo/Combinatorics/HexagonClearance.lean) includes attainment. The [perturbation result](TetraStereo/Combinatorics/HexagonStability.lean) permits errors up to (12L²)⁻² in squared bond lengths and local bond dot products for the constructed L-step strips with nonbonded minimum 4/5. This tolerance shrinks with length. A method passing additional state between tests can escape the restriction on tests of k signs.
+
+[23 checked conclusions](TetraStereo/Combinatorics/HexagonResults.lean) · [Source hashes](docs/papers/data/ring-theorems/checks/lean-sources.sha256) · [Focused build log](docs/papers/data/ring-theorems/checks/lean-build.log) · [Python solver](tools/hexagon_cages.py) · [Eight coordinate examples](docs/papers/data/ring-theorems/chemistry/cages.sdf) · [Replay package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-theorems.zip)
+
+The entry point repeats selected kernel checks. Its dependency plan has 45 project modules including the check command. The recorded build reused cached packages with local changes. A clean rebuild against pristine dependencies remains untested. The general reconstruction algorithm and hydrogen-contact model have written arguments and finite controls outside that entry point. The chosen cutoffs do not establish physical stability.
+
+## Three bridges sharing two caps
+
+A [fixed synthetic projection](docs/research-notes/overlap-note.pdf) of C₆₈H₁₀₂ has eight alkene sites. Give all eight the letter E. Each pair of paths between the caps admits a three-dimensional lift. The required absolute depth differences are 0.00 Å for AB, 5.12 Å for AC and 5.20 Å for BC. One pair of caps cannot satisfy all three requirements. The [joint calculation](docs/papers/data/ring-overlap/reports/molecule.json) admits 16 words across 1,440 signed lifts from 65,536 trials. Separate cycle tests admit a seventeenth word. Every complete lift has Z at site 8.
+
+[Rotate the paths](https://www.graviterra.org/stereolib#sl-bridges) · [Structure records](docs/papers/data/ring-overlap/chemistry/lifts.sdf) · [Run the solver](tools/ring_overlap.py) · [RDKit replay](validation/ring-chronology/check_ring_overlap_molecule.py) · [Pascal and colleagues’ coordinate controls](docs/papers/pascal-bridges.md)
+
+This is a written proof in a projection model with computational controls. The controls distinguish crystal, calculated and synthetic coordinates. The tetrahedral strip and projected alkene experiments use different geometric constraints.
+
+## One decoder and many lattice groups
+
+For the [bipartite sign factor](docs/research-notes/seam-note.pdf), h is a power of two at least four. The component selections containing even totals on each side form a binary vector space. Under the note’s hypotheses this space gives the entire quotient of integer points in the real sign span by the lattice of half-differences of rows. Its dimension is the difference between real and binary rank, at most **⌊(2h − 3)/5⌋**. At h = 64 the 101-edge example forces gap 25.
+
+The [endpoint construction](docs/research-notes/one-decoder.pdf) uses 125 edges at h = 64, the smallest common size admitting all gaps from 1 to 25. Permute 25 right endpoints with zero decoder label. Each cycle, including a fixed point, contributes one bit of lattice class. [One swap](https://www.graviterra.org/stereolib#sl-swap) splits one cycle or joins two and doubles or halves the number of classes. The vertex selected for each input stays fixed. Individual sign rows may change. The [integer replay](docs/papers/data/one-decoder/verify.py) checks 2,336 cases, including one permutation of every cycle type at h = 64.
+
+Even the number of classes can miss another distinction. With 19 cycles all these systems have **524,288 classes**, yet the [minimum number of hidden signs](docs/research-notes/centers-note.pdf) needed to represent masks annihilating the fixed space can be 0, 1, 2 or 3. The fixed space itself requires only equalities.
+
+[With unobserved arms](docs/research-notes/mate-note.pdf), any finite collection of finite abelian quotient groups can share the same observed signs. The [fully paired four-port question](docs/research-notes/mate-note.pdf) remains open. A common binary complement does not supply real equations realizing an appropriate opposite system. The [seven Lean checks](TetraStereo/Combinatorics/ContactFactorSeam.lean) cover additive coverage lemmas. The graph construction and arithmetic classifications use written proofs.
+
+## Empty lattice simplices in dimension nine
+
+An empty lattice simplex contains no lattice points besides its vertices. Which groups can be left over when one divides the ambient lattice in its span by the lattice generated by its edge differences? The [dimension-nine argument](docs/research-notes/sixth-note.pdf) gives precisely the finite abelian groups generated by at most five elements, even if one requires only the five-dimensional faces to be empty.
+
+The proof combines a reduction to zero sums, an external classification of empty four-dimensional simplices, finite enumeration and symbolic arguments beyond the search range. The [C search](validation/ring-chronology/prism_nines.c), [independent checks](validation/ring-chronology/check_ring_prism_search.py) and [reports](docs/papers/data/sixth/reports/) cover the computational part. A fresh serial replay matched all 80 odd primes from 3 through 419, the two exceptional lists at 19 and 31, and the summary byte for byte. The result is computer-assisted and has no Lean certificate. See the [residue reduction](docs/research-notes/reslift-note.pdf), [other dimensions](docs/research-notes/nine-note.pdf) and [mathematical review](docs/research-notes/mathematics.md) for hypotheses and priority questions.
+
 ## When prediction forces a cycle
 
 A lamp records whether the two signs at a site disagree. The fully paired model includes **all** sign solutions of a homogeneous real linear system. Every sign belongs to one observed pair. Each word with an even number of lit lamps occurs once up to reversal and no odd word occurs. Orient the rows using one solution and encode negative signs as bits. With both orientations included, the binary rank minus the number of sites counts the hidden dimensions.
@@ -1272,8 +1316,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 5,037 maintained Lean modules.
-The original umbrella brings the package total to 5,038 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 5,090 maintained Lean modules.
+The original umbrella brings the package total to 5,091 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

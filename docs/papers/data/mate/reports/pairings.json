@@ -1,0 +1,97 @@
+{
+  "admit_pairing": 42,
+  "families": 63,
+  "families_by_size": {
+    "1": {
+      "admit_pairing": 6,
+      "obstructed": 0
+    },
+    "2": {
+      "admit_pairing": 15,
+      "obstructed": 0
+    },
+    "3": {
+      "admit_pairing": 16,
+      "obstructed": 4
+    },
+    "4": {
+      "admit_pairing": 5,
+      "obstructed": 10
+    },
+    "5": {
+      "admit_pairing": 0,
+      "obstructed": 6
+    },
+    "6": {
+      "admit_pairing": 0,
+      "obstructed": 1
+    }
+  },
+  "forbidden": [
+    3,
+    7,
+    11,
+    12,
+    13,
+    14
+  ],
+  "four_sets": 1820,
+  "minimal_obstructions": [
+    [
+      "P13",
+      "P24",
+      "Q1"
+    ],
+    [
+      "P13",
+      "P24",
+      "Q2"
+    ],
+    [
+      "P14",
+      "P23",
+      "Q1"
+    ],
+    [
+      "P14",
+      "P23",
+      "Q2"
+    ]
+  ],
+  "obstructed": 21,
+  "partitions": 25,
+  "planes": {
+    "P13": [
+      1,
+      4,
+      5
+    ],
+    "P14": [
+      1,
+      8,
+      9
+    ],
+    "P23": [
+      2,
+      4,
+      6
+    ],
+    "P24": [
+      2,
+      8,
+      10
+    ],
+    "Q1": [
+      5,
+      10,
+      15
+    ],
+    "Q2": [
+      6,
+      9,
+      15
+    ]
+  },
+  "rescued_by_other_partitions": 0,
+  "tiling_both": 24
+}

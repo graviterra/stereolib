@@ -1,0 +1,74 @@
+{
+  "doi": "10.1021/jo5003455.s002",
+  "sha256": "7e0e9efc42d5b3b8e984b75577441faba6161182a4b361535e7ad728a794f3fe",
+  "sample": "acid 9, 173 K, C7 substituent excluded",
+  "cif_carbon_numbers": {
+    "A": 8,
+    "B": 13,
+    "X": 3,
+    "U": 10,
+    "C": 11,
+    "V": 12,
+    "W": 9,
+    "D": 6,
+    "Y": 14,
+    "M": 2,
+    "N": 1,
+    "P": 4,
+    "Q": 5
+  },
+  "core_bonds": 16,
+  "bond_range_A": [
+    1.5246356317348342,
+    1.5526186957346428
+  ],
+  "mean_bond_A": 1.5405570382961016,
+  "core_angles": 26,
+  "angle_range_deg": [
+    106.62508332725987,
+    113.41665384472489
+  ],
+  "ideal_span_over_unit_bond": 1.6666666666666667,
+  "spans": {
+    "XC": {
+      "observed_A": 2.596938691926423,
+      "observed_over_core_mean_bond": 1.6857140809266684,
+      "eclipsed_A": {
+        "XAUC": 2.576317071253507,
+        "XBVC": 2.5896999958233686,
+        "XMNC": 2.5830074761912205
+      },
+      "eclipsed_spread_A": 0.013382924569861565
+    },
+    "XD": {
+      "observed_A": 2.6074259127156343,
+      "observed_over_core_mean_bond": 1.6925215022220268,
+      "eclipsed_A": {
+        "XAWD": 2.5996451703108954,
+        "XBYD": 2.587962842929319,
+        "XPQD": 2.5969356104349863
+      },
+      "eclipsed_spread_A": 0.011682327381576485
+    }
+  },
+  "path_torsions_deg": {
+    "XAUC": 12.9417501698285,
+    "XAWD": 7.943889377177012,
+    "XBVC": 7.6745307885047716,
+    "XBYD": 12.58062703682757,
+    "XMNC": 10.714506742476791,
+    "XPQD": 9.30910916070264
+  },
+  "sum_of_six_triple_products_A3": 3.4376882095857386,
+  "exact_sum_in_fractional_coordinates": "302690361983/100000000000000",
+  "sensitivity": {
+    "upper_bond_length_A": 1.553,
+    "max_motion_per_site_A": 0.037,
+    "absolute_change_bound_A3": 3.368037036000005
+  },
+  "max_table_discrepancy_by_path_size_A_or_deg": {
+    "2": 0.0006186957346427935,
+    "3": 0.028236888800321935,
+    "4": 0.04824983017149975
+  }
+}

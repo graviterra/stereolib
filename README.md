@@ -4,7 +4,22 @@
 
 [**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse 78 research notes**](docs/research-notes/)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse 91 research notes**](docs/research-notes/)
+
+## Any four turns fit. All five force a collision.
+
+Take a strip of six-membered rings with 21 carbon atoms. Fix the orientation at five places along one side. **Two different carbons now have to occupy the same point.** Release any one of those five choices and the whole strip fits in three dimensions. Try all five ways to repair it.
+
+[**Try the 21-carbon strip**](https://www.graviterra.org/stereolib#sl-turns) · [Read the proof](docs/research-notes/cages-note.pdf) · [Inspect 23 Lean conclusions](TetraStereo/Combinatorics/HexagonResults.lean) · [Download the examples](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-theorems.zip)
+
+**How far apart must the atoms stay?** In this model all carbon bonds have equal length and the angles are exactly tetrahedral. If nonbonded carbons may come as close as one bond length, no fixed number of turns per test works for every strip length. Require even slightly more space, up to the [geometric limit](RING_STATUS.md#when-five-turns-cannot-coexist), and **pair tests suffice**. Just eight orientation patterns remain at each length.
+
+| Try another experiment | What to look for |
+| --- | --- |
+| [Bring three bridges together](https://www.graviterra.org/stereolib#sl-bridges) | Each pair closes on its own. The cap separations they require are **0.00, 5.12 and 5.20 Å**. Can all three share one structure? [Projection and coordinates](docs/research-notes/overlap-note.pdf) |
+| [Swap two endpoints](https://www.graviterra.org/stereolib#sl-swap) | The decoder keeps selecting the same vertex for each input. One swap halves or doubles the number of lattice classes. [Proof and replay](docs/research-notes/one-decoder.pdf) |
+
+[**Explore 277 mathematical results, examples and open questions**](docs/research-notes/mathematics.md) · [Which finite groups occur in dimension nine?](docs/research-notes/sixth-note.pdf)
 
 ## One measurement can do the work of three
 
@@ -304,9 +319,11 @@ The public census records both ends of the double bond in isotope-labelled deriv
 
 ## Status
 
-**December 13, 2026 · Universal chemical correctness for rings remains open.** The mathematical results above concern specific models of motion, symmetry and observation. The Cahn–Ingold–Prelog (CIP) evaluator has a separate proof obligation. On a [13-atom spiro example](validation/ring-chronology/OriginMetricSpiro.lean), changing where duplicate-atom distance is measured flips the final carbon from R to S.
+**December 14, 2026 · Universal chemical correctness for rings remains open.** The mathematical results above concern specific models of motion, symmetry and observation. The Cahn–Ingold–Prelog (CIP) evaluator has a separate proof obligation. On a [13-atom spiro example](validation/ring-chronology/OriginMetricSpiro.lean), changing where duplicate-atom distance is measured flips the final carbon from R to S.
 
 ## What is proved
+
+**Ring geometry.** The [strip theorems](RING_STATUS.md#when-five-turns-cannot-coexist) cover a specified geometric model, including a size-dependent tolerance on local errors. The [bridge projection](RING_STATUS.md#three-bridges-sharing-two-caps) uses separate assumptions. Neither result establishes energy minima or experimental stability.
 
 **Acyclic molecules.** For finite single-bond inputs of any size satisfying the formal charge, geometry and branch hypotheses, Lean proves the evaluator's outcome at every detected centre, including justified refusals. The theorem uses the evaluator's intermediate auxiliary descriptors. [Domain definition](TetraStereo/OneCenter/LocalizedOrderedPhysicalMoleculeDomain.lean) · [Whole-report theorem](TetraStereo/OneCenter/LocalizedOrderedPhysicalMoleculeCorrectness.lean)
 

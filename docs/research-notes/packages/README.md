@@ -8,6 +8,34 @@ Extract each archive into a separate directory, open its README or START-HERE fi
 
 These public editions preserve the study data and replay inputs. The guides point to the standalone notes. Local workstation paths in build logs have been abbreviated. The triene format check includes the calibration test from the revised note. The two isotope-transfer downloads cover complementary experiments.
 
+### Finding a proof named in source comments
+
+The source files keep their verified bytes. Use this key for references to the authors’ working filenames.
+
+| Reference in a source file | Where to read it |
+| --- | --- |
+| `cages-replay.md` | `README.md` in [ring-theorems.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-theorems.zip) |
+| `nine-replay.md` and `nine-groups.tex` | `README.md` and `note-source/nine-groups.tex` in [nine.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/nine.zip) |
+| `pascal-bridges.md` | [Pascal and colleagues’ coordinate studies](../../papers/pascal-bridges.md) |
+| `one-decoder.pdf` | [One binary decoder, every rank gap](../one-decoder.pdf) |
+
+## Overlapping rings, sign equations and lattice geometry
+
+| Study and PDF | Download | Guide |
+| --- | --- | --- |
+| [When every small set of ring orientations fits](../cages-note.pdf) | [ZIP · 253 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-theorems.zip) | `README.md` and `turns.html` |
+| [When every ring closes but the molecule cannot](../overlap-note.pdf) | [ZIP · 173 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-overlap.zip) | `README.md` and `overlap.html` |
+| [One binary decoder, every rank gap](../one-decoder.pdf) | [ZIP · 267 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/one-decoder.zip) | `README.md` and `swap.html` |
+| [Missing lattice classes in ring sign systems](../seam-note.pdf) | [ZIP · 217 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seam.zip) | `README.md` |
+| [What the observed signs cannot determine](../mate-note.pdf) | [ZIP · 189 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/mate.zip) | `README.md` |
+| [How many hidden signs does a parity test need?](../centers-note.pdf) | [ZIP · 253 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/centers.zip) | `README.md` |
+| [When 64 sign words give 92 solutions](../triples-note.pdf) | [ZIP · 148 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/triples.zip) | `README.md` |
+| [A graph test for minimal sign equations](../lengths-note.pdf) and [What residues determine about integer points](../reslift-note.pdf) | [ZIP · 247 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/lengths.zip) | `README.md` |
+| [What pairwise measurements can recover](../joint-note.pdf) | [ZIP · 269 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/joint.zip) | `README.md` |
+| [Beyond three quarters of a binary cube](../nonnested-note.pdf) | [ZIP · 224 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/nonnested.zip) | `README.md` |
+| [Ten sites and the ninth dimension](../sixth-note.pdf) | [ZIP · 459 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/sixth.zip) | `README.md` |
+| [Which groups occur in empty simplices?](../nine-note.pdf) | [ZIP · 233 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/nine.zip) | `README.md` |
+
 ## Sign systems
 
 | Study and PDF | Download | Guide |

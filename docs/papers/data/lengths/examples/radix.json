@@ -1,0 +1,10 @@
+{
+  "core": 0,
+  "hidden_rhs": [
+    2,
+    10,
+    -12
+  ],
+  "reason": "constant digits only",
+  "result": "exact"
+}

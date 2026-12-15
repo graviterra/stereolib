@@ -1,0 +1,10 @@
+{
+  "branch_signings": 16,
+  "invalid": 11,
+  "smith_checks": 2,
+  "two_site_laws_by_q": {
+    "3": 16,
+    "4": 65,
+    "5": 544
+  }
+}

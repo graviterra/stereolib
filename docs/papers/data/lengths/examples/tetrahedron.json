@@ -1,0 +1,51 @@
+{
+  "basis_indices": [
+    0,
+    1,
+    2
+  ],
+  "binary_affine_rank": 2,
+  "cyclic_orders": [
+    8
+  ],
+  "head_masks": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "masks": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "normalizing_steps": [],
+  "points": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      8
+    ]
+  ],
+  "real_affine_rank": 3,
+  "tail_indices": [
+    3
+  ],
+  "width": 3
+}

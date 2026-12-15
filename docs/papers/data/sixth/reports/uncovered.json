@@ -1,0 +1,798 @@
+{
+  "prime_strictly_above": 419,
+  "records": [
+    {
+      "basis": [
+        "a - b**2 + b - 2",
+        "b**3 - b**2 + 2*b - 1"
+      ],
+      "finite": true,
+      "index": 149
+    },
+    {
+      "basis": [
+        "a + b**2",
+        "b**3 - b**2 + 2*b - 1"
+      ],
+      "finite": true,
+      "index": 151
+    },
+    {
+      "basis": [
+        "a + b**2 + b",
+        "b**3 + b**2 - 1"
+      ],
+      "finite": true,
+      "index": 184
+    },
+    {
+      "basis": [
+        "a - b**2 - 1",
+        "b**3 - b**2 - 1"
+      ],
+      "finite": true,
+      "index": 189
+    },
+    {
+      "basis": [
+        "a + b**2 - 2*b - 2",
+        "b**3 - 2*b**2 - 3*b - 1"
+      ],
+      "finite": true,
+      "index": 193
+    },
+    {
+      "basis": [
+        "a + b**2 + b",
+        "b**3 + 2*b**2 + b + 1"
+      ],
+      "finite": true,
+      "index": 194
+    },
+    {
+      "basis": [
+        "a + b**2 - b - 1",
+        "b**3 - b**2 - 2*b - 1"
+      ],
+      "finite": true,
+      "index": 203
+    },
+    {
+      "basis": [
+        "a + 2",
+        "b + 2"
+      ],
+      "finite": true,
+      "index": 204
+    },
+    {
+      "basis": [
+        "a + b**2",
+        "b**3 - b + 1"
+      ],
+      "finite": true,
+      "index": 211
+    },
+    {
+      "basis": [
+        "a + b*c",
+        "b**2 - b - 1"
+      ],
+      "finite": false,
+      "index": 240
+    },
+    {
+      "basis": [
+        "a - b - 1",
+        "b**2 + b - 1"
+      ],
+      "finite": true,
+      "index": 243
+    },
+    {
+      "basis": [
+        "a**2 - b**2 + b",
+        "a*b - b**2 + c",
+        "a*c - b**2 + b*c",
+        "b**3 - 2*b**2*c + c**2"
+      ],
+      "finite": false,
+      "index": 260
+    },
+    {
+      "basis": [
+        "a**2 - b**2 + b",
+        "a*b + b**2 - b + c",
+        "a*c + b**2 - b*c - b + c",
+        "b**3 - 2*b**2*c - b**2 + 2*b*c - c**2"
+      ],
+      "finite": false,
+      "index": 263
+    },
+    {
+      "basis": [
+        "a + b - 1",
+        "b**2 + b - 1"
+      ],
+      "finite": true,
+      "index": 277
+    },
+    {
+      "basis": [
+        "a - b**2 + b - 1",
+        "b**3 - b**2 + 1"
+      ],
+      "finite": true,
+      "index": 282
+    },
+    {
+      "basis": [
+        "a - b - 2",
+        "b**2 + b + 1"
+      ],
+      "finite": true,
+      "index": 283
+    },
+    {
+      "basis": [
+        "a + b**2",
+        "b**3 + b - 1"
+      ],
+      "finite": true,
+      "index": 284
+    },
+    {
+      "basis": [
+        "a - b**2 - b + 1",
+        "b**3 + 3*b**2 + 2*b - 1"
+      ],
+      "finite": true,
+      "index": 327
+    },
+    {
+      "basis": [
+        "a + 3*b**2 + b - 2",
+        "b**3 - b**2/3 - 2*b/3 + 1/3"
+      ],
+      "finite": true,
+      "index": 332
+    },
+    {
+      "basis": [
+        "a - b**2 - 2*b",
+        "b**3 + 4*b**2 + 5*b + 1"
+      ],
+      "finite": true,
+      "index": 337
+    },
+    {
+      "basis": [
+        "a - b**2 + 1",
+        "b**3 - b + 1"
+      ],
+      "finite": true,
+      "index": 338
+    },
+    {
+      "basis": [
+        "a - 2/3",
+        "b + 4/3"
+      ],
+      "finite": true,
+      "index": 342
+    },
+    {
+      "basis": [
+        "a + b/3 + 2/3",
+        "b**2 + b + 1"
+      ],
+      "finite": true,
+      "index": 347
+    },
+    {
+      "basis": [
+        "a + b**2 - 3*b - 2",
+        "b**3 - 2*b**2 - 3*b - 1"
+      ],
+      "finite": true,
+      "index": 348
+    },
+    {
+      "basis": [
+        "a - 2*b - 1",
+        "b**2 + b + 1/3"
+      ],
+      "finite": true,
+      "index": 353
+    },
+    {
+      "basis": [
+        "a + 3*b**2 + 3*b + 2",
+        "b**3 + 5*b**2/3 + 4*b/3 + 1/3"
+      ],
+      "finite": true,
+      "index": 354
+    },
+    {
+      "basis": [
+        "a - b**2",
+        "b**3 + b + 1"
+      ],
+      "finite": true,
+      "index": 525
+    },
+    {
+      "basis": [
+        "a - b**2 + b",
+        "b**3 - 2*b**2 + b + 1"
+      ],
+      "finite": true,
+      "index": 528
+    },
+    {
+      "basis": [
+        "a + b**2 - b - 1",
+        "b**3 - b - 1"
+      ],
+      "finite": true,
+      "index": 536
+    },
+    {
+      "basis": [
+        "a + b**2 + 2*b + 1",
+        "b**3 + 3*b**2 + 4*b + 3"
+      ],
+      "finite": true,
+      "index": 537
+    },
+    {
+      "basis": [
+        "a**2 + a/2 + 1/2",
+        "b + 1/2"
+      ],
+      "finite": true,
+      "index": 545
+    },
+    {
+      "basis": [
+        "a - b*c + 1",
+        "b**2*c - 2*b + 1"
+      ],
+      "finite": false,
+      "index": 563
+    },
+    {
+      "basis": [
+        "a*c + a - c",
+        "b - c**2 + 1"
+      ],
+      "finite": false,
+      "index": 572
+    },
+    {
+      "basis": [
+        "a + 3/4",
+        "b + 1/2"
+      ],
+      "finite": true,
+      "index": 576
+    },
+    {
+      "basis": [
+        "a + b + 2",
+        "b**2 + b + 1"
+      ],
+      "finite": true,
+      "index": 577
+    },
+    {
+      "basis": [
+        "a**2 + b - c**2",
+        "a*b + b - 2*c**2 - c",
+        "a*c + b - c**2 - c",
+        "b**2 - b*c**2 - 2*b*c + 2*c**3 + c**2"
+      ],
+      "finite": false,
+      "index": 607
+    },
+    {
+      "basis": [
+        "a + 2*b + 1",
+        "b**2 + 2*b + 1/2"
+      ],
+      "finite": true,
+      "index": 609
+    },
+    {
+      "basis": [
+        "a - b*c - b + 2*c**2",
+        "b*c**2 + 2*b*c + b - 2*c**3 - c**2"
+      ],
+      "finite": false,
+      "index": 610
+    },
+    {
+      "basis": [
+        "a + 2*b + 1",
+        "b**2 + b + 1/2"
+      ],
+      "finite": true,
+      "index": 611
+    },
+    {
+      "basis": [
+        "a + c**2",
+        "b + c**2 + 1",
+        "c**3 - c**2 - 1"
+      ],
+      "finite": true,
+      "index": 987
+    },
+    {
+      "basis": [
+        "a + c**3 - 1",
+        "b + c**3 + c**2 + c - 1",
+        "c**4 - c + 1"
+      ],
+      "finite": true,
+      "index": 989
+    },
+    {
+      "basis": [
+        "a + c**2",
+        "b + c**2 + c",
+        "c**3 + c + 1"
+      ],
+      "finite": true,
+      "index": 992
+    },
+    {
+      "basis": [
+        "a - c**2 - 1",
+        "b - c**3 - c",
+        "c**4 + 2*c**2 - c + 1"
+      ],
+      "finite": true,
+      "index": 994
+    },
+    {
+      "basis": [
+        "a - c**3/3 - 4*c**2/3 - 2*c/3 + 1/3",
+        "b - c**3/3 - c**2/3 - 2*c/3 + 1/3",
+        "c**4 + 3*c**3 + 4*c**2 + 1"
+      ],
+      "finite": true,
+      "index": 1005
+    },
+    {
+      "basis": [
+        "a + 2*c**2/3 - 2*c + 1/3",
+        "b - c**2/3 + 1/3",
+        "c**3 - 5*c**2 + 2*c - 1"
+      ],
+      "finite": true,
+      "index": 1007
+    },
+    {
+      "basis": [
+        "a - c + 1",
+        "b + c/2",
+        "c**2 + 2*c - 4"
+      ],
+      "finite": true,
+      "index": 1008
+    },
+    {
+      "basis": [
+        "a + c**3/2 + 2*c**2 + c - 1/2",
+        "b + c**2/2 + c/2 + 1/2",
+        "c**4 + 4*c**3 + c**2 + 1"
+      ],
+      "finite": true,
+      "index": 1009
+    },
+    {
+      "basis": [
+        "a - 2*c**2 + c - 1",
+        "b - 2*c**3 + 3*c**2 - 2*c + 1",
+        "c**4 - 3*c**3/2 + 3*c**2/2 - c + 1/2"
+      ],
+      "finite": true,
+      "index": 1014
+    },
+    {
+      "basis": [
+        "a - c**2/4 - c + 1/4",
+        "b - c/2 + 1/2",
+        "c**3 + 7*c**2 - c + 1"
+      ],
+      "finite": true,
+      "index": 1016
+    },
+    {
+      "basis": [
+        "a + 6*c**2/5 - c/5 - 2/5",
+        "b + 3*c**2/5 + 7*c/5 - 1/5",
+        "c**3 + c**2/3 - 1"
+      ],
+      "finite": true,
+      "index": 1017
+    },
+    {
+      "basis": [
+        "a - c**2/3 - c - 1/3",
+        "b + c**3/3 + 2*c**2 + c/3",
+        "c**4 + 6*c**3 + 2*c**2 - 3*c + 1"
+      ],
+      "finite": true,
+      "index": 1018
+    },
+    {
+      "basis": [
+        "a + c**3 + c**2/2 + 3*c/2",
+        "b - c**3/2 - 3*c**2/4 - c - 3/4",
+        "c**4 + c**3/2 + 5*c**2/2 - c/2 + 1/2"
+      ],
+      "finite": true,
+      "index": 1020
+    },
+    {
+      "basis": [
+        "a - 2*c**2 - c - 1",
+        "b - 2*c**3 - c**2 - c",
+        "c**4 + 3*c**3/2 + 3*c**2/2 + c + 1/2"
+      ],
+      "finite": true,
+      "index": 1024
+    },
+    {
+      "basis": [
+        "a + 5/2",
+        "b - 4",
+        "c - 2"
+      ],
+      "finite": true,
+      "index": 1052
+    },
+    {
+      "basis": [
+        "a + c**2/2 - c/2 - 1/2",
+        "b - c**3/2 + 3*c - 3/2",
+        "c**4 - 5*c**2 + 2*c - 1"
+      ],
+      "finite": true,
+      "index": 1053
+    },
+    {
+      "basis": [
+        "a - 2*c**3/5 - 7*c**2/5 - 6*c/5 + 1/5",
+        "b + c**3/5 + c**2/5 - 2*c/5 + 2/5",
+        "c**4 + 4*c**3 + 6*c**2 + c + 1"
+      ],
+      "finite": true,
+      "index": 1078
+    },
+    {
+      "basis": [
+        "a - c**2/2 - c - 1/2",
+        "b + c**2/2 + c - 1/2",
+        "c**3 + 3*c**2 - c + 1"
+      ],
+      "finite": true,
+      "index": 1079
+    },
+    {
+      "basis": [
+        "a + c**3 + 2*c**2 + 2*c",
+        "b - c**3 - 3*c**2 - 4*c - 2",
+        "c**4 + 3*c**3 + 5*c**2 + 3*c + 1"
+      ],
+      "finite": true,
+      "index": 1081
+    },
+    {
+      "basis": [
+        "a + c**3/5 + c**2 - c - 2/5",
+        "b + 3*c**3/5 + 4*c**2 + 2*c + 4/5",
+        "c**4 + 7*c**3 + 5*c**2 + 3*c + 1"
+      ],
+      "finite": true,
+      "index": 1082
+    },
+    {
+      "basis": [
+        "a + c**2/2 + c/2 - 1/2",
+        "b + c**3/2 + 3*c**2/2 + 3*c/2",
+        "c**4 + 4*c**3 + 7*c**2 + 2*c - 1"
+      ],
+      "finite": true,
+      "index": 1094
+    },
+    {
+      "basis": [
+        "a - c**2 - c - 1",
+        "b + c**2 - 1",
+        "c**3 - c - 1"
+      ],
+      "finite": true,
+      "index": 1095
+    },
+    {
+      "basis": [
+        "a + c/2",
+        "b - c - 2",
+        "c**2 + 2*c + 4/3"
+      ],
+      "finite": true,
+      "index": 1097
+    },
+    {
+      "basis": [
+        "a - c**2",
+        "b - c**2 + c + 1",
+        "c**3 - 2*c**2 - c + 1"
+      ],
+      "finite": true,
+      "index": 1100
+    },
+    {
+      "basis": [
+        "a - 1/2",
+        "b + 4/3",
+        "c + 2"
+      ],
+      "finite": true,
+      "index": 1110
+    },
+    {
+      "basis": [
+        "a - c**2/2 - c + 1/2",
+        "b + c**2/2 + c - 1/2",
+        "c**3 + 3*c**2 - c + 1"
+      ],
+      "finite": true,
+      "index": 1111
+    },
+    {
+      "basis": [
+        "a - 3*c**3/2 - 4*c**2 - 2*c - 1/2",
+        "b - 3*c**3/2 - 5*c**2/2 + c/2 - 1",
+        "c**4 + 8*c**3/3 + 5*c**2/3 + 2*c/3 + 1/3"
+      ],
+      "finite": true,
+      "index": 1115
+    },
+    {
+      "basis": [
+        "a - c**3/3 + 4*c**2/3 - 2*c/3 + 2/3",
+        "b + c**3/3 - c**2/3 - c/3 + 1/3",
+        "c**4 - 3*c**3 + 4*c**2 + 1"
+      ],
+      "finite": true,
+      "index": 1127
+    },
+    {
+      "basis": [
+        "a - c**2 + c",
+        "b - c**2 + 2*c",
+        "c**3 - 2*c**2 + c + 1"
+      ],
+      "finite": true,
+      "index": 1150
+    },
+    {
+      "basis": [
+        "a + c**2 - c",
+        "b - c**2",
+        "c**3 - c + 1"
+      ],
+      "finite": true,
+      "index": 1151
+    },
+    {
+      "basis": [
+        "a**2 + a - c**2 + 2*c + d - 1",
+        "a*c - c**2 + c + d",
+        "a*d - c**2 + c",
+        "b - c**2 + c*d + c",
+        "c**3 - c**2*d - c**2 + c*d + d**2"
+      ],
+      "finite": false,
+      "index": 1153
+    },
+    {
+      "basis": [
+        "a + c**2 - c - 1",
+        "b - c**2 + c + 2",
+        "c**3 - 3*c - 1"
+      ],
+      "finite": true,
+      "index": 1164
+    },
+    {
+      "basis": [
+        "a + 2*c - 1",
+        "b + c**2 - 2*c + 1",
+        "c**3 - 3*c**2 + 4*c - 1"
+      ],
+      "finite": true,
+      "index": 1258
+    },
+    {
+      "basis": [
+        "a + c**2 + 2*c",
+        "b - c**2",
+        "c**3 + 4*c**2 + 3*c + 1"
+      ],
+      "finite": true,
+      "index": 1263
+    },
+    {
+      "basis": [
+        "a + c + 1/2",
+        "b - 2*c",
+        "c**2 + c/2 + 1/4"
+      ],
+      "finite": true,
+      "index": 1266
+    },
+    {
+      "basis": [
+        "a - c**2/5 - 4*c/5 + 2/5",
+        "b - c**2/5 + c/5 - 3/5",
+        "c**3 + 2*c**2 + 5*c - 1"
+      ],
+      "finite": true,
+      "index": 1270
+    },
+    {
+      "basis": [
+        "a + c**2 + 2*c",
+        "b - c**3 - 2*c**2 + 1",
+        "c**4 + 4*c**3 + 4*c**2 - c - 1"
+      ],
+      "finite": true,
+      "index": 1271
+    },
+    {
+      "basis": [
+        "a + c**3/3 + c**2 + 7*c/3 + 2/3",
+        "b - c**3/3 - 4*c**2/3 - 3*c - 1/3",
+        "c**4 + 4*c**3 + 11*c**2 + 5*c + 1"
+      ],
+      "finite": true,
+      "index": 1273
+    },
+    {
+      "basis": [
+        "a + c**2 + c",
+        "b + c**2 - 1",
+        "c**3 - c + 1"
+      ],
+      "finite": true,
+      "index": 1287
+    },
+    {
+      "basis": [
+        "a - c**2",
+        "b + c**2/3 - c/3 + 2/3",
+        "c**3 + c - 1"
+      ],
+      "finite": true,
+      "index": 1292
+    },
+    {
+      "basis": [
+        "a - 3*c + 1",
+        "b + 2*c - 1",
+        "c**2 - c + 1/2"
+      ],
+      "finite": true,
+      "index": 1296
+    },
+    {
+      "basis": [
+        "a + c + 1",
+        "b + 3*c**2 + 3*c + 1",
+        "c**3 + 5*c**2/3 + 4*c/3 + 1/3"
+      ],
+      "finite": true,
+      "index": 1340
+    },
+    {
+      "basis": [
+        "a - c**2 - c",
+        "b - c**2",
+        "c**3 + 2*c**2 + c + 1"
+      ],
+      "finite": true,
+      "index": 1348
+    },
+    {
+      "basis": [
+        "a - c**2 - 2*c",
+        "b - c**2 - 3*c - 1",
+        "c**3 + 5*c**2 + 6*c + 1"
+      ],
+      "finite": true,
+      "index": 1351
+    },
+    {
+      "basis": [
+        "a + 1",
+        "b + c/2 - 1/2",
+        "c**2 - c + 2"
+      ],
+      "finite": true,
+      "index": 1431
+    },
+    {
+      "basis": [
+        "a + c**2 - 2*c",
+        "b - c**2 + 2*c - 1",
+        "c**3 - 2*c**2 + c - 1"
+      ],
+      "finite": true,
+      "index": 1433
+    },
+    {
+      "basis": [
+        "a - 2",
+        "b - 12",
+        "c - 4"
+      ],
+      "finite": true,
+      "index": 1434
+    },
+    {
+      "basis": [
+        "a - 2*c + 1",
+        "b + c**2 + 3*c - 2",
+        "c**3 + 2*c**2 - 3*c + 1"
+      ],
+      "finite": true,
+      "index": 1436
+    },
+    {
+      "basis": [
+        "a - b*d",
+        "b*c + b*d - b - c",
+        "b*d**2 - b*d + b - 1",
+        "c*d - 1"
+      ],
+      "finite": false,
+      "index": 1437
+    },
+    {
+      "basis": [
+        "a - 8*c**4/7 - 6*c**3/7 + 11*c**2/7 - 3*c/7 - 2/7",
+        "b - 2*c**4/7 - 5*c**3/7 - 6*c**2/7 - 6*c/7 - 4/7",
+        "c**5 + c**4/2 - 2*c**3 + c**2/2 - c/2 - 1/2"
+      ],
+      "finite": true,
+      "index": 1441
+    },
+    {
+      "basis": [
+        "a + 1",
+        "b - c - 1",
+        "c**2 + c + 1/2"
+      ],
+      "finite": true,
+      "index": 1493
+    }
+  ],
+  "totals": {
+    "collinear": 24,
+    "covered": 46,
+    "curves": 9,
+    "finite": 81,
+    "inconsistent": 53,
+    "ineligible": 1275,
+    "linear_survivors": 143,
+    "maximum_degree": 5,
+    "maximum_power": 3,
+    "more": 11,
+    "patterns": 1499
+  }
+}

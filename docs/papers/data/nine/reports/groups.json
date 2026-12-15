@@ -1,0 +1,242 @@
+{
+  "boundaries": {
+    "accepted": 8916,
+    "rejected": 4990
+  },
+  "examples": [
+    {
+      "barycenters": 2,
+      "bits": 1,
+      "blocks": [],
+      "dimension": 1,
+      "factors": {}
+    },
+    {
+      "barycenters": 0,
+      "bits": 2,
+      "blocks": [],
+      "dimension": 3,
+      "factors": {
+        "180": 1
+      }
+    },
+    {
+      "barycenters": 0,
+      "bits": 0,
+      "blocks": [
+        9
+      ],
+      "dimension": 8,
+      "factors": {
+        "3": 1,
+        "6": 1,
+        "12": 1,
+        "360": 1,
+        "3600": 1
+      }
+    },
+    {
+      "barycenters": 3003,
+      "bits": 0,
+      "blocks": [
+        9
+      ],
+      "dimension": 8,
+      "factors": {
+        "3": 1,
+        "6": 4
+      }
+    },
+    {
+      "barycenters": 74613,
+      "bits": 1,
+      "blocks": [
+        9
+      ],
+      "dimension": 16,
+      "factors": {
+        "3": 1,
+        "6": 11
+      }
+    },
+    {
+      "barycenters": 100947,
+      "bits": 1,
+      "blocks": [
+        9
+      ],
+      "dimension": 17,
+      "factors": {
+        "3": 1,
+        "6": 12
+      }
+    },
+    {
+      "barycenters": 134596,
+      "bits": 0,
+      "blocks": [
+        20
+      ],
+      "dimension": 18,
+      "factors": {
+        "3": 1,
+        "6": 13
+      }
+    },
+    {
+      "barycenters": 177100,
+      "bits": 0,
+      "blocks": [
+        20
+      ],
+      "dimension": 19,
+      "factors": {
+        "3": 1,
+        "6": 14
+      }
+    },
+    {
+      "barycenters": 0,
+      "bits": 2,
+      "blocks": [
+        9
+      ],
+      "dimension": 35,
+      "factors": {
+        "3": 1,
+        "6": 29
+      }
+    },
+    {
+      "barycenters": 0,
+      "bits": 1,
+      "blocks": [
+        20
+      ],
+      "dimension": 36,
+      "factors": {
+        "3": 1,
+        "6": 30
+      }
+    },
+    {
+      "barycenters": 0,
+      "bits": 1,
+      "blocks": [
+        20
+      ],
+      "dimension": 37,
+      "factors": {
+        "3": 1,
+        "6": 31
+      }
+    },
+    {
+      "barycenters": 0,
+      "bits": 1,
+      "blocks": [
+        20
+      ],
+      "dimension": 38,
+      "factors": {
+        "3": 1,
+        "6": 32
+      }
+    },
+    {
+      "barycenters": 0,
+      "bits": 1,
+      "blocks": [
+        20
+      ],
+      "dimension": 39,
+      "factors": {
+        "3": 1,
+        "6": 33
+      }
+    },
+    {
+      "barycenters": 0,
+      "bits": 0,
+      "blocks": [
+        42
+      ],
+      "dimension": 40,
+      "factors": {
+        "3": 1,
+        "6": 34
+      }
+    },
+    {
+      "barycenters": 0,
+      "bits": 0,
+      "blocks": [
+        42
+      ],
+      "dimension": 41,
+      "factors": {
+        "3": 1,
+        "6": 35
+      }
+    },
+    {
+      "barycenters": 0,
+      "bits": 1,
+      "blocks": [
+        42
+      ],
+      "dimension": 80,
+      "factors": {
+        "3": 2,
+        "6": 72
+      }
+    },
+    {
+      "barycenters": 0,
+      "bits": 0,
+      "blocks": [
+        96
+      ],
+      "dimension": 95,
+      "factors": {
+        "3": 1,
+        "6": 88
+      }
+    },
+    {
+      "barycenters": 0,
+      "bits": 0,
+      "blocks": [
+        20,
+        20
+      ],
+      "dimension": 384,
+      "factors": {
+        "3": 2,
+        "6": 374
+      }
+    }
+  ],
+  "local": {
+    "9": {
+      "excluded": 17,
+      "half_tag": 1,
+      "singletons": 9
+    },
+    "20": {
+      "excluded": 50,
+      "half_tag": 2,
+      "singletons": 20
+    },
+    "42": {
+      "excluded": 76,
+      "half_tag": 4,
+      "singletons": 42
+    },
+    "96": {
+      "excluded": 252,
+      "half_tag": 16,
+      "singletons": 96
+    }
+  }
+}

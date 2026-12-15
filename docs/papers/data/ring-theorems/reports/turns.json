@@ -1,0 +1,72 @@
+[
+  {
+    "k": 0,
+    "n_carbons": 795,
+    "n_assigned": 263,
+    "collision": [
+      20,
+      244
+    ],
+    "disjoint_repairs": 1,
+    "changed_per_repair": [
+      51
+    ],
+    "min_nonbonded_squared": 1
+  },
+  {
+    "k": 1,
+    "n_carbons": 1191,
+    "n_assigned": 395,
+    "collision": [
+      30,
+      366
+    ],
+    "disjoint_repairs": 2,
+    "changed_per_repair": [
+      51
+    ],
+    "min_nonbonded_squared": 1
+  },
+  {
+    "k": 5,
+    "n_carbons": 2775,
+    "n_assigned": 923,
+    "collision": [
+      70,
+      854
+    ],
+    "disjoint_repairs": 6,
+    "changed_per_repair": [
+      51
+    ],
+    "min_nonbonded_squared": 1
+  },
+  {
+    "k": 10,
+    "n_carbons": 4755,
+    "n_assigned": 1583,
+    "collision": [
+      120,
+      1464
+    ],
+    "disjoint_repairs": 11,
+    "changed_per_repair": [
+      51
+    ],
+    "min_nonbonded_squared": 1
+  },
+  {
+    "k": 20,
+    "n_carbons": 8715,
+    "n_assigned": 2903,
+    "collision": [
+      220,
+      2684
+    ],
+    "disjoint_repairs": 21,
+    "changed_per_repair": [
+      51
+    ],
+    "min_nonbonded_squared": 1
+  }
+]

@@ -1,0 +1,333 @@
+{
+  "base_five_groups": 5,
+  "cases": [
+    {
+      "binary_rank": 7,
+      "complement": {
+        "binary_dimension": 7,
+        "real_rank": 8
+      },
+      "components": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "edges": 5,
+      "exhaustive": {
+        "joint_lifts_per_word": 2,
+        "kernel_signs": 128,
+        "kernel_span_signs": 256,
+        "new_absolute_dots": {
+          "0": 22,
+          "4": 6
+        },
+        "old_absolute_dots": {
+          "0": 18,
+          "4": 10
+        },
+        "signs_in_span": 16,
+        "witness": [
+          1,
+          3,
+          2,
+          3,
+          2,
+          3,
+          -2,
+          -1,
+          1,
+          2,
+          1,
+          2
+        ],
+        "witness_sum": 17,
+        "words_per_reading": 512
+      },
+      "h": 4,
+      "rank_gap": 1,
+      "real_rank": 8,
+      "witness_sum": 17
+    },
+    {
+      "binary_rank": 7,
+      "complement": {
+        "binary_dimension": 11,
+        "real_rank": 14
+      },
+      "components": [
+        [
+          4,
+          4
+        ]
+      ],
+      "edges": 7,
+      "h": 4,
+      "rank_gap": 1,
+      "real_rank": 8,
+      "witness_sum": 27
+    },
+    {
+      "binary_rank": 15,
+      "complement": {
+        "binary_dimension": 22,
+        "real_rank": 26
+      },
+      "components": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "edges": 13,
+      "h": 8,
+      "rank_gap": 1,
+      "real_rank": 16,
+      "witness_sum": 69
+    },
+    {
+      "binary_rank": 15,
+      "complement": {
+        "binary_dimension": 26,
+        "real_rank": 30
+      },
+      "components": [
+        [
+          8,
+          8
+        ]
+      ],
+      "edges": 15,
+      "h": 8,
+      "rank_gap": 1,
+      "real_rank": 16,
+      "witness_sum": 91
+    },
+    {
+      "binary_rank": 31,
+      "complement": {
+        "binary_dimension": 53,
+        "real_rank": 58
+      },
+      "components": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "edges": 29,
+      "h": 16,
+      "rank_gap": 1,
+      "real_rank": 32,
+      "witness_sum": 269
+    },
+    {
+      "binary_rank": 31,
+      "complement": {
+        "binary_dimension": 57,
+        "real_rank": 62
+      },
+      "components": [
+        [
+          16,
+          16
+        ]
+      ],
+      "edges": 31,
+      "h": 16,
+      "rank_gap": 1,
+      "real_rank": 32,
+      "witness_sum": 315
+    },
+    {
+      "binary_rank": 63,
+      "complement": {
+        "binary_dimension": 116,
+        "real_rank": 122
+      },
+      "components": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          29,
+          29
+        ]
+      ],
+      "edges": 61,
+      "h": 32,
+      "rank_gap": 1,
+      "real_rank": 64,
+      "witness_sum": 1053
+    },
+    {
+      "binary_rank": 63,
+      "complement": {
+        "binary_dimension": 120,
+        "real_rank": 126
+      },
+      "components": [
+        [
+          32,
+          32
+        ]
+      ],
+      "edges": 63,
+      "h": 32,
+      "rank_gap": 1,
+      "real_rank": 64,
+      "witness_sum": 1147
+    },
+    {
+      "binary_rank": 103,
+      "complement": {
+        "binary_dimension": 195,
+        "real_rank": 202
+      },
+      "components": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "edges": 101,
+      "h": 64,
+      "rank_gap": 25,
+      "real_rank": 128,
+      "witness_sum": 3437
+    }
+  ]
+}
