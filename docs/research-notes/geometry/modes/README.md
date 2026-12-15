@@ -9,6 +9,23 @@ Two ideal rings share all 1,656,360 unordered triangle shapes, including hydroge
 - [Every triangle agrees, but only one ring is chiral](ring-triangles.md)
 - [The same distance apart, with different numbers of hydrogen assignments](universal-gauge-ideal.md)
 
+## Reconstructing a ring from 216 points
+
+**The order of the atoms is irrelevant. Which distances meet at an atom matters.** For the supplied twelve-cell C₇₂H₁₄₄ model, Lean proves that six pooled counts and one bit from a proximity graph recover exactly one of 122 classes. The decoder takes no cell numbers, atom types or bond list. It works for all 4,096 words with independent errors up to 0.000100 Å in each Cartesian component in the model frame.
+
+Consider representatives 83 and 139. Both give the six counts (6, 6, 6, 6, 6, 4). Join distinct atoms less than 27.67463 Å apart. Count the edges between atoms with 192 and 183 neighbors. The counts are **112 and 114**. Halving and retaining parity gives **0 and 1**. The [other three ties](#one-extra-bit-is-both-necessary-and-sufficient) split by the very same rule.
+
+| Lean result | What the proof establishes |
+|---|---|
+| [`degree_eq`, `high_eq`, `low_eq`](../../../../TetraStereo/Combinatorics/UniversalModeLiftDegrees.lean) | The measured degree of each point and the two relevant degree classes follow from the nearby sign comparisons used by the formulas. |
+| [`graph_balance`](../../../../TetraStereo/Combinatorics/UniversalModeLiftGraph.lean) | The edge count plus the exclusions at offsets 5, 6 and 7 equals the product of the two class sizes. |
+| [`graph_count_eq`, `bit_from_atoms`, `reconstruction`](../../../../TetraStereo/Combinatorics/UniversalModeLiftDecoder.lean) | The full count equals `edgeCount` before extracting the bit. Two independently perturbed frames agree on the six counts and the bit exactly when their canonical words agree. |
+| [`unlabelled_readout`, `atom_readout`](../../../../TetraStereo/Combinatorics/UniversalModeLiftReadout.lean) | Filtering the 122 representatives returns the singleton `[canonical w]` from the squared-distance matrix or the points, in any order. |
+
+The matrix may use arbitrary labels so long as its entries agree with the distances of a fitting frame after some bijection. That bijection occurs only in the hypothesis. A bag of distances loses the shared endpoints needed to compute degrees. Under the model promise, the decoder needs no search for an alignment. It identifies a word up to cyclic shifts, reversal and simultaneous sign change. It does not test whether a sample belongs to the family, distinguish mirror partners or establish chemical stability.
+
+For the full replay follow [the bounded build instructions](../../../../BUILDING.md) with `TetraStereo.Combinatorics.UniversalModeLiftReadout`. The functions compare exact real numbers. The proof gives no guarantee about rounding in an implementation.
+
 ## Recovering a ring profile from perturbed atomic coordinates
 
 **Six distance windows recover all six disagreement counts.** This is a real-coordinate theorem for the supplied twelve-cell, 216-site model. Every Cartesian coordinate of every site may change independently by up to **0.000100 Å** in the model frame. These are deterministic bounds on the model. They do not imply experimental precision or stability.
@@ -51,7 +68,7 @@ The new Lean sources are in the repository, outside the earlier ZIP. Use the [bo
 
 ## One extra bit is both necessary and sufficient
 
-In the exact ideal ring, join every pair of atoms closer than 27.67463 Å. These are proximity edges, independent of chemical bonding. Count the edges with one endpoint of degree 183 and the other of degree 192. Call this number E. Keep only the second least significant bit, ⌊E/2⌋ mod 2.
+In a fitting frame, join each pair of distinct atoms closer than 27.67463 Å. These are proximity edges, independent of chemical bonding. Count the edges with one endpoint of degree 183 and the other of degree 192. Call this number E. Keep only the second least significant bit, ⌊E/2⌋ mod 2.
 
 | Pair | E in the two models | Extra bit |
 |---|---|---|
@@ -64,7 +81,7 @@ In the exact ideal ring, join every pair of atoms closer than 27.67463 Å. These
 
 **Connecting the arithmetic expression to the graph.** At each of the twelve cells, use the role order in [cell](../../../../tools/ring_triangle_audit.py). In the code below, P marks degree 192 at role 2. Masks A, B and C mark degree 183 at roles (9, 13), (16, 17) and 11, respectively. Start with all possible pairs of these degrees. Their only exclusions occur at cell offsets 5, 6 and 7. The bits in each mask let one intersection count all twelve origins at once.
 
-The arithmetic theorem is kernel checked. The equality with the graph count is a separate exact finite calculation against the [distance templates](../../../../tools/ring_path_count_audit.py). The threshold and degree pair were chosen using the data. No robustness to measurement error is assumed.
+[Lean proves this equality for the entire error range](../../../../TetraStereo/Combinatorics/UniversalModeLiftDecoder.lean). The threshold and degree pair were chosen using the data. The following ideal [distance-template calculation](../../../../tools/ring_path_count_audit.py) supplies an independent finite cross-check.
 
 <details>
 <summary>Check the distance bins and every graph count with Python 3.11 or later</summary>
