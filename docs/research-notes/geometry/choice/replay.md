@@ -1,6 +1,6 @@
 # Replay guide · When three dimensions determine a missing distance
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-choice.zip) · [Study](README.md) · Run commands from the extracted ZIP.
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-choice.zip) · [Study](README.md) · Run commands from the extracted ZIP.
 
 Read the [research note](README.md) and [Lean entry point](../../../../TetraStereo/Combinatorics/UniversalChoiceResults.lean). The decisive six-site calculation is [here](../../../../TetraStereo/Combinatorics/UniversalChoiceProbeSharp.lean). A fourth dimension changes the answer as proved [here](../../../../TetraStereo/Combinatorics/UniversalChoiceProbeDual.lean).
 

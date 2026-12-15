@@ -1,6 +1,6 @@
 # Replay guide · When do local ring geometries fit one structure?
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-atlas.zip) · [Study](README.md) · Run commands from the extracted ZIP.
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-atlas.zip) · [Study](README.md) · Run commands from the extracted ZIP.
 
 Read the [research note](README.md) and [Lean entry point](../../../../TetraStereo/Combinatorics/UniversalAtlasResults.lean). The five-site criterion concerns one common completed table and one set of orientation signs. The general solver can require real elimination.
 

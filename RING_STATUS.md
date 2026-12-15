@@ -8,8 +8,10 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 ## What exact geometry can recover
 
-The [ten geometry studies](docs/research-notes/geometry/) give reproducible tests for shared coordinates, continuous motion, distances and atom correspondence. They contribute 759 additional Lean modules. Their ten proof entry points contain 865 kernel-authority assertions, including repeated references. This counts checks in the archived sources. It does not count distinct discoveries.
+The [eighteen geometry studies](docs/research-notes/geometry/) give reproducible tests for shared coordinates, continuous motion, distances, atom correspondence and design. The first ten added 759 Lean modules. Eight more add 432. The eighteen proof entry points contain 1,088 kernel-authority assertions, including repeated references. This counts checks in the archived sources. It does not count distinct discoveries.
 
+- [Every triangle can agree](docs/research-notes/geometry/modes/ring-triangles.md) in two ideal ring geometries even when only one is chiral. The computation pools the three side lengths of each triangle and discards its atom labels.
+- [One missed length](docs/research-notes/geometry/guard/) can defeat an entire rational sweep of a prescribed interval. The counterexample requires a strict local angle test in the specified geometric model.
 - [Six sites](docs/research-notes/geometry/choice/) give a distance forced by the dimension. If each measured squared distance is within ε of its target, any fixed factor greater than 11 bounds the missing square’s error in units of ε on a sufficiently small interval. The factor 11 has no such interval.
 - [A 72-carbon ring](docs/research-notes/geometry/path/) shows how individually unique local matches can be incompatible. [Counting best assignments](docs/research-notes/geometry/gauge/) gives an exact four-query identification procedure for the specified reflection classes. The geometric premises and finite search have separate arithmetic replays.
 - [The strip example](docs/research-notes/geometry/cages/) includes formal counts and a [separate executable regression file](TetraStereo/Combinatorics/HexagonCageReplay.lean). Archived build logs retain the cache warnings. Clean compilation against pristine dependencies remains a separate check.
@@ -1328,8 +1330,8 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 5,849 maintained Lean modules.
-The original umbrella brings the package total to 5,850 Lean files. The validation drivers
+The [module inventory](source-modules.json) contains all 6,281 maintained Lean modules.
+The original umbrella brings the package total to 6,282 Lean files. The validation drivers
 are counted separately.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

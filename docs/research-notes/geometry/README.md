@@ -4,10 +4,18 @@ Imagine comparing two structures. You may swap the names of the two hydrogens on
 
 [**Try the 72-carbon decoder**](https://www.graviterra.org/stereolib#sl-counts) · [Read the geometric derivation](gauge/ideal.md) · [Start with a six-site example](choice/) · [Research library](../)
 
-## Ten studies and their evidence
+## Eighteen studies and their evidence
 
 | Question | Result and assumptions | Reproduce |
 | --- | --- | --- |
+| [**Which tests certify closure throughout an interval?**](guard/) | In a labelled cube, a strict local angle test excludes one interior bond length. Every rational length in the specified interval passes. | [Guide](guard/replay.md) · [ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-guard.zip) |
+| [**Can every rational length test pass?**](design/) | A three-length design permits its requested Z reading everywhere in a closed box except at one point with an irrational coordinate. | [Guide](design/replay.md) · [ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-design.zip) |
+| [**What can a complete E/Z table recover?**](binary/) | In the signed-jump model, the complete feasibility table determines the signed counts. Counts on the intact graph can still hide differences after deletion. | [Guide](binary/replay.md) · [ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-binary.zip) |
+| [**What changes when all fifteen sites need room?**](packing/) | Extending unit clearance from six junctions to all fifteen sites raises the minimum cosine error for nine bridge bends from about 0.028472 to 0.060286. | [Guide](packing/replay.md) · [ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-packing.zip) |
+| [**How much room do six junctions need?**](hinges/) | Nine unit-arm bridges permit unit separation between six junctions at a sharp cosine error of about 0.028472. | [Guide](hinges/replay.md) · [ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-hinges.zip) |
+| [**Can every triangle agree while chirality changes?**](modes/) | Two ideal rings share all 1,656,360 unordered triangle shapes, including hydrogens. Only one is chiral. | [Guide](modes/replay.md) · [ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-modes.zip) |
+| [**Can three distances identify a chair?**](noise/) | In an equilateral, equiangular six-ring with bond angles above 60°, three opposite squared distances fix all fifteen pair distances unless the three coincide. | [Guide](noise/replay.md) · [ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-noise.zip) |
+| [**How much must one arm remember?**](orbits/) | One five-site ring has two chiral path components, yet an exact one-way closure test requires a continuum of distinct messages. | [Guide](orbits/replay.md) · [ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-orbits.zip) |
 | [**What does three-dimensional space force?**](choice/) | Twelve squared distances force a thirteenth to equal 2. With a fourth dimension, distinct sites and the same inputs, any positive value through 4 works. | [Guide](choice/replay.md) · [ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-choice.zip) |
 | [**What if the best error always ties?**](gauge/) | For distinct classes at radius eight, squared-distance comparisons give 97 optimal assignment counts. Four adaptive comparisons identify any of 2,048 classes. Three can fail. | [Guide](gauge/replay.md) · [ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-gauge.zip) |
 | [**Can every window have a unique match and still disagree?**](path/) | On one 72-carbon example all 72 maximal five-bond windows have unique hydrogen matches. Four shorter observations rule out any global assignment. | [Guide](path/replay.md) · [ZIP](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-path.zip) |
@@ -23,7 +31,22 @@ The expanded [strip paper](cages/cages-note.pdf) accompanies the exact 21-carbon
 
 ## What was checked
 
-These ten entry files contain **865 kernel-authority checks**, counting repeated assertions. Check the named Lean statements for assumptions. Mathematical arguments in the notes, finite searches, numerical simulations and interactive illustrations have different scopes. For example, [the decoder](gauge/) combines formal reductions with exact computations for the chosen geometry. Rounding can destroy ties. Its counts have no assumed laboratory readout.
+These eighteen entry files contain **1,088 kernel-authority checks**, counting repeated assertions. Check the named Lean statements for assumptions. Mathematical arguments in the notes, finite searches, numerical simulations and interactive illustrations have different scopes. For example, [the decoder](gauge/) combines formal reductions with exact computations for the chosen geometry. Rounding can destroy ties. Its counts have no assumed laboratory readout.
+
+### Eight more proof entry points
+
+These eight files add 223 checks to the 865 in the first ten. The table counts `assert_kernel_only` commands in the named entry files. Read the linked notes for the distinction between the formal statements and worked examples.
+
+| Study | Lean entry | Checks |
+| --- | --- | ---: |
+| [How much must one arm remember?](orbits/) | [UniversalOrbitResults](../../../TetraStereo/Combinatorics/UniversalOrbitResults.lean) | 30 |
+| [Can three distances identify a chair?](noise/) | [UniversalNoiseResults](../../../TetraStereo/Combinatorics/UniversalNoiseResults.lean) | 22 |
+| [Can every triangle agree while chirality changes?](modes/) | [UniversalModeResults](../../../TetraStereo/Combinatorics/UniversalModeResults.lean) | 30 |
+| [How much room do six junctions need?](hinges/) | [UniversalHingeResults](../../../TetraStereo/Combinatorics/UniversalHingeResults.lean) | 31 |
+| [What changes when all fifteen sites need room?](packing/) | [UniversalPackingResults](../../../TetraStereo/Combinatorics/UniversalPackingResults.lean) | 31 |
+| [What can a complete E/Z table recover?](binary/) | [UniversalBinaryResults](../../../TetraStereo/Combinatorics/UniversalBinaryResults.lean) | 31 |
+| [Can every rational length test pass?](design/) | [UniversalDesignResults](../../../TetraStereo/Combinatorics/UniversalDesignResults.lean) | 20 |
+| [Which tests certify closure throughout an interval?](guard/) | [UniversalGuardResults](../../../TetraStereo/Combinatorics/UniversalGuardResults.lean) | 28 |
 
 Each public ZIP has an internal SHA-256 manifest. [Verify the downloads](../packages/SHA256SUMS) before extracting. The saved builds used the development checkout and its dependency cache. Read the [resource limits](../../../BUILDING.md) before considering any Lean replay.
 

@@ -1,6 +1,6 @@
 # How many distances determine a ring system?
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-plane.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalPlaneResults.lean)
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-plane.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalPlaneResults.lean)
 
 Research note · TetraStereo · 15 December 2026
 

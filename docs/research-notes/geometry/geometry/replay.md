@@ -1,6 +1,6 @@
 # Replay guide · One geometry for every ring
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-geometry.zip) · [Study](README.md) · Run commands from the extracted ZIP.
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-geometry.zip) · [Study](README.md) · Run commands from the extracted ZIP.
 
 Read the [research note](README.md) or start at [UniversalResults.lean](../../../../TetraStereo/Combinatorics/UniversalResults.lean). The 134 selected project modules are included by stable import path. The archive also contains the associated [three-bridge drawing](overlap.html), original signed-step derivation (`docs/papers/ring-motion-manuscript/overlap-alkene.tex` in the ZIP) and the [C₁₄H₂₈ example](cyclotetradecane.sdf).
 

@@ -1,6 +1,6 @@
 # Replay guide · When the error forgets the ring, count the assignments
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-gauge.zip) · [Study](README.md) · Run commands from the extracted ZIP.
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-gauge.zip) · [Study](README.md) · Run commands from the extracted ZIP.
 
 Open the [offline decoder](universal-gauge.html) in a browser. Read the [research note](README.md), the [ideal coordinate calculation](ideal.md) and the [Lean entry point](../../../../TetraStereo/Combinatorics/UniversalGaugeResults.lean).
 

@@ -1,6 +1,6 @@
 # When every small set of ring orientations fits
 
-[All ten studies](../) · [Download the ZIP](../../packages/cage-proofs.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/HexagonCageResults.lean)
+[Geometry studies](../) · [Download the ZIP](../../packages/cage-proofs.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/HexagonCageResults.lean)
 
 [Research note](cages-note.pdf) · [Interactive proof](turns.html) · [Eight carbon frameworks](cages.sdf)
 

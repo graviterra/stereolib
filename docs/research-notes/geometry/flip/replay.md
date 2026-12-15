@@ -1,6 +1,6 @@
 # Replay guide · Which ring constraints can hold at the same time?
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-flip.zip) · [Study](README.md) · Run commands from the extracted ZIP.
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-flip.zip) · [Study](README.md) · Run commands from the extracted ZIP.
 
 Start with the [research note](README.md) and the [five-site experiment](shared-face.html). The HTML runs locally. The graph and its controls illustrate the example. The [Lean entry point](../../../../TetraStereo/Combinatorics/UniversalFlipResults.lean) contains the formal checks.
 

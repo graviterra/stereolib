@@ -1,6 +1,6 @@
 # When three dimensions determine a missing distance
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-choice.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalChoiceResults.lean)
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-choice.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalChoiceResults.lean)
 
 TetraStereo research note · 15 December 2026
 

@@ -1,6 +1,6 @@
 # Replay guide · When can a ring change shape?
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-energy.zip) · [Study](README.md) · Run commands from the extracted ZIP.
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-energy.zip) · [Study](README.md) · Run commands from the extracted ZIP.
 
 Open the [interactive four-membered ring](clearance.html) locally or read the [research note](README.md). The interactive case uses exact comparisons in hundredths for the controls. The plotted coordinates and sampled curves are numerical illustrations. The proofs apply at every real threshold.
 

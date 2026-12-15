@@ -1,6 +1,6 @@
 # When can one ring geometry represent every feasible parity pattern?
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-contacts.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalContactResults.lean)
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-contacts.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalContactResults.lean)
 
 Research note · TetraStereo · 15 December 2026
 

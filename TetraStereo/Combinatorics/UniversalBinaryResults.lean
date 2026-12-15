@@ -1,0 +1,49 @@
+import TetraStereo.Combinatorics.UniversalBinaryRecord
+import TetraStereo.Combinatorics.UniversalBinaryExample
+import TetraStereo.Combinatorics.UniversalBinaryStress
+import TetraStereo.Combinatorics.UniversalBinaryStressCircuit
+import TetraStereo.Combinatorics.UniversalBinaryTetraAngle
+
+/-!
+# Uniform decisions, one selected drawing, and stability of every order
+
+The online theorem is a gate count on encoded input after projection.
+Precomputing the program and producing a finite root record are separate
+computations. The order and angle theorems describe independent Euclidean
+site shifts of a supplied graph. These shifts can change bond lengths.
+-/
+namespace TetraStereo.Combinatorics.Universal.Binary
+open HexagonCage.Runtime UniversalStereo HexagonStrip
+
+assert_kernel_only in_table
+assert_kernel_only table_length
+assert_kernel_only buckets_iff
+assert_kernel_only universal_iff
+assert_kernel_only precompute_spec
+assert_kernel_only bankIndexed_spec
+assert_kernel_only gates_bound
+assert_kernel_only total_bound
+assert_kernel_only answer_spec
+assert_kernel_only all_graphs
+assert_kernel_only Select.select_iff
+assert_kernel_only Select.same_point
+assert_kernel_only one_drawing
+assert_kernel_only ask_spec
+assert_kernel_only determines
+assert_kernel_only record_price
+assert_kernel_only joint_result
+assert_kernel_only Demo.three_answers
+assert_kernel_only Demo.same_cost
+assert_kernel_only Stress.robust_iff_rational
+assert_kernel_only Stress.stable_iff_circuit
+assert_kernel_only Stress.circuit_steps
+assert_kernel_only Radius.open_iff
+assert_kernel_only Radius.closed_iff
+assert_kernel_only Radius.orders_iff
+assert_kernel_only Radius.spare_iff
+assert_kernel_only Radius.orders_iff_loads
+assert_kernel_only Tetra.Ideal.loads_iff
+assert_kernel_only Tetra.Ideal.orders_iff
+assert_kernel_only Tetra.Ideal.angle_iff
+assert_kernel_only Tetra.Ideal.window
+end TetraStereo.Combinatorics.Universal.Binary

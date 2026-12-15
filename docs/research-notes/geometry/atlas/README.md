@@ -1,6 +1,6 @@
 # When do local ring geometries fit one structure?
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-atlas.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalAtlasResults.lean)
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-atlas.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalAtlasResults.lean)
 
 Research note · TetraStereo · 15 December 2026
 

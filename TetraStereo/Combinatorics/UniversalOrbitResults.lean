@@ -1,0 +1,58 @@
+import TetraStereo.Combinatorics.UniversalOrbitAnchorLower
+import TetraStereo.Combinatorics.UniversalOrbitFingerprintCompact
+import TetraStereo.Combinatorics.UniversalOrbitGeometrySignCertificate
+import TetraStereo.Combinatorics.UniversalOrbitGeometrySignCost
+import TetraStereo.Combinatorics.UniversalOrbitHingeClearance
+import TetraStereo.Combinatorics.UniversalOrbitHingeFourPair
+import TetraStereo.Combinatorics.UniversalOrbitPermCountPopulations
+import TetraStereo.Combinatorics.UniversalOrbitPermMirrorQuery
+import TetraStereo.Combinatorics.UniversalOrbitPermSize
+import TetraStereo.Combinatorics.UniversalOrbitTensorMotion
+import TetraStereo.Combinatorics.UniversalOrbitTensorSignsField
+import TetraStereo.Combinatorics.UniversalOrbitTensorSignsParity
+import TetraStereo.Combinatorics.UniversalOrbitTensorSummary
+import TetraStereo.Combinatorics.UniversalOrbitTensorHalfOpen
+
+/-!
+# Shape, handedness and continuation tests for finite real constraints
+
+Entry point for the development notes universal-orbits.md and
+continuation-rank.md. The inputs are finite descriptions over rational
+polynomials. Costs count the stated arithmetic and syntax operations.
+Chemical adequacy of the input, experimental conditions and bit costs
+are separate questions. Anchor.height_sphere has explicit hypotheses.
+-/
+namespace TetraStereo.Combinatorics.Universal.Choice.Orbit
+
+assert_kernel_only countM_spec
+assert_kernel_only countPairsM_spec
+assert_kernel_only countOutcomeM_spec
+assert_kernel_only Mirror.sheet_criterion
+assert_kernel_only Mirror.Graph.report_some
+assert_kernel_only Mirror.Graph.Arithmetic.fastM_spec
+assert_kernel_only Fingerprint.vectorM_spec
+assert_kernel_only Anchor.height_sphere
+assert_kernel_only Hinge.gap
+assert_kernel_only Hinge.same_ring
+assert_kernel_only Hinge.two_components
+assert_kernel_only Hinge.sign_switch
+assert_kernel_only Hinge.Four.threshold
+assert_kernel_only Hinge.Four.supports_two
+assert_kernel_only Mirror.Graph.apart_rank
+assert_kernel_only Mirror.Graph.Parity.triene
+assert_kernel_only Cut.rank_eq
+assert_kernel_only Cut.infinite_rank
+assert_kernel_only Cut.program_rank
+assert_kernel_only Cut.programM_spec
+assert_kernel_only Cut.programM_partition
+assert_kernel_only Cut.Pentagon.Window.transition
+assert_kernel_only Cut.Pentagon.unit_rational_rank
+assert_kernel_only Cut.Pentagon.one_ring
+assert_kernel_only Cut.Pentagon.one_component
+assert_kernel_only Cut.Pentagon.Spatial.gap
+assert_kernel_only Cut.Pentagon.Window.both_answers
+assert_kernel_only Cut.Pentagon.Window.transcript_bound
+assert_kernel_only Cut.Pentagon.geometric_transition
+assert_kernel_only Cut.Pentagon.half_open
+
+end TetraStereo.Combinatorics.Universal.Choice.Orbit

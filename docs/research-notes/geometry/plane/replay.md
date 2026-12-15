@@ -1,6 +1,6 @@
 # Replay guide · How many distances determine a ring system?
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-plane.zip) · [Study](README.md) · Run commands from the extracted ZIP.
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-plane.zip) · [Study](README.md) · Run commands from the extracted ZIP.
 
 Start with the [research note](README.md) and the [Lean entry point](../../../../TetraStereo/Combinatorics/UniversalPlaneResults.lean). For a feasible labelled framework with three noncollinear complete rows, the graph of the off-plane profiles determines the ambiguity. Additional sites with just three readings to other sites can encode a different problem. The note details the assumptions and the origin of all eleven fixtures.
 

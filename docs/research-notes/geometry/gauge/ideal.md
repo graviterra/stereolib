@@ -1,6 +1,6 @@
 # The same distance apart, with different numbers of hydrogen assignments
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-gauge.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalGaugeResults.lean)
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-gauge.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalGaugeResults.lean)
 
 In one ideal 72-carbon cycle, the 4,096 choices of twelve lift signs fall into **2,048 classes up to reversal of every sign**. At each fixed graph radius of at least three, every two different classes have the same minimum worst discrepancy, even when the hydrogens on each carbon can exchange labels. At radius eight, two comparisons with the same optimal squared-distance error can have 68,719,476,736 and 512,000,000,000 optimal assignments.
 

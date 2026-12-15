@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How far apart can six junctions sit? · TetraStereo</title>
+<style>
+:root{--paper:#f6f5f0;--ink:#162f43;--line:#d1dbd9;--quiet:#536978;--sea:#007767;--blue:#435aaa;--fire:#b33c18}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,93%);margin:auto;padding:26px 0}
+header,.row,.tools,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,.kicker{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+header{border-bottom:1px solid #bccbc9;padding-bottom:13px;color:var(--sea)}
+header span+span{color:var(--ink)}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:0;line-height:1.12}
+h1{font-size:clamp(36px,4.1vw,58px);letter-spacing:-.035em;margin:23px 0 10px}
+h2{font-size:27px;letter-spacing:-.025em}
+p{margin:0}
+.intro{max-width:950px;font-size:17px;margin-bottom:21px}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:18px}
+article{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:21px}
+button{font:600 13px system-ui;color:var(--ink);background:white;border:1px solid #bfcdce;cursor:pointer;border-radius:7px;padding:9px 12px}
+button:hover{background:#edf2ef}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid #c96635;outline-offset:3px}
+.switch,.marks{display:flex;gap:6px}
+#model{display:block;width:100%;cursor:grab;touch-action:none;user-select:none;aspect-ratio:520/360}
+#model:active{cursor:grabbing}
+svg text{font:600 14px system-ui;fill:var(--ink)}
+.legend{justify-content:center;gap:17px;font-size:13px}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sea);margin-right:6px}
+.legend span:nth-child(2):before{background:var(--blue)}
+.legend span:nth-child(3):before{background:var(--fire);width:18px;height:3px;vertical-align:middle}
+.foot{font-size:13px;color:var(--quiet);margin-top:12px}
+#hint{text-align:center}
+#readout{margin-top:17px;border-top:1px solid var(--line);padding-top:13px}
+.num{font:400 32px/1.1 Georgia,serif;letter-spacing:-.02em}
+#delta{color:var(--sea)}
+input{width:100%;margin:14px 0 9px;accent-color:var(--sea);cursor:pointer}
+.marks{justify-content:space-between;flex-wrap:wrap}
+.marks button{font-size:12px;padding:6px 10px}
+#chart{display:block;width:100%;margin:8px 0;cursor:crosshair;touch-action:pan-y}
+#chart text{font:13px ui-monospace,monospace}
+.panel{padding:15px;background:#eef5f2;border-radius:10px;border-left:3px solid var(--sea)}
+#formula{font:22px/1.4 Georgia,serif;margin:4px 0 5px}
+#note{font-size:14px;min-height:3em}
+#peak{font-weight:700}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-top:24px;border-top:1px solid #bccbc9;padding-top:20px}
+.explain p{font-size:15px;margin-top:8px}
+@media(max-width:880px){.grid,.explain{grid-template-columns:1fr}.explain{gap:16px}article{padding:16px}.intro{font-size:16px}.grid{gap:13px}}
+@media(max-width:440px){.legend{gap:8px;font-size:12px}.switch button,.marks button,button{padding:7px}.marks button{font-size:11px}article{padding:13px}.num{font-size:27px}header{font-size:11px}}
+</style>
+</head>
+<body><main>
+<header><span>TetraStereo &nbsp;/&nbsp; Ring geometry</span><span>K₃,₃ &nbsp;·&nbsp; Unit bonds</span></header>
+<h1>How far apart can six junctions sit?</h1>
+<p class="intro">Each green junction connects to every blue junction through a separate bridge atom. Let all nine bridge angles vary a little around the tetrahedral angle. How large can the shortest distance <i>c</i> between any two junctions become?</p>
+<div class="grid">
+<article>
+<div class="tools"><div class="switch">
+<button id="spans" aria-pressed="true">9 spans</button>
+<button id="bonds" aria-pressed="false">18 bonds</button></div>
+<button id="reset">Reset view</button></div>
+<svg id="model" viewBox="0 0 520 360" tabindex="0" role="img" aria-label="Six junctions on perpendicular arcs. Drag or use the arrow keys to rotate."></svg>
+<div class="legend"><span>Triple A</span><span>Triple B</span><span id="pair">One closest pair</span></div>
+<p id="hint" class="foot">Drag to rotate or use the arrow keys. Dashed spans join bridge endpoints.</p>
+<div id="readout" class="row" aria-live="polite"></div>
+</article>
+<article>
+<div class="row"><label for="slider"><strong>Cosine tolerance</strong> &nbsp;δ</label><output id="delta" for="slider" class="num"></output></div>
+<input type="range" id="slider" min="0" max="0.72" step="any" value="0.05">
+<div class="marks">
+<button data-d="0">Zero</button><button data-d="0.028472005343861184" title="One bond length">c = 1</button><button data-d="0.05">0.05</button>
+<button data-d="0.19047619047619047">4/21</button>
+<button data-d="0.6666666666666666">2/3</button>
+<button data-d="0.72">0.72</button>
+</div>
+<svg id="chart" viewBox="0 0 470 208" role="img" aria-label="Exact bound for squared clearance versus cosine tolerance. Increasing curved branch to 4/21, straight branch up to 2/3, then an unattained limit of 3."></svg>
+<div class="panel"><div class="row"><span class="kicker" id="regime"></span><span id="peak"></span></div>
+<p id="formula"></p><p id="note"></p></div>
+</article>
+</div>
+<div class="explain">
+<section><h2>What changes at 4/21?</h2>
+<p>At δ = (√178 − 13)/12, the closest junctions first reach one bond length apart. The two triples sit on perpendicular circular arcs. At first, only neighbors on the same arc are closest. At δ = 4/21, four distances between the arcs join the tie. From there, the best arrangement keeps its shape as it grows.</p></section>
+<section><h2>What does δ measure?</h2>
+<p>Each bridge has two unit bonds meeting at angle θ. Its endpoints are a distance <i>d</i> apart, so cos θ = 1 − <i>d</i>²/2. We require |cos θ + 1/3| ≤ δ. Angles at the six junctions are free. Only their 15 pair distances count toward <i>c</i>.</p></section>
+</div>
+<p class="foot">This geometric model excludes straight bridges. The bridge positions illustrate one choice on each allowed circle. Atomic radii, energies and chemical stability lie outside the model.</p>
+<noscript>Enable JavaScript to explore the figure.</noscript>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const pivot=4/21, cap=2/3, end=0.72;
+const sea="#007767", blue="#435aaa", fire="#b33c18";
+const add=(a,b)=>a.map((x,i)=>x+b[i]);
+const sub=(a,b)=>a.map((x,i)=>x-b[i]);
+const scale=(a,s)=>a.map(x=>x*s);
+const norm=a=>Math.hypot(...a);
+const unit=a=>scale(a,1/norm(a));
+const cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d];
+const fixed=x=>x.toFixed(4);
+const peak=d=>d<=pivot?4*Math.sqrt((8/3+2*d)*d)-4*d:d<cap?3*(8/3+2*d)/4:3;
+
+// Test every pair in space, before projecting. Even isolated parameter
+// values can make a fixed choice of two hinge rotations intersect.
+function separated(sites,links){
+  const edges=links.flatMap(({i,j,m})=>[[sites[i],m],[sites[j],m]]);
+  for(let i=0;i<edges.length;i++)for(let j=0;j<i;j++){
+    const [a,b]=edges[i], [c,e]=edges[j];
+    const normal=cross(sub(b,a),sub(e,c));
+    const measure=a===c||b===e?norm(normal):
+      Math.abs(sub(c,a).reduce((sum,t,k)=>sum+t*normal[k],0));
+    if(!(measure>1e-10))return false;
+  }
+  return true;
+}
+
+// The vertical origin lies halfway between the central sites.
+function geometry(d){
+  const R=Math.sqrt(d<cap?8/3+2*d:3.996);
+  const h=Math.min(2*Math.sqrt(d),R/2);
+  const x=Math.sqrt(2*h*(R-h));
+  const junctions=[[0,0,-R/2],[x,0,h-R/2],[-x,0,h-R/2],
+                   [0,0,R/2],[0,x,R/2-h],[0,-x,R/2-h]];
+  let links=[];
+  for(let trial=0;trial<16;trial++){
+    const candidates=[];
+    for(let i=0;i<3;i++)for(let j=3;j<6;j++){
+      const a=junctions[i], b=junctions[j], axis=sub(b,a);
+      const t=unit(cross(axis,[1,0.41,0.16])), s=unit(cross(axis,t));
+      const angle=0.77+candidates.length*2.399963+trial*(1+candidates.length)*0.031;
+      const dir=add(scale(t,Math.cos(angle)),scale(s,Math.sin(angle)));
+      const m=add(scale(add(a,b),0.5),scale(dir,Math.sqrt(Math.max(0,1-norm(axis)**2/4))));
+      candidates.push({i,j,m});
+    }
+    links=candidates;
+    if(!d||separated(junctions,links))break;
+  }
+  const radius=R-h/2, theta=Math.atan2(x,radius-h);
+  const arcs=[0,1].map(k=>Array.from({length:65},(_,i)=>{
+    const a=(i/32-1)*theta, side=radius*Math.sin(a), z=radius*(1-Math.cos(a))-R/2;
+    return k?[0,side,-z]:[side,0,z];
+  }));
+  return {junctions,links,arcs,c2:2*R*h-h*h,safe:d>0&&separated(junctions,links)};
+}
+let d=0.05, yaw=0.50, tilt=0.28, bonds=false;
+const names=["A₀","A₁","A₂","B₀","B₁","B₂"];
+function renderModel(){
+  const {junctions,links,arcs,safe}=geometry(d);
+  const ext=Math.max(1.03,...junctions.map(norm),...(bonds?links.map(e=>norm(e.m)):[]));
+  const zoom=152/ext;
+  function project([x,y,z]){
+    const a=x*Math.cos(yaw)+y*Math.sin(yaw), b=y*Math.cos(yaw)-x*Math.sin(yaw);
+    return [260+zoom*a,180+zoom*(b*Math.sin(tilt)-z*Math.cos(tilt)),b*Math.cos(tilt)+z*Math.sin(tilt)];
+  }
+  const P=junctions.map(project);
+  const marks=[];
+  function line(a,b,col,width,dash=""){
+    marks.push({depth:(a[2]+b[2])/2,svg:`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="${width}" stroke-dasharray="${dash||"none"}"/>`});
+  }
+  function dot(p,color,r,name){
+    const [x,y,z]=p;
+    marks.push({depth:z+10,svg:`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="white" stroke-width="2"/>${name?`<text x="${x}" y="${y+5}" text-anchor="middle" style="fill:white">${name}</text>`:""}`});
+  }
+  let html="";
+  if(d>0){
+    for(const [k,pts] of arcs.entries()){
+      const path=pts.map(p=>project(p).slice(0,2).join(",")).join(" ");
+      html+=`<polyline points="${path}" stroke="${k?blue:sea}" fill="none" stroke-width="5" opacity=".40"/>`;
+    }
+    for(const {i,j,m} of links){
+      if(bonds&&safe){
+        const mid=project(m);
+        line(P[i],mid,"#5d7480",2.2); line(mid,P[j],"#5d7480",2.2);
+        dot(mid,"#708899",7,"");
+      }else line(P[i],P[j],"#8394a4",1.8,"5 5");
+    }
+    line(P[0],P[1],fire,4);
+    P.forEach((p,i)=>dot(p,i<3?sea:blue,17,names[i]));
+  }else{
+    line(P[0],P[3],"#8394a4",2,"5 5");
+    dot(P[0],sea,20,"3 A");dot(P[3],blue,20,"3 B");
+  }
+  $("model").innerHTML=html+marks.sort((a,b)=>a.depth-b.depth).map(m=>m.svg).join("");
+  $("pair").textContent=d?"Closest pair A₀–A₁":"Collapsed limit";
+  $("hint").textContent=d?"Drag or use arrow keys to rotate. "+(bonds?"Gray dots are bridge atoms.":"Dashed lines span the bridges."):"The limiting drawing merges each triple into one point.";
+  if(d&&bonds&&!safe)$("hint").textContent="Showing spans. Numerical precision is insufficient to check all bond pairs here.";
+}
+function renderChart(){
+  const X=t=>35+410*t/end,Y=v=>170-48*v;
+  let html="";
+  for(let j=0;j<=3;j++)html+=`<path d="M35 ${Y(j)}H445" stroke="#d9e3e1"/><text x="21" y="${Y(j)+4}" text-anchor="end">${j}</text>`;
+  for(const [t,name] of [[0,"0"],[pivot,"4/21"],[cap,"2/3"]]){
+    html+=`<path d="M${X(t)} 25V170" stroke="#a8babf" stroke-dasharray="3 5"/><text x="${X(t)}" y="192" text-anchor="middle">${name}</text>`;
+  }
+  html+='<text x="8" y="13">c²</text><text x="445" y="192">δ</text>';
+  const path=Array.from({length:91},(_,i)=>{const t=pivot*(i/90)**2;return X(t)+","+Y(peak(t));}).join(" ");
+  html+=`<polyline points="${path}" fill="none" stroke="${sea}" stroke-width="3.4"/><path d="M${X(pivot)} ${Y(peak(pivot))}L${X(cap)} 26" stroke="${blue}" stroke-width="3.4"/><path d="M${X(cap)} 26H445" stroke="${fire}" stroke-width="3" stroke-dasharray="4 4"/>`;
+  for(const t of [0,cap])html+=`<circle cx="${X(t)}" cy="${Y(peak(t))}" r="4" stroke="#213849" stroke-width="2" fill="white"/>`;
+  const x=X(d),y=Y(peak(d));
+  $("chart").innerHTML=html+`<path d="M${x} ${y}V170" stroke="${fire}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="6" fill="${d>0&&d<cap?fire:"white"}" stroke="${fire}" stroke-width="2"/>`;
+}
+function select(t){
+  d=Math.max(0,Math.min(end,t));
+  $("slider").value=d;
+  $("delta").textContent=d===pivot?"4/21":d===cap?"2/3":fixed(d);
+  document.querySelectorAll("[data-d]").forEach(el=>el.setAttribute("aria-pressed",Number(el.dataset.d)===d));
+  const mode=d===0?0:d<pivot?1:d<cap?2:3;
+  $("regime").textContent=["No solution","Curved branch","Linear branch","Open limit"][mode];
+  $("peak").textContent=d?(mode===3?"sup c² = 3":"max c² = "+fixed(peak(d))):"";
+  $("formula").textContent=["δ = 0","4√((8/3 + 2δ)δ) − 4δ","3(8/3 + 2δ) / 4","c² < 3"][mode];
+  $("note").textContent=[
+    "All nine spans must be equal. Three distinct centers cannot share three distinct points at a common radius in three dimensions.",
+    "The two arcs open as the angle band widens. Both extremes of the allowed cosine interval occur.",
+    "Eight pairs now tie for the shortest distance. The longest bridges still reach the edge of the cosine band.",
+    "Reaching 3 would straighten a bridge. The drawing approaches the limit with longest squared span 3.996."
+  ][mode];
+  const c2=d>=cap?3*3.996/4:peak(d);
+  $("readout").innerHTML=d?`<div><div class="kicker">Drawn clearance c</div><span class="num">${fixed(Math.sqrt(c2))}</span></div><div><div class="kicker">Drawn c²</div><span class="num">${fixed(c2)}</span></div>`:"<strong>No drawing with six distinct junctions</strong>";
+  renderChart();renderModel();
+}
+$("slider").addEventListener("input",e=>select(Number(e.target.value)));
+document.querySelectorAll("[data-d]").forEach(el=>el.onclick=()=>select(Number(el.dataset.d)));
+$("chart").onclick=e=>{const b=$("chart").getBoundingClientRect();select(((e.clientX-b.left)*470/b.width-35)*end/410);};
+for(const id of ["spans","bonds"])$(id).onclick=()=>{
+  bonds=id==="bonds";
+  $("spans").setAttribute("aria-pressed",!bonds);$("bonds").setAttribute("aria-pressed",bonds);
+  renderModel();
+};
+$("reset").onclick=()=>{yaw=0.50;tilt=0.28;renderModel();};
+const model=$("model");
+let drag=null;
+model.onpointerdown=e=>{model.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,tilt];};
+model.onpointermove=e=>{
+  if(!drag||!model.hasPointerCapture(e.pointerId))return;
+  yaw=drag[2]+(e.clientX-drag[0])/115;tilt=drag[3]+(e.clientY-drag[1])/115;renderModel();
+};
+model.onlostpointercapture=()=>{drag=null;};
+model.onkeydown=e=>{
+  const move={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(move){e.preventDefault();yaw+=move[0]*0.14;tilt+=move[1]*0.14;renderModel();}
+};
+select(0.05);
+</script>
+</body></html>

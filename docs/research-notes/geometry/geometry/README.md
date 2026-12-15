@@ -1,6 +1,6 @@
 # One geometry for every ring
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-geometry.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalResults.lean)
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-geometry.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalResults.lean)
 
 **Research note and verification guide · 14 December 2026**
 

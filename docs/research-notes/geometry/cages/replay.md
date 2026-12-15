@@ -1,6 +1,6 @@
 # Replay guide · When every small set of ring orientations fits
 
-[All ten studies](../) · [Download the ZIP](../../packages/cage-proofs.zip) · [Study](README.md) · Run commands from the extracted ZIP.
+[Geometry studies](../) · [Download the ZIP](../../packages/cage-proofs.zip) · [Study](README.md) · Run commands from the extracted ZIP.
 
 [Research note](cages-note.pdf) · [Interactive proof](turns.html) · [Eight carbon frameworks](cages.sdf)
 

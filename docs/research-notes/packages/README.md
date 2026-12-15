@@ -1,6 +1,6 @@
 # Research packages
 
-[**Manuscript verification packages**](../../manuscript/#verification-packages) include the two draft editions, original and cumulative replays, an index of 42 nested ZIPs and 18 supplementary downloads. Those packages are separate from the 97 study ZIPs in this directory.
+[**Manuscript verification packages**](../../manuscript/#verification-packages) include the two draft editions, original and cumulative replays, an index of 42 nested ZIPs and 18 supplementary downloads. Those packages are separate from the 105 study ZIPs in this directory.
 
 Download a ZIP for the study you want to reproduce. Each contains the matching note, a replay guide, study files and a SHA-256 manifest. Some experiments also need external software or datasets named in the guide. Lean checks require the [bounded build procedure](../../../BUILDING.md) in a compatible checkout.
 
@@ -12,10 +12,20 @@ These public editions preserve the study data and replay inputs. The guides poin
 
 ## Ring geometry
 
-The [ten geometry studies](../geometry/) extend the original collection of 87 packages to **97 downloads**. They include an expanded [strip paper](../geometry/cages/cages-note.pdf), nine studies in Markdown and the geometric derivation for the count decoder.
+The [eighteen geometry studies](../geometry/) bring the original collection of 87 packages to **105 downloads**. The manuscript archive records the earlier count of 97. The eight additions cover handedness, measurement error, chirality, clearance, reconstruction and design.
+
+The [Guard package](../geometry/guard/) includes the Design ZIP, which includes Binary, then Packing and Hinges. Each nested copy matches the standalone download. Use the individual ZIPs for smaller downloads.
 
 | Study | Guide | Download |
 | --- | --- | --- |
+| [Which tests certify closure throughout an interval?](../geometry/guard/) | [Replay](../geometry/guard/replay.md) | [universal-guard.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-guard.zip) |
+| [Can every rational length test pass?](../geometry/design/) | [Replay](../geometry/design/replay.md) | [universal-design.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-design.zip) |
+| [What can a complete E/Z table recover?](../geometry/binary/) | [Replay](../geometry/binary/replay.md) | [universal-binary.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-binary.zip) |
+| [What changes when all fifteen sites need room?](../geometry/packing/) | [Replay](../geometry/packing/replay.md) | [universal-packing.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-packing.zip) |
+| [How much room do six junctions need?](../geometry/hinges/) | [Replay](../geometry/hinges/replay.md) | [universal-hinges.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-hinges.zip) |
+| [Can every triangle agree while chirality changes?](../geometry/modes/) | [Replay](../geometry/modes/replay.md) | [universal-modes.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-modes.zip) |
+| [Can three distances identify a chair?](../geometry/noise/) | [Replay](../geometry/noise/replay.md) | [universal-noise.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-noise.zip) |
+| [How much must one arm remember?](../geometry/orbits/) | [Replay](../geometry/orbits/replay.md) | [universal-orbits.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-orbits.zip) |
 | [Can five turns force a collision?](../geometry/cages/) | [Replay](../geometry/cages/replay.md) | [cage-proofs.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/cage-proofs.zip) |
 | [Can all rings share one geometry?](../geometry/geometry/) | [Replay](../geometry/geometry/replay.md) | [universal-geometry.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-geometry.zip) |
 | [When can a ring change shape?](../geometry/energy/) | [Replay](../geometry/energy/replay.md) | [universal-energy.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-energy.zip) |

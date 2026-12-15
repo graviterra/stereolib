@@ -1,6 +1,6 @@
 # Replay guide · When can one ring geometry represent every feasible parity pattern?
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-contacts.zip) · [Study](README.md) · Run commands from the extracted ZIP.
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-contacts.zip) · [Study](README.md) · Run commands from the extracted ZIP.
 
 Read the [research note](README.md) and the [Lean results](../../../../TetraStereo/Combinatorics/UniversalContactResults.lean). These theorems concern parameters observed by closed bands and labelled spatial fans with one shared frame. The archive contains the exact verification closure and a separate [rational audit](../../../../tools/ring_contact_audit.py).
 

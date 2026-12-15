@@ -1,6 +1,6 @@
 # When the error forgets the ring, count the assignments
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-gauge.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalGaugeResults.lean)
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-gauge.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalGaugeResults.lean)
 
 Research note · TetraStereo · 15 December 2026
 

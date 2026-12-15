@@ -1,6 +1,6 @@
 # The mathematics behind Stereolib
 
-**[Ten studies on distance, motion and reconstruction](geometry/)** extend this catalogue. The studies include a [sharp error bound in three dimensions](geometry/choice/) and a [four-comparison decoder](geometry/gauge/). The numbered catalogue and its literature review retain their original scope.
+**[Eighteen studies on distance, motion and reconstruction](geometry/)** extend this catalogue. The studies include a [sharp error bound in three dimensions](geometry/choice/) and a [four-comparison decoder](geometry/gauge/). The numbered catalogue and its literature review retain their original scope.
 
 **277 results, examples and questions across 23 subjects.** How much can a few observations tell you about a whole structure?
 

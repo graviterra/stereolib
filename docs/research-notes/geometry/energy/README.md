@@ -1,6 +1,6 @@
 # When can a ring change shape?
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-energy.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalEnergyResults.lean)
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-energy.zip) · [Replay guide](replay.md) · [Proof entry point](../../../../TetraStereo/Combinatorics/UniversalEnergyResults.lean)
 
 *Research note · TetraStereo · 15 December 2026*
 

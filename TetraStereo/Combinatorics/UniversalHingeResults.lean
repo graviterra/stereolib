@@ -1,0 +1,61 @@
+import TetraStereo.Combinatorics.UniversalHingeCircleExact
+import TetraStereo.Combinatorics.UniversalHingeCutoff
+import TetraStereo.Combinatorics.UniversalHingeDecide
+import TetraStereo.Combinatorics.UniversalHingeDense
+import TetraStereo.Combinatorics.UniversalHingeExact
+import TetraStereo.Combinatorics.UniversalHingeExtremum
+import TetraStereo.Combinatorics.UniversalHingeFiveCage
+import TetraStereo.Combinatorics.UniversalHingeFiveSum
+import TetraStereo.Combinatorics.UniversalHingeMinorSquare
+import TetraStereo.Combinatorics.UniversalHingeRational
+import TetraStereo.Combinatorics.UniversalHingeSubdivision
+import TetraStereo.Combinatorics.UniversalHingeToleranceFive
+
+/-!
+# Eliminating private atoms from networks of rings
+
+The six-site shell theorem is stated for real positions and radii.
+The exact cage checker takes rational cosine error and squared clearance.
+Clearance is imposed on the junctions. Bridge atoms must stay distinct
+and the bonds obey the geometric drawing conditions. There is no
+energetic stability, synthesis or CIP claim.
+
+The general decision layer permits arbitrary junction incidence. The
+two special reductions require open constraints on
+the junctions for indirect series-parallel pieces and allow arbitrary
+junction constraints for independent equal-arm bridges.
+-/
+namespace TetraStereo.Combinatorics.Universal.Hinge
+
+assert_kernel_only circle_search_iff
+assert_kernel_only circle_avoid_signed_bounded
+assert_kernel_only Net.solve_spatial
+assert_kernel_only Net.accept_spatial
+assert_kernel_only Net.acceptM_steps
+assert_kernel_only assembly_open
+assert_kernel_only decideM_iff
+assert_kernel_only decideM_steps
+assert_kernel_only decision_iff_rational
+assert_kernel_only Minor.robust_obstruction
+assert_kernel_only Minor.rectangle_forced
+assert_kernel_only chain_room_iff
+assert_kernel_only sharp
+assert_kernel_only equal_bridges_open_iff
+assert_kernel_only Linkage.drawing_iff
+assert_kernel_only Linkage.decideM_iff
+assert_kernel_only Linkage.decideM_steps
+assert_kernel_only Linkage.witnessM_iff
+assert_kernel_only Linkage.witnessM_steps
+assert_kernel_only Tolerance.fixed_angle_iff
+assert_kernel_only Tolerance.exact_tetrahedral_iff
+assert_kernel_only Five.realizable_iff
+assert_kernel_only Five.Fits.signature
+assert_kernel_only Five.dependent_sum
+assert_kernel_only Tolerance.twins_iff
+assert_kernel_only Tolerance.all_four_iff
+assert_kernel_only Tolerance.all_five_iff
+assert_kernel_only Gap.maximum
+assert_kernel_only Tolerance.clearance_iff
+assert_kernel_only Tolerance.unit_clearance
+assert_kernel_only Tolerance.cutoffM_spec
+end TetraStereo.Combinatorics.Universal.Hinge

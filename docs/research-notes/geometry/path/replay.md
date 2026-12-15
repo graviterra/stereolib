@@ -1,6 +1,6 @@
 # Replay guide · Which local ring geometries fit together?
 
-[All ten studies](../) · [Download the ZIP](../../packages/universal-path.zip) · [Study](README.md) · Run commands from the extracted ZIP.
+[Geometry studies](../) · [Download the ZIP](../../packages/universal-path.zip) · [Study](README.md) · Run commands from the extracted ZIP.
 
 Start with the [research note](README.md) and the [Lean entry point](../../../../TetraStereo/Combinatorics/UniversalPathResults.lean). The exact octagon and parabolic-cycle results and the general compatibility theorem have machine-checked proofs. The ideal tetrahedral family in Section 4.2 and the quantitative hydrogen estimate in Section 4.3 are written arguments. The note describes the different metrics and the origin of the eleven saved structures.
 

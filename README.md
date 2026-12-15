@@ -6,6 +6,26 @@
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
 
+## Can every rational test pass while a ring fails to close?
+
+Vary one bond length in an eight-site cube while holding a prescribed bend fixed. A four-membered ring flattens at one irrational length and reverses its pucker. The local handedness at both junctions stays fixed. A strict angle test excludes exactly that flat state. **Every rational length in the interval passes.** Comparing the endpoints with the exact critical length detects the gap.
+
+Allow the length and bend parameter to vary together. In two specified measurement windows, the first exact decimal pairs on the transition require **340 and 1,494 decimal places**. These are properties of an exact geometric model. They do not predict experimental precision or molecular stability.
+
+[**See the cube**](docs/research-notes/geometry/guard/guard-bridge.md) · [Why the number base matters](docs/research-notes/geometry/guard/guard-precision.md) · [Which finite tests suffice?](docs/research-notes/geometry/guard/) · [Lean statements](TetraStereo/Combinatorics/UniversalGuardResults.lean)
+
+## Can every triangle agree while chirality differs?
+
+Two ideal 216-atom rings have the same 23,220 distances and the same 1,656,360 triangle shapes when collected without shared atom labels. One has a mirror plane. The other is chiral. Keeping track of **which triangles share atoms** changes what we can infer.
+
+[**Compare the two rings**](docs/research-notes/geometry/modes/ring-triangles.md) · [Inspect the exact calculation](tools/ring_triangle_audit.py) · [Explore all eighteen geometry studies](docs/research-notes/geometry/)
+
+## What would a conversion test miss?
+
+A conversion test passed all 40 fully specified configurations of a model cage. When the test included partially specified records, 36 of the 621 observations came back allowing twice as many configurations. Comparing the sets of allowed configurations catches a loss that a test suite of fully specified structures would miss.
+
+[**Six findings for chemists and mathematicians**](docs/research-notes/#six-tests-for-molecular-data) · [Inspect the cage example](https://www.graviterra.org/stereolib-compare) · [Replay the conversion](validation/ring-chronology/check_partial_cage_exchange.py)
+
 ## Can a cage have a hand when every ring is unknotted?
 
 [**Read the 16-page research draft**](docs/manuscript/original/manuscript.pdf) · [Integrated manuscript](docs/manuscript/integrated/manuscript.pdf) · [Source, data and verification packages](docs/manuscript/)
@@ -18,7 +38,7 @@ Imagine a library of **2,048 shapes of the same ideal ring**. Compare an unknown
 
 **Count the matches that tie for best.** For distinct classes, comparing squared distances through eight bonds gives 97 different counts. Choose each reference using the previous answers and **four comparisons always suffice**. Three can leave two possibilities. The model uses exact coordinates on a 72-carbon ring and identifies reflections. Rounding can destroy the ties.
 
-[**Try the decoder**](https://www.graviterra.org/stereolib#sl-counts) · [Read the proof and limits](docs/research-notes/geometry/gauge/) · [Explore ten geometry studies](docs/research-notes/geometry/)
+[**Try the decoder**](https://www.graviterra.org/stereolib#sl-counts) · [Read the proof and limits](docs/research-notes/geometry/gauge/) · [Explore eighteen geometry studies](docs/research-notes/geometry/)
 
 **Why three dimensions matter.** In [a six-site example](docs/research-notes/geometry/choice/), twelve squared distances force another to equal 2. Allow a fourth dimension and every positive value up to 4 fits the same data. Back in three dimensions, any error multiplier greater than 11 works for sufficiently small errors in those squares. Exactly 11 fails, however small the tolerance.
 
