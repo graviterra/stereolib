@@ -9,6 +9,29 @@ Two ideal rings share all 1,656,360 unordered triangle shapes, including hydroge
 - [Every triangle agrees, but only one ring is chiral](ring-triangles.md)
 - [The same distance apart, with different numbers of hydrogen assignments](universal-gauge-ideal.md)
 
+## Recovering a ring profile from perturbed atomic coordinates
+
+**Six distance windows recover all six disagreement counts.** This is a real-coordinate theorem for the supplied twelve-cell, 216-site model. Every Cartesian coordinate of every site may change independently by up to **0.000100 Å** in the model frame. These are deterministic bounds on the model. They do not imply experimental precision or stability.
+
+The [coordinate definition](../../../../TetraStereo/Combinatorics/UniversalModeLiftCoordinates.lean) uses one cell of six carbon and twelve hydrogen sites in a real radical basis. Its roles start at carbon 3. The remaining cells are clockwise 30° rotations. A sign change reflects the cell in the plane z = 0, with exchange of the two hydrogen labels allowed. The origin is the center of the twelvefold rotation. One coordinate unit in the proof is a millionth of an angstrom.
+
+For each row count **ordered** atom pairs whose squared distance is within 0.060 square angstroms of the center, including the endpoints. A pair counted in both orders contributes twice. The zero diagonal never contributes.
+
+| Separation | Center in square angstroms | Recover the lag |
+|---:|---:|---|
+| 1 | 55.345890381787 | Divide by two |
+| 2 | 199.473610371313 | Divide by two |
+| 3 | 396.355737266535 | Divide by two |
+| 4 | 593.237864161757 | Divide by two |
+| 5 | 737.365584151283 | Divide by two |
+| 6 | 790.119991056980 | Keep the count |
+
+The windows isolate precisely the pairs of lifted carbons at the specified separation with opposite signs. The sixth lag already counts an antipodal pair twice. No shared atom indices are needed once the distance inventory is available.
+
+[Radical bounds](../../../../TetraStereo/Combinatorics/UniversalModeLiftRadicals.lean) · [Rotations and errors](../../../../TetraStereo/Combinatorics/UniversalModeLiftDistances.lean) · [Window and proximity proofs](../../../../TetraStereo/Combinatorics/UniversalModeLiftTemplates.lean) · [Counting identities](../../../../TetraStereo/Combinatorics/UniversalModeLiftMasks.lean) · [Lean theorem `profile_from_atoms`](../../../../TetraStereo/Combinatorics/UniversalModeLiftProfile.lean)
+
+For a focused replay use [the bounded build instructions](../../../../BUILDING.md) with `TetraStereo.Combinatorics.UniversalModeLiftProfile`. All definitions and checks are in the repository, outside the original ZIP. The supplied exact cell is the input. Lean does not run the Python molecular generator or assume that its checks passed.
+
 ## Which twelve-cell rings are indistinguishable?
 
 Encode the two lift choices at each of twelve cells by a twelve-bit integer. Count disagreements between cells one step apart, then two steps apart, up to six. The six counts are the **lag profile**. Rotation, reading backwards and flipping all signs at once are allowed. Choose the least integer among these readings.
