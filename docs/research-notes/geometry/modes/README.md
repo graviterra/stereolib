@@ -9,6 +9,25 @@ Two ideal rings share all 1,656,360 unordered triangle shapes, including hydroge
 - [Every triangle agrees, but only one ring is chiral](ring-triangles.md)
 - [The same distance apart, with different numbers of hydrogen assignments](universal-gauge-ideal.md)
 
+## Which twelve-cell rings are indistinguishable?
+
+Encode the two lift choices at each of twelve cells by a twelve-bit integer. Count disagreements between cells one step apart, then two steps apart, up to six. The six counts are the **lag profile**. Rotation, reading backwards and flipping all signs at once are allowed. Choose the least integer among these readings.
+
+[Lean · lift classes](../../../../TetraStereo/Combinatorics/UniversalModeLiftClasses.lean) checks every one of the 4,096 inputs. The theorem `census` gives **122 representatives and 118 different profiles**. The theorem `all_ties` gives the complete ambiguity for any two input words. Equal profiles imply either the same representative or one of these four unordered pairs.
+
+| First | Second |
+|---:|---:|
+| 83 | 139 |
+| 107 | 151 |
+| 179 | 295 |
+| 283 | 313 |
+
+The theorem concerns the binary model. The [coordinate calculation](ring-triangles.md) relates its counts to ideal C₇₂H₁₄₄ rings. For example, the squared distance between the two lifted carbons in opposite lift states at separation d occurs only in that distance template, once per cell pair. Counting these six exact distances yields the six disagreements after doubling the antipodal count. Loss of atom indices makes all four pairs indistinguishable even in the pooled triangle inventory.
+
+The new Lean sources are in the repository, outside the earlier ZIP. Use the [bounded build instructions](../../../../BUILDING.md) with the endpoint `TetraStereo.Combinatorics.UniversalModeLiftClasses`. Each source includes its own kernel checks.
+
+## Original study
+
 TetraStereo research note · 15 December 2026
 
 [Lean results](../../../../TetraStereo/Combinatorics/UniversalModeResults.lean) · [Exact examples](../../../../tools/ring_mode_audit.py) · [What triangles miss](ring-triangles.md) · [Reproduction package](replay.md)
