@@ -92,6 +92,21 @@ Choose one set of positions on the twelve-cell circle before you learn the lag p
 
 The lower bound is for one fixed set of offsets. A statistic combining many sets of four sites, such as the earlier path count, has more information available. The result concerns binary cells, each of which represents a group of atoms. For a focused replay use the [bounded build instructions](../../../../BUILDING.md) with `TetraStereo.Combinatorics.UniversalModeLiftWindow`.
 
+## Choosing the fourth position after reading a lag
+
+**Four positions suffice if one existing count chooses the test.** Fix positions 0, 1 and 2. Look at the number of origins whose antipodal partner has the other sign. If this count is 10, use position 6. Otherwise use position 3. Across all twelve origins and both directions, count the placements with all four signs equal. Ask whether this count is **exactly two**.
+
+| Pair | Antipodal count | Fourth position | All-equal count |
+|---|---:|---:|---|
+| 83 and 139 | 4 | 3 | 4 and 2 |
+| 107 and 151 | 6 | 3 | 4 and 2 |
+| 179 and 295 | 6 | 3 | 2 and 0 |
+| 283 and 313 | 10 | 6 | 2 and 0 |
+
+[Lean · adaptive choice](../../../../TetraStereo/Combinatorics/UniversalModeLiftAdaptive.lean) proves that the profile alone determines the test, and the profile plus the resulting bit identifies the class. This is sharp. The two words 107 and 151 agree on **every** relative histogram of three positions, even with both directions recorded separately. A choice among such triples cannot separate them.
+
+The comparison holds for one pooled relative histogram in the binary model. Positions count sampled cells per translated pattern. They do not count the measurements needed to assemble a histogram from an experimental structure. To check all four files together, follow the [bounded build instructions](../../../../BUILDING.md) with `TetraStereo.Combinatorics.UniversalModeLiftAdaptive`.
+
 ## Original study
 
 TetraStereo research note · 15 December 2026
