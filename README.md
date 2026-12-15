@@ -6,6 +6,12 @@
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
 
+## Can a cage have a hand when every ring is unknotted?
+
+[**Read the 16-page research draft**](docs/manuscript/original/manuscript.pdf) · [Integrated manuscript](docs/manuscript/integrated/manuscript.pdf) · [Source, data and verification packages](docs/manuscript/)
+
+The six-site example opens a study of when two drawings can move into one another while bonds stay straight. Both project drafts are available for scientific review. The [evidence guide](docs/manuscript/#verification-packages) connects each version to its calculations, coordinates and proof records.
+
 ## When every answer ties, count the ways to get it
 
 Imagine a library of **2,048 shapes of the same ideal ring**. Compare an unknown shape with a reference by matching the hydrogens as closely as possible. Every wrong reference gives exactly the same best error. How could you identify the shape?

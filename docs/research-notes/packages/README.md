@@ -1,5 +1,7 @@
 # Research packages
 
+[**Manuscript verification packages**](../../manuscript/#verification-packages) include the two draft editions, original and cumulative replays, an index of 42 nested ZIPs and 18 supplementary downloads. Those packages are separate from the 97 study ZIPs in this directory.
+
 Download a ZIP for the study you want to reproduce. Each contains the matching note, a replay guide, study files and a SHA-256 manifest. Some experiments also need external software or datasets named in the guide. Lean checks require the [bounded build procedure](../../../BUILDING.md) in a compatible checkout.
 
 [Browse the notes](../README.md) · [Download all checksums](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/SHA256SUMS) · [Research scope](../../../RING_STATUS.md)

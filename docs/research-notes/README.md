@@ -1,5 +1,7 @@
 # Research notes
 
+[**Manuscript and verification archive**](../manuscript/) · [16-page introduction](../manuscript/original/manuscript.pdf) · [Integrated draft](../manuscript/integrated/manuscript.pdf) · [Supplementary datasets](../manuscript/supplements/)
+
 **[Ten studies on ring geometry](geometry/)** · Try [identifying a ring from tied matches](https://www.graviterra.org/stereolib#sl-counts), [reconstruct a missing squared distance](geometry/choice/) or [check whether local matches fit together](geometry/path/). Each study has a replay guide, a download and links to the relevant Lean statements.
 
 Start with a question. Each PDF develops one result and its assumptions. The linked reports and replays show how to check the examples. These are working research notes. A written proof, a Lean theorem and a molecular calculation supply different kinds of evidence.

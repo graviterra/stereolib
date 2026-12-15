@@ -4,6 +4,8 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [Research notes by question](docs/research-notes/) · [Reproduce the population examples](docs/research-notes/ring-populations.md)
 
+[**Draft manuscripts and verification data**](docs/manuscript/) connect the short six-site classification to the integrated treatment. Their geometric assumptions, numerical replays and proof boundaries are recorded by edition. The independent chemical completeness question remains open.
+
 ## What exact geometry can recover
 
 The [ten geometry studies](docs/research-notes/geometry/) give reproducible tests for shared coordinates, continuous motion, distances and atom correspondence. They contribute 759 additional Lean modules. Their ten proof entry points contain 865 kernel-authority assertions, including repeated references. This counts checks in the archived sources. It does not count distinct discoveries.
