@@ -1,5 +1,7 @@
 # The mathematics behind Stereolib
 
+**[Ten studies on distance, motion and reconstruction](geometry/)** extend this catalogue. The studies include a [sharp error bound in three dimensions](geometry/choice/) and a [four-comparison decoder](geometry/gauge/). The numbered catalogue and its literature review retain their original scope.
+
 **277 results, examples and questions across 23 subjects.** How much can a few observations tell you about a whole structure?
 
 On [one 21-carbon model](cages-note.pdf), five local orientations force two atoms to coincide. Release any one of the five and the structure fits. With longer strips the number of orientations you must check together can grow without bound. Require every nonbonded carbon pair to stay more than one bond length apart, and checks of two orientation signs at a time suffice. [See the exact thresholds](#group-w) or [download the strip experiment](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-theorems.zip) and open `turns.html`.

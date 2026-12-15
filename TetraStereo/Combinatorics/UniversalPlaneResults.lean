@@ -1,0 +1,187 @@
+import TetraStereo.Combinatorics.UniversalPlaneAdaptive
+import TetraStereo.Combinatorics.UniversalPlaneBandReplay
+import TetraStereo.Combinatorics.UniversalPlaneMultiplicityTables
+import TetraStereo.Combinatorics.UniversalPlaneReplay
+import TetraStereo.Combinatorics.UniversalPlaneWide
+
+/-!
+# Three measured rows and the cost of completing a shared spatial model
+
+With three noncollinear full rows all pair readings and length intervals
+reduce to binary parity. Arbitrary additional requests have an exact
+finite search on the remaining visible signs. General partial input
+retains the earlier real decision when both reconstruction methods miss.
+
+The distance-only reduction uses additional sites *without* those rows.
+It encodes ordinary three-literal satisfiability even for bounded integer
+data. The error classification concerns the specified incidence family,
+with only its hub legs allowed to vary. These results concern labelled
+point measurements, without assuming that a reading is a chemical bond.
+-/
+
+namespace TetraStereo.Combinatorics.UniversalStereo.Plane
+
+-- Three measured rows, including irrational completions
+assert_kernel_only Frame.normalize_proper
+assert_kernel_only Frame.normalize
+assert_kernel_only Frame.multiplicity
+assert_kernel_only Frame.shifted_injective
+assert_kernel_only Frame.place_bijective
+assert_kernel_only Frame.orbitEquiv
+assert_kernel_only Frame.orbit_count
+assert_kernel_only Frame.tableAndSide_bijective
+assert_kernel_only Frame.tableEquiv
+assert_kernel_only Frame.table_count
+assert_kernel_only Frame.pair_dist
+assert_kernel_only Frame.pair_iff
+assert_kernel_only Frame.pair_parity
+assert_kernel_only Frame.pair_forces
+assert_kernel_only Frame.pair_zero
+
+-- Arbitrary additional measurement graphs and optimal adaptive recovery
+assert_kernel_only Frame.changed_pair
+assert_kernel_only Frame.keeps_iff
+assert_kernel_only Frame.remainingEquiv
+assert_kernel_only Frame.remaining_count
+assert_kernel_only Frame.restored_surj
+assert_kernel_only Frame.restored_pair
+assert_kernel_only Frame.forced_iff
+assert_kernel_only Frame.splitBit
+assert_kernel_only Frame.completion_count
+assert_kernel_only Frame.isolates_iff
+assert_kernel_only Frame.transcript_injective
+assert_kernel_only Frame.query_lower
+assert_kernel_only Frame.query_star
+assert_kernel_only Frame.Policy.agree
+assert_kernel_only Frame.adaptive_lower
+assert_kernel_only Frame.fixed_optimal
+
+-- Exact signs and parity contraction
+assert_kernel_only base_sound
+assert_kernel_only extend_sound
+assert_kernel_only tower_valid
+assert_kernel_only Frame.roots_size
+assert_kernel_only Frame.accepts_iff
+assert_kernel_only Frame.accepts_local
+assert_kernel_only Frame.edgeM_iff
+assert_kernel_only Frame.edgeM_steps
+assert_kernel_only reduceM_iff
+assert_kernel_only reduceM_covers
+assert_kernel_only reduceM_steps
+assert_kernel_only branchM_spec
+assert_kernel_only branchM_steps
+assert_kernel_only Frame.solveRestM_iff
+assert_kernel_only Frame.solveRestM_steps
+assert_kernel_only Frame.coreM_iff
+assert_kernel_only Frame.coreM_steps
+assert_kernel_only Frame.rank_le
+assert_kernel_only Frame.rank_zero
+
+-- Total decision on the previous input type
+assert_kernel_only chooseM_hit
+assert_kernel_only chooseM_none
+assert_kernel_only chooseM_steps
+assert_kernel_only ready_iff
+assert_kernel_only rowsM_iff
+assert_kernel_only rowsM_steps
+assert_kernel_only rowsCost_length
+assert_kernel_only probeM_hit
+assert_kernel_only probeM_steps
+assert_kernel_only solveM_iff
+assert_kernel_only solveM_five
+assert_kernel_only same_decision
+assert_kernel_only solveM_steps
+assert_kernel_only solveM_length
+assert_kernel_only lengthCost_formula
+assert_kernel_only Replay.accepted_without_packet
+
+-- One dot product per signed triple
+assert_kernel_only NAE.mate_forced
+assert_kernel_only NAE.dot_value
+assert_kernel_only NAE.clause_iff
+assert_kernel_only NAE.reduction
+assert_kernel_only NAE.size
+assert_kernel_only NAE.bounded_rows
+assert_kernel_only NAE.bounded_target
+assert_kernel_only NAE.bijection
+assert_kernel_only NAE.count
+assert_kernel_only NAE.Three.iff_nae
+assert_kernel_only NAE.Three.reduction
+assert_kernel_only NAE.Three.size
+assert_kernel_only NAE.Three.spatial_size
+
+-- A free site with three measured distances
+assert_kernel_only Hub.forces_any
+assert_kernel_only Hub.fits
+assert_kernel_only Hub.atSq_iff
+assert_kernel_only Hub.all_nae_iff
+assert_kernel_only Hub.permits_of_band
+assert_kernel_only Hub.witness_spec
+assert_kernel_only Hub.phase_iff
+
+-- Global labelled distance problems and integer certificates
+assert_kernel_only Copies.extension
+assert_kernel_only Copies.layout_clear
+assert_kernel_only Copies.normalized
+assert_kernel_only Copies.encode_system
+assert_kernel_only Copies.decode_system
+assert_kernel_only Copies.exact_iff
+assert_kernel_only Copies.tolerance_iff
+assert_kernel_only Copies.links_iff
+assert_kernel_only Copies.embedded_iff
+assert_kernel_only Copies.reduction3
+assert_kernel_only Copies.size3
+assert_kernel_only Copies.bounded3
+assert_kernel_only Copies.quarter3
+assert_kernel_only Copies.integerGraph_bound
+assert_kernel_only Copies.integer3
+
+-- Counts modulo proper isometries and modulo all isometries
+assert_kernel_only Copies.Multiplicity.site_iff
+assert_kernel_only Copies.Multiplicity.side_detected
+assert_kernel_only Copies.Multiplicity.normalized_model
+assert_kernel_only Copies.Multiplicity.model_unique
+assert_kernel_only Copies.Multiplicity.bijection
+assert_kernel_only Copies.Multiplicity.count
+assert_kernel_only Copies.Multiplicity.count_exact
+assert_kernel_only Copies.Multiplicity.tableEquiv
+assert_kernel_only Copies.Multiplicity.tables
+assert_kernel_only Copies.Multiplicity.table_count
+assert_kernel_only Copies.Multiplicity.tables_exact
+
+-- Classification for every ordered interval and solver for arbitrary bounds
+assert_kernel_only Copies.hard_permits
+assert_kernel_only Copies.binary_permits
+assert_kernel_only Copies.system_allowed
+assert_kernel_only Copies.system_hard
+assert_kernel_only Copies.hard3
+assert_kernel_only Copies.twoEdges_iff
+assert_kernel_only Copies.binaryM_iff
+assert_kernel_only Copies.binaryM_steps
+assert_kernel_only Copies.searchM_iff
+assert_kernel_only Copies.searchM_steps
+assert_kernel_only Copies.reversed_iff
+assert_kernel_only Copies.bandM_iff
+assert_kernel_only Copies.bandM_steps
+assert_kernel_only Copies.bandM_binary
+
+-- Five-site completion with common signs
+assert_kernel_only Copies.embedded_five
+assert_kernel_only Copies.bandM_five
+assert_kernel_only Copies.sat_five
+assert_kernel_only Copies.integer_five
+assert_kernel_only Copies.decide3
+
+-- Minimum possible common squared error
+assert_kernel_only Copies.window_hard
+assert_kernel_only Copies.window_permits
+assert_kernel_only Copies.system_window
+assert_kernel_only Copies.error_trichotomy
+assert_kernel_only Copies.exact_alternates
+assert_kernel_only Copies.minimumM_least
+assert_kernel_only Copies.minimumM_iff
+assert_kernel_only Copies.minimumM_three
+assert_kernel_only Copies.minimumM_steps
+assert_kernel_only Copies.minimumM_bound
+
+end TetraStereo.Combinatorics.UniversalStereo.Plane

@@ -1,0 +1,93 @@
+import TetraStereo.Combinatorics.UniversalCellAlgebraicMeterReplay
+import TetraStereo.Combinatorics.UniversalCellDirect
+import TetraStereo.Combinatorics.UniversalCellHingeSymbolic
+import TetraStereo.Combinatorics.UniversalCellIntervalReplay
+import TetraStereo.Combinatorics.UniversalCellRingLandscape
+import TetraStereo.Combinatorics.UniversalEnergyBisection
+import TetraStereo.Combinatorics.UniversalEnergyExhaustionLocal
+import TetraStereo.Combinatorics.UniversalEnergyJoinWalkCertified
+import TetraStereo.Combinatorics.UniversalEnergyLandscape
+import TetraStereo.Combinatorics.UniversalEnergyPackingExact
+import TetraStereo.Combinatorics.UniversalEnergyReplay
+import TetraStereo.Combinatorics.UniversalEnergyRingsCost
+import TetraStereo.Combinatorics.UniversalEnergyRingsWall
+import TetraStereo.Combinatorics.UniversalEnergyTrial
+import TetraStereo.Combinatorics.UniversalNoCoverCaps
+import TetraStereo.Combinatorics.UniversalPotentialPair
+
+/-!
+# From ring geometry to path existence and a finite barrier catalogue
+
+Focused entry point. The Cell compiler covers arbitrary Boolean polynomial
+domains. The independent Energy scale search uses a compactness guard.
+All runtime theorems use the stated arithmetic RAM. The force-field
+comparison checks arithmetic on supplied decimals only. No calibration,
+kinetic prediction or naming conclusion follows from these theorems.
+-/
+namespace TetraStereo.Combinatorics.Universal
+open TetraStereo.Combinatorics
+
+assert_kernel_only Cell.tower_diff
+assert_kernel_only Cell.tower_iff
+assert_kernel_only Cell.Fibres.refine
+assert_kernel_only Cell.Fibres.preconnected
+assert_kernel_only Cell.lift_connected
+assert_kernel_only Cell.cover_spec
+assert_kernel_only Cell.Cover.component_eq
+assert_kernel_only Cell.connect_iff
+assert_kernel_only Cell.motion_iff
+assert_kernel_only Cell.motionM_spec
+assert_kernel_only Cell.connectCheckM_steps
+assert_kernel_only Cell.directM_spec
+assert_kernel_only Cell.ringSpectrumM_spec
+assert_kernel_only Cell.ringPathM_spec
+assert_kernel_only Cell.ringReportM_spec
+assert_kernel_only Cell.spectrum_algebraic
+assert_kernel_only Cell.spectrum_code
+assert_kernel_only Cell.decodeRootM_spec
+assert_kernel_only Cell.ringCodeM_spec
+assert_kernel_only Cell.ringCodeM_steps
+assert_kernel_only Cell.Merges.catalogue_eq
+assert_kernel_only Cell.jumpsAbove_ncard_le
+assert_kernel_only Cell.finite_landscape
+assert_kernel_only Cell.heights_iff
+assert_kernel_only Cell.barrier_dichotomy
+assert_kernel_only Cell.ringHeightsM_spec
+assert_kernel_only Cell.ringHeightsM_steps
+assert_kernel_only Cell.wells_eq
+assert_kernel_only Cell.wellsM_spec
+assert_kernel_only Cell.finite_rises
+assert_kernel_only Cell.Obstacle.trichotomy
+assert_kernel_only Cell.Obstacle.symbolic_cartesian
+assert_kernel_only Cell.Obstacle.symbolic_frontier
+assert_kernel_only Cell.Obstacle.check_eq
+assert_kernel_only Cell.IntervalReplay.irrationalPeak_spectrum
+assert_kernel_only Potential.finite_unique
+assert_kernel_only Potential.compiler_bound
+assert_kernel_only Potential.pairEnergy_min
+assert_kernel_only UniversalStereo.shape_iff
+assert_kernel_only UniversalStereo.shape4_iff
+assert_kernel_only UniversalStereo.shape4_local_iff
+assert_kernel_only Energy.Rings.solveM_spec
+assert_kernel_only Energy.Rings.wall_attained
+assert_kernel_only Energy.Rings.full_steps
+assert_kernel_only Energy.Rings.four_steps
+assert_kernel_only Energy.Wall.escape
+assert_kernel_only Energy.checkPathM_spec
+assert_kernel_only Energy.Rings.pathM_spec
+assert_kernel_only Energy.connected_reach_sharp
+assert_kernel_only Energy.certificate_iff
+assert_kernel_only Energy.Exhaustion.search_iff_checked
+assert_kernel_only Energy.level_path_count
+assert_kernel_only Energy.level_path_iff_component
+assert_kernel_only Energy.level_access
+assert_kernel_only Energy.peak
+assert_kernel_only Energy.barrier_triangle
+assert_kernel_only Energy.barrier_difference
+assert_kernel_only Energy.rise_difference
+assert_kernel_only Energy.Bisection.runM_spec
+assert_kernel_only NoCover.ring14_completion
+assert_kernel_only Energy.FixedC14.reversals
+assert_kernel_only Energy.FixedC14.best_error
+
+end TetraStereo.Combinatorics.Universal

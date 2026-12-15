@@ -1,0 +1,586 @@
+{
+  "name": "Cyclotetradecane C14H28 - Universal.NoCover.ring14",
+  "source": "TetraStereo/Combinatorics/UniversalNoCover.lean",
+  "labels": "C<i> and H<i>.<k> use the zero-based carbon i and ray k from Lean",
+  "coordinate_unit": "pm / sqrt(3)",
+  "angstrom_scale": "1 / (100 * sqrt(3))",
+  "atoms": [
+    {
+      "label": "C0",
+      "element": "C",
+      "xyz": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "C1",
+      "element": "C",
+      "xyz": [
+        154,
+        154,
+        154
+      ]
+    },
+    {
+      "label": "C2",
+      "element": "C",
+      "xyz": [
+        0,
+        308,
+        308
+      ]
+    },
+    {
+      "label": "C3",
+      "element": "C",
+      "xyz": [
+        154,
+        462,
+        462
+      ]
+    },
+    {
+      "label": "C4",
+      "element": "C",
+      "xyz": [
+        0,
+        616,
+        616
+      ]
+    },
+    {
+      "label": "C5",
+      "element": "C",
+      "xyz": [
+        -154,
+        770,
+        462
+      ]
+    },
+    {
+      "label": "C6",
+      "element": "C",
+      "xyz": [
+        0,
+        924,
+        308
+      ]
+    },
+    {
+      "label": "C7",
+      "element": "C",
+      "xyz": [
+        -154,
+        1078,
+        154
+      ]
+    },
+    {
+      "label": "C8",
+      "element": "C",
+      "xyz": [
+        -308,
+        924,
+        0
+      ]
+    },
+    {
+      "label": "C9",
+      "element": "C",
+      "xyz": [
+        -154,
+        770,
+        -154
+      ]
+    },
+    {
+      "label": "C10",
+      "element": "C",
+      "xyz": [
+        -308,
+        616,
+        -308
+      ]
+    },
+    {
+      "label": "C11",
+      "element": "C",
+      "xyz": [
+        -154,
+        462,
+        -462
+      ]
+    },
+    {
+      "label": "C12",
+      "element": "C",
+      "xyz": [
+        0,
+        308,
+        -308
+      ]
+    },
+    {
+      "label": "C13",
+      "element": "C",
+      "xyz": [
+        -154,
+        154,
+        -154
+      ]
+    },
+    {
+      "label": "H0.1",
+      "element": "H",
+      "xyz": [
+        109,
+        -109,
+        -109
+      ]
+    },
+    {
+      "label": "H0.3",
+      "element": "H",
+      "xyz": [
+        -109,
+        -109,
+        109
+      ]
+    },
+    {
+      "label": "H1.2",
+      "element": "H",
+      "xyz": [
+        263,
+        45,
+        263
+      ]
+    },
+    {
+      "label": "H1.3",
+      "element": "H",
+      "xyz": [
+        263,
+        263,
+        45
+      ]
+    },
+    {
+      "label": "H2.2",
+      "element": "H",
+      "xyz": [
+        -109,
+        417,
+        199
+      ]
+    },
+    {
+      "label": "H2.3",
+      "element": "H",
+      "xyz": [
+        -109,
+        199,
+        417
+      ]
+    },
+    {
+      "label": "H3.2",
+      "element": "H",
+      "xyz": [
+        263,
+        353,
+        571
+      ]
+    },
+    {
+      "label": "H3.3",
+      "element": "H",
+      "xyz": [
+        263,
+        571,
+        353
+      ]
+    },
+    {
+      "label": "H4.0",
+      "element": "H",
+      "xyz": [
+        109,
+        725,
+        725
+      ]
+    },
+    {
+      "label": "H4.3",
+      "element": "H",
+      "xyz": [
+        -109,
+        507,
+        725
+      ]
+    },
+    {
+      "label": "H5.0",
+      "element": "H",
+      "xyz": [
+        -263,
+        661,
+        353
+      ]
+    },
+    {
+      "label": "H5.1",
+      "element": "H",
+      "xyz": [
+        -263,
+        879,
+        571
+      ]
+    },
+    {
+      "label": "H6.0",
+      "element": "H",
+      "xyz": [
+        109,
+        1033,
+        417
+      ]
+    },
+    {
+      "label": "H6.1",
+      "element": "H",
+      "xyz": [
+        109,
+        815,
+        199
+      ]
+    },
+    {
+      "label": "H7.1",
+      "element": "H",
+      "xyz": [
+        -263,
+        1187,
+        263
+      ]
+    },
+    {
+      "label": "H7.3",
+      "element": "H",
+      "xyz": [
+        -45,
+        1187,
+        45
+      ]
+    },
+    {
+      "label": "H8.2",
+      "element": "H",
+      "xyz": [
+        -417,
+        1033,
+        -109
+      ]
+    },
+    {
+      "label": "H8.3",
+      "element": "H",
+      "xyz": [
+        -417,
+        815,
+        109
+      ]
+    },
+    {
+      "label": "H9.2",
+      "element": "H",
+      "xyz": [
+        -45,
+        661,
+        -45
+      ]
+    },
+    {
+      "label": "H9.3",
+      "element": "H",
+      "xyz": [
+        -45,
+        879,
+        -263
+      ]
+    },
+    {
+      "label": "H10.2",
+      "element": "H",
+      "xyz": [
+        -417,
+        725,
+        -417
+      ]
+    },
+    {
+      "label": "H10.3",
+      "element": "H",
+      "xyz": [
+        -417,
+        507,
+        -199
+      ]
+    },
+    {
+      "label": "H11.0",
+      "element": "H",
+      "xyz": [
+        -263,
+        353,
+        -571
+      ]
+    },
+    {
+      "label": "H11.3",
+      "element": "H",
+      "xyz": [
+        -45,
+        571,
+        -571
+      ]
+    },
+    {
+      "label": "H12.0",
+      "element": "H",
+      "xyz": [
+        109,
+        417,
+        -199
+      ]
+    },
+    {
+      "label": "H12.1",
+      "element": "H",
+      "xyz": [
+        109,
+        199,
+        -417
+      ]
+    },
+    {
+      "label": "H13.0",
+      "element": "H",
+      "xyz": [
+        -263,
+        45,
+        -263
+      ]
+    },
+    {
+      "label": "H13.1",
+      "element": "H",
+      "xyz": [
+        -263,
+        263,
+        -45
+      ]
+    }
+  ],
+  "single_bonds": [
+    [
+      "C0",
+      "C1"
+    ],
+    [
+      "C1",
+      "C2"
+    ],
+    [
+      "C2",
+      "C3"
+    ],
+    [
+      "C3",
+      "C4"
+    ],
+    [
+      "C4",
+      "C5"
+    ],
+    [
+      "C5",
+      "C6"
+    ],
+    [
+      "C6",
+      "C7"
+    ],
+    [
+      "C7",
+      "C8"
+    ],
+    [
+      "C8",
+      "C9"
+    ],
+    [
+      "C9",
+      "C10"
+    ],
+    [
+      "C10",
+      "C11"
+    ],
+    [
+      "C11",
+      "C12"
+    ],
+    [
+      "C12",
+      "C13"
+    ],
+    [
+      "C13",
+      "C0"
+    ],
+    [
+      "C0",
+      "H0.1"
+    ],
+    [
+      "C0",
+      "H0.3"
+    ],
+    [
+      "C1",
+      "H1.2"
+    ],
+    [
+      "C1",
+      "H1.3"
+    ],
+    [
+      "C2",
+      "H2.2"
+    ],
+    [
+      "C2",
+      "H2.3"
+    ],
+    [
+      "C3",
+      "H3.2"
+    ],
+    [
+      "C3",
+      "H3.3"
+    ],
+    [
+      "C4",
+      "H4.0"
+    ],
+    [
+      "C4",
+      "H4.3"
+    ],
+    [
+      "C5",
+      "H5.0"
+    ],
+    [
+      "C5",
+      "H5.1"
+    ],
+    [
+      "C6",
+      "H6.0"
+    ],
+    [
+      "C6",
+      "H6.1"
+    ],
+    [
+      "C7",
+      "H7.1"
+    ],
+    [
+      "C7",
+      "H7.3"
+    ],
+    [
+      "C8",
+      "H8.2"
+    ],
+    [
+      "C8",
+      "H8.3"
+    ],
+    [
+      "C9",
+      "H9.2"
+    ],
+    [
+      "C9",
+      "H9.3"
+    ],
+    [
+      "C10",
+      "H10.2"
+    ],
+    [
+      "C10",
+      "H10.3"
+    ],
+    [
+      "C11",
+      "H11.0"
+    ],
+    [
+      "C11",
+      "H11.3"
+    ],
+    [
+      "C12",
+      "H12.0"
+    ],
+    [
+      "C12",
+      "H12.1"
+    ],
+    [
+      "C13",
+      "H13.0"
+    ],
+    [
+      "C13",
+      "H13.1"
+    ]
+  ],
+  "contact_minima": {
+    "nonbonded_CC": {
+      "pm2_numerator": 189728,
+      "pm2_denominator": 3,
+      "attained_by": [
+        "C0",
+        "C2"
+      ],
+      "pairs_checked": 77
+    },
+    "nonparent_CH": {
+      "pm2_numerator": 140363,
+      "pm2_denominator": 3,
+      "attained_by": [
+        "C1",
+        "H0.1"
+      ],
+      "pairs_checked": 364
+    },
+    "different_parent_HH": {
+      "pm2_numerator": 35656,
+      "pm2_denominator": 1,
+      "attained_by": [
+        "H1.3",
+        "H12.0"
+      ],
+      "pairs_checked": 364
+    }
+  }
+}

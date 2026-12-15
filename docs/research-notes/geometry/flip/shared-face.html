@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which tip can flip? · TetraStereo</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#14374b;--sub:#476173;--d:#006e66;--e:#7148a0;--line:#d4dedb}
+*{box-sizing:border-box}body{background:#f6f5f0;color:var(--ink);font:16px/1.45 system-ui,sans-serif;margin:0}
+main{width:min(1080px,94%);margin:auto;padding:24px 0}header,nav,.line,footer,.actions,.ticks{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+header{font:bold 12px ui-monospace,monospace;letter-spacing:.09em;padding:12px 0 15px;border-bottom:1px solid #becbc7}
+header span,a{color:var(--d)}h1{font:normal clamp(36px,4vw,54px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:22px 0 11px}
+p{margin:5px 0 0}h2{font-size:18px;margin:0}section{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;margin:19px 0}
+article,aside{padding:19px;background:#fff;border-radius:14px;border:1px solid var(--line);min-width:0}
+button{background:white;color:var(--ink);font:600 14px system-ui;padding:9px 12px;border:1px solid #b7cdc8;border-radius:8px;cursor:pointer}
+button[aria-pressed=true],button.primary{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover{box-shadow:0 0 0 2px #bcd2ce}button:disabled{opacity:.55;cursor:default}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #bc5214;outline-offset:3px}
+aside{display:flex;flex-direction:column;gap:17px}nav{justify-content:flex-start}
+svg{display:block;width:100%;max-height:345px;overflow:visible;font:600 15px system-ui;fill:var(--ink)}
+svg line{stroke-linecap:round}.small,.ticks,footer{font-size:14px;color:var(--sub)}
+output,.ticks,.status,.value{font-variant-numeric:tabular-nums}.status{padding:13px;border-radius:9px;background:#edf4f1;font-size:15px;min-height:103px}
+.status strong{color:var(--d)}.status.block{background:#fff0e7}.block strong{color:#993814}
+input{accent-color:var(--ink);width:100%;margin:11px 0 0}.d{color:var(--d)}.e{color:var(--e)}
+.rule{border-top:1px solid var(--line);padding-top:13px}
+.track{height:12px;background:#eef1f0;border-radius:4px;position:relative;margin-top:7px;margin-bottom:8px}
+.bar{height:100%;border-radius:4px;background:currentColor;border-right:3px solid var(--ink)}
+.cursor{position:absolute;top:-3px;bottom:-3px;width:2px;background:#172e3d;transition:none}
+.muted{opacity:.45}.row{display:grid;grid-template-columns:23px 1fr;align-items:center;gap:6px;margin-top:8px}
+footer{border-top:1px solid #becbc7;padding:14px 0}#reset{margin-left:auto}
+@media(max-width:740px){section{grid-template-columns:1fr;gap:12px}main{padding:9px 0}aside,article{padding:14px}header{font-size:11px}svg{max-height:288px}button{padding:9px}aside{gap:13px}#reset{margin-left:0}.status{min-height:0}}
+</style>
+</head>
+<body>
+<main>
+<header><span>TETRASTEREO &nbsp; / &nbsp; RING MOTION</span> FIVE LABELLED SITES</header>
+<h1>Which tip can flip?</h1>
+<p>Two tetrahedra share triangle ABC. Each can turn over alone. Try flipping D with both present, then remove E and repeat.</p>
+<section>
+<article>
+<nav aria-label="Sites in the model">
+<button data-mode="both" aria-pressed="true">Both tips</button>
+<button data-mode="D" aria-pressed="false">D alone</button>
+<button data-mode="E" aria-pressed="false">E alone</button>
+<button id="reset">Reset</button>
+</nav>
+<svg viewBox="0 0 460 344" role="img" aria-labelledby="title desc">
+<title id="title">Looking along the shared edge AB</title>
+<desc id="desc">C and the selected tips are on a circle. The dashed line is the common face seen edge-on. A tip must cross this line to flip.</desc>
+<circle id="circle" cx="230" cy="172" r="134" fill="#f8faf9" stroke="#99b6b0" stroke-width="1.7"/>
+<line x1="14" x2="446" y1="172" y2="172" stroke="#809995" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line id="base" x1="230" y1="172" x2="364" y2="172" stroke="#14374b" stroke-width="3"/>
+<g id="groupD" fill="#006e66"><line id="rodD" x1="364" y1="172" stroke="#006e66" stroke-width="3"/>
+<circle id="tipD" r="7"/><text id="labelD" text-anchor="middle">D</text></g>
+<g id="groupE" fill="#7148a0"><line id="rodE" x1="364" y1="172" stroke="#7148a0" stroke-width="3"/>
+<circle id="tipE" r="7"/><text id="labelE" text-anchor="middle">E</text></g>
+<circle cx="230" cy="172" r="6"/><text x="230" y="195" text-anchor="middle" stroke="white" stroke-width="5" paint-order="stroke">A, B</text>
+<circle id="pointC" cx="364" cy="172" r="7"/><text id="labelC" x="380" y="177" stroke="white" stroke-width="5" paint-order="stroke">C</text>
+</svg>
+<div class="line"><strong>View along AB</strong><span class="value" id="signs"></span></div>
+<p class="small">A and B project to the center. The dashed line is the plane of ABC seen edge-on. Each tip must reach the point opposite C to cross the plane.</p>
+</article>
+<aside>
+<div><div class="line"><h2>Shared squared distance</h2><b>AB² = <output aria-live="off" id="s" for="value">1.00</output></b></div>
+<input type="range" id="value" min="100" max="200" step="1" value="100" aria-label="Shared squared distance AB">
+<div class="ticks"><span>1.00</span><span id="limit">2.00 maximum</span></div></div>
+<div class="rule"><h2>Where each tip can exist</h2>
+<div id="rowD" class="row d"><b>D</b><div><div class="line small"><span>CD² = 1</span><span>Flat at 3</span></div><div class="track"><div class="bar"></div><span class="cursor"></span></div></div></div>
+<div id="rowE" class="row e"><b>E</b><div><div class="line small"><span>CE² = 2</span><span>Flat at 2</span></div><div class="track"><div class="bar" style="width:50%"></div><span class="cursor"></span></div></div></div>
+<div class="ticks" style="margin-left:29px"><span>1</span><span>2</span><span>3</span></div>
+</div>
+<div class="actions"><button class="primary" id="flipD">Try flipping D</button><button class="primary" id="flipE">Try flipping E</button></div>
+<div class="status" role="status"><strong id="headline"></strong><p id="why"></p></div>
+</aside>
+</section>
+<p class="small">AC, BC and all distances from A or B to a tip equal 1. We allow 1 ≤ AB² ≤ 3 and impose no D–E constraint. A tip with CX² = k has squared triple product AB² · k · (4 − AB² − k) / 4. A negative value rules it out.</p>
+<footer><a href="README.md">Proof and assumptions</a><span>Dimensionless model · rounded display · strict orientation at the start</span></footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const names = ['D', 'E'];
+const controls = Array.from(document.querySelectorAll('[data-mode]'));
+const slider = el('value');
+const sign = {D: 1, E: -1};
+let mode = 'both', frame = 0;
+const visible = name => mode === 'both' || mode === name;
+function message(heading, detail, blocked = false) {
+  el('headline').textContent = heading;
+  el('why').textContent = detail;
+  el('headline').parentElement.classList.toggle('block', blocked);
+}
+function render(s) {
+  const r = Math.sqrt(4 - s) / 2, scale = 157;
+  const cx = 230 + scale * r, labels = [];
+  el('circle').setAttribute('r', scale * r);
+  el('pointC').setAttribute('cx', cx);
+  el('labelC').setAttribute('x', cx + 15);
+  el('base').setAttribute('x2', cx);
+  slider.value = String(Math.round(s * 100));
+  slider.setAttribute('aria-valuetext', s.toFixed(2));
+  el('s').textContent = s.toFixed(2);
+  for (const name of names) {
+    const k = name === 'D' ? 1 : 2;
+    el('group' + name).style.display = visible(name) ? '' : 'none';
+    el('row' + name).classList.toggle('muted', !visible(name));
+    if (!visible(name)) continue;
+    const y = r - k / (2 * r);
+    const height = Math.sqrt(Math.max(0, k * (4 - s - k) / (4 - s)));
+    const x = 230 + scale * y, z = 172 - sign[name] * scale * height;
+    const rod = el('rod' + name), tip = el('tip' + name), label = el('label' + name);
+    rod.setAttribute('x1', cx);
+    rod.setAttribute('x2', x);
+    rod.setAttribute('y2', z);
+    tip.setAttribute('cx', x);
+    tip.setAttribute('cy', z);
+    label.setAttribute('x', 230 + (scale + 22 / r) * y);
+    label.setAttribute('y', z - sign[name] * 22 * height / r + 5);
+    labels.push(name + (height === 0 ? ' flat' : sign[name] > 0 ? ' +' : ' −'));
+  }
+  el('signs').textContent = labels.join('    ·    ');
+  for (const bar of document.querySelectorAll('.cursor')) bar.style.left = (s - 1) * 50 + '%';
+}
+function busy(state) {
+  slider.disabled = state;
+  for (const name of names) el('flip' + name).disabled = state || !visible(name);
+}
+function describe(s) {
+  if (s === Number(slider.max) / 100) {
+    const tip = mode === 'D' ? 'D' : 'E';
+    message(tip + ' is flat', 'It can now move to either side of ABC. ' +
+      (mode === 'both' ? 'D is still away from the plane.' : 'Only the selected tip is present.'));
+  } else if (mode === 'both') {
+    message('Two path components', 'E can flip. Its required distance from C stops AB² at 2, leaving D on its starting side.');
+  } else {
+    message('One path component', mode + ' can reach the plane of ABC. Try its flip to watch the full motion.');
+  }
+}
+function choose(next) {
+  cancelAnimationFrame(frame);
+  mode = next;
+  sign.D = 1;
+  sign.E = -1;
+  slider.max = mode === 'D' ? '300' : '200';
+  el('limit').textContent = (Number(slider.max) / 100).toFixed(2) + ' maximum';
+  for (const button of controls) button.setAttribute('aria-pressed', String(mode === button.dataset.mode));
+  busy(false);
+  render(1);
+  describe(1);
+}
+function flip(name) {
+  const blocked = mode === 'both' && name === 'D';
+  const peak = Number(slider.max) / 100, start = Number(slider.value) / 100;
+  const leaving = start === peak;
+  const end = leaving ? 1 : start;
+  if (blocked) {
+    render(peak);
+    message('D cannot flip here', 'At AB² = 2, E is already flat. Reaching 3 would require a negative squared volume for E. Select D alone to free it.', true);
+    return;
+  }
+  busy(true);
+  const initial = sign[name];
+  const time = performance.now();
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (leaving) message(name + ' is leaving the plane', 'The shared edge shortens and the tip gains height.');
+  else message('Flipping ' + name, 'The tip passes through zero height as the shared edge reaches its limit.');
+  function update(now) {
+    const t = reduce ? 1 : Math.min(1, Math.max(0, (now - time) / 2300));
+    const phase = leaving ? (1 + t) / 2 : t;
+    const position = phase <= 0.5 ? start : end;
+    const u = Math.sin(Math.PI * phase);
+    sign[name] = phase <= 0.5 ? initial : -initial;
+    render(peak - (peak - position) * (1 - u * u));
+    if (t < 1) frame = requestAnimationFrame(update);
+    else {
+      busy(false);
+      if (leaving) message(name + ' moved out of the plane', 'Try again from here to see a full crossing.');
+      else message(name + ' crossed the plane', mode === 'both' ? 'E has changed sides. D kept its orientation throughout.' : 'The selected tip is now on the other side of ABC.');
+    }
+  }
+  frame = requestAnimationFrame(update);
+}
+for (const button of controls) button.addEventListener('click', () => choose(button.dataset.mode));
+for (const name of names) el('flip' + name).addEventListener('click', () => flip(name));
+slider.addEventListener('input', () => {
+  const s = Number(slider.value) / 100;
+  render(s);
+  describe(s);
+});
+el('reset').addEventListener('click', () => choose('both'));
+choose('both');
+</script>
+</body>
+</html>

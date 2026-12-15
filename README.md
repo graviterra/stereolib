@@ -4,7 +4,17 @@
 
 [**Research notes**](docs/research-notes/) · [Literature review](docs/research-notes/novelty/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
-[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse 91 research notes**](docs/research-notes/)
+[**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
+
+## When every answer ties, count the ways to get it
+
+Imagine a library of **2,048 shapes of the same ideal ring**. Compare an unknown shape with a reference by matching the hydrogens as closely as possible. Every wrong reference gives exactly the same best error. How could you identify the shape?
+
+**Count the matches that tie for best.** For distinct classes, comparing squared distances through eight bonds gives 97 different counts. Choose each reference using the previous answers and **four comparisons always suffice**. Three can leave two possibilities. The model uses exact coordinates on a 72-carbon ring and identifies reflections. Rounding can destroy the ties.
+
+[**Try the decoder**](https://www.graviterra.org/stereolib#sl-counts) · [Read the proof and limits](docs/research-notes/geometry/gauge/) · [Explore ten geometry studies](docs/research-notes/geometry/)
+
+**Why three dimensions matter.** In [a six-site example](docs/research-notes/geometry/choice/), twelve squared distances force another to equal 2. Allow a fourth dimension and every positive value up to 4 fits the same data. Back in three dimensions, any error multiplier greater than 11 works for sufficiently small errors in those squares. Exactly 11 fails, however small the tolerance.
 
 ## Any four turns fit. All five force a collision.
 

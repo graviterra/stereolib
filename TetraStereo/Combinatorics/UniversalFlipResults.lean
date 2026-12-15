@@ -1,0 +1,140 @@
+import TetraStereo.Combinatorics.UniversalFlipCutAffine
+import TetraStereo.Combinatorics.UniversalFlipCutUnique
+import TetraStereo.Combinatorics.UniversalFlipCycleReplay
+import TetraStereo.Combinatorics.UniversalFlipFanExchange
+import TetraStereo.Combinatorics.UniversalFlipPlaneEmbeddedLeast
+import TetraStereo.Combinatorics.UniversalFlipPlaneGap
+import TetraStereo.Combinatorics.UniversalFlipPlaneTrade
+import TetraStereo.Combinatorics.UniversalFlipRestriction
+import TetraStereo.Combinatorics.UniversalFlipRuntimeExamples
+import TetraStereo.Combinatorics.UniversalFlipScale
+import TetraStereo.Combinatorics.UniversalFlipRadialMeter
+import TetraStereo.Combinatorics.UniversalFlipSpiroCount
+import TetraStereo.Combinatorics.UniversalFlipSpiroHomeomorph
+import TetraStereo.Combinatorics.UniversalFlipChordDisk
+
+/-!
+# From local orientations to path components
+
+Focused verification entry point. Distances are squared unless noted.
+Arbitrary positive cyclic edge bands allow all nonbonded crossings.
+The embedded four-ring result explicitly checks the opposite segments.
+Trees of tetrahedra require noncollinear attachment faces and a domain
+closed under compatible squared-distance interpolation. The two fan
+tests distinguish free and injective motion. The stricter test forbids
+site coincidences throughout. For larger chemical systems the projection
+test is a necessary condition only. All costs refer to arithmetic RAM.
+-/
+
+namespace TetraStereo.Combinatorics.Universal
+open TetraStereo.Combinatorics
+
+assert_kernel_only Flip.cut_iff
+assert_kernel_only Flip.unique_singular_corner
+assert_kernel_only Flip.flat_iff_bad
+assert_kernel_only UniversalStereo.Shape.lift_path
+assert_kernel_only Flip.seven_motion
+assert_kernel_only Flip.motionM_true
+assert_kernel_only Flip.motionM_false
+assert_kernel_only Flip.motionM_none
+assert_kernel_only Flip.motionM_steps
+assert_kernel_only Flip.Replay.seven_indispensable
+assert_kernel_only Flip.Replay.integer_nonflat
+assert_kernel_only Flip.Replay.impossible_empty
+assert_kernel_only Flip.Replay.diagonal_motion
+assert_kernel_only Flip.reject
+
+assert_kernel_only FlipPlane.band_sharp_iff
+assert_kernel_only FlipPlane.least_clearance
+assert_kernel_only FlipPlane.all_embedded_iff
+assert_kernel_only Flip.ring_motion_embedded
+assert_kernel_only FlipPlane.embedded_iff
+assert_kernel_only Flip.Scale.trade
+assert_kernel_only Flip.Scale.fixed_bond
+assert_kernel_only Flip.Scale.fixed_diagonal
+assert_kernel_only Flip.Scale.exact_replay
+
+assert_kernel_only Flip.mount_spec
+assert_kernel_only Flip.schedule
+assert_kernel_only Flip.Tree.Built.assemble
+assert_kernel_only Flip.Tree.Built.lift
+assert_kernel_only Flip.Tree.network
+assert_kernel_only Flip.Tree.component_equiv
+assert_kernel_only Flip.Tree.component_count
+assert_kernel_only Flip.Tree.feasible
+assert_kernel_only Flip.Tree.completion_motion
+assert_kernel_only Flip.Fan.family_motion
+assert_kernel_only Flip.Fan.pair_motion
+assert_kernel_only Flip.Fan.pair_local
+assert_kernel_only Flip.Fan.pair_endpoints
+assert_kernel_only Flip.Fan.runM_steps
+assert_kernel_only Flip.Fan.runM_signs
+assert_kernel_only Flip.Fan.pairQ_replay
+assert_kernel_only Flip.Fan.tie_replay
+assert_kernel_only Flip.Fan.Fits.slack
+assert_kernel_only Flip.Fan.flat_equal
+assert_kernel_only Flip.Fan.tied_sign
+assert_kernel_only Flip.Fan.tied_opp
+assert_kernel_only Flip.Fan.Model.injective_iff
+assert_kernel_only Flip.Fan.marked_distinct
+assert_kernel_only Flip.Fan.injective_exists_iff
+assert_kernel_only Flip.Fan.preserve
+assert_kernel_only Flip.Fan.unique_flat
+assert_kernel_only Flip.Fan.injective_motion
+assert_kernel_only Flip.Fan.Model.flat_spacings
+assert_kernel_only Flip.Fan.passage
+assert_kernel_only Flip.Fan.uniqueM_correct
+assert_kernel_only Flip.Fan.uniqueM_steps
+assert_kernel_only Flip.Fan.uniqueM_replay
+assert_kernel_only Flip.Fan.exchange
+
+assert_kernel_only Flip.free_apex
+assert_kernel_only Flip.Cone.cone_motion
+assert_kernel_only Flip.Cone.cycle_built
+assert_kernel_only Flip.Cone.cycle_edges
+assert_kernel_only Flip.Cone.pivot_distances
+assert_kernel_only Flip.Cone.cyclic_motion
+assert_kernel_only Flip.Cone.fixed_positive
+assert_kernel_only Flip.Cone.positive_cycle
+assert_kernel_only Flip.Cone.cycleM_correct
+assert_kernel_only Flip.Cone.cycleM_false
+assert_kernel_only Flip.Cone.cycleM_none
+assert_kernel_only Flip.Cone.cycleM_work
+assert_kernel_only Flip.Cone.Replay.sign_change
+assert_kernel_only Flip.Cone.Replay.paths
+assert_kernel_only Flip.Cone.Replay.work
+assert_kernel_only Flip.Cone.Replay.collapsed
+assert_kernel_only Flip.Cone.Replay.last_edge_and_invalid
+
+assert_kernel_only Flip.Cone.synchronous
+assert_kernel_only Flip.Cone.layout_cont
+assert_kernel_only Flip.Cone.section_eq
+assert_kernel_only Flip.Cone.side_paths
+assert_kernel_only Flip.Cone.selectM_correct
+assert_kernel_only Flip.Cone.selectM_work
+assert_kernel_only Flip.Cone.shorten_partition
+assert_kernel_only Flip.Cone.shorten_greatest
+assert_kernel_only Flip.Cone.layout_radius
+assert_kernel_only Flip.Cone.spoke_le_radius
+assert_kernel_only Flip.Cone.open_far
+assert_kernel_only Flip.Cone.fixed_far
+assert_kernel_only Flip.Cone.radial_motion
+assert_kernel_only Flip.Cone.maximal_pose
+assert_kernel_only Flip.Cone.radial_iff
+assert_kernel_only Flip.Cone.radial_connected
+assert_kernel_only Flip.Cone.radialM_correct
+assert_kernel_only Flip.Cone.radialM_connected
+assert_kernel_only Flip.Cone.radialM_steps
+assert_kernel_only Flip.Cone.fourteen
+assert_kernel_only Flip.Cone.oversize
+assert_kernel_only Flip.Chords.two_contacts
+assert_kernel_only Flip.Chords.exact_chords
+assert_kernel_only Flip.Chords.corners_cont
+assert_kernel_only Flip.Chords.incompatible
+assert_kernel_only Flip.Cone.joined_attach_iff
+assert_kernel_only Flip.Cone.Spiro.joined_iff
+assert_kernel_only Flip.Cone.attach_component_equiv
+assert_kernel_only Flip.Cone.attach_component_count
+assert_kernel_only Flip.Cone.attach_product
+
+end TetraStereo.Combinatorics.Universal

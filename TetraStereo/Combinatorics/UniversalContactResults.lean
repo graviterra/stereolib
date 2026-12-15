@@ -1,0 +1,103 @@
+import TetraStereo.Combinatorics.UniversalContactArbitrary
+import TetraStereo.Combinatorics.UniversalContactCompilerSublist
+import TetraStereo.Combinatorics.UniversalContactGap
+import TetraStereo.Combinatorics.UniversalContactReplay
+
+/-!
+# When all feasible contact patterns share one parameter tuple
+
+Focused proof entry point. The coupled criterion applies to closed
+bands on individual coordinates. It makes no physical gluing assertion.
+For one normalized fan the spatial theorems include reconstruction,
+motion and an executable component count. The two full decisions
+include labelled vertex injectivity. No bond-interior, energy or
+kinetic condition is implicit. Costs count eager arithmetic RAM steps.
+-/
+
+namespace TetraStereo.Combinatorics.Universal.Flip.Fan
+
+-- The order criterion and the scope of the interval hypothesis.
+assert_kernel_only Coupled.finite_simultaneous
+assert_kernel_only Coupled.finite_criterion
+assert_kernel_only Coupled.simultaneous
+assert_kernel_only Coupled.criterion
+assert_kernel_only Coupled.detector_fits
+assert_kernel_only Coupled.lower_fits
+assert_kernel_only Coupled.arbitrary_criterion
+assert_kernel_only Coupled.bounded_criterion
+assert_kernel_only Gap.no_common
+assert_kernel_only Gap.rejects_feasible
+assert_kernel_only Gap.pose_iff
+
+-- Exact spatial reduction for one shared frame.
+assert_kernel_only pair_identity
+assert_kernel_only pair_circle
+assert_kernel_only branch_product
+assert_kernel_only branch_sum
+assert_kernel_only branch_recovers_base
+assert_kernel_only branch_transfer
+assert_kernel_only clamp_transfer
+assert_kernel_only common_transfer
+assert_kernel_only common_iff
+assert_kernel_only common_motion
+assert_kernel_only Data.graph_iff
+assert_kernel_only waypoint
+assert_kernel_only live_iff
+assert_kernel_only live_motion
+assert_kernel_only spatial_equiv
+assert_kernel_only spatial_count
+assert_kernel_only safe_motion
+assert_kernel_only Data.labels
+assert_kernel_only Data.components
+
+-- Rational algorithms, certificates and operation counts.
+assert_kernel_only gateM_iff
+assert_kernel_only parityM_iff
+assert_kernel_only Data.solveM_true
+assert_kernel_only Data.solveM_false
+assert_kernel_only Data.solveM_steps
+assert_kernel_only Data.certificateM_iff
+assert_kernel_only Data.certificateM_steps
+assert_kernel_only Data.queryM_steps
+assert_kernel_only Data.witness_sound
+assert_kernel_only Data.witness_complete
+assert_kernel_only Data.classifyM_correct
+assert_kernel_only Data.classifyM_steps
+assert_kernel_only Data.pathM_true
+assert_kernel_only Data.pathM_steps
+assert_kernel_only Marks.injective_iff
+assert_kernel_only simple_events_list
+assert_kernel_only Data.one_iff
+assert_kernel_only Data.simpleM_compile
+assert_kernel_only Data.simpleM_steps
+assert_kernel_only Data.fullSolveM_none
+assert_kernel_only Data.fullSolveM_true
+assert_kernel_only Data.fullSolveM_false
+assert_kernel_only Data.fullSolveM_steps
+assert_kernel_only Data.fullPathM_none
+assert_kernel_only Data.fullPathM_true
+assert_kernel_only Data.fullPathM_false
+assert_kernel_only Data.fullPathM_steps
+assert_kernel_only Data.fullPathM_constraints
+assert_kernel_only Data.project_realization
+assert_kernel_only Data.project_motion
+
+-- Unbounded obstructions, exact thresholds and executable regressions.
+assert_kernel_only Encoding.band_iff
+assert_kernel_only Encoding.Labels.walk_iff
+assert_kernel_only Encoding.Odd.full_impossible
+assert_kernel_only Encoding.Odd.proper_at
+assert_kernel_only Data.Examples.cycle_compiled
+assert_kernel_only Data.Examples.any_sublist
+assert_kernel_only Data.Examples.no_finite_local_bound
+assert_kernel_only Remote.exact_threshold
+assert_kernel_only RationalRemote.full_classification
+assert_kernel_only RationalRemote.costs
+assert_kernel_only RationalRemote.boundary
+assert_kernel_only RationalRemote.interior
+assert_kernel_only RationalRemote.absent
+assert_kernel_only RationalRemote.split
+assert_kernel_only SafeExchange.exchange
+assert_kernel_only SafeExchange.cases
+assert_kernel_only SafeExchange.compiled
+end TetraStereo.Combinatorics.Universal.Flip.Fan

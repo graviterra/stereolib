@@ -8,6 +8,23 @@ Extract each archive into a separate directory, open its README or START-HERE fi
 
 These public editions preserve the study data and replay inputs. The guides point to the standalone notes. Local workstation paths in build logs have been abbreviated. The triene format check includes the calibration test from the revised note. The two isotope-transfer downloads cover complementary experiments.
 
+## Ring geometry
+
+The [ten geometry studies](../geometry/) extend the original collection of 87 packages to **97 downloads**. They include an expanded [strip paper](../geometry/cages/cages-note.pdf), nine studies in Markdown and the geometric derivation for the count decoder.
+
+| Study | Guide | Download |
+| --- | --- | --- |
+| [Can five turns force a collision?](../geometry/cages/) | [Replay](../geometry/cages/replay.md) | [cage-proofs.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/cage-proofs.zip) |
+| [Can all rings share one geometry?](../geometry/geometry/) | [Replay](../geometry/geometry/replay.md) | [universal-geometry.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-geometry.zip) |
+| [When can a ring change shape?](../geometry/energy/) | [Replay](../geometry/energy/replay.md) | [universal-energy.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-energy.zip) |
+| [Which distances can be maximized together?](../geometry/flip/) | [Replay](../geometry/flip/replay.md) | [universal-flip.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-flip.zip) |
+| [Can a distant contact block a flip?](../geometry/contacts/) | [Replay](../geometry/contacts/replay.md) | [universal-contacts.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-contacts.zip) |
+| [When do five sites suffice?](../geometry/atlas/) | [Replay](../geometry/atlas/replay.md) | [universal-atlas.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-atlas.zip) |
+| [What do three anchors determine?](../geometry/plane/) | [Replay](../geometry/plane/replay.md) | [universal-plane.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-plane.zip) |
+| [Can every window have a unique match and still disagree?](../geometry/path/) | [Replay](../geometry/path/replay.md) | [universal-path.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-path.zip) |
+| [What if the best error always ties?](../geometry/gauge/) | [Replay](../geometry/gauge/replay.md) | [universal-gauge.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-gauge.zip) |
+| [What does three-dimensional space force?](../geometry/choice/) | [Replay](../geometry/choice/replay.md) | [universal-choice.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-choice.zip) |
+
 ### Finding a proof named in source comments
 
 The source files keep their verified bytes. Use this key for references to the authors’ working filenames.

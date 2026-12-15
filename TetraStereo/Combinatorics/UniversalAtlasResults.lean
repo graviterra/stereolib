@@ -1,0 +1,134 @@
+import TetraStereo.Combinatorics.UniversalAtlasEndToEnd
+import TetraStereo.Combinatorics.UniversalAtlasExchangeBridge
+import TetraStereo.Combinatorics.UniversalAtlasFiveSharp
+import TetraStereo.Combinatorics.UniversalAtlasHeightSharp
+import TetraStereo.Combinatorics.UniversalAtlasMissing
+import TetraStereo.Combinatorics.UniversalAtlasPrescribed
+import TetraStereo.Combinatorics.UniversalAtlasReal
+import TetraStereo.Combinatorics.UniversalAtlasSegmentMeter
+import TetraStereo.Combinatorics.UniversalAtlasSharp
+import TetraStereo.Combinatorics.UniversalAtlasSix
+import TetraStereo.Combinatorics.UniversalAtlasSparse
+import TetraStereo.Combinatorics.UniversalAtlasSplitCount
+
+/-!
+# A sharp five-site criterion for common spatial realization
+
+The metric data and orientation bits are common to all restrictions.
+The existential completion theorem also covers partial observations.
+There is no bound on overlap, topology or ring size. The input supplies
+all predicates, including ligand order. These are geometry results,
+with no energetic or chemical sufficiency premise built in.
+
+The finite decision charges fixed-size rational templates and includes
+formula-dependent elimination work when the initial tests fail to decide.
+-/
+
+namespace TetraStereo.Combinatorics.UniversalStereo.Atlas
+
+-- Sharing every ordered sign lowers the sharp test size to five.
+assert_kernel_only Height.Rows.delta
+assert_kernel_only Height.Rows.squared
+assert_kernel_only Height.pair
+assert_kernel_only align_three
+assert_kernel_only line
+assert_kernel_only exchange_identity
+assert_kernel_only exchange
+assert_kernel_only bridge
+assert_kernel_only Oriented.metric
+assert_kernel_only Oriented.orientation
+assert_kernel_only prescribed_iff
+assert_kernel_only five_iff
+assert_kernel_only partial_five
+assert_kernel_only compile_five
+assert_kernel_only oriented_four_iff
+assert_kernel_only FiveSharp.sharp
+
+-- Ordinary distances and requested hands have different thresholds.
+assert_kernel_only menger
+assert_kernel_only Six.no_embedding
+assert_kernel_only Six.sharp
+assert_kernel_only six_iff
+assert_kernel_only eight_iff
+assert_kernel_only Sharp.general_position
+assert_kernel_only Sharp.volume_product
+assert_kernel_only Sharp.sharp
+assert_kernel_only completion_iff
+assert_kernel_only sign_criterion
+assert_kernel_only count_local
+assert_kernel_only count_global
+
+-- Four adaptive rows and sharp worst-case ambiguity for three fixed noncollinear anchors.
+assert_kernel_only reads_four
+assert_kernel_only sparse_unique
+assert_kernel_only metric_iff_rebuild
+assert_kernel_only rebuild_fits
+assert_kernel_only rebuild_cast
+assert_kernel_only Adaptive.strategy
+assert_kernel_only Adaptive.sharp
+assert_kernel_only Height.upper
+assert_kernel_only Height.planar_unique
+assert_kernel_only Height.Cube.sharp
+assert_kernel_only compress
+assert_kernel_only compressQ
+assert_kernel_only packet_iff
+assert_kernel_only packet_five
+
+-- Arithmetic, predicate tests and certificates for a proposed table.
+assert_kernel_only handQ_iff
+assert_kernel_only alkeneQ_iff
+assert_kernel_only bondQ_iff
+assert_kernel_only dotQ_iff
+assert_kernel_only bendQ_iff
+assert_kernel_only separatedQ_iff
+assert_kernel_only separatedM_steps
+assert_kernel_only wordM_iff
+assert_kernel_only wordM_steps
+assert_kernel_only reader_out
+assert_kernel_only reader_steps
+assert_kernel_only tableM_steps
+assert_kernel_only inspectM_iff
+assert_kernel_only inspectM_steps
+assert_kernel_only denseM_iff
+assert_kernel_only denseM_steps
+assert_kernel_only packetM_iff
+assert_kernel_only packetM_steps
+assert_kernel_only rational_iff
+
+-- Decision and branch costs on arbitrary partial observations.
+assert_kernel_only availableM_iff
+assert_kernel_only availableM_steps
+assert_kernel_only available_forces
+assert_kernel_only trial_sound
+assert_kernel_only trial_complete
+assert_kernel_only fallbackM_iff
+assert_kernel_only fallbackM_steps
+assert_kernel_only runM_iff
+assert_kernel_only runM_steps
+assert_kernel_only runM_fast
+assert_kernel_only mirror_iff
+assert_kernel_only mirror_available
+assert_kernel_only solveM_iff
+assert_kernel_only solveM_five
+assert_kernel_only solveM_steps
+assert_kernel_only solveM_half
+assert_kernel_only solveM_eq_dense
+assert_kernel_only row_transfer
+assert_kernel_only solveM_sparse
+assert_kernel_only sparse_dense
+assert_kernel_only Missing.unobserved
+
+-- End-to-end examples, including a necessary real branch.
+assert_kernel_only Fixture.global_iff
+assert_kernel_only Fixture.table_iff
+assert_kernel_only Replay.dense_iff
+assert_kernel_only Replay.solve_iff
+assert_kernel_only Replay.reject
+assert_kernel_only Replay.fast
+assert_kernel_only IrrationalRows.values_iff
+assert_kernel_only IrrationalRows.no_rational
+assert_kernel_only IrrationalRows.no_packet
+assert_kernel_only IrrationalRows.real_branch
+assert_kernel_only IrrationalRows.acceptance
+
+end TetraStereo.Combinatorics.UniversalStereo.Atlas
