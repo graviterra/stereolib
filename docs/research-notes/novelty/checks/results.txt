@@ -1,0 +1,25 @@
+S01 S13 S14 128 solutions, pair projections {16: 19, 14: 2} valid matchings 16 of 135135 one weight-pair multiset
+S01 S13 S14 128 solutions, pair projections {16: 21} valid matchings 16 of 135135 one weight-pair multiset
+S04 Burnside orbit counts only [2, 6, 36, 928]
+S17 S18 (0, 0, 1, 1) max degree over 8192 inputs 6
+S17 S18 (0, 1, 0, 1) max degree over 8192 inputs 8
+D01 D02 upper examples k=5, m=6,5,4 [16, 17, 21]
+D03 four-flat witness missing only 111
+V04 161 distinguishable with six letters and two comparisons
+D06 32 31 outlier 01001111 forced in 216
+V02 {3: 84, 4: 172} adaptive 5, fixed 6, each model 4
+V14 fixed minimum at each relative switch {6: 9, 'overlap': 41, 5: 13, 7: 1}
+D01 test of an interpolation shortcut 36 sums, all on the quadric
+J15 p, rows, hubs, arms, pinned rank
+J15 windmills 4 16 4 34 14
+J15 windmills 5 32 10 56 30
+J15 windmills 6 64 20 102 62
+J15 windmills 7 128 42 188 126
+J15 windmills 8 256 84 362 254
+J15 windmills 9 512 170 704 510
+J15 windmills 10 1024 340 1390 1022
+J15 windmills 11 2048 682 2756 2046
+J15 windmills 12 4096 1364 5490 4094
+J15 498 even sizes checked, full normalized edge test through 18
+N16 19915 weighted-sum and equality checks
+84 repairs

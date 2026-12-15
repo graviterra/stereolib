@@ -6,6 +6,8 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 **[The mathematics behind Stereolib](mathematics.md)** connects the notes to the longer papers, formal results and earlier mathematics. Start with a question about symmetry, motion, information or the meaning of a descriptor.
 
+[**Which results have precedents?**](novelty/) Read the comparison with earlier work, including a [proposed answer to a question about empty lattice simplices](novelty/brief.md#1-a-proposed-answer-to-a-published-question) and the assumptions behind each claim.
+
 ## Which local choices can fit together?
 
 **[When every small set of ring orientations fits](cages-note.pdf)** Five turns on 21 carbon atoms force a collision. Any four fit. In longer strips, the minimum distance between nonbonded carbons determines whether tests on pairs of turns suffice. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-theorems.zip) · [Try all five releases](https://www.graviterra.org/stereolib#sl-turns) · [Lean](../../TetraStereo/Combinatorics/HexagonResults.lean)

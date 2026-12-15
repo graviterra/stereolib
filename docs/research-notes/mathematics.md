@@ -10,6 +10,8 @@ Take seven lamps in a circle. Each lights up when its two switches disagree. The
 
 [Research library](README.md) · [Reproduction packages](packages/) · [Chemical scope](../../RING_STATUS.md) · [Project](../../README.md)
 
+The [literature review](novelty/) compares all 277 entries at the linked snapshot with earlier work. It includes [corrections and scope notes](novelty/brief.md#6-qualifications-for-reading-the-catalogue) and [draft refinements](novelty/brief.md#5-proposed-refinements-from-the-review). Historical priority remains open.
+
 ## Where to begin
 
 | Question | First stop |
@@ -215,7 +217,7 @@ _Lean component + Written argument + Finite evidence_ · [Seven PDF](seven-note.
 
 ### S21 · A size bound using only free subdivisions
 
-With unique even lifting and fixed binary excess t, at most 240t² − 40t + 28·2ᵗ − 10 sites remain after suppressing freely reversible shared signs. Suppression preserves the integer parity question. At t = 3 the bound is 2,254. Lean supports a cover lemma used in the argument.
+For a unique direct realization at fixed binary excess t, only finitely many sites remain after suppressing freely reversible shared signs. Suppression preserves the integer parity question. At t = 3, Theorem 4 of the seven-site paper gives 231 sites and [Theorem 7 of the paired study](paired-note.pdf) reduces the bound to **145**. Lean supports a cover lemma used in the argument.
 
 _Lean component + Written argument_ · [Seven PDF](seven-note.pdf) · [ContactSlices](../../TetraStereo/Combinatorics/ContactSlices.lean)
 
@@ -291,7 +293,7 @@ _Written argument_ · [Lift PDF](lift-note.pdf) · [Projected Alkene PDF](projec
 
 ### C02 · The first single forbidden word
 
-Without extra sites, a single missing word is possible exactly from six sites onward. At five the largest proper support is 30. A 72-carbon example realizes 63 words in 206 reversal pairs.
+In the model with at least two sites and no extra sites, a single missing word is possible exactly from six sites onward. At five the largest proper support is 30. A 72-carbon example realizes 63 words in 206 reversal pairs.
 
 _Written argument + Finite evidence_ · [Lift PDF](lift-note.pdf)
 
@@ -351,7 +353,7 @@ _Written argument_ · [Span PDF](span-note.pdf)
 
 ### C12 · Perfect codes on one ring
 
-Every affine binary perfect code and every translate of the extended binary Golay code has a realization on exactly its original sites. So do affine tables of rank or codimension at most six, including lengths through 13.
+With at least two sites, every affine binary perfect code and every translate of the extended binary Golay code has a realization on exactly its original sites. So do nonempty affine tables of dimension or codimension at most six, including lengths through 13.
 
 _Written argument + Finite evidence_ · [Flow PDF](flow-note.pdf)
 
@@ -363,7 +365,7 @@ _Written argument + Finite evidence_ · [Flow PDF](flow-note.pdf)
 
 ### C14 · How complex must each hidden function be?
 
-For random linear tables of fixed rate, total Walsh support of the lift functions has order n²/log n even with unrestricted extra sites. The note also gives degree and support bounds for particular constructions.
+For random linear tables of fixed rate, the size of the union of the Walsh supports of the lift functions has order n²/log n even with unrestricted extra sites. The note also gives degree and support bounds for particular constructions.
 
 _Written argument_ · [Walsh PDF](walsh-note.pdf)
 
@@ -493,7 +495,7 @@ When can a chemical skeleton implement an arbitrary symmetry or force a hard cou
 
 ### G01 · Realizing every binary exchange space in carbon
 
-For any binary matrix B a bridgeless degree-two-or-three carbon graph realizes exactly im B on individually fixed CH sites. Size is linear in output sites plus nonzero entries, with no isotope tags.
+For any binary matrix B with at least one row, a bridgeless degree-two-or-three carbon graph realizes exactly im B on individually fixed CH sites. After removing unused columns, size is linear in the number of output sites plus the number of nonzero entries. No isotope tags are needed.
 
 _Written argument_ · [Composite Rings PDF](composite-rings-note.pdf) · [Moving Sites PDF](moving-sites-note.pdf)
 
@@ -517,13 +519,13 @@ _Written argument_ · [Moving Sites PDF](moving-sites-note.pdf)
 
 ### G05 · A finite action inside an alkene library
 
-Every finite group action is represented on an invariant library of binary alkene relations on one connected graph under the specified labeling convention.
+Every action of a finite group on a finite nonempty set is represented on an invariant library of binary alkene relations on one connected graph under the specified labeling convention.
 
 _Written argument_ · [Finite Actions PDF](finite-actions-note.pdf)
 
 ### G06 · Only maps matching occupied states are needed
 
-Under polynomial enumeration of transporters on occupied states one can determine the separating order efficiently. A separate extremal formula gives the largest order and smallest attaining group for a multiplicity profile.
+For explicitly listed rational populations one can compute the separating order in polynomial time if transporters between occupied states can be enumerated in polynomial time using consistent names. A separate extremal formula gives the largest order and smallest attaining group for a multiplicity profile.
 
 _Written argument_ · [Finite Actions PDF](finite-actions-note.pdf)
 
@@ -541,7 +543,7 @@ _Written argument + Finite evidence_ · [Composite Rings PDF](composite-rings-no
 
 ### G09 · The price of reversing local frames
 
-In the ternary route construction the fixed-phase cost of a check of size d is 2d plus six for odd d, minimized over distinguishing checks. One fixed library changes its first difference from 12 to 16 when reversal permissions change.
+At a fixed nonzero phase in the ternary route construction, the cost is 2d for even check size d and 2d + 6 for odd d, minimized over distinguishing checks. One fixed library changes its first difference from 12 to 16 when reversal permissions change.
 
 _Written argument + Finite evidence_ · [Ternary Rings PDF](ternary-rings-note.pdf)
 
@@ -635,7 +637,7 @@ _Finite evidence_ · [Readings PDF](readings-note.pdf)
 
 ### V05 · An exact graph threshold for every viewing direction
 
-For a generic placement of N ≥ d+2 points, recovery from every registered projection and specified distances is equivalent to (d+1)-vertex connectivity of the measurement graph. For connectivity κ ≤ d the exceptional axes have dimension d−κ.
+For a generic placement of N ≥ d+2 points, recovery from every registered projection and specified distances is equivalent to (d+1)-vertex connectivity of the measurement graph. For a connected, noncomplete measurement graph of connectivity 1 ≤ κ ≤ d the exceptional axes have dimension d−κ.
 
 _Lean component + Written argument_ · [View PDF](view-note.pdf)
 
@@ -721,7 +723,7 @@ _Written argument + Finite evidence_ · [Diamond PDF](diamond-note.pdf)
 
 ### P04 · Eight sites can be jointly impossible
 
-One staggered ring has 1,088 indexed placements and 254 of 256 words though every seven-site pattern works. The two exclusions survive free methyl rotation. A chair construction yields a not-all-equal relation on a specified free-torsion interval.
+One staggered ring has 1,088 indexed placements and 254 of 256 words though every seven-site pattern works. The two exclusions survive free methyl rotation. In a separate six-ring model, the flexible branch at p = 40/27 supplies the positive witnesses for a not-all-equal relation at 212–216 pm. Chairs at p = 2 enter the exclusion argument.
 
 _Written argument + Finite evidence_ · [Diamond PDF](diamond-note.pdf) · [Flex PDF](flex-note.pdf)
 
@@ -759,7 +761,7 @@ _Written argument + Finite evidence_ · [Six vertex subgraphs](../papers/six-ver
 
 ### T03 · The disputed count of 28
 
-K₅ with one vertex added adjacent to two clique vertices has 28 labelled motion components by the proposed certificate with 3,092 motions. An earlier paper reports a lower bound of 30. This is a reconciliation target.
+K₅ with one vertex added adjacent to two clique vertices has 28 labelled motion components by the proposed certificate with 3,092 motions. Both journal versions report a lower bound of 30. A transcription of a dissertation abstract also lists 28 next to (12,3). The [comparison](novelty/reviews/T.md#t03) explains what remains to check against the original figures.
 
 _Written argument + Finite evidence_ · [Six vertex 28 certificate](../papers/six-vertex-28-certificate.md)
 
@@ -1405,7 +1407,7 @@ _Written argument + Finite evidence_ · [Individual PDF](individual-note.pdf)
 
 ### F02 · A product parametrizing all nonzero words
 
-An additive bijection from a finite product to the nonzero elements of a binary vector space has at most one nonsingleton factor. Lean verifies the finite product theorem.
+An additive bijection from a finite product of nonempty sets to the nonzero elements of a binary vector space has at most one nonsingleton factor. Lean verifies the finite product theorem.
 
 _Lean component + Written argument_ · [Individual PDF](individual-note.pdf) · [ContactPuncturedProduct](../../TetraStereo/Combinatorics/ContactPuncturedProduct.lean)
 

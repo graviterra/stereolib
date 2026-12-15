@@ -2,7 +2,7 @@
 
 **How much of a molecule’s shape survives when we write it down?** Stereolib studies what stereochemical labels tell us, what they leave out and how to recover missing distinctions. Explore the evidence through molecular structures, reproducible calculations and Lean 4 proofs.
 
-[**Research notes**](docs/research-notes/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
+[**Research notes**](docs/research-notes/) · [Literature review](docs/research-notes/novelty/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse 91 research notes**](docs/research-notes/)
 
@@ -20,6 +20,8 @@ Take a strip of six-membered rings with 21 carbon atoms. Fix the orientation at 
 | [Swap two endpoints](https://www.graviterra.org/stereolib#sl-swap) | The decoder keeps selecting the same vertex for each input. One swap halves or doubles the number of lattice classes. [Proof and replay](docs/research-notes/one-decoder.pdf) |
 
 [**Explore 277 mathematical results, examples and open questions**](docs/research-notes/mathematics.md) · [Which finite groups occur in dimension nine?](docs/research-notes/sixth-note.pdf)
+
+**[Which results have precedents?](docs/research-notes/novelty/)** A short argument about empty lattice simplices appears to answer [a question published in 2025](https://escholarship.org/content/qt49g6g85x/qt49g6g85x.pdf#page=16). Read [both directions of the proof](docs/research-notes/novelty/brief.md#1-a-proposed-answer-to-a-published-question), the earlier zero-sum bounds and the remaining priority checks.
 
 ## One measurement can do the work of three
 

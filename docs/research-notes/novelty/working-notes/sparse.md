@@ -1,0 +1,71 @@
+# J15 · How many pair tests force the intended rows?
+
+**Draft theorem from the audit.** In the restricted construction below, the minimum number of pair tests is 15 for k = 8. For k = 2ᵖ with p ≥ 4 it is the smallest odd integer at least 4k/3. At k = 64 the resulting example uses **102 arms** in total. The original [Proposition 4, pp. 23–24](https://github.com/graviterra/stereolib/blob/52ba0d1a9ece09cd0855cf6959b206ca0a663fe4/docs/research-notes/paired-note.pdf#page=23) uses 2,034.
+
+This is a proposed proof. It has received internal mathematical review and finite checks. There is no Lean proof or independent priority finding for the refinement. The preceding result of [Filmus and Ihringer, Theorem 1.2](https://arxiv.org/pdf/1801.06034#page=2) explains the dense pair construction. A sparse graph changes the question.
+
+## What is minimized
+
+Use k rows, one for each p-bit input. An arm is a column of signs. An edge ij of a connected, loopless multigraph contributes a column negative at i and j only. Parallel edges are allowed. Require an odd number of edges and degrees all of the same parity. Include **one** empty column (the pin) and **p + 1** observed pairs, one for each input bit and their parity. In each pair the first column is empty and the second is negative on the support of the bit. The empty columns are everywhere positive.
+
+Require that the **edge tests alone**, together with the pin, force the desired sign points. Equivalently the only real solutions of
+
+    sum aᵢ = 1,      aᵢ + aⱼ ∈ {0, 1} for every edge ij
+
+must be the standard basis vectors. The p + 1 observed pairs are passive in this test. This restriction is essential to the minimum. A different construction could use other column types, exploit the observed columns to exclude extra signs, or dispense with the separate pin. Even the same rows can contain redundant columns.
+
+## A sparse construction for every p ≥ 4
+
+Set q = 2⌊k/6⌋. Use q disjoint groups. Each group is a collection of triangles sharing one common vertex, the hub. Give every hub at least one triangle. In total there are (k − q)/2 triangles on k vertices. This is possible since q ≤ k/3.
+
+Join the hubs in a cycle. If 4 divides q, insert an existing nonhub vertex of the first group immediately after its hub in the cycle. One edge now occurs twice, which is permitted. All degrees are even. The edge count is
+
+    E = 3(k − q)/2 + q + ε = (3k − q)/2 + ε,
+    ε = 1 if 4 divides q, otherwise 0.
+
+It is odd because k is a multiple of eight and q is even. Since 0 ≤ k/3 − q < 2, the count is at least 4k/3 and strictly less than 4k/3 + 2. It is therefore the least odd integer allowed by the lower bound. The total arm count is E + 2p + 3.
+
+**Why the tests work.** A triangle makes twice every coefficient on it integral by adding two edge sums and subtracting the third. The connected graph forces one common fractional part, either 0 or 1/2. For integral coefficients a negative entry would have two adjacent neighbours each at least one. Their edge forbids that. Nonnegative integers summing to one give one unit entry. For half-integral coefficients each triangle has sum at least 1/2, since twice its sum is a nonnegative odd integer. Partition each group into one triangle and the disjoint nonhub pairs of its other triangles. Each pair has nonnegative sum. The full sum is at least q/2 ≥ 2. This contradicts the pin.
+
+For **k = 8**, take two disjoint copies of K₄ and add a triangle through two vertices of the first copy and one of the second. This is the first case of the [four-vertex construction](four-vertex.md). The degrees are odd and there are fifteen edges, giving twenty-four arms. A half-integral assignment on each copy has sum at least one. If one entry is negative, the other three must compensate individually. If none is negative the sum is at least two. The same integer argument applies.
+
+## Checking all conclusions of Proposition 4
+
+A linear combination of rows that is a sign point can be negated to have pin +1. Its coefficients then sum to one. Each edge column is 1 − 2(aᵢ + aⱼ), precisely the edge test. Thus the sign points consist of exactly the k rows and their negatives. Any combination producing the zero vector has coefficient sum zero and every edge sum zero. The triangles force all coefficients to vanish. Hence the real rank is k.
+
+The observed pairs report all even words on p + 1 sites exactly once up to reversal. The observed columns have even row weight together. Switching coordinates by the signs in row zero makes every row have an even count of negative signs, since all degrees had the same parity. Row zero was already positive in every observed arm.
+
+Over the binary field the edge indicators span the entire even subspace by connectedness. The observed indicators already belong to this subspace. Switching sends a column c to c + c₀1. Its kernel on this subspace is the constant line, hence the switched rank is k − 2. The relations are generated by the zero row and the sum of all rows. Only the full set gives a nonempty relation of even size. Reversal increases the rank to k − 1 by the empty pin coordinate.
+
+Before switching, a quarter of the sum of all rows has value k/4 − r/2 on a column with r negative entries. The empty and bit columns give even integers. Exactly the edge columns give odd integers and there are an odd number of them. Switching preserves integrality and sum parity.
+
+## Lower bound in the stated class
+
+The following proof uses only the graph conditions above. Count degrees with multiplicity. An independent set of k/2 − 1 vertices is forbidden, since putting −1/2 on those vertices and +1/2 elsewhere passes every edge and sums to one. A vertex with a single distinct neighbour forces that neighbour to be universal. Otherwise put −1 on the first vertex and +1 on its neighbour and on a vertex missed by that neighbour, with zero elsewhere.
+
+**Odd degrees.** Without leaves the sum of degrees is at least 3k. With t leaves, their independence gives t ≤ k/2 − 2. One universal neighbour contributes at least k − 1, the leaves contribute t and the other vertices contribute at least 3(k − t − 1). Again the sum is at least 3k.
+
+**Even degrees.** Call a vertex high if it has degree at least four. Let h be their number. The degree count gives E ≥ k + h. A degree-two vertex having two distinct neighbours forces them to be adjacent, by the same −1, +1, +1 test. If a degree-two vertex has only one neighbour, its universal neighbour has degree at least k − 1 and the remaining vertices have degree at least two. Thus E ≥ 3(k − 1)/2, enough for k ≥ 16.
+
+In the remaining case, two adjacent degree-two vertices form a triangle with a common high vertex by connectedness and k > 3. All other degree-two vertices lie between adjacent high vertices. Let b count the former pairs and z the latter single vertices. The induced graph H on the high vertices is connected because a path through a single low vertex has a shortcut in H. There is at least one high vertex, since a connected graph of degree two alone cannot satisfy the neighbour condition here. Write e for the number of edges of H. Then
+
+    k = h + 2b + z,     E = 3b + 2z + e.
+
+We have e ≥ h − z/2. For z ≥ 2 this follows from connectedness. For z = 0, h is even and positive, and H has all degrees even, so e ≥ h. For z = 1, h is odd and at least three. Exactly two vertices in H have odd degree and they are adjacent. If H were a tree its leaves would be precisely those two vertices. It would be a path with adjacent ends, impossible for h ≥ 3. Thus again e ≥ h. Substitution gives E ≥ (3k − h)/2. Combining with E ≥ k + h yields **E ≥ 4k/3**.
+
+**The small case k = 8.** Suppose E ≤ 13. An independent triple is forbidden, so the nonneighbours of any vertex form a clique. A vertex with at most one neighbour forces a clique of six. A vertex with exactly two distinct neighbours, regardless of multiplicity, lies on a triangle and its five nonneighbours form a clique. Those two parts use thirteen edges and still need a connection. Thus every vertex has at least three distinct neighbours. Even degrees would already give sixteen edges. For odd degrees the only remaining odd edge count is thirteen, with seven vertices of degree three and one of degree five. The four nonneighbours of a degree-three vertex form a complete graph on four vertices. One of those four has degree three and therefore no outside neighbours. Its four nonneighbours form another complete graph. The one remaining edge cannot connect the two graphs while preserving odd degrees. Thus at least fifteen edges are needed.
+
+## Numerical checks
+
+The [replay](../checks/verify.py) constructs one graph for each p from 4 through 12 and checks the counts, parities, pinned binary rank and odd integer point. The exact real exclusion and the lower bound are arguments above. The width includes the specified pin and observed pairs.
+
+| p | Rows | Hubs | Original arms | Sparse arms | Pinned rank |
+|---:|---:|---:|---:|---:|---:|
+| 3 | 8 | — | 40 | 24 | 6 |
+| 4 | 16 | 4 | 134 | 34 | 14 |
+| 5 | 32 | 10 | 512 | 56 | 30 |
+| 6 | 64 | 20 | 2,034 | 102 | 62 |
+| 8 | 256 | 84 | 32,662 | 362 | 254 |
+| 12 | 4,096 | 1,364 | 8,386,590 | 5,490 | 4,094 |
+
+This result concerns hidden arms. It leaves the full-pairing and chemical questions open.
