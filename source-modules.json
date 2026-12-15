@@ -1040,6 +1040,7 @@
     "TetraStereo.Combinatorics.UniversalModeGramRank",
     "TetraStereo.Combinatorics.UniversalModeGraph",
     "TetraStereo.Combinatorics.UniversalModeHand",
+    "TetraStereo.Combinatorics.UniversalModeLiftBit",
     "TetraStereo.Combinatorics.UniversalModeLiftClasses",
     "TetraStereo.Combinatorics.UniversalModeMeter",
     "TetraStereo.Combinatorics.UniversalModeOrbit",

@@ -26,6 +26,62 @@ The theorem concerns the binary model. The [coordinate calculation](ring-triangl
 
 The new Lean sources are in the repository, outside the earlier ZIP. Use the [bounded build instructions](../../../../BUILDING.md) with the endpoint `TetraStereo.Combinatorics.UniversalModeLiftClasses`. Each source includes its own kernel checks.
 
+## One extra bit is both necessary and sufficient
+
+In the exact ideal ring, join every pair of atoms closer than 27.67463 Å. These are proximity edges, independent of chemical bonding. Count the edges with one endpoint of degree 183 and the other of degree 192. Call this number E. Keep only the second least significant bit, ⌊E/2⌋ mod 2.
+
+| Pair | E in the two models | Extra bit |
+|---|---|---|
+| 83 and 139 | 112 and 114 | 0 and 1 |
+| 107 and 151 | 136 and 134 | 0 and 1 |
+| 179 and 295 | 170 and 172 | 1 and 0 |
+| 283 and 313 | 220 and 230 | 0 and 1 |
+
+[Lean · one bit](../../../../TetraStereo/Combinatorics/UniversalModeLiftBit.lean) proves `edge_bit_resolves` for the arithmetic expression `edgeCount`. For any two input words, agreement on the lag profile and that bit is equivalent to equality of their representatives. The theorem `profile_insufficient` exhibits a collision without the bit. Thus one bit of **additional information** is optimal. Its calculation needs shared atom indices and many distance comparisons. It cannot select a hand within a mirror pair.
+
+**Connecting the arithmetic expression to the graph.** At each of the twelve cells, use the role order in [cell](../../../../tools/ring_triangle_audit.py). In the code below, P marks degree 192 at role 2. Masks A, B and C mark degree 183 at roles (9, 13), (16, 17) and 11, respectively. Start with all possible pairs of these degrees. Their only exclusions occur at cell offsets 5, 6 and 7. The bits in each mask let one intersection count all twelve origins at once.
+
+The arithmetic theorem is kernel checked. The equality with the graph count is a separate exact finite calculation against the [distance templates](../../../../tools/ring_path_count_audit.py). The threshold and degree pair were chosen using the data. No robustness to measurement error is assumed.
+
+<details>
+<summary>Check the distance bins and every graph count with Python 3.11 or later</summary>
+
+Run from the repository root without optimization, so the assertions are active. For Lean use the [bounded build instructions](../../../../BUILDING.md) with `TetraStereo.Combinatorics.UniversalModeLiftBit`.
+
+~~~sh
+python3 -B - <<'PY'
+from tools import ring_path_count_audit as p
+hist, table = p.templates(p.r.ideal(0))
+far = p.patterns(table, lambda x: p.compare(x, p.LIMIT) >= 0)
+for d in range(1, 7):
+    x, = [x for i, j, x in table[d, 1] if i == j == 2]
+    assert sum(row[x] for row in hist.values()) == 1
+
+for w in range(4096):
+    outside = p.complement(far, w)
+    deg = [215 - a.bit_count() for a in outside]
+    lo = [i for i in range(216) if deg[i] == 183]
+    hi = [i for i in range(216) if deg[i] == 192]
+    edges = sum((~outside[i] >> j) & 1 for i in lo for j in hi)
+    def turn(x, k):
+        return ((x * 4097) >> k) & 4095
+    u, v = turn(w, 5), turn(w, 7)
+    P, A = u ^ v, w ^ turn(w, 6)
+    B, C = u ^ turn(w, 8), (w ^ u) & (w ^ v)
+    def joint(x, k, mask=P):
+        return (mask & turn(x, k)).bit_count()
+    total = 2*A.bit_count() + 2*B.bit_count() + C.bit_count()
+    six = 2*joint(A, 6) + 2*joint(B, 6) + joint(C, 6)
+    five = joint(A, 5) + 2*joint(B, 5) + joint(C, 5, P & (w ^ u))
+    seven = joint(A, 7) + joint(C, 7, P & (w ^ v))
+    assert (len(lo), len(hi)) == (total, P.bit_count())
+    assert edges == P.bit_count()*total - six - five - seven
+print("Six distance bins and all 4096 edge counts agree.")
+PY
+~~~
+
+</details>
+
 ## Original study
 
 TetraStereo research note · 15 December 2026
