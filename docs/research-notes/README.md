@@ -12,6 +12,10 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 [**Which results have precedents?**](novelty/) Read the comparison with earlier work, including a [proposed answer to a question about empty lattice simplices](novelty/brief.md#1-a-proposed-answer-to-a-published-question) and the assumptions behind each claim.
 
+## Which measurements recover a ring?
+
+[Four-site recovery](../../TetraStereo/Combinatorics/FourResults.lean) identifies a repeating block length under the stated error promises. For the entire observed arrangement, [no constant order suffices](../../TetraStereo/Combinatorics/FourRiseResults.lean). The [exact order theorem](../../TetraStereo/Combinatorics/FourLawResults.lean) gives a finite calculation at each length. [Paper, three studies and reproduction packages](https://github.com/graviterra/mathematics/tree/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/)
+
 ## What changes when observations share a witness?
 
 [15 research packages in Graviterra Mathematics](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/) include proof sources, evidence and replay instructions. The numbered catalogue and the eighteen geometry studies below retain their original scope.

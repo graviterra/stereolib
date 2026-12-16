@@ -8,6 +8,16 @@
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
 
+## How many sites determine a ring?
+
+Move one mark on an eleven-site ring. Every four-site parity count stays the same. One six-site reading gives **52 versus 68**. Under this measurement rule, the exact order varies even among prime lengths. Lean verifies orders **2, 4 and 6** for lengths **3, 7 and 11**.
+
+[![Two eleven-site rings agree at order four, then separate at order six.](https://raw.githubusercontent.com/graviterra/mathematics/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/eleven.svg)](https://github.com/graviterra/mathematics/tree/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/four-site-recovery/ELEVEN.md)
+
+The first separating order for any two inequivalent rings is the multiplicity of one polynomial root. The proof covers binary patterns with no chosen origin, generator or color orientation. Physical molecules may distinguish more than this model observes.
+
+[**Read the paper**](https://github.com/graviterra/mathematics/blob/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/ring-order-law.pdf) · [Lean proof](TetraStereo/Combinatorics/FourLawPolynomial.lean#L69) · [Check the parity counts](TetraStereo/Combinatorics/FourSix.lean) · [Download the proof package](https://raw.githubusercontent.com/graviterra/mathematics/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/reproduction.zip) · [All three studies](https://github.com/graviterra/mathematics/tree/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/)
+
 ## Can a ring reveal a pattern it has lost?
 
 A binary pattern repeats every 2, 3, 5 or 7 sites. Change up to 29 signs on a 210-site ring. Even if the pattern stops repeating, **three exact counts recover its original period**. Lean proves that ticks 1, 5 and 119 suffice. A separate finite check rules out every fixed pair.

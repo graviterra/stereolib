@@ -1,5 +1,7 @@
 # The mathematics behind Stereolib
 
+[**How many sites determine a binary ring?**](https://github.com/graviterra/mathematics/tree/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/) The first order separating two rings is an exact [root multiplicity](../../TetraStereo/Combinatorics/FourLawPolynomial.lean#L59). The [prime-divisor bound](../../TetraStereo/Combinatorics/FourLawRank.lean#L47) sets a minimum. The manuscript's upper bound uses an additional Fourier proof outside Lean.
+
 **[Eighteen studies on distance, motion and reconstruction](geometry/)** extend this catalogue. The studies include a [sharp error bound in three dimensions](geometry/choice/) and a [four-comparison decoder](geometry/gauge/). The numbered catalogue and its literature review retain their original scope.
 
 **277 results, examples and questions across 23 subjects.** How much can a few observations tell you about a whole structure?
