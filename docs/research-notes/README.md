@@ -1,5 +1,9 @@
 # Research notes
 
+[**One direction and four marks determine a spatial ring**](four-marks.pdf) · [Try a flip](https://www.graviterra.org/discoveries#four-marks) · [Proofs and data](https://github.com/graviterra/mathematics/tree/main/preprints/four-marks/2026-12-16) · [Lean theorem](../../TetraStereo/Combinatorics/UniversalMolFluxDepthRingPhysical.lean)
+
+An exact classification of a family of projected cycles. Follow the 22-edge example from 705,432 closed assignments to 2,730 simple lifts.
+
 **[Universal reconstruction of finite systems of reversible moves](universal-reconstruction.pdf)** · 15-page research manuscript · [Mathematical argument and files](https://github.com/graviterra/mathematics/tree/main/preprints/reversible-reconstruction/2026-12-16/) · [Lean theorem](../../TetraStereo/Combinatorics/UniversalMolPortDoubling.lean)
 
 Can two walks return from the same starting state? Start with the seven-state experiment in Section 8, then see how to encode the counts on rings with three-way junctions in Section 9.1. For related chemistry, read [common realization](common-realization-note.pdf) and [common frames](common-frame-transport-note.pdf).

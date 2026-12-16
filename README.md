@@ -8,6 +8,14 @@
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
 
+## Can four marks describe a whole spatial ring?
+
+[**One direction and four marks determine a spatial ring**](docs/research-notes/four-marks.pdf) · [Try a flip](https://www.graviterra.org/discoveries#four-marks) · [Proofs and data](https://github.com/graviterra/mathematics/tree/main/preprints/four-marks/2026-12-16) · [Lean theorem](TetraStereo/Combinatorics/UniversalMolFluxDepthRingPhysical.lean)
+
+A drawing and 22 edge lengths admit **705,432** closed lifts. Only **2,730** avoid all unintended intersections. Each surviving lift is determined by one direction and four marked positions. Change one vertex at a time and the marks slide along a path. The two components each contain **1,365** lifts, with a maximum shortest distance of **44** flips.
+
+The drawing fixes every projected site. The result counts labelled polygons with zero-thickness edges. It makes no prediction about stable chemical conformations.
+
 ## Can two paths close from the same starting state?
 
 **[Read the research manuscript · PDF, 15 pages](docs/research-notes/universal-reconstruction.pdf)** · [Proof and source files](https://github.com/graviterra/mathematics/tree/main/preprints/reversible-reconstruction/2026-12-16/) · [More manuscripts](docs/research-notes/)

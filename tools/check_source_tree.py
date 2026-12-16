@@ -21,6 +21,7 @@ TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.p
 ASSET_FILES = {'assets/chair-and-boat.svg', 'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
+    'docs/research-notes/four-marks.pdf': 'c2f126a937e5570738701293194802910c1f31657f50b1173a61ee59e4f81c62',
     'docs/research-notes/universal-reconstruction.pdf': '7fa8ef764b16f29d888d73e13f0d263984b20cf7b72b839674ecf6b49bdd89e5',
     'docs/research-notes/geometry/binary/ring-reconstruction-radius.pdf': 'bfd20235b9e6c95e8e7f8f31fd14ccfa682e1d88ef35c79d09ddb43ac89f3eef',
     'docs/research-notes/packages/universal-binary.zip': 'edc86fc7211329e987c330165cbd90f7209e772b2e0bf13db2f70c2ba122fbd9',
