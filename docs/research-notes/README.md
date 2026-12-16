@@ -18,7 +18,9 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 ## Which measurements recover a ring?
 
-[Four-site recovery](../../TetraStereo/Combinatorics/FourResults.lean) identifies a repeating block length under the stated error promises. For the entire observed arrangement, [no constant order suffices](../../TetraStereo/Combinatorics/FourRiseResults.lean). The [exact order theorem](../../TetraStereo/Combinatorics/FourLawResults.lean) gives a finite calculation at each length. [Paper, three studies and reproduction packages](https://github.com/graviterra/mathematics/tree/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/)
+[Four-site recovery](../../TetraStereo/Combinatorics/FourResults.lean) identifies a repeating block length under the stated error promises. For the entire observed arrangement, [no constant order suffices](../../TetraStereo/Combinatorics/FourRiseResults.lean). The [Fourier proof](../../TetraStereo/Combinatorics/FourLawFUpper.lean) gives a uniform bound for any family with bounded distinct-prime counts and proves the converse. [Proof guide and replay](https://github.com/graviterra/mathematics/tree/f98774935d330d642ccd2d49e7cdc3f50d536113/preprints/ring-order/2026-12-16/fourier)
+
+The [exact order theorem](../../TetraStereo/Combinatorics/FourLawResults.lean) gives a finite calculation at each length. [Paper, three studies and reproduction packages](https://github.com/graviterra/mathematics/tree/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/)
 
 ## What changes when observations share a witness?
 

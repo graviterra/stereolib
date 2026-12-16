@@ -26,6 +26,8 @@ Move one mark on an eleven-site ring. Every four-site parity count stays the sam
 
 The first separating order for any two inequivalent rings is the multiplicity of one polynomial root. The proof covers binary patterns with no chosen origin, generator or color orientation. Physical molecules may distinguish more than this model observes.
 
+**When does a fixed number of sites per reading suffice?** Exactly when the lengths under study have a bounded number of distinct prime divisors. Lean now proves [the unrestricted upper bound](TetraStereo/Combinatorics/FourLawFUpper.lean#L15) and [the family criterion](TetraStereo/Combinatorics/FourLawFUpper.lean#L25). [Fourier argument](https://github.com/graviterra/mathematics/tree/f98774935d330d642ccd2d49e7cdc3f50d536113/preprints/ring-order/2026-12-16/fourier) · [Reproduce all 314 modules](https://raw.githubusercontent.com/graviterra/mathematics/f98774935d330d642ccd2d49e7cdc3f50d536113/preprints/ring-order/2026-12-16/fourier/reproduction.zip)
+
 [**Read the paper**](https://github.com/graviterra/mathematics/blob/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/ring-order-law.pdf) · [Lean proof](TetraStereo/Combinatorics/FourLawPolynomial.lean#L69) · [Check the parity counts](TetraStereo/Combinatorics/FourSix.lean) · [Download the proof package](https://raw.githubusercontent.com/graviterra/mathematics/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/reproduction.zip) · [All three studies](https://github.com/graviterra/mathematics/tree/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/)
 
 ## Can a ring reveal a pattern it has lost?
