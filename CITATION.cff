@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the exact source commit used. This is an active research project."
+message: "If you use Stereolib, please cite this software and the specific study or theorem. Record the revision you used."
 title: "Stereolib: Machine-checked stereochemistry in Lean"
 type: software
 abstract: >-
@@ -11,7 +11,11 @@ repository-code: "https://github.com/graviterra/stereolib"
 authors:
   - family-names: "Reale"
     given-names: "M."
-    name-suffix: "Ph.D."
+    affiliation: "Graviterra"
+date-released: "2026-12-15"
+version: "5170d33"
+commit: "5170d33f0048bde4eb7ae638bf2070e3eb0d2e5a"
+url: "https://github.com/graviterra/stereolib/tree/5170d33f0048bde4eb7ae638bf2070e3eb0d2e5a"
 license: Apache-2.0
 keywords:
   - stereochemistry

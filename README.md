@@ -2,6 +2,8 @@
 
 **How much of a molecule’s shape survives when we write it down?** Stereolib studies what stereochemical labels tell us, what they leave out and how to recover missing distinctions. Explore the evidence through molecular structures, reproducible calculations and Lean 4 proofs.
 
+[**Cite Stereolib**](#citation-and-license) · [Citation metadata](CITATION.cff) · [Apache 2.0](LICENSE)
+
 [**Research notes**](docs/research-notes/) · [Literature review](docs/research-notes/novelty/) · [Research packages](docs/research-notes/packages/) · [Try an example](#try-it-yourself) · [Proof status](#status) · [Evaluator guide](docs/ring-evaluator.md) · [Full results](RING_STATUS.md)
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
@@ -399,4 +401,27 @@ python3 -B tools/check_source_tree.py
 python3 -B -m unittest discover -s tests
 ```
 
-Directed by M. Reale, Ph.D. Development and algorithm design are AI-assisted. Cite the exact commit used for a calculation or proof. [Citation](CITATION.cff) · [Apache 2.0 license](LICENSE) · [Graviterra](https://www.graviterra.org/)
+## Citation and license
+
+If you use the software, please cite Stereolib. For a specific result, also credit the paper or research note under its own title and author list. A proof citation should name the Lean declaration and a replay citation should identify the package and its checksum.
+
+> Reale, M. (2026). *Stereolib: Machine-checked stereochemistry in Lean* (5170d33) [Computer software]. Graviterra. [Source snapshot, 15 December 2026](https://github.com/graviterra/stereolib/tree/5170d33f0048bde4eb7ae638bf2070e3eb0d2e5a).
+
+GitHub’s **Cite this repository** button uses [CITATION.cff](CITATION.cff). The reference above and the BibTeX below identify a specific research snapshot. For a different revision, use the commit and date from your checkout.
+
+```bibtex
+@misc{reale2026stereolib,
+  author       = {Reale, M.},
+  title        = {{Stereolib}: Machine-checked stereochemistry in {Lean}},
+  year         = {2026},
+  howpublished = {Graviterra, computer software},
+  note         = {Commit 5170d33f0048bde4eb7ae638bf2070e3eb0d2e5a},
+  url          = {https://github.com/graviterra/stereolib/tree/5170d33f0048bde4eb7ae638bf2070e3eb0d2e5a}
+}
+```
+
+For example, a reference to the [atomic reconstruction theorem](https://github.com/graviterra/stereolib/blob/5170d33f0048bde4eb7ae638bf2070e3eb0d2e5a/TetraStereo/Combinatorics/UniversalModeLiftReadout.lean#L182) can name `TetraStereo.Combinatorics.Universal.Mode.Lift.Spatial.atom_readout` and link to its [model assumptions](https://github.com/graviterra/stereolib/blob/5170d33f0048bde4eb7ae638bf2070e3eb0d2e5a/docs/research-notes/geometry/modes/README.md#reconstructing-a-ring-from-216-points).
+
+Stereolib is distributed under the [Apache License 2.0](LICENSE). Retain applicable notices and follow any separate terms for third-party materials. The citation request is an academic courtesy. It adds no license condition.
+
+M. Reale, Ph.D., directs the work at [Graviterra](https://www.graviterra.org/). Development and algorithm design are AI-assisted.
