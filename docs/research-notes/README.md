@@ -22,6 +22,8 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 ## Which measurements recover a ring?
 
+The [prime ring supplement](https://github.com/graviterra/mathematics/tree/bccb177e9323c94d4cf2b0b492e9aa20aded8d9e/preprints/ring-order/2026-12-16/prime) proves a uniform order of 18 for prime lengths. It also finds an [eight-site certificate](../../TetraStereo/Combinatorics/FourLawPEight.lean#L40) and verifies a [specific 31-site word](../../TetraStereo/Combinatorics/FourLawPResults.lean#L16) against every rival. [350-module archive](https://raw.githubusercontent.com/graviterra/mathematics/bccb177e9323c94d4cf2b0b492e9aa20aded8d9e/preprints/ring-order/2026-12-16/prime/reproduction.zip)
+
 [Four-site recovery](../../TetraStereo/Combinatorics/FourResults.lean) identifies a repeating block length under the stated error promises. For the entire observed arrangement, [no constant order suffices](../../TetraStereo/Combinatorics/FourRiseResults.lean). The [Fourier proof](../../TetraStereo/Combinatorics/FourLawFUpper.lean) gives a uniform bound for any family with bounded distinct-prime counts and proves the converse. [Proof guide and replay](https://github.com/graviterra/mathematics/tree/f98774935d330d642ccd2d49e7cdc3f50d536113/preprints/ring-order/2026-12-16/fourier)
 
 The [exact order theorem](../../TetraStereo/Combinatorics/FourLawResults.lean) gives a finite calculation at each length. [Paper, three studies and reproduction packages](https://github.com/graviterra/mathematics/tree/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/)
