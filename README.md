@@ -59,6 +59,8 @@ Take a strip of six-membered rings with 21 carbon atoms. Fix the orientation at 
 
 [**Explore 277 mathematical results, examples and open questions**](docs/research-notes/mathematics.md) · [Which finite groups occur in dimension nine?](docs/research-notes/sixth-note.pdf)
 
+**[Zero sums in five dimensions](https://github.com/graviterra/mathematics/tree/6c64d0fce0300a42effd6cc60604ab2708399fa7/preprints/zakharov/2026-12-15)** · The [empty simplex argument](docs/research-notes/mathematics.md#u03--the-logarithmic-deficit-for-empty-lattice-simplices) asks for the smallest affine rank that admits a set of a given size. Fix the ambient dimension at five instead. How large can a set be if only constant selections of $p$ vectors sum to zero, allowing repetitions? [A Lean proof in Graviterra Mathematics](https://github.com/graviterra/mathematics/blob/6c64d0fce0300a42effd6cc60604ab2708399fa7/preprints/zakharov/2026-12-15/lean/TetraStereo/Combinatorics/FiveStable.lean#L39) shows that for sufficiently large primes $p$ the maximum equals a fixed geometric quantity, $L(5)$.
+
 **[Which results have precedents?](docs/research-notes/novelty/)** A short argument about empty lattice simplices appears to answer [a question published in 2025](https://escholarship.org/content/qt49g6g85x/qt49g6g85x.pdf#page=16). Read [both directions of the proof](docs/research-notes/novelty/brief.md#1-a-proposed-answer-to-a-published-question), the earlier zero-sum bounds and the remaining priority checks.
 
 ## One measurement can do the work of three
