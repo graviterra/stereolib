@@ -2,6 +2,8 @@
 
 [**Manuscript verification packages**](../../manuscript/#verification-packages) include the two draft editions, original and cumulative replays, an index of 42 nested ZIPs and 18 supplementary downloads. Those packages are separate from the 105 study ZIPs in this directory.
 
+**[15 later ring studies](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/)** are distributed by Graviterra Mathematics with [separate checksums](https://github.com/graviterra/mathematics/blob/4d25dc41a6e94b6792d01b787358a358416ae8ea/verification/records/ring-observations.sha256). The [three-count recovery package](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-witnesses/2026-12-16/) settles the question about fixed times in the earlier 210-site paper. Extract each package separately to keep the correct version of its Lean dependencies.
+
 Download a ZIP for the study you want to reproduce. Each contains the matching note, a replay guide, study files and a SHA-256 manifest. Some experiments also need external software or datasets named in the guide. Lean checks require the [bounded build procedure](../../../BUILDING.md) in a compatible checkout.
 
 [Browse the notes](../README.md) · [Download all checksums](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/SHA256SUMS) · [Research scope](../../../RING_STATUS.md)

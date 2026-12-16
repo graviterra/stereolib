@@ -4,6 +4,10 @@ Imagine comparing two structures. You may swap the names of the two hydrogens on
 
 [**Try the 72-carbon decoder**](https://www.graviterra.org/stereolib#sl-counts) · [Read the geometric derivation](gauge/ideal.md) · [Start with a six-site example](choice/) · [Research library](../)
 
+## Further studies with separate proof packages
+
+[One plane for a twisted alkene](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/universal-twist/) · [How many poses decide a shared orientation?](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/universal-pose/) · [A forced direction of degree eight](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/universal-patch/) · [Motion and hidden measurements](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/)
+
 ## Eighteen studies and their evidence
 
 | Question | Result and assumptions | Reproduce |

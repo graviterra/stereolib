@@ -14,6 +14,10 @@ Take seven lamps in a circle. Each lights up when its two switches disagree. The
 
 The [literature review](novelty/) compares all 277 entries at the linked snapshot with earlier work. It includes [corrections and scope notes](novelty/brief.md#6-qualifications-for-reading-the-catalogue) and [draft refinements](novelty/brief.md#5-proposed-refinements-from-the-review). Historical priority remains open.
 
+## Beyond this catalogue
+
+[Joint motion and ring observations](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/) connects a shared orientation, a common trajectory and a single witness for simultaneous returns. [Prime-period recovery](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-witnesses/2026-12-16/) gives an exact threshold for fixed observations on 210 sites. The [explicit prime cutoff in dimension five](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/zakharov/threshold-2026-12-16/) supplies a bound for the zero-sum stabilization problem. See the [named proof index](https://github.com/graviterra/mathematics/blob/4d25dc41a6e94b6792d01b787358a358416ae8ea/formalizations/THEOREMS.md) for the statements and assumptions.
+
 ## Where to begin
 
 | Question | First stop |

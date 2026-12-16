@@ -8,6 +8,14 @@
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
 
+## Can a ring reveal a pattern it has lost?
+
+A binary pattern repeats every 2, 3, 5 or 7 sites. Change up to 29 signs on a 210-site ring. Even if the pattern stops repeating, **three exact counts recover its original period**. Lean proves that ticks 1, 5 and 119 suffice. A separate finite check rules out every fixed pair.
+
+[**See the two damaged rings**](https://www.graviterra.org/findings#memory) · [Read the proof](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-witnesses/2026-12-16/) · [Why 1,470 sites are different](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/four-counts/) · [15 studies on ring measurements](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/)
+
+**[One chain can represent every joint rate pattern](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/moving-rates/)** in the stated polynomial model. With *n* measurements, a chain of *n* + 1 hinged rings starts flat. Two additional measurements encode the source problem. This transfer preserves attainable rates. Molecular stability and physical realization require separate evidence.
+
 ## Can every rational test pass while a ring fails to close?
 
 Vary one bond length in an eight-site cube while holding a prescribed bend fixed. A four-membered ring flattens at one irrational length and reverses its pucker. The local handedness at both junctions stays fixed. A strict angle test excludes exactly that flat state. **Every rational length in the interval passes.** Comparing the endpoints with the exact critical length detects the gap.
@@ -59,7 +67,7 @@ Take a strip of six-membered rings with 21 carbon atoms. Fix the orientation at 
 
 [**Explore 277 mathematical results, examples and open questions**](docs/research-notes/mathematics.md) · [Which finite groups occur in dimension nine?](docs/research-notes/sixth-note.pdf)
 
-**[Zero sums in five dimensions](https://github.com/graviterra/mathematics/tree/6c64d0fce0300a42effd6cc60604ab2708399fa7/preprints/zakharov/2026-12-15)** · The [empty simplex argument](docs/research-notes/mathematics.md#u03--the-logarithmic-deficit-for-empty-lattice-simplices) asks for the smallest affine rank that admits a set of a given size. Fix the ambient dimension at five instead. How large can a set be if only constant selections of $p$ vectors sum to zero, allowing repetitions? [A Lean proof in Graviterra Mathematics](https://github.com/graviterra/mathematics/blob/6c64d0fce0300a42effd6cc60604ab2708399fa7/preprints/zakharov/2026-12-15/lean/TetraStereo/Combinatorics/FiveStable.lean#L39) shows that for sufficiently large primes $p$ the maximum equals a fixed geometric quantity, $L(5)$.
+**[Zero sums in five dimensions](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/zakharov/threshold-2026-12-16/)** · The [empty simplex argument](docs/research-notes/mathematics.md#u03--the-logarithmic-deficit-for-empty-lattice-simplices) asks for the smallest affine rank supporting a set of a given size. In dimension five, how large can a set be if only constant selections of *p* vectors sum to zero, allowing repetitions? The [original stabilization theorem](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/zakharov/2026-12-15/) now has an [explicit Lean bound](https://github.com/graviterra/mathematics/blob/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/zakharov/threshold-2026-12-16/lean/TetraStereo/Combinatorics/ShortExactResult.lean#L103). For every prime *p* > T(106) the maximum equals the geometric quantity *L*(5). Its numerical value remains open.
 
 **[Which results have precedents?](docs/research-notes/novelty/)** A short argument about empty lattice simplices appears to answer [a question published in 2025](https://escholarship.org/content/qt49g6g85x/qt49g6g85x.pdf#page=16). Read [both directions of the proof](docs/research-notes/novelty/brief.md#1-a-proposed-answer-to-a-published-question), the earlier zero-sum bounds and the remaining priority checks.
 

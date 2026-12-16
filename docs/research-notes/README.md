@@ -12,6 +12,17 @@ Start with a question. Each PDF develops one result and its assumptions. The lin
 
 [**Which results have precedents?**](novelty/) Read the comparison with earlier work, including a [proposed answer to a question about empty lattice simplices](novelty/brief.md#1-a-proposed-answer-to-a-published-question) and the assumptions behind each claim.
 
+## What changes when observations share a witness?
+
+[15 research packages in Graviterra Mathematics](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/) include proof sources, evidence and replay instructions. The numbered catalogue and the eighteen geometry studies below retain their original scope.
+
+- **Rings in motion.** [One fixed chain](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/moving-rates/) represents all attainable joint rates of a supplied polynomial system. A [monotone hinge](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/moving-profiles/) can alternate between tests without reversing its measured direction.
+- **What a small residual can hide.** [Eight linked trienes](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/fiber-connected/) have a unique exact solution. Another assignment stays at least 1/4 away while satisfying each equation within 2⁻¹³¹⁰⁷².
+- **What pooled observations lose.** [Three counts suffice on 210 sites](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-witnesses/2026-12-16/). At 1,470 sites, [two different sources can agree at every tick](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/four-counts/). A four-site measurement distinguishes that pair.
+- **How two rings encode multiplication.** [Connected triene circuits](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/triene-circuits/2026-12-15/) extend to [every formal order](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/triene-jets/2026-12-15/). An [exact rational step](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/closed-search/2026-12-15/) preserves feasibility for the specified spherical search.
+
+The ring dynamics and measurements in these papers are mathematical models. They supply no experimental demonstration of physical probes or general chemical realizability.
+
 ## Eight further studies in ring geometry
 
 * **What can a measurement miss?** Explore [a pucker reversal at one irrational length](geometry/guard/), [a chiral ring and an achiral ring with identical pooled triangles](geometry/modes/ring-triangles.md), [why three distances can miss the chair](geometry/noise/) and [when handedness has a continuous sign](geometry/orbits/).
