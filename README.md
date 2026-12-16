@@ -8,6 +8,16 @@
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
 
+## Can two paths close from the same starting state?
+
+**[Read the research manuscript · PDF, 15 pages](docs/research-notes/universal-reconstruction.pdf)** · [Proof and source files](https://github.com/graviterra/mathematics/tree/main/preprints/reversible-reconstruction/2026-12-16/) · [More manuscripts](docs/research-notes/)
+
+Two seven-state networks give the same return count for every individual walk. Require two walks to return from the **same start** and the counts become one and zero. The example leads to a general reconstruction theorem. For up to 8,597 states, testing all permitted combinations of at most five walks identifies a system of named reversible moves up to relabeling. Moves may be blocked.
+
+[See the seven-state example](TetraStereo/Combinatorics/UniversalMolPortSharp.lean) · [Read the degree-three ring theorem](TetraStereo/Combinatorics/UniversalMolPortDoubling.lean) · [Try the executable comparison](TetraStereo/Combinatorics/UniversalMolPortExample.lean)
+
+The ring construction counts assignments in a specified discrete model. Establishing that those assignments represent the possible shapes of a particular molecule requires separate geometric evidence.
+
 ## How many sites determine a ring?
 
 Move one mark on an eleven-site ring. Every four-site parity count stays the same. One six-site reading gives **52 versus 68**. Under this measurement rule, the exact order varies even among prime lengths. Lean verifies orders **2, 4 and 6** for lengths **3, 7 and 11**.

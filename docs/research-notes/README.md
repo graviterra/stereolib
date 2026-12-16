@@ -1,5 +1,9 @@
 # Research notes
 
+**[Universal reconstruction of finite systems of reversible moves](universal-reconstruction.pdf)** · 15-page research manuscript · [Mathematical argument and files](https://github.com/graviterra/mathematics/tree/main/preprints/reversible-reconstruction/2026-12-16/) · [Lean theorem](../../TetraStereo/Combinatorics/UniversalMolPortDoubling.lean)
+
+Can two walks return from the same starting state? Start with the seven-state experiment in Section 8, then see how to encode the counts on rings with three-way junctions in Section 9.1. For related chemistry, read [common realization](common-realization-note.pdf) and [common frames](common-frame-transport-note.pdf).
+
 [**Manuscript and verification archive**](../manuscript/) · [16-page introduction](../manuscript/original/manuscript.pdf) · [Integrated draft](../manuscript/integrated/manuscript.pdf) · [Supplementary datasets](../manuscript/supplements/)
 
 **[Eighteen studies on ring geometry](geometry/)** · Try [identifying a ring from tied matches](https://www.graviterra.org/stereolib#sl-counts), [reconstruct a missing squared distance](geometry/choice/) or [check whether local matches fit together](geometry/path/). Each study has a replay guide, a download and links to the relevant Lean statements.
