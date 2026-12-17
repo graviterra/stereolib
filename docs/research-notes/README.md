@@ -1,5 +1,9 @@
 # Research notes
 
+[**What is real about resonance?**](resonance.pdf) · [Proofs, figures and sources](https://github.com/graviterra/mathematics/tree/main/preprints/resonance/2026-12-17/)
+
+Two lists of spin pairings on benzene give the same state, amplitude for amplitude. The six pairings have exactly one independent relation. Restrict the pairs to ring edges and the ambiguity disappears. A separate proof shows why even the pattern of zero amplitudes identifies the active ring-edge pairings of benzo[a]coronene in this model.
+
 [**One base for every ring**](one-base-for-every-ring.pdf) · [**What an optimal reading must forget**](what-an-optimal-reading-must-forget.pdf) · [Lean proofs and sources](https://github.com/graviterra/mathematics/tree/main/preprints/ring-readings/2026-12-16/)
 
 Take four unit rods joined in a loop. Two readings at +1 and −1 recover its shape up to proper motion and the eight ring symmetries. Each reading alone loses information. With one continuous invariant reading, a gain limit of one and error of ±1.5, every optimum must ignore the shorter diagonal. The loss measures ambiguity in sorted squared diagonals.

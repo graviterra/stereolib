@@ -8,6 +8,12 @@
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
 
+## What is real about resonance?
+
+Two lists of spin pairings on benzene give the same state, amplitude for amplitude. The six pairings have exactly one independent relation. Restrict the pairs to ring edges and the ambiguity disappears. A separate proof shows why even the pattern of zero amplitudes identifies the active ring-edge pairings of benzo[a]coronene in this model.
+
+[**Illustrated note**](docs/research-notes/resonance.pdf) · [Benzene proof](TetraStereo/Combinatorics/UniversalMolResonanceBenzeneKernel.lean) · [Fused-ring proof](TetraStereo/Combinatorics/UniversalMolResonanceIsolateBenzo.lean) · [Research package](https://github.com/graviterra/mathematics/tree/main/preprints/resonance/2026-12-17/)
+
 ## Can one number identify a ring?
 
 Take four unit rods joined in a loop. Two readings at +1 and −1 recover its shape up to proper motion and the eight ring symmetries. Each reading alone loses information. With one continuous invariant reading, a gain limit of one and error of ±1.5, every optimum must ignore the shorter diagonal. The loss measures ambiguity in sorted squared diagonals.

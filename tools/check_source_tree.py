@@ -21,6 +21,7 @@ TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.p
 ASSET_FILES = {'assets/chair-and-boat.svg', 'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
+    'docs/research-notes/resonance.pdf': '608663090f5ccb22e5d91d90d0b7e562051a6aaab5b00d8764d180525e3e03b0',
     'docs/research-notes/one-base-for-every-ring.pdf': '810526a55dea13b4c0ccec1a44b86cab5fc37aa9f522514751651dcdbd605f01',
     'docs/research-notes/what-an-optimal-reading-must-forget.pdf': '865e9a455e5f6fe8d0b43c18e2eeba07805748b52eba61f457732a2cdf7fb395',
     'docs/research-notes/four-marks.pdf': 'c2f126a937e5570738701293194802910c1f31657f50b1173a61ee59e4f81c62',
