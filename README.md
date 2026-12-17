@@ -8,6 +8,12 @@
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
 
+## Can one number identify a ring?
+
+Take four unit rods joined in a loop. Two readings at +1 and −1 recover its shape up to proper motion and the eight ring symmetries. Each reading alone loses information. With one continuous invariant reading, a gain limit of one and error of ±1.5, every optimum must ignore the shorter diagonal. The loss measures ambiguity in sorted squared diagonals.
+
+[**One base for every ring**](docs/research-notes/one-base-for-every-ring.pdf) · [**What an optimal reading must forget**](docs/research-notes/what-an-optimal-reading-must-forget.pdf) · [Lean proofs and sources](https://github.com/graviterra/mathematics/tree/main/preprints/ring-readings/2026-12-16/)
+
 ## Can four marks describe a whole spatial ring?
 
 [**One direction and four marks determine a spatial ring**](docs/research-notes/four-marks.pdf) · [Try a flip](https://www.graviterra.org/discoveries#four-marks) · [Proofs and data](https://github.com/graviterra/mathematics/tree/main/preprints/four-marks/2026-12-16) · [Lean theorem](TetraStereo/Combinatorics/UniversalMolFluxDepthRingPhysical.lean)
