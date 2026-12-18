@@ -1,6 +1,6 @@
 # Research packages
 
-[**Manuscript verification packages**](../../manuscript/#verification-packages) include the two draft editions, original and cumulative replays, an index of 42 nested ZIPs and 18 supplementary downloads. Those packages are separate from the 105 study ZIPs in this directory.
+[**Manuscript verification packages**](../../manuscript/#verification-packages) include the two draft editions, original and cumulative replays, an index of 42 nested ZIPs and 18 supplementary downloads. Those packages are separate from the 106 study ZIPs in this directory.
 
 **[15 later ring studies](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/)** are distributed by Graviterra Mathematics with [separate checksums](https://github.com/graviterra/mathematics/blob/4d25dc41a6e94b6792d01b787358a358416ae8ea/verification/records/ring-observations.sha256). The [three-count recovery package](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-witnesses/2026-12-16/) settles the question about fixed times in the earlier 210-site paper. Extract each package separately to keep the correct version of its Lean dependencies.
 
@@ -14,7 +14,7 @@ These public editions preserve the study data and replay inputs. The guides poin
 
 ## Ring geometry
 
-The [eighteen geometry studies](../geometry/) bring the original collection of 87 packages to **105 downloads**. The manuscript archive records the earlier count of 97. The eight additions cover handedness, measurement error, chirality, clearance, reconstruction and design.
+The [eighteen geometry studies](../geometry/) brought the original collection of 87 packages to 105 downloads. The dimension-six zero-sum proof package brings the total to **106**. The manuscript archive records the earlier count of 97. The eight additions cover handedness, measurement error, chirality, clearance, reconstruction and design.
 
 The [Guard package](../geometry/guard/) includes the Design ZIP, which includes Binary, then Packing and Hinges. Each nested copy matches the standalone download. Use the individual ZIPs for smaller downloads.
 
@@ -66,6 +66,7 @@ The source files keep their verified bytes. Use this key for references to the a
 | [Beyond three quarters of a binary cube](../nonnested-note.pdf) | [ZIP · 224 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/nonnested.zip) | `README.md` |
 | [Ten sites and the ninth dimension](../sixth-note.pdf) | [ZIP · 459 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/sixth.zip) | `README.md` |
 | [Which groups occur in empty simplices?](../nine-note.pdf) | [ZIP · 233 KiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/nine.zip) | `README.md` |
+| [One exceptional direction in six dimensions](https://github.com/graviterra/mathematics/tree/b3392719009b46dbf55cdea0d793389a5efc724a/preprints/zakharov/six-2026-12-18/) | [ZIP · 1.6 MiB](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/zakharov-six.zip) | [README.md](https://github.com/graviterra/mathematics/blob/b3392719009b46dbf55cdea0d793389a5efc724a/preprints/zakharov/six-2026-12-18/README.md#reproduction) |
 
 ## Sign systems
 
