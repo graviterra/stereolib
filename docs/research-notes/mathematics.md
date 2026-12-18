@@ -10,6 +10,16 @@ A drawing and 22 edge lengths admit **705,432** closed lifts. Only **2,730** avo
 
 **[Universal reconstruction from return counts · research manuscript](universal-reconstruction.pdf)**. Averaging tests reveals the reciprocal sizes of orbits. Sections 5.2 and 5.3 explain why an [optimal polynomial](../../TetraStereo/Combinatorics/UniversalMolPortOptimalReal.lean) gives a five-walk guarantee through 4,298 states and how [subgroup parity](../../TetraStereo/Combinatorics/UniversalMolPortDoubling.lean) raises it to 8,597.
 
+### When decay turns into growth
+
+A reading reports the number of starts and steps for which an odd number of six sampled positions are marked. The goal is to reconstruct a binary ring of any prime length from all such counts, allowing translation, a change of generator and a global exchange of colors.
+
+For a nonconstant ring, [at most three starting sites](../../TetraStereo/Combinatorics/FourLawXOrigins.lean) fail a test using two modular sums. At a passing site, a [quadratic test](../../TetraStereo/Combinatorics/FourLawXIsolate.lean) selects one step among all nonzero steps. The remaining issue is competition from other starting sites. Lean proves [recovery for translated multiplicative cosets](../../TetraStereo/Combinatorics/FourLawXRecovery.lean) and [recovery when more than a quarter of the steps preserve the ring around a center](../../TetraStereo/Combinatorics/FourLawXResults.lean). The general prime question remains open.
+
+The [29-site calculation](https://github.com/graviterra/mathematics/blob/849e29f7d2cba99411bce28a64657ae395f8e6de/preprints/ring-order/2026-12-16/direction/TURN.md) verifies the ranks and intervals outside Lean. The [conditional Lean theorem](../../TetraStereo/Combinatorics/FourLawXResults.lean) shows that those inputs force a minimum at step one and a return above the starting value at step three.
+
+[Research note](https://github.com/graviterra/mathematics/tree/849e29f7d2cba99411bce28a64657ae395f8e6de/preprints/ring-order/2026-12-16/direction) · [490-module replay archive](https://raw.githubusercontent.com/graviterra/mathematics/849e29f7d2cba99411bce28a64657ae395f8e6de/preprints/ring-order/2026-12-16/direction/reproduction.zip)
+
 ### When does a six-site test recover a ring?
 
 For a binary ring of prime length, the full table of six-offset parity counts pools all starts and steps. Repeated offsets are allowed. A [positive quadratic score](../../TetraStereo/Combinatorics/FourLawVWeighted.lean#L49) forces one rooted presentation. The [decoder](../../TetraStereo/Combinatorics/FourLawUExecute.lean#L24) tries both colors. It always succeeds [through length 13](../../TetraStereo/Combinatorics/FourLawUExecute.lean#L32) and for words with at most five minority marks, including the [five-mark case](../../TetraStereo/Combinatorics/FourLawUMultiplicity.lean#L49).
