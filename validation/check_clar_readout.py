@@ -5,7 +5,7 @@ Theorems for arbitrary graphs, vectors and ranks are proved in the manuscript.
 """
 
 from collections import Counter, deque
-from itertools import combinations, product
+from itertools import product
 from math import comb
 
 
@@ -241,7 +241,7 @@ def check_circle(drawings):
                 collisions.append((p, {q, seen[key]}))
             else:
                 seen[key] = q
-    assert (P, {Q, R}) in collisions
+    assert collisions == [(P, {Q, R})]
     print(f"Circle verified, {len(collisions)} repeated partitions beyond first occurrences")
 
 

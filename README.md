@@ -8,19 +8,17 @@
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
 
+## One Pauli pattern reveals what two axes hide
+
+On 50 sites, **128 mutually orthogonal states** can agree on every X/Z experiment. For any finite honeycomb graph with a perfect matching, one fixed X/Y/Z pattern determines every density in the span of the matching singlets. Explore the three solid patches and see how the odds of guessing a hidden sign change with the number of copies.
+
+[**Expanded paper · 83 pages**](docs/research-notes/clar-readout.pdf) · [Experiment](https://www.graviterra.org/clar-number) · [Proof guide](docs/research-notes/clar-readout.md) · [Lean theorem](TetraStereo/Combinatorics/UniversalMolClarXYZPauli.lean) · [Exact checks](validation/check_clar_successor.py) · [Source package](https://github.com/graviterra/mathematics/tree/main/preprints/clar-readout/2026-12-18)
+
 ## Four loops and the energy variance of a six-spin singlet
 
 Four different rings describe one singlet. When the twelve exchange strengths vary, **the energy variance equals the squared distance to the nearest choice that keeps this state an eigenstate**. The four alternating sums around the rings give both quantities directly.
 
 [**Paper · 13 pages**](docs/research-notes/v6-variance.pdf) · [Interactive experiment](https://www.graviterra.org/v6-variance) · [Proof guide](docs/research-notes/v6-variance.md) · [Historical precedent](https://github.com/graviterra/mathematics/tree/main/preprints/v6-variance/2026-12-17/precedent.md) · [Reproduction package](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/v6-variance/2026-12-17/reproduction.zip)
-
-## How many states can give exactly the same spin readings?
-
-On one 50-site graph, **128 mutually orthogonal states** can give identical joint probabilities for every independent choice of X or Z at each site. That is the exact maximum. Require one common axis and even three bond drawings can hide a continuous circle of states. The 28-site example has a two-axis maximum of **16**.
-
-[**Read the paper**](docs/research-notes/clar-readout.pdf) · [Proof guide](docs/research-notes/clar-readout.md) · [Lean theorem](TetraStereo/Combinatorics/UniversalMolClarLaw.lean) · [Exact checks](validation/check_clar_readout.py) · [Source package](https://github.com/graviterra/mathematics/tree/main/preprints/clar-readout/2026-12-17)
-
-The two graph bounds have direct Lean certificates. The solid-system corollary uses a published graph theorem. See the proof guide for the logical rank result and the remaining manuscript arguments.
 
 ## What is real about resonance?
 

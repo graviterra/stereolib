@@ -22,7 +22,7 @@ ASSET_FILES = {'assets/chair-and-boat.svg', 'assets/ring-shapes.svg', 'assets/ri
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
     'docs/research-notes/v6-variance.pdf': '8e36d678a6c0725a50f0b2d545e2417b335d9575feda439e09b415aa3f0dc4d9',
-    'docs/research-notes/clar-readout.pdf': 'd7141ae1e0a36c02d07c2acccba07c1a64523879fdb279586f5067799623227b',
+    'docs/research-notes/clar-readout.pdf': 'daef4fd63cde6651637622088d331650e6ff2df6ebef31b9ff4b6afe6cacc834',
     'docs/research-notes/resonance.pdf': '608663090f5ccb22e5d91d90d0b7e562051a6aaab5b00d8764d180525e3e03b0',
     'docs/research-notes/one-base-for-every-ring.pdf': '810526a55dea13b4c0ccec1a44b86cab5fc37aa9f522514751651dcdbd605f01',
     'docs/research-notes/what-an-optimal-reading-must-forget.pdf': '865e9a455e5f6fe8d0b43c18e2eeba07805748b52eba61f457732a2cdf7fb395',
@@ -2441,6 +2441,8 @@ AUXILIARY_FILES = {
     'docs/research-notes/v6-variance.md',
     'validation/check_v6_variance.py',
     'docs/research-notes/clar-readout.md',
+    'validation/check_clar_successor.py',
+    'validation/check_pauli.py',
     'validation/check_clar_readout.py',
     'docs/research-notes/README.md',
     'docs/research-notes/ring-populations.md',
