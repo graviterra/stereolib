@@ -549,7 +549,7 @@ The [exact order theorem](../../TetraStereo/Combinatorics/FourLawResults.lean) g
 
 | Question | Manuscript | Proof | Experiment or source |
 | --- | --- | --- | --- |
-| Which singlet returns in an eight-site ring? | [16 pages](spin-return.pdf) | [Permutation cycles](spin-return.md) | [Compare rings](https://www.graviterra.org/spin-return) |
+| Which singlet returns in an eight-site ring? | [v2, 20 pages](spin-return-v2.pdf) · [v1, 16 pages](spin-return.pdf) | [From lattice quotients to ground symmetry](spin-return.md) | [Compare rings](https://www.graviterra.org/spin-return) |
 | When can a triplet intervene? | [15 pages](v6-reentry.pdf) | [Six-spin exchange](v6-reentry.md) | [Phase diagram](https://www.graviterra.org/v6-reentry) |
 | What does a measurement identify? | [83 pages](clar-readout.pdf) | [Matching singlets](clar-readout.md) | [Spin measurements](https://www.graviterra.org/clar-number) |
 | What controls the energy variance? | [13 pages](v6-variance.pdf) | [Four loops](v6-variance.md) | [Exchange strengths](https://www.graviterra.org/v6-variance) |
@@ -560,9 +560,13 @@ The [exact order theorem](../../TetraStereo/Combinatorics/FourLawResults.lean) g
 
 ### Permutation cycles and ground-state symmetry at a return in total spin
 
-Two eight-site rings have the same sequence of ground spins. Only one returns with opposite reflection parity. The difference is decided while a triplet lies below both singlets. Weighted counts of permutation cycles recover the symmetry of the full ground space.
+Two eight-site rings have the same sequence of ground spins. Only one returns with opposite reflection parity. The difference is decided while a triplet lies below both singlets. [Exact calculations](../../validation/check_spin_symmetry_return.py) locate the crossings in these exchange models.
 
-[Spin precedents](https://github.com/graviterra/mathematics/tree/main/preprints/spin-return/2026-12-18/docs/papers/spin-symmetry-return/loop-precedent.md) · [Mathematical precedents](https://github.com/graviterra/mathematics/tree/main/preprints/spin-return/2026-12-18/docs/papers/spin-symmetry-return/math-precedent.md) · [Reproduction ZIP](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/spin-return/2026-12-18/reproduction.zip)
+For a finite spin-½ Heisenberg network, fix a finite group of site permutations preserving the exchange weights. A labelled family of lattice quotient orders and those weights determine the ground energy and the group character on the entire ground space. Lean proves an exact test for a spin to disappear at the middle sample and return with a different symmetry representation, including changes in multiplicity.
+
+[v2 manuscript](https://github.com/graviterra/mathematics/blob/main/preprints/spin-return/2026-12-18-v2/manuscript.pdf) · [Reconstruction proof](https://github.com/graviterra/mathematics/blob/main/preprints/spin-return/2026-12-18-v2/docs/papers/spin-symmetry-return/lattice-reconstruction.md) · [Lean theorem](../../TetraStereo/Combinatorics/UniversalSpinNetwork.lean#L113) · [Eight-site theorem](../../TetraStereo/Combinatorics/UniversalSpinRing.lean#L67) · [v2 reproduction ZIP](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/spin-return/2026-12-18-v2/reproduction.zip)
+
+[Spin precedents](https://github.com/graviterra/mathematics/tree/main/preprints/spin-return/2026-12-18/docs/papers/spin-symmetry-return/loop-precedent.md) · [Mathematical precedents](https://github.com/graviterra/mathematics/tree/main/preprints/spin-return/2026-12-18/docs/papers/spin-symmetry-return/math-precedent.md) · [v1 reproduction ZIP](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/spin-return/2026-12-18/reproduction.zip)
 
 ### When the singlet returns in a six-spin magnet
 

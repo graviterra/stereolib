@@ -21,6 +21,7 @@ TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.p
 ASSET_FILES = {'assets/chair-and-boat.svg', 'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
+    'docs/research-notes/spin-return-v2.pdf': '744fadc1e7f736f05c0228d21bebf960bcacaaa1e0eba59b53f08c71fbfc9446',
     'docs/research-notes/spin-return.pdf': 'b5add42b385e24203ed2ed6d166b8c4f0e09c6190e826407e6fec3c85ac3312c',
     'docs/research-notes/v6-reentry.pdf': 'd6e611302a2122bf0034d433de5aaf1a361c5ec801688f05a2609f1a726ee285',
     'docs/research-notes/v6-variance.pdf': '8e36d678a6c0725a50f0b2d545e2417b335d9575feda439e09b415aa3f0dc4d9',
@@ -2443,6 +2444,7 @@ AUXILIARY_FILES = {
     'docs/research-notes/spin-return.md',
     'validation/check_spin_crosscuts.py',
     'validation/check_spin_cycle_moments.py',
+    'validation/check_spin_row_convention.py',
     'validation/check_spin_seam.py',
     'validation/check_spin_symmetry_return.py',
     'validation/check_spin_symmetry_triple.py',

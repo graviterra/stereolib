@@ -84,7 +84,7 @@ Browse the [research notes by topic](docs/research-notes/), [manuscripts and dat
 
 **[Spin and resonance](docs/research-notes/README.md#spin-and-resonance)**
 
-- <a name="permutation-cycles-and-ground-state-symmetry-at-a-return-in-total-spin"></a>[Permutation cycles and ground-state symmetry at a return in total spin](docs/research-notes/spin-return.md)
+- <a name="permutation-cycles-and-ground-state-symmetry-at-a-return-in-total-spin"></a>[Permutation cycles and ground-state symmetry at a return in total spin](docs/research-notes/spin-return.md) · [Full reconstruction theorem (v2, PDF)](docs/research-notes/spin-return-v2.pdf)
 - <a name="when-the-singlet-returns-in-a-six-spin-magnet"></a>[When the singlet returns in a six-spin magnet](docs/research-notes/v6-reentry.md)
 - <a name="four-loops-and-the-energy-variance-of-a-six-spin-singlet"></a>[Four loops and the energy variance of a six-spin singlet](docs/research-notes/v6-variance.md)
 - <a name="what-is-real-about-resonance"></a>[What is real about resonance?](docs/research-notes/resonance.pdf)

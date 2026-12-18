@@ -1,14 +1,16 @@
-# Permutation cycles and ground-state symmetry at a return in total spin
+# When the spin returns, which symmetry comes back?
 
-**Research note · 18 December 2026 · Graviterra / TetraStereo**
+**Second edition · 18 December 2026 · Graviterra / TetraStereo**
 
-[16-page manuscript](spin-return.pdf) · [Interactive rings](https://www.graviterra.org/spin-return) · [Reproduction ZIP](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/spin-return/2026-12-18/reproduction.zip)
+[**Lean proof from lattice quotients to ground-state symmetry**](https://github.com/graviterra/mathematics/blob/main/preprints/spin-return/2026-12-18-v2/docs/papers/spin-symmetry-return/lattice-reconstruction.md) · [Arbitrary networks](../../TetraStereo/Combinatorics/UniversalSpinNetwork.lean) · [The eight-site ring](../../TetraStereo/Combinatorics/UniversalSpinRing.lean)
 
-[Spin precedents](https://github.com/graviterra/mathematics/blob/main/preprints/spin-return/2026-12-18/docs/papers/spin-symmetry-return/loop-precedent.md) · [Mathematical precedents](https://github.com/graviterra/mathematics/blob/main/preprints/spin-return/2026-12-18/docs/papers/spin-symmetry-return/math-precedent.md) · [Verification audit](https://github.com/graviterra/mathematics/blob/main/preprints/spin-return/2026-12-18/docs/papers/spin-symmetry-return/verification-audit.md)
+[20-page manuscript](spin-return-v2.pdf) · [Interactive rings](https://www.graviterra.org/spin-return) · [Reproduction ZIP](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/spin-return/2026-12-18-v2/reproduction.zip) · [First edition](spin-return.pdf)
 
-[Lean entry point](../../TetraStereo/Combinatorics/UniversalSpinResults.lean) · [Eight-site comparison](../../validation/check_spin_symmetry_return.py) · [Five-state points](../../validation/check_spin_symmetry_triple.py) · [Reconstruction by cycles](../../validation/check_spin_cycle_moments.py)
+[Spin precedents](https://github.com/graviterra/mathematics/blob/main/preprints/spin-return/2026-12-18-v2/docs/papers/spin-symmetry-return/loop-precedent.md) · [Mathematical precedents](https://github.com/graviterra/mathematics/blob/main/preprints/spin-return/2026-12-18-v2/docs/papers/spin-symmetry-return/math-precedent.md) · [Verification audit](https://github.com/graviterra/mathematics/blob/main/preprints/spin-return/2026-12-18-v2/docs/papers/spin-symmetry-return/verification-audit.md)
 
-[Dated study and build receipts](https://github.com/graviterra/mathematics/tree/main/preprints/spin-return/2026-12-18) · [Manuscript source](https://github.com/graviterra/mathematics/blob/main/preprints/spin-return/2026-12-18/manuscript.tex)
+[Conditional cycle theorem](../../TetraStereo/Combinatorics/UniversalSpinResults.lean) · [Eight-site comparison](../../validation/check_spin_symmetry_return.py) · [Five-state points](../../validation/check_spin_symmetry_triple.py) · [Reconstruction by cycles](../../validation/check_spin_cycle_moments.py)
+
+**The reconstruction theorem.** For any finite spin-½ exchange network, take the labelled quotient orders, the exchange couplings and a common finite group action preserving those couplings. These data determine the ground energy and the character of the entire ground space. For a proposed spin-square value, mixed moments test whether it occupies both endpoint ground spaces and is absent in the middle. Sections 06–11 of the paper give the proof.
 
 ## A paired experiment
 
@@ -25,7 +27,7 @@ Positions are rounded. Ties include both adjacent sectors. Changing a single fix
 
 Use one fixed action $U$ of a group $G$ commuting with the Hamiltonians. Let $C$ denote a fixed Hermitian spin observable such as total spin squared. Assume that $C$ commutes with each Hamiltonian. When working within a spin sector we also require the symmetry to preserve it. A return at ordered samples $a,b,d$ means all ground vectors at the endpoints carry the chosen eigenvalue $s$ of $C$, while no nonzero ground vector at $b$ carries it. For $C=\mathbf S^2$ and $\hbar=1$, $s=S(S+1)$. The middle sample need not have a unique spin.
 
-Let $V_a,V_d$ be the full ground spaces. Symmetry has returned precisely if a **single** linear isomorphism $F:V_a\to V_d$ satisfies $F U_a(g)=U_d(g) F$ for every $g$. This compares symmetry representations including multiplicities. Changes of wavefunction within equivalent copies are invisible. Restricting the group can hide a distinction. The proof treats the spin observable abstractly.
+Let $V_a,V_d$ be the full ground spaces. Symmetry has returned precisely if a **single** linear isomorphism $F:V_a\to V_d$ satisfies $F U_a(g)=U_d(g) F$ for every $g$. This compares symmetry representations including multiplicities. Changes of wavefunction within equivalent copies are invisible. Restricting the group can hide a distinction. The abstract criterion allows any such observable. The reconstruction builds the total spin operator from the Pauli matrices.
 
 ## A quantitative criterion for arbitrary unitary actions
 
@@ -76,11 +78,11 @@ $$
 M_0(g)=D^{c(g)},\qquad M_{n+1}(g)=\sum_j w_j M_n(gp_j).
 $$
 
-Then $M_n(g)=m_n(g)$. The identity gives ordinary moments. For spin-½ exchange use $\mathbf S_i\cdot\mathbf S_j=(2P_{ij}-I)/4$, so both swaps and the identity enter with signed weights. This is a finite algebraic calculation. Related loop weights are familiar from [quantum Heisenberg loop representations](https://arxiv.org/pdf/1211.4141#page=3).
+Then $M_n(g)=m_n(g)$. The identity gives ordinary moments. For spin-½ exchange on distinct sites use $\mathbf S_i\cdot\mathbf S_j=(2P_{ij}-I)/4$, so both swaps and the identity enter with signed weights. This is a finite algebraic calculation. Related loop weights are familiar from [quantum Heisenberg loop representations](https://arxiv.org/pdf/1211.4141#page=3).
 
 [Cycle count proof](../../TetraStereo/Combinatorics/UniversalSpinCycles.lean) · [Combined criterion](../../TetraStereo/Combinatorics/UniversalSpinResults.lean)
 
-The combined cycle theorem takes the spin return as a hypothesis. The general operator criterion tests it using the spin observable. The cycle identity assumes a product basis and a linear combination of site permutations. An arbitrary Hamiltonian may require the more general trace or intertwiner test.
+The combined cycle theorem takes the spin return as a hypothesis. The general operator criterion tests it using the spin observable. The [reconstruction theorem](https://github.com/graviterra/mathematics/blob/main/preprints/spin-return/2026-12-18-v2/docs/papers/spin-symmetry-return/lattice-reconstruction.md) additionally tests the return from mixed moments of spin square and the Hamiltonian. The cycle identity assumes a product basis and a linear combination of site permutations. An arbitrary Hamiltonian may require the more general trace or intertwiner test.
 
 ## When must an interior crossing occur?
 
@@ -94,7 +96,7 @@ For disjoint sets, the proof tracks the last appearances of winning labels to ob
 
 ## Eight-site evidence and its limits
 
-All five replays use Python with SymPy. Run from the repository root.
+The six replays use Python and SymPy. Run from the root of the extracted second edition.
 
 ~~~sh
 python3 -B validation/check_spin_symmetry_return.py
@@ -102,6 +104,7 @@ python3 -B validation/check_spin_symmetry_triple.py
 python3 -B validation/check_spin_cycle_moments.py
 python3 -B validation/check_spin_crosscuts.py
 python3 -B validation/check_spin_seam.py
+python3 -B validation/check_spin_row_convention.py
 ~~~
 
 1. **Two complete sweeps.** The fixed-projection calculation divides adjacent magnetization polynomials at each parity. Sector discriminants and isolated simple resultant zeros partition the two paths into cells. Comparing energies in each cell verifies the full ordering of the winners. There are 69 and 86 intersector events, respectively.
@@ -109,10 +112,11 @@ python3 -B validation/check_spin_seam.py
 3. **Independent reconstruction.** The cycle calculation collects products in the permutation group of eight sites. Resolving magnetization uses the coefficient of $x^r$ in $\prod_C(1+x^{|C|})$ for $r$ down spins. Adjacent projection subtraction and parity projection give the sector traces. Newton identities reproduce all 54 sample polynomials. After an energy shift each varied parameter multiplies a matrix of rank at most five in each sector. A determinant is then of degree at most five in that parameter by column multilinearity. Agreement on a $6\times6$ grid identifies all nine bivariate polynomials. The replay checks all 324 comparisons.
 4. **Independent projectors and transverse cuts.** [The Pauli reconstruction](../../validation/check_spin_crosscuts.py) gives all nine polynomials again from the spin-square operator on the zero-magnetization subspace. The switch of the lowest singlet occurs above a triplet for $t=3/2$ and at ground level for $t=2$ as $k$ increases. The printed width estimates use finite differences.
 5. **Lattice check.** [Rewired graphs](../../validation/check_spin_seam.py) reproduce every weight count for all 40,320 permutations of the eight sites. Direct Smith factors and representative labels give all 11,936 lattice classes across 22 cases, one per cycle type.
+6. **Changing the row set.** The [five-by-five example](../../validation/check_spin_row_convention.py) of Section 07 checks the two Smith forms. Adjoining one extra pair of signs preserves the span and halves the quotient order.
 
 ## The lattice correspondence
 
-The earlier [decoder construction](https://github.com/graviterra/stereolib/blob/main/docs/research-notes/one-decoder.pdf) identifies a lattice quotient with component selections satisfying two parity equations. In the 32-by-32 instance a selection is one fixed eight-bit string, four free padding bits and two uniquely determined reserve bits. Thus the unweighted count is 16 times the binary spin trace. [UniversalSpinSeam](../../TetraStereo/Combinatorics/UniversalSpinSeam.lean) proves the reduced correspondence for any test on the physical bits and propagates the padding factor through the unrestricted moment recursion. The identification of the arithmetic quotient with these selections is a prior written input.
+The earlier [decoder construction](https://github.com/graviterra/stereolib/blob/main/docs/research-notes/one-decoder.pdf) identifies a lattice quotient with component selections satisfying two parity equations. In the 32-by-32 instance a selection is one fixed eight-bit string, four free padding bits and two uniquely determined reserve bits. Thus the unweighted count is 16 times the binary spin trace. [UniversalSpinSeam](../../TetraStereo/Combinatorics/UniversalSpinSeam.lean) proves the reduced correspondence for any test on the physical bits and propagates the padding factor through the unrestricted moment recursion. The first preprint took the arithmetic identification as a written input. [The quotient proof](../../TetraStereo/Combinatorics/UniversalSpinIntegral.lean) now derives it for the explicit signed-row lattice. [Blocks.strings](../../TetraStereo/Combinatorics/UniversalSpinQuotient.lean) gives the equivalence from the actual quotient to fixed physical strings and free padding bits.
 
 The historical record includes [Frobenius's original two-row polynomial, p. 525](https://faculty.fordham.edu/dswinarski/snchar/Frobenius1900.pdf#page=11), [exchange-inserted moments](https://arxiv.org/pdf/cond-mat/0110550#page=2) and the [semisimple matrix-space theorem](https://arxiv.org/pdf/1307.6429#page=21). The manuscript identifies the contribution of the combined test and the paired controls.
 
@@ -120,13 +124,13 @@ These eight-site certificates, the fixed-magnetization reduction and interpolati
 
 ## Verification
 
-The focused entry point is `TetraStereo.Combinatorics.UniversalSpinSeam`. The development run used Lean 4.28.0, cached dependencies, a 4 GiB process-tree limit and zero swap for each bounded build. The package manager reported local changes to dependency checkouts. Kernel-only assertions reject proof holes, project axioms and native-evaluator axioms. The accepted standard logical principles are propext, Classical.choice and Quot.sound. No independent clean build of all dependencies is claimed.
+The focused entry point is `TetraStereo.Combinatorics.UniversalSpinRing`. The development run used Lean 4.28.0, cached dependencies, a 4 GiB process-tree limit and zero swap for each bounded build. The second edition rebuilt all 28 local modules in an isolated project using the external dependency cache. All nine package checkouts were clean at the pinned revisions. The [build record](https://github.com/graviterra/mathematics/blob/main/preprints/spin-return/2026-12-18-v2/verification/build.log) reports the enforced limits and peak memory. Kernel-only assertions reject proof holes, project axioms and native-evaluator axioms. The accepted standard logical principles are propext, Classical.choice and Quot.sound. No independent clean build of all dependencies is claimed.
 
-Read [the build instructions](https://github.com/graviterra/mathematics/blob/main/preprints/spin-return/2026-12-18/docs/BUILDING.md) first. This planning command does not invoke Lean.
+Read [the build instructions](../../BUILDING.md) first. This planning command does not invoke Lean.
 
 ~~~sh
 python3 -B tools/build_lean_project_bounded.py --check \
-  --module TetraStereo.Combinatorics.UniversalSpinSeam
+  --module TetraStereo.Combinatorics.UniversalSpinRing
 ~~~
 
 The index must include the sources. In a standalone extracted distribution initialize a new Git index there with `git init -q` and `git add -N -- TetraStereo` before inspecting the plan. Only use the helper in build mode inside an enforced aggregate memory limit including all descendants.
