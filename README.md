@@ -8,6 +8,12 @@
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
 
+## Permutation cycles and ground-state symmetry at a return in total spin
+
+Two eight-site rings have the same sequence of ground spins. Only one returns with opposite reflection parity. The difference is decided while a triplet lies below both singlets. Weighted counts of permutation cycles recover the symmetry of the full ground space.
+
+[**Paper · 16 pages**](docs/research-notes/spin-return.pdf) · [Explore the rings](https://www.graviterra.org/spin-return) · [Proof guide](docs/research-notes/spin-return.md) · [Spin precedents](https://github.com/graviterra/mathematics/tree/main/preprints/spin-return/2026-12-18/docs/papers/spin-symmetry-return/loop-precedent.md) · [Mathematical precedents](https://github.com/graviterra/mathematics/tree/main/preprints/spin-return/2026-12-18/docs/papers/spin-symmetry-return/math-precedent.md) · [Reproduction ZIP](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/spin-return/2026-12-18/reproduction.zip)
+
 ## When the singlet returns in a six-spin magnet
 
 A singlet gives way to a triplet and then a different singlet. We find the exact exchange window for this return, count five independent ground states at its peak and locate a later change that leaves the spin unchanged.
