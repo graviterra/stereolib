@@ -18,3 +18,15 @@ The source check and CI do not certify chemical completeness or compile the proo
 Keep changes focused, describe remaining limitations, and credit mathematical, chemical, and
 software contributions. Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report sensitive
 issues through the process in [SECURITY.md](SECURITY.md).
+
+## Adding a research result
+
+Add a short entry to the relevant topic in the [research library](docs/research-notes/README.md).
+Lead with the finding and its model or dataset. Link the paper, the exact Lean statement,
+the replay and the interactive example where available. Say which claims each one supports,
+including any open chemical interpretation. Link a new version from the existing entry and
+retain earlier identifiers, headings and package paths so published citations keep working.
+
+Keep three representative examples in the project README. Select for scientific range,
+clear assumptions and reproducible evidence. When a selection changes, keep its study in
+the library. Routine releases belong in the topic index.

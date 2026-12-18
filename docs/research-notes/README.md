@@ -1,90 +1,26 @@
 # Research notes
 
-## Permutation cycles and ground-state symmetry at a return in total spin
+These working papers study what can be inferred from a molecular record, a geometric model or a measurement. Each topic links the question to the relevant manuscript, proof or calculation.
 
-Two eight-site rings have the same sequence of ground spins. Only one returns with opposite reflection parity. The difference is decided while a triplet lies below both singlets. Weighted counts of permutation cycles recover the symmetry of the full ground space.
+| Topic | A starting point |
+| --- | --- |
+| [Molecular records and descriptors](#molecular-records-and-descriptors) | [Two incompatible cage records give the same SMILES](../papers/partial-ring-stereochemistry.md) |
+| [Ring geometry and motion](#ring-geometry-and-motion) | [A collision appears only when all five turns are fixed](cages-note.pdf) |
+| [Measurements and reconstruction](#measurements-and-reconstruction) | [A seven-state experiment separates individual and joint returns](universal-reconstruction.pdf) |
+| [E/Z reports and error correction](#ez-reports-and-error-correction) | [One 23-site ring code can correct three copying errors](ring-codes.md) |
+| [Symmetry and mixtures](#symmetry-and-mixtures) | [Two populations agree on every triple and separate at four draws](ring-populations.md) |
+| [Hidden signs and lattices](#hidden-signs-and-lattices) | [Seeing the lamp pattern first cuts the sensor count from seven to two](probe-placement.md) |
+| [Spin and resonance](#spin-and-resonance) | [One Pauli setting determines a state in the matching subspace](clar-readout.md) |
 
-[**Paper · 16 pages**](spin-return.pdf) · [Explore the rings](https://www.graviterra.org/spin-return) · [Proof guide](spin-return.md) · [Spin precedents](https://github.com/graviterra/mathematics/tree/main/preprints/spin-return/2026-12-18/docs/papers/spin-symmetry-return/loop-precedent.md) · [Mathematical precedents](https://github.com/graviterra/mathematics/tree/main/preprints/spin-return/2026-12-18/docs/papers/spin-symmetry-return/math-precedent.md) · [Reproduction ZIP](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/spin-return/2026-12-18/reproduction.zip)
+[Project home](../../README.md) · [Proof status](../../RING_STATUS.md) · [Molecular reports](../papers/) · [Evaluator](../ring-evaluator.md) · [Mathematics](mathematics.md) · [Literature review](novelty/) · [Reproduction packages](packages/)
 
-## When the singlet returns in a six-spin magnet
+A proof in Lean checks a precise mathematical statement. A software replay tests a particular implementation. A structural model describes the geometry its assumptions allow. None by itself establishes historical priority or a universal chemical naming rule.
 
-A singlet gives way to a triplet and then a different singlet. We find the exact exchange window for this return, count five independent ground states at its peak and locate a later change that leaves the spin unchanged.
+<!-- Add each new paper to its topic below. See ../../CONTRIBUTING.md for selection and evidence guidance. -->
 
-[**Paper · 15 pages**](v6-reentry.pdf) · [Explore the diagram](https://www.graviterra.org/v6-reentry) · [Proof guide](v6-reentry.md) · [Reentry precedents](https://github.com/graviterra/mathematics/tree/main/preprints/v6-reentry/2026-12-18/reentry-precedent.md) · [Five-state precedents](https://github.com/graviterra/mathematics/tree/main/preprints/v6-reentry/2026-12-18/multiplicity-precedent.md) · [Reproduction package](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/v6-reentry/2026-12-18/reproduction.zip)
+## Molecular records and descriptors
 
-## One Pauli pattern reveals what two axes hide
-
-On 50 sites, **128 mutually orthogonal states** can agree on every X/Z experiment. For any finite honeycomb graph with a perfect matching, one fixed X/Y/Z pattern determines every density in the span of the matching singlets. Explore the three solid patches and see how the odds of guessing a hidden sign change with the number of copies.
-
-[**Expanded paper · 83 pages**](clar-readout.pdf) · [Experiment](https://www.graviterra.org/clar-number) · [Proof guide](clar-readout.md) · [Lean theorem](../../TetraStereo/Combinatorics/UniversalMolClarXYZPauli.lean) · [Exact checks](../../validation/check_clar_successor.py) · [Source package](https://github.com/graviterra/mathematics/tree/main/preprints/clar-readout/2026-12-18)
-
-## Four loops and the energy variance of a six-spin singlet
-
-Four different rings describe one singlet. When the twelve exchange strengths vary, **the energy variance equals the squared distance to the nearest choice that keeps this state an eigenstate**. The four alternating sums around the rings give both quantities directly.
-
-[**Paper · 13 pages**](v6-variance.pdf) · [Interactive experiment](https://www.graviterra.org/v6-variance) · [Proof guide](v6-variance.md) · [Historical precedent](https://github.com/graviterra/mathematics/tree/main/preprints/v6-variance/2026-12-17/precedent.md) · [Reproduction package](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/v6-variance/2026-12-17/reproduction.zip)
-
-[**What is real about resonance?**](resonance.pdf) · [Proofs, figures and sources](https://github.com/graviterra/mathematics/tree/main/preprints/resonance/2026-12-17/)
-
-Two lists of spin pairings on benzene give the same state, amplitude for amplitude. The six pairings have exactly one independent relation. Restrict the pairs to ring edges and the ambiguity disappears. A separate proof shows why even the pattern of zero amplitudes identifies the active ring-edge pairings of benzo[a]coronene in this model.
-
-[**One base for every ring**](one-base-for-every-ring.pdf) · [**What an optimal reading must forget**](what-an-optimal-reading-must-forget.pdf) · [Lean proofs and sources](https://github.com/graviterra/mathematics/tree/main/preprints/ring-readings/2026-12-16/)
-
-Take four unit rods joined in a loop. Two readings at +1 and −1 recover its shape up to proper motion and the eight ring symmetries. Each reading alone loses information. With one continuous invariant reading, a gain limit of one and error of ±1.5, every optimum must ignore the shorter diagonal. The loss measures ambiguity in sorted squared diagonals.
-
-[**One direction and four marks determine a spatial ring**](four-marks.pdf) · [Try a flip](https://www.graviterra.org/discoveries#four-marks) · [Proofs and data](https://github.com/graviterra/mathematics/tree/main/preprints/four-marks/2026-12-16) · [Lean theorem](../../TetraStereo/Combinatorics/UniversalMolFluxDepthRingPhysical.lean)
-
-An exact classification of a family of projected cycles. Follow the 22-edge example from 705,432 closed assignments to 2,730 simple lifts.
-
-**[Universal reconstruction of finite systems of reversible moves](universal-reconstruction.pdf)** · 15-page research manuscript · [Mathematical argument and files](https://github.com/graviterra/mathematics/tree/main/preprints/reversible-reconstruction/2026-12-16/) · [Lean theorem](../../TetraStereo/Combinatorics/UniversalMolPortDoubling.lean)
-
-Can two walks return from the same starting state? Start with the seven-state experiment in Section 8, then see how to encode the counts on rings with three-way junctions in Section 9.1. For related chemistry, read [common realization](common-realization-note.pdf) and [common frames](common-frame-transport-note.pdf).
-
-[**Manuscript and verification archive**](../manuscript/) · [16-page introduction](../manuscript/original/manuscript.pdf) · [Integrated draft](../manuscript/integrated/manuscript.pdf) · [Supplementary datasets](../manuscript/supplements/)
-
-**[Eighteen studies on ring geometry](geometry/)** · Try [identifying a ring from tied matches](https://www.graviterra.org/stereolib#sl-counts), [reconstruct a missing squared distance](geometry/choice/) or [check whether local matches fit together](geometry/path/). Each study has a replay guide, a download and links to the relevant Lean statements.
-
-Start with a question. Each PDF develops one result and its assumptions. The linked reports and replays show how to check the examples. These are working research notes. A written proof, a Lean theorem and a molecular calculation supply different kinds of evidence.
-
-[**Download research packages**](packages/) · [Project home](../../README.md) · [Full proof status](../../RING_STATUS.md) · [All molecular reports](../papers/) · [Evaluator guide](../ring-evaluator.md)
-
-**[The mathematics behind Stereolib](mathematics.md)** connects the notes to the longer papers, formal results and earlier mathematics. Start with a question about symmetry, motion, information or the meaning of a descriptor.
-
-[**Which results have precedents?**](novelty/) Read the comparison with earlier work, including a [proposed answer to a question about empty lattice simplices](novelty/brief.md#1-a-proposed-answer-to-a-published-question) and the assumptions behind each claim.
-
-## Which measurements recover a ring?
-
-[**Direction selection and growth on prime rings**](mathematics.md#when-decay-turns-into-growth) gives a [symmetry test](../../TetraStereo/Combinatorics/FourLawXResults.lean), [proof guide](https://github.com/graviterra/mathematics/tree/849e29f7d2cba99411bce28a64657ae395f8e6de/preprints/ring-order/2026-12-16/direction) and [29-site calculation](https://github.com/graviterra/mathematics/blob/849e29f7d2cba99411bce28a64657ae395f8e6de/preprints/ring-order/2026-12-16/direction/TURN.md).
-
-[**Reconstructing a ring from six-site measurements**](mathematics.md#when-does-a-six-site-test-recover-a-ring) connects a [rooted test](https://github.com/graviterra/mathematics/tree/12775aef725c69c4f24aa3d25634d309a9feed75/preprints/ring-order/2026-12-16/rooted), an [executable decoder](https://github.com/graviterra/mathematics/tree/12775aef725c69c4f24aa3d25634d309a9feed75/preprints/ring-order/2026-12-16/decoder) and a [return theorem](https://github.com/graviterra/mathematics/tree/12775aef725c69c4f24aa3d25634d309a9feed75/preprints/ring-order/2026-12-16/return). The proofs characterize when the decoder succeeds. The [finite examples](https://github.com/graviterra/mathematics/tree/12775aef725c69c4f24aa3d25634d309a9feed75/preprints/ring-order/2026-12-16/return/EXAMPLES.md) are separate exact calculations.
-
-The [selector supplement](https://github.com/graviterra/mathematics/tree/943bbcec5e03b5db2ca249381cd0ae8fa5c0d73e/preprints/ring-order/2026-12-16/selector) determines exactly which binary words cannot isolate a pair of opposite directions. Six sites per reading suffice at every safe prime. The [Lean theorem](../../TetraStereo/Combinatorics/FourLawQConstant.lean#L62) is sharp over this family. [Exact count](../../TetraStereo/Combinatorics/FourLawQCensus.lean#L27) · [Proof archive](https://raw.githubusercontent.com/graviterra/mathematics/943bbcec5e03b5db2ca249381cd0ae8fa5c0d73e/preprints/ring-order/2026-12-16/selector/reproduction.zip)
-
-The [prime ring supplement](https://github.com/graviterra/mathematics/tree/bccb177e9323c94d4cf2b0b492e9aa20aded8d9e/preprints/ring-order/2026-12-16/prime) proves a uniform order of 18 for prime lengths. It also finds an [eight-site certificate](../../TetraStereo/Combinatorics/FourLawPEight.lean#L40) and verifies a [specific 31-site word](../../TetraStereo/Combinatorics/FourLawPResults.lean#L16) against every rival. [350-module archive](https://raw.githubusercontent.com/graviterra/mathematics/bccb177e9323c94d4cf2b0b492e9aa20aded8d9e/preprints/ring-order/2026-12-16/prime/reproduction.zip)
-
-[Four-site recovery](../../TetraStereo/Combinatorics/FourResults.lean) identifies a repeating block length under the stated error promises. For the entire observed arrangement, [no constant order suffices](../../TetraStereo/Combinatorics/FourRiseResults.lean). The [Fourier proof](../../TetraStereo/Combinatorics/FourLawFUpper.lean) gives a uniform bound for any family with bounded distinct-prime counts and proves the converse. [Proof guide and replay](https://github.com/graviterra/mathematics/tree/f98774935d330d642ccd2d49e7cdc3f50d536113/preprints/ring-order/2026-12-16/fourier)
-
-The [exact order theorem](../../TetraStereo/Combinatorics/FourLawResults.lean) gives a finite calculation at each length. [Paper, three studies and reproduction packages](https://github.com/graviterra/mathematics/tree/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/)
-
-## What changes when observations share a witness?
-
-[15 research packages in Graviterra Mathematics](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/) include proof sources, evidence and replay instructions. The numbered catalogue and the eighteen geometry studies below retain their original scope.
-
-- **Rings in motion.** [One fixed chain](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/moving-rates/) represents all attainable joint rates of a supplied polynomial system. A [monotone hinge](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/moving-profiles/) can alternate between tests without reversing its measured direction.
-- **What a small residual can hide.** [Eight linked trienes](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/fiber-connected/) have a unique exact solution. Another assignment stays at least 1/4 away while satisfying each equation within 2⁻¹³¹⁰⁷².
-- **What pooled observations lose.** [Three counts suffice on 210 sites](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-witnesses/2026-12-16/). At 1,470 sites, [two different sources can agree at every tick](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/four-counts/). A four-site measurement distinguishes that pair.
-- **How two rings encode multiplication.** [Connected triene circuits](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/triene-circuits/2026-12-15/) extend to [every formal order](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/triene-jets/2026-12-15/). An [exact rational step](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/closed-search/2026-12-15/) preserves feasibility for the specified spherical search.
-
-The ring dynamics and measurements in these papers are mathematical models. They supply no experimental demonstration of physical probes or general chemical realizability.
-
-## Eight further studies in ring geometry
-
-* **What can a measurement miss?** Explore [a pucker reversal at one irrational length](geometry/guard/), [a chiral ring and an achiral ring with identical pooled triangles](geometry/modes/ring-triangles.md), [why three distances can miss the chair](geometry/noise/) and [when handedness has a continuous sign](geometry/orbits/).
-* **Which drawings fit?** Compare [eliminating a bridge site](geometry/hinges/) with [requiring every site to have room](geometry/packing/). See how [one common drawing supports a table of answers](geometry/binary/) and [which lengths realize a requested table](geometry/design/).
-
-The [geometry catalogue](geometry/) connects each question to a research note, a Lean entry point and a portable replay package. The scope is the stated spatial constraints. A feasible drawing alone does not establish chemical stability.
-
-## Six tests for molecular data
+### Six tests for molecular data
 
 A record can leave several structures possible. Ask which ones survive every observation together. That question exposes errors in format conversion, suggests which distance to measure next and reveals when a local check can miss a contradiction.
 
@@ -111,7 +47,7 @@ Two Standard InChI records for C₄₆H₇₆ differ by one sign. Each permits 2
 
 **What was checked.** Lean checks the graph partition. The conversion counts come from RDKit 2025.09.6 with InChI 1.07.3 and newer stereo perception. Physical realizability of all 40 graph classes is open.
 
-[Study 007](https://github.com/graviterra/mathematics/blob/014e2736f35623e593413c56b99dfb3319a1264f/families/007/README.md) · [Lean · partial_observations_partition_cage](https://github.com/graviterra/stereolib/blob/9419aa0a94fb25bc5a0f9aebdbd4688e7a628ec6/validation/ring-chronology/AlkeneNetworkSwitching.lean#L153) · [Conversion replay](https://github.com/graviterra/stereolib/blob/e26dacd78c63db9d5d91294f733585c41bdde597/validation/ring-chronology/check_partial_cage_exchange.py) · [Compare the records](https://www.graviterra.org/stereolib-compare)
+[Study 007](https://github.com/graviterra/mathematics/blob/014e2736f35623e593413c56b99dfb3319a1264f/families/007/README.md) · [Lean · partial_observations_partition_cage](https://github.com/graviterra/stereolib/blob/9419aa0a94fb25bc5a0f9aebdbd4688e7a628ec6/validation/ring-chronology/AlkeneNetworkSwitching.lean#L153) · [Conversion replay](https://github.com/graviterra/stereolib/blob/e26dacd78c63db9d5d91294f733585c41bdde597/validation/ring-chronology/check_partial_cage_exchange.py) · [Compare the records](https://www.graviterra.org/stereolib-compare) · [Input records](../papers/data/alkene-theta/partial-exchange.tsv)
 
 </details>
 
@@ -248,15 +184,336 @@ Each triangle retains three distances. Pooling the triangles discards which corn
 
 </details>
 
-A proof in Lean checks a precise mathematical statement. A software replay tests a particular implementation. A structural model describes the geometry its assumptions allow. None by itself establishes historical priority or a universal chemical naming rule.
+<details>
+<summary>Atom correspondence, isotope effects and alkene priorities</summary>
 
-## Which local choices can fit together?
+### When do all observations fit one structure?
 
-**[When every small set of ring orientations fits](cages-note.pdf)** Five turns on 21 carbon atoms force a collision. Any four fit. In longer strips, the minimum distance between nonbonded carbons determines whether tests on pairs of turns suffice. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-theorems.zip) · [Try all five releases](https://www.graviterra.org/stereolib#sl-turns) · [Lean](../../TetraStereo/Combinatorics/HexagonResults.lean)
+- [A common realization (PDF)](common-realization-note.pdf) asks when several observations have a single molecular witness. [Lean proof](../../TetraStereo/Combinatorics/CommonRealization.lean)
+- [Triene parity (PDF)](triene-observation-design-note.pdf) uses two binary choices to impose a joint condition on three double bonds. [Pose records](../papers/data/triene-observation-design/)
+- [Alkene geometry from projections (PDF)](projected-alkene-note.pdf) derives which E/Z words can survive ring closure. [Symmetry and depth (PDF)](polyene-symmetry-depth-note.pdf) asks when a single record describes the entire set.
+- [Shared ring junctions (PDF)](shared-junctions-note.pdf) follows a decision along two ring paths. In a related [spiro study](../../RING_STATUS.md#testing-an-encoding-against-allowed-motions), 471 records reduced to 470 sets of possible completions.
+- [Partial cage records](../papers/partial-ring-stereochemistry.md) recover 621 observations from Standard InChI. [Directional SMILES](../papers/cyclic-directional-smiles.md) explains when explicit hydrogen is essential.
+- [Alkene circuits](../papers/alkene-circuit-parity.md) and [networks of paired subunits](../papers/alkene-network-switching.md) track distinctions shared by several double bonds.
+
+### Which atoms must correspond?
+
+- [Cyclic registration (PDF)](cyclic-registration-note.pdf) gives a 48-carbon ring where every three of four features can be matched, yet no one map matches all four. [How far must a joint reading extend? (PDF)](registration-distance-note.pdf) studies the distance between the sites being compared.
+- [Coupled stereogenic units (PDF)](common-frame-transport-note.pdf) follows one atom correspondence across linked metal centres. [Structure files](../../validation/ring-chronology/dinuclear-helicate-structures/README.md)
+- [Mirror symmetry in branched glycans (PDF)](glycan-mirror.pdf) tests which exchanges match a sugar to its mirror. [Cyclic sugar names (PDF)](cyclic-glucan-names.pdf) accompanies the [8,256-graph naming test](../../RING_STATUS.md#cyclic-sugar-names-and-mirror-symmetry). See also [four database name collisions](../papers/glycan-name-collisions/).
+- [Cubane isotope patterns (PDF)](cubane-isotope-chirality-note.pdf) shows how four groups of labels distinguish a mirror even when any three admit a match. [Coordinates and comparisons](../papers/data/cubane-isotope-chirality/)
+
+### When can one isotope change a descriptor?
+
+- [Two equivalent carbon sites](../papers/crosslinked-alkene-equal-arrivals.md) give opposite E/Z assignments at fixed coordinates. The report includes the placement rule for a family of cages.
+- [A cycle in isotope priority (PDF)](isotope-priority-note.pdf) traces a software disagreement across 24 equivalent SMILES. [Reproduction](../../RING_STATUS.md#when-isotope-comparisons-give-a-cycle)
+- [Isotope placement in carbon cages (PDF)](isotope-cage-note.pdf) derives the prism comparison. It cites a companion draft for background. [Pentaprismane (PDF)](prism-mass-note.pdf) isolates a single substitution, and [carbon and hydrogen together (PDF)](joint-isotope-note.pdf) shows what adding deuterium changes.
+- [Isotope transfer at Rule 4a (PDF)](late-isotope-note.pdf) examines why different implementations disagree at a later stage of the comparison.
+
+In the crosslinked cage study, Lean checks the interval arithmetic. The molecular reduction is a written argument. [Site diagram](../papers/data/crosslinked-alkene/balanced-sites.svg) · [Lean](../../validation/ring-chronology/CrosslinkedSpanWidth.lean) · [Molecular replay](../../validation/ring-chronology/check_crosslinked_span_widths.py)
+
+### How are the two ends of a double bond ranked?
+
+- [Fresh comparisons at both ends (PDF)](first-return-correction-note.pdf) explains why the root matters. [Octylcyclooctene example](../papers/octylcyclooctene-root-assignment.md)
+- [Equivalent alkene sites (PDF)](alkene-orbit-note.pdf) tests whether assignments respect atom exchanges. [Programmed ring priorities (PDF)](programmable-ring-priorities-note.pdf) uses symmetry to check reported E/Z patterns.
+- [An unmarked fork (PDF)](unmarked-fork-note.pdf), [three children (PDF)](three-child-rule4a-note.pdf) and [identical child labels (PDF)](tied-child-rule4a-note.pdf) isolate how recursive auxiliary comparisons affect the final descriptor. [Molecular replays](../../RING_STATUS.md#when-six-child-descriptors-give-opposite-alkene-assignments)
+
+</details>
+
+## Ring geometry and motion
+
+[**Manuscript and verification archive**](../manuscript/) · [16-page introduction](../manuscript/original/manuscript.pdf) · [Integrated draft](../manuscript/integrated/manuscript.pdf) · [Supplementary datasets](../manuscript/supplements/) · [Verification guide](../manuscript/#verification-packages)
+
+[Flip a projected ring](https://www.graviterra.org/discoveries#four-marks) · [Tilt the chair and boat](https://www.graviterra.org/stereolib#sl-view) · [Release one turn](https://www.graviterra.org/stereolib#sl-turns)
+
+**[Eighteen studies on ring geometry](geometry/)** · Try [identifying a ring from tied matches](https://www.graviterra.org/stereolib#sl-counts), [reconstructing a missing squared distance](geometry/choice/) or [checking whether local matches fit together](geometry/path/). Each study has a replay guide, a download and links to the relevant Lean statements.
+
+<details>
+<summary>Local constraints, projections, cages and motion</summary>
+
+### Which local choices can fit together?
+
+**[When every small set of ring orientations fits](cages-note.pdf)** In an ideal strip with equal bond lengths and tetrahedral angles, five turns on 21 carbon atoms force a collision. Any four fit. In longer strips, the minimum distance between nonbonded carbons determines whether tests on pairs of turns suffice. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-theorems.zip) · [Try all five releases](https://www.graviterra.org/stereolib#sl-turns) · [Lean](../../TetraStereo/Combinatorics/HexagonResults.lean)
 
 **[When every ring closes but the molecule cannot](overlap-note.pdf)** In a fixed projection of a C₆₈H₁₀₂ model, each pair of paths can close with every alkene E. The three required cap separations disagree. Site 8 must be Z in a complete placement. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-overlap.zip) · [Rotate the bridges](https://www.graviterra.org/stereolib#sl-bridges) · [Pascal coordinate studies](../papers/pascal-bridges.md)
 
-## What can the same readings conceal?
+### Which shapes can move into each other?
+
+- [Configuration spaces](../../RING_STATUS.md#testing-an-encoding-against-allowed-motions) combine continuous motion with one permitted atom exchange. [Lean reduction](../../TetraStereo/Combinatorics/ConfigurationSpaceCells.lean)
+- [Signed bends and mirror motion (PDF)](puckering-note.pdf) proves the four-sign-change criterion near a strictly convex planar ring with fixed lengths. [Exact examples](../../RING_STATUS.md#ring-bends-at-fixed-bond-lengths)
+- [Six-site classification](../papers/six-vertex-subgraphs.md) covers all simple graphs on six labelled vertices in the straight-edge model. See the [unknotted chiral cage](../papers/six-vertex-cage-colours.md), [28-component certificate](../papers/six-vertex-28-certificate.md) and [seven-site limit](../papers/heptagon-motion.md).
+- [Removing side chains](../papers/tetrahedral-ring-core.md) reduces motion tests with local hands. The [diether study](../papers/straight-bond-ring-configurations.md) finds 36 classes among 48 deposited structures and 46 after including reflections. [Short-ring classifier](../papers/short-ring-motion-names.md)
+- [Whitehead links](../papers/alkene-whitehead-stereochemistry.md) distinguish embeddings at fixed E or fixed Z. [Betweenanenes](../papers/betweenanene-bridge-stereochemistry.md) and [isotope placements](../papers/betweenanene-isotope-patterns.md) connect the model to experimental examples.
+
+### Can four marks describe a whole spatial ring?
+
+[**One direction and four marks determine a spatial ring**](four-marks.pdf) · [Try a flip](https://www.graviterra.org/discoveries#four-marks) · [Proofs and data](https://github.com/graviterra/mathematics/tree/main/preprints/four-marks/2026-12-16) · [Lean theorem](../../TetraStereo/Combinatorics/UniversalMolFluxDepthRingPhysical.lean)
+
+A drawing and 22 edge lengths admit **705,432** closed lifts. Only **2,730** avoid all unintended intersections. Each surviving lift is determined by one direction and four marked positions. Change one vertex at a time and the marks slide along a path. The two components each contain **1,365** lifts, with a maximum shortest distance of **44** flips.
+
+The drawing fixes every projected site. The result counts labelled polygons with zero-thickness edges. It makes no prediction about stable chemical conformations.
+
+### Eight further studies in ring geometry
+
+* **What can a measurement miss?** Explore [a pucker reversal at one irrational length](geometry/guard/), [a chiral ring and an achiral ring with identical pooled triangles](geometry/modes/ring-triangles.md), [why three distances can miss the chair](geometry/noise/) and [when handedness has a continuous sign](geometry/orbits/).
+* **Which drawings fit?** Compare [eliminating a bridge site](geometry/hinges/) with [requiring every site to have room](geometry/packing/). See how [one common drawing supports a table of answers](geometry/binary/) and [which lengths realize a requested table](geometry/design/).
+
+The [geometry catalogue](geometry/) connects each question to a research note, a Lean entry point and a portable replay package. The scope is the stated spatial constraints. A feasible drawing alone does not establish chemical stability.
+
+[The cube and its critical length](geometry/guard/guard-bridge.md) · [Precision and number base](geometry/guard/guard-precision.md) · [Lean statements](../../TetraStereo/Combinatorics/UniversalGuardResults.lean) · [Triangle calculation](../../tools/ring_triangle_audit.py)
+
+### What can you recover from a drawing?
+
+**[What can one view of a ring determine?](all-views.md)** An ideal chair and a boat share one labelled drawing. Tilt the view to separate them, see which measurements work in every direction and explore how a branched sugar can require 38 readings or only three. [Diagram](../../assets/chair-and-boat.svg) · [Interactive view](https://www.graviterra.org/stereolib#sl-view) · [PDF](view-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/all-views.zip)
+
+**[Three methylenes and the stereochemistry of a whole ring](mix-note.pdf)** asks how much a small change in a drawing can hide. Two projections agree on every three-site reading and share no four-site configuration. [Coordinates and replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/common-parity.zip) · [Try the four sites](https://www.graviterra.org/stereolib#sl-four-overview) · [Listen](https://www.graviterra.org/stereolib#sl-music) · [Music and measurement](music-and-rings.md)
+
+**[One drawing, 63 E/Z patterns](projected-rings.md)** shows why every five-site assignment can work while one six-site combination fails. It includes Python replays and a construction mixing [R/S, E/Z and M/P](projected-rings.md#how-three-carbon-positions-control-a-whole-ring).
+
+- [One drawing, sixty-three E/Z words (PDF)](lift-note.pdf) proves a general construction for prescribed patterns and their multiplicities under depth reversal.
+- [Three notes, four configurations (PDF)](orient-note.pdf) connects methyl distances to constraints on a whole mixture and gives sharp six- and eight-atom bounds in a symmetric ring family.
+
+### How many configurations can share a ring shape?
+
+**[Two shapes cover 256 configurations](ring-shapes.md)** walks through the 18-carbon example, [the two assignments lost under exact staggering](ring-shapes.md#two-configurations-that-need-the-ring-to-twist) and the coordinate and name checks. [Diagram](../../assets/ring-shapes.svg) · [All 256 names](../papers/data/ring-flex/chemistry/molecules/names.tsv)
+
+- [Flexible rings (PDF)](flex-note.pdf) proves a sharp maximum of 192 configurations on one backbone under explicit distance constraints. [Names and molecular records](../papers/data/ring-flex/chemistry/molecules/)
+- [Diamond-lattice rings (PDF)](diamond-note.pdf) finds two eight-site obstructions that no seven-site test detects. Linked chair records can also encode an arbitrary exact-cover problem. [Enumeration](../papers/data/diamond-transport/chemistry/logic/ring18.json)
+
+</details>
+
+## Measurements and reconstruction
+
+[Two readings on a four-rod ring](one-base-for-every-ring.pdf) · [Test two walks](../../TetraStereo/Combinatorics/UniversalMolPortExample.lean) · [Reference matching](geometry/gauge/) · [Readout limits](what-an-optimal-reading-must-forget.pdf) · [Period recovery](https://www.graviterra.org/findings#memory)
+
+<details>
+<summary>Distances, reconstructions and shared observations</summary>
+
+### Can one number identify a ring?
+
+[**One base for every ring**](one-base-for-every-ring.pdf) · [**What an optimal reading must forget**](what-an-optimal-reading-must-forget.pdf) · [Lean proofs and sources](https://github.com/graviterra/mathematics/tree/main/preprints/ring-readings/2026-12-16/)
+
+Take four unit rods joined in a loop. Two readings at +1 and −1 recover its shape up to proper motion and the eight ring symmetries. Each reading alone loses information. With one continuous invariant reading, a gain limit of one and error of ±1.5, every optimum must ignore the shorter diagonal. The loss measures ambiguity in sorted squared diagonals.
+
+### Can two paths close from the same starting state?
+
+**[Universal reconstruction of finite systems of reversible moves](universal-reconstruction.pdf)** · 15-page research manuscript · [Mathematical argument and files](https://github.com/graviterra/mathematics/tree/main/preprints/reversible-reconstruction/2026-12-16/) · [Lean theorem](../../TetraStereo/Combinatorics/UniversalMolPortDoubling.lean)
+
+In Section 8, two seven-state networks give the same return count for every individual walk. Require two walks to return from the **same start** and the counts become one and zero. The example leads to a general reconstruction theorem. For up to 8,597 states, testing all permitted combinations of at most five walks identifies a system of named reversible moves up to relabeling. Moves may be blocked. [Example](../../TetraStereo/Combinatorics/UniversalMolPortSharp.lean) · [Executable comparison](../../TetraStereo/Combinatorics/UniversalMolPortExample.lean)
+
+The ring construction in Section 9.1 counts assignments in a discrete model. Applying it to a particular molecule requires separate geometric evidence. See [common realization](common-realization-note.pdf) and [common frames](common-frame-transport-note.pdf).
+
+### How much can one distance reveal?
+
+**[When should a measurement change the next question?](adaptive-note.pdf)** For a five-carbon ring with 16 possible shapes, choosing a second atom pair after the first reading identifies every shape. Choosing both pairs in advance yields at most 12 different answers. Use the two-page guide to follow one shape through the measurements. [Choose the second distance](https://www.graviterra.org/stereolib#sl-contact) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip) · [All four branches](atom-distances.md#can-the-first-answer-tell-you-what-to-measure-next) · [Lean comparison cost](../../TetraStereo/Combinatorics/CertificateCost.lean)
+
+**[What a distance says about stereochemistry](atom-distances.md)** Two models of a chain of nine rings differ at three junctions. The distance between the terminal carbons rounds to the same value at six decimal places. In a chain of thirteen rings, one exact distance distinguishes 16,777,216 shapes up to congruence. [Try rounding the measurements](https://www.graviterra.org/stereolib#sl-distance) · [PDF](atom-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip)
+
+### What changes when observations share a witness?
+
+[15 research packages in Graviterra Mathematics](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/) include proof sources, evidence and replay instructions. The numbered catalogue and the [geometry studies](geometry/) retain their original scope.
+
+- **Rings in motion.** [One fixed chain](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/moving-rates/) represents all attainable joint rates of a supplied polynomial system. A [monotone hinge](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/moving-profiles/) can alternate between tests without reversing its measured direction.
+- **What a small residual can hide.** [Eight linked trienes](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/fiber-connected/) have a unique exact solution. Another assignment stays at least 1/4 away while satisfying each equation within 2⁻¹³¹⁰⁷².
+- **What pooled observations lose.** [Inspect the two damaged rings](https://www.graviterra.org/findings#memory). For nonconstant binary patterns of period 2, 3, 5 or 7 with up to 29 signs changed, [three exact counts recover the period on 210 sites](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-witnesses/2026-12-16/). At 1,470 sites, [two different sources can agree at every tick](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/four-counts/). A four-site measurement distinguishes that pair.
+- **How two rings encode multiplication.** [Connected triene circuits](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/triene-circuits/2026-12-15/) extend to [every formal order](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/triene-jets/2026-12-15/). An [exact rational step](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/closed-search/2026-12-15/) preserves feasibility for the specified spherical search.
+
+The ring dynamics and measurements in these papers are mathematical models. They supply no experimental demonstration of physical probes or general chemical realizability.
+
+### When do identical measurements hide a different ring?
+
+[Two chords that tell rings apart](music-and-rings.md) shows why the very same four-note shapes that share all six intervals can settle every remaining ambiguity in a 24-site ring test.
+
+[When two rings have the same triangles (PDF)](fiber-note.pdf) exhibits configurations with matching indexed R/S assignments and matching inventories of element-labelled triangles. Four-carbon distances reveal the difference. The [replay package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/shape-fiber.zip) includes molecular records, a decoder and a listening example using musical intervals.
+
+</details>
+
+<details>
+<summary>Binary rings, prime lengths and reconstruction bounds</summary>
+
+### Which measurements recover a ring?
+
+Move one mark on an eleven-site ring. Every four-site parity count stays the same. One six-site reading gives **52 versus 68**. Under this measurement rule, the exact order varies even among prime lengths. Lean verifies orders **2, 4 and 6** for lengths **3, 7 and 11**.
+
+[![Two eleven-site rings agree at order four, then separate at order six.](https://raw.githubusercontent.com/graviterra/mathematics/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/eleven.svg)](https://github.com/graviterra/mathematics/tree/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/four-site-recovery/ELEVEN.md)
+
+The first separating order for any two inequivalent rings is the multiplicity of one polynomial root. The proof covers binary patterns with no chosen origin, generator or color orientation. Physical molecules may distinguish more than this model observes.
+
+[**Read the paper**](https://github.com/graviterra/mathematics/blob/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/ring-order-law.pdf) · [Lean proof](../../TetraStereo/Combinatorics/FourLawPolynomial.lean#L69) · [Check the parity counts](../../TetraStereo/Combinatorics/FourSix.lean) · [Download the proof package](https://raw.githubusercontent.com/graviterra/mathematics/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/reproduction.zip) · [All three studies](https://github.com/graviterra/mathematics/tree/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/)
+
+[**Direction selection and growth on prime rings**](mathematics.md#when-decay-turns-into-growth) gives a [symmetry test](../../TetraStereo/Combinatorics/FourLawXResults.lean), [proof guide](https://github.com/graviterra/mathematics/tree/849e29f7d2cba99411bce28a64657ae395f8e6de/preprints/ring-order/2026-12-16/direction) and [29-site calculation](https://github.com/graviterra/mathematics/blob/849e29f7d2cba99411bce28a64657ae395f8e6de/preprints/ring-order/2026-12-16/direction/TURN.md). [Direction archive](https://raw.githubusercontent.com/graviterra/mathematics/849e29f7d2cba99411bce28a64657ae395f8e6de/preprints/ring-order/2026-12-16/direction/reproduction.zip)
+
+[**Reconstructing a ring from six-site measurements**](mathematics.md#when-does-a-six-site-test-recover-a-ring) connects a [rooted test](https://github.com/graviterra/mathematics/tree/12775aef725c69c4f24aa3d25634d309a9feed75/preprints/ring-order/2026-12-16/rooted), an [executable decoder](https://github.com/graviterra/mathematics/tree/12775aef725c69c4f24aa3d25634d309a9feed75/preprints/ring-order/2026-12-16/decoder) and a [return theorem](https://github.com/graviterra/mathematics/tree/12775aef725c69c4f24aa3d25634d309a9feed75/preprints/ring-order/2026-12-16/return). The proofs characterize when the decoder succeeds. The [finite examples](https://github.com/graviterra/mathematics/tree/12775aef725c69c4f24aa3d25634d309a9feed75/preprints/ring-order/2026-12-16/return/EXAMPLES.md) are separate exact calculations. [Decoder](../../TetraStereo/Combinatorics/FourLawUExecute.lean#L24) · [Convexity](../../TetraStereo/Combinatorics/FourLawWConvex.lean#L45) · [Return archive](https://raw.githubusercontent.com/graviterra/mathematics/12775aef725c69c4f24aa3d25634d309a9feed75/preprints/ring-order/2026-12-16/return/reproduction.zip)
+
+A safe prime *p* has (*p* − 1)/2 prime as well. The [selector supplement](https://github.com/graviterra/mathematics/tree/943bbcec5e03b5db2ca249381cd0ae8fa5c0d73e/preprints/ring-order/2026-12-16/selector) determines exactly which binary words cannot isolate a pair of opposite directions. Six sites per reading suffice at every safe prime. The [Lean theorem](../../TetraStereo/Combinatorics/FourLawQConstant.lean#L62) is sharp over this family. [Centred symmetry](../../TetraStereo/Combinatorics/FourLawQDilation.lean#L51) · [Exact count](../../TetraStereo/Combinatorics/FourLawQCensus.lean#L27) · [Proof archive](https://raw.githubusercontent.com/graviterra/mathematics/943bbcec5e03b5db2ca249381cd0ae8fa5c0d73e/preprints/ring-order/2026-12-16/selector/reproduction.zip)
+
+[At length 31](../../TetraStereo/Combinatorics/FourLawQResults.lean#L16), twelve sites suffice for all words and six for a certified example. [Remaining criterion](../../TetraStereo/Combinatorics/FourLawQBoundary.lean#L20)
+
+The earlier [prime ring supplement](https://github.com/graviterra/mathematics/tree/bccb177e9323c94d4cf2b0b492e9aa20aded8d9e/preprints/ring-order/2026-12-16/prime) proves a uniform order of 18 for prime lengths. It also finds an [eight-site certificate](../../TetraStereo/Combinatorics/FourLawPEight.lean#L40) and verifies a [specific 31-site word](../../TetraStereo/Combinatorics/FourLawPResults.lean#L16) against every rival. [350-module archive](https://raw.githubusercontent.com/graviterra/mathematics/bccb177e9323c94d4cf2b0b492e9aa20aded8d9e/preprints/ring-order/2026-12-16/prime/reproduction.zip)
+
+[Four-site recovery](../../TetraStereo/Combinatorics/FourResults.lean) identifies a repeating block length under the stated error promises. For the entire observed arrangement, [no constant order suffices](../../TetraStereo/Combinatorics/FourRiseResults.lean). The [Fourier proof](../../TetraStereo/Combinatorics/FourLawFUpper.lean) gives a uniform bound for any family with bounded distinct-prime counts and proves the converse. [Upper bound](../../TetraStereo/Combinatorics/FourLawFUpper.lean#L15) · [Family criterion](../../TetraStereo/Combinatorics/FourLawFUpper.lean#L25) · [Fourier archive](https://raw.githubusercontent.com/graviterra/mathematics/f98774935d330d642ccd2d49e7cdc3f50d536113/preprints/ring-order/2026-12-16/fourier/reproduction.zip) · [Proof guide and replay](https://github.com/graviterra/mathematics/tree/f98774935d330d642ccd2d49e7cdc3f50d536113/preprints/ring-order/2026-12-16/fourier)
+
+The [exact order theorem](../../TetraStereo/Combinatorics/FourLawResults.lean) gives a finite calculation at each length. [Paper, three studies and reproduction packages](https://github.com/graviterra/mathematics/tree/0e937efd396e58fca244e1961b83042dc615da14/preprints/ring-order/2026-12-16/)
+
+</details>
+
+## E/Z reports and error correction
+
+[Change one letter](https://www.graviterra.org/stereolib#sl-repair) · [Try an adaptive measurement](https://www.graviterra.org/stereolib#sl-last) · [Compare drawings](parity-test.md)
+
+<details>
+<summary>Feasibility, hidden signs and coding bounds</summary>
+
+### What can four reports tell us together?
+
+**[Four reports cancel. One site stands out.](quartets-note.pdf)** On a 96-carbon ring, 31 of 32 depth outcomes allow an even split of E and Z at every site. One forces all four reports to agree at site 1. [Try it](https://www.graviterra.org/stereolib#sl-quartets) · [Check all 85,344 quartets](../../validation/ring-chronology/check_ring_quartets.py) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-quartets.zip)
+
+**[The algebra of four-point sums and hidden signs in rings](algebra-note.pdf)** Quadratic sign rules force a cycle through eight sites. The seven-site counterexamples have higher degree. [Try the six signs](https://www.graviterra.org/stereolib#sq-ring) · [The two bounds](../../RING_STATUS.md#how-far-from-a-cycle) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/algebra-rings.zip)
+
+**[Sharp four-point bounds and the hidden signs of rings](limit-note.pdf)** How many output sums are possible when four binary inputs cancel? The exact minimum for five output bits can be 16, 17 or 21 depending on input dimension. [Assumptions and table](../../RING_STATUS.md#the-question-under-unique-depth-assignments) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/dillon-limit.zip)
+
+**[Four-point sums and the uniqueness of ring lifts](unique-note.pdf)** If each report fixes its depth signs up to reversal, a parity failure requires a forest of at least seven trees. The six-site classification uses 493,457 search states. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/unique-sections.zip)
+
+### Can six E/Z letters and two comparisons reveal the whole pattern?
+
+**[Eight questions for 161 depth assignments](readings-note.pdf)** Three patterns share all eight letters. Keeping six and comparing depth signs twice identifies every pattern on this drawing. [Try the example](https://www.graviterra.org/stereolib#sl-readings) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/depth-readings.zip) · [Independent check](../../validation/ring-chronology/check_depth_readings.py)
+
+### When can a parity test accept an impossible report?
+
+**[Parity on the original ring](direct-note.pdf)** Any seven letters determine the eighth. An integer test can lose that rule, even when every site participates. The note also studies which checks can be kept without adding sites. [Evidence and scope](../../RING_STATUS.md#eight-questions-for-161-depth-assignments) · [Replay 289 coordinate records](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-sections.zip)
+
+**[Which parity checks survive ring closure?](full-note.pdf)** Two drawings permit the same 128 strings. On one drawing a shortcut admits all 256. The general theorem classifies the checks that can survive when extra independent sites are allowed. [Try the eight letters](https://www.graviterra.org/stereolib#sl-parity) · [How it works](parity-test.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/full-shadow.zip)
+
+**[When parity forgets ring closure](entropy-note.pdf)** Two drawings of one 384-carbon ring allow the same 32 E/Z strings. A check using integer sums modulo two accepts exactly 32 on the first and 8,192 on the second. [Why the extra answers appear](../../RING_STATUS.md#when-parity-forgets-ring-closure) · [Reproduce all 103 coordinate records](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-entropy.zip)
+
+### What if the source drawing is missing?
+
+**[One flexible choice saves six readings](last-note.pdf)** For two registered 32-site drawings there are 766 possible reports. A fixed plan needs 16 readings. Choosing just the last site after seeing nine letters brings that down to ten. [Try it](https://www.graviterra.org/stereolib#sl-last) · [Proof and data](last-reading.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/last-reading.zip)
+
+**[How complex must the hidden signs be?](walsh-note.pdf)** One 32-site drawing admits all eight patterns on any three sites. Only 512 complete reports fit. Twelve shared binary frequencies suffice and eleven cannot work. [Compiler](../../tools/walsh_ring_closure.py) · [Scope of verification](../../RING_STATUS.md#two-drawings-and-one-flexible-reading) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/two-sign-extension.zip)
+
+### Where should we start reading a ring?
+
+**[When eight readings tell us more than 21](window-note.pdf)** Three starting sites let eight consecutive letters identify all 32. If you have to accept any known starting position, 22 letters guarantee recovery. The study also gives the sharp lengths for one, two and three copying errors. [Try it](https://www.graviterra.org/stereolib#sl-window) · [Proof and data](ring-windows.md) · [Checker](../../validation/ring-chronology/check_ring_windows.py) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-windows.zip)
+
+**[What a second sign can encode](sparse-note.pdf)** Keeping only the difference between two depth signs preserves every individual letter. One such equation accepts 15 reports for seven sites. Keeping both signs allows an equation that accepts just the intended eight. [Try seven letters](https://www.graviterra.org/stereolib#sl-signs) · [Worked example](second-sign.md) · [Lean proof](../../TetraStereo/Combinatorics/ContactCoverage.lean) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/sparse-frontier.zip)
+
+### Can a ring correct a copying error?
+
+**[Perfect codes on a single ring](flow-note.pdf)** A projected ring with 23 double bonds admits 4,096 assignments. Each of the 8,388,608 possible reports is within three changes of exactly one allowed assignment. [Try the decoder](https://www.graviterra.org/stereolib#sl-repair) · [Explore all three designs](ring-codes.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/flow-closure.zip)
+
+**[What can one ring closure enforce?](code-note.pdf)** Two drawings of an 84-carbon ring agree on every pairwise test of the letters. One allows eight complete assignments, the other sixteen. [Explore the two drawings](ring-codes.md#what-can-pairwise-checks-miss) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/contact-code.zip)
+
+**[How many sites does a parity rule need?](span-note.pdf)** A report fits every three-site test on a 64-site ring. Four letters together rule it out. Seven independent bits determine all 64 letters, with no extra double bonds needed. [Work through the example](ring-codes.md#an-impossible-report) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/affine-span.zip)
+
+[Try hiding a letter](https://www.graviterra.org/stereolib#sl-four) · [Scope of the Lean proofs](ring-codes.md#what-lean-verifies)
+
+</details>
+
+## Symmetry and mixtures
+
+[Compare mirror images](symmetry-and-counting.md) · [Reproduce a nine-site population](ring-populations.md) · [Exact counts](../papers/data/dihedral-populations/chemistry/orders.tsv)
+
+<details>
+<summary>Mirror tests and population measurements</summary>
+
+### How many signs reveal a difference?
+
+**[Symmetry and counting](symmetry-and-counting.md)** explains how to compare several sites under the same atom correspondence. It includes examples, exact counts and replay commands for the following studies.
+
+- [Seven sites for a mirror, eight for a pair (PDF)](intrinsic-signs-note.pdf) gives sharp bounds on products of signs under ring symmetries. [The hardest pair of branched ligands (PDF)](intrinsic-forks-note.pdf) explains an 11-site mirror test via the Thue–Morse sequence.
+- [Twin branches (PDF)](twin-branches-note.pdf) connects a difference in population probabilities to the exact number of covers. [Finite actions (PDF)](finite-actions-note.pdf) shows how to discard irrelevant atom maps.
+- [Marked carbon rings (PDF)](ternary-rings-note.pdf) keeps the molecular files identical and varies which frame reversals are permitted. That changes the first distinction from 12 draws to 16.
+- [Carbon skeletons (PDF)](composite-rings-note.pdf) realizes binary constraints on exchanges at fixed sites. [Moving sites (PDF)](moving-sites-note.pdf) extends the counting construction to graphs on which every measured site can move.
+
+[720-site molecular record](../papers/data/intrinsic-signs/chemistry/ring-720/record.smi)
+
+### What can a mixture tell us?
+
+**[Two ring populations agree on every triple. Four draws tell them apart.](ring-populations.md)** Follow a nine-site example from coordinate files to exact probabilities, then see why ten draws suffice for rational populations at every ring size.
+
+- [How many observations must share one atom map? (PDF)](dihedral-populations-note.pdf) gives the sharp bounds of 10, 8 and 4 under rotation and reversal, with examples attaining each. [Comparison tool](../../tools/stereo_orbit_law.py)
+- [Which E/Z assignments can one ring record encode? (PDF)](tetrahedral-tethers-note.pdf) shows how two models can allow exactly the same 16 assignments while only one can sample them uniformly. [Construction and replay](ring-populations.md#same-possible-words-different-probabilities)
+- [Distances measured on the same molecule (PDF)](stereo-populations-note.pdf) compares mixtures with disjoint sets of configurations and asks what joint measurements recover.
+- [Observations at a metal centre (PDF)](coordination-observation-note.pdf) exhibits distinct mixtures that agree on every donor pair’s trans fraction.
+
+[Diagram of the four draws](../../assets/ring-populations.svg) · [Exact counts](../papers/data/dihedral-populations/chemistry/orders.tsv)
+
+</details>
+
+## Hidden signs and lattices
+
+[Try the five lamps](https://www.graviterra.org/stereolib#sl-probes) · [Test three sign pairs](../papers/three-sign-tables.md) · [Empty lattice simplices](novelty/brief.md#1-a-proposed-answer-to-a-published-question)
+
+<details>
+<summary>Measurement plans, prediction and hidden switches</summary>
+
+### Where should the next measurement go?
+
+[Try the five lamps](https://www.graviterra.org/stereolib#sl-probes) and [inspect the calculation](../papers/matched-sign-probes.md). For two specific systems one measurement chosen after seeing a nonzero pattern can replace three fixed positions.
+
+**[Why six witnesses suffice](rankseven-note.pdf)** With three hidden bits, every nonzero class killed by two has a shortest certificate of six rows in the fully paired model. Extra unobserved signs allow eight. The two 64-sign examples agree even at all ten observed positions. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rankseven.zip)
+
+**[When six solutions suffice](individual-note.pdf)** A construction from binary codes explains why short generators alone do not bound the cost of representing a particular class. The real sign equations impose further restrictions. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/individual.zip)
+
+**[A relation forced by real sign equations](fibers-note.pdf)** When all corrections occur on a central subspace under the stated slice assumptions, the real equations force an additive relation that can fail in the binary model. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/fibers.zip)
+
+[When prediction forces a cycle](../../RING_STATUS.md#when-prediction-forces-a-cycle)
+
+### When does an accurate prediction have to be perfect?
+
+**[Why six failures need seven hidden bits](sixcircuit-note.pdf)** For fully paired systems through four hidden bits, an affine rule predicting the complete pinned row correctly more than nine times in sixteen forces a cycle and perfect prediction. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/sixcircuit.zip)
+
+**[When two parity patterns need seven hidden bits](phasecover-note.pdf)** When an affine prediction works on a hyperplane, a change of the odd cycle between two maximal ordinary split sets needs at least seven hidden bits. The proof also gives a balance law for partitions into subcubes. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/phasecover.zip)
+
+**[When a progression forces a binary counter](monophase-note.pdf)** When no repeated score touches an edge, a path filling the binary span of the step masks forces every allowed move to be a carry on blocks of positions. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/monophase.zip)
+
+**[What half the readings determine](halfcover-note.pdf)** Through four hidden bits, exact affine prediction on one reading hyperplane forces a cycle. A separate identity recovers individual weights from the sums on cells of a cube partition. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/halfcover.zip)
+
+**[When half the readings suffice](tennext-note.pdf)** In the full sign model with a unique correction, an agreement rate strictly above 9/16 is 5/8, 3/4 or perfect. All three possibilities occur in that model. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/tennext.zip)
+
+### Which signs can be removed from a path?
+
+**[When every internal sign is free](collapse-note.pdf)** Through three hidden bits, an all-odd equation modulo eight forces shared signs to reverse independently. Removing them preserves the rank gap and the parity question at every denominator. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/collapse.zip)
+
+**[A finite bound for the last internal sign](influence-note.pdf)** The common orientation argument bounds the reduced search by 15 readings for five reversal labels and 19 for six. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/influence.zip)
+
+**[Reciprocity in ring signings](singleton-note.pdf)** Disjoint changes of zero charge have reciprocal effects under the first parity test, even if a reading has several realizations. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/reciprocity.zip)
+
+**[Which signs inside a path can matter?](spectrum-note.pdf)** The number of internal signs that resist independent reversal is bounded by the hidden dimension alone in path forests passing the first test. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/path-sign.zip)
+
+### Can linear equations recover the readings exactly?
+
+**[One sign shared by three sites forces odd parity](port-note.pdf)** If one sign is shared at three distinct sites, a short list of signings certifies an odd integer point. With all arms observed, a smallest failure through binary excess three must reduce to paths. [Formal scope](../../RING_STATUS.md#when-three-sites-share-a-sign) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/full-sign.zip)
+
+**[The same four readings lead to 8, 12 or 16 signings](../papers/three-sign-tables.md)** Explore all 256 three-site tables. In 192 cases the readings survive but the number of explanations changes. [Try it](https://www.graviterra.org/stereolib#sl-three) · [Check the counts](../../validation/ring-chronology/check_three_sign_tables.py)
+
+### Can the whole tree fail when every piece passes?
+
+**[When every proper piece preserves parity](join-note.pdf)** Two systems agree on all 512 visible words, both ranks and a cyclic group of order 16. An element of that group is 0 in one system and 8 in the other. It decides whether an integer point can have odd sum. The tree construction uses hidden arms. [Worked comparison and open question](../../RING_STATUS.md#when-every-piece-passes) · [Four replays](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/join-parity.zip)
+
+**[Two bits across a ring cut](two-bit-note.pdf)** When every arm is observed and each even reading lifts uniquely up to reversal, two bits is the least information shared across any split. Equality identifies the splits that allow exact reconstruction from smaller pieces. The same fourteen-site factors admit three wirings with different decompositions. [Replay the factorizations](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/mixed-closure.zip)
+
+**[Which hidden signs must change together?](mixed-note.pdf)** The extended proof bounds the size of a reduced system at binary excess three. The maximum needed for the search is 115 sites, or 92 with the specified redrawing. [Bounds and assumptions](../../RING_STATUS.md#what-full-observation-changes) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/mixed-closure.zip)
+
+**[How a six-row failure spreads through a ring](paired-note.pdf)** At binary excess three the real and binary ranks agree through ten sites. [Ten Lean checks](../../TetraStereo/Combinatorics/ContactSextetMatch.lean) concern local substitutions and patterns. The global exclusion uses a written proof and [finite computations](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/paired-sextet.zip).
+
+### Can we infer hidden switches from every possible answer?
+
+**[The same ring readings without shared signs](seven-note.pdf)** Under the linear sign model, exactly three seven-site families give one opposite pair of hidden rows per even pattern and none per odd pattern. A computer-assisted proof classifies them up to site permutations, exchanges within sites and sign switches. Section 13 shows how to recover the hidden signs by choosing which full signings to observe. [Replay the census and recovery tests](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/cut-compression.zip)
+
+**[Seven readings, fourteen signs and six witnesses](columns-note.pdf)** Two seven-site equations share the entire answer table of an ordinary cycle. One allows all sign assignments on every pair of sites. The other has two exceptions. [Two sites or seven?](probe-placement.md) · [Download the lamp experiment, replay and coordinates](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip)
+
+**[Replacing part of a ring by its exact covers](rigid-note.pdf)** A fragment can be replaced when its partial sums cover the compatible readings exactly once. The proof rules out a four-site fragment in a smallest exception. The seven-site examples above settle the existence question left open in this note. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rigid-signs.zip)
+
+[Seven-site scope](../../RING_STATUS.md#what-seven-sites-can-hide) · [Replay the calculation](../../validation/ring-chronology/check_seven_columns.py)
+
+</details>
+
+<details>
+<summary>Lattice quotients, ranks and zero sums</summary>
+
+### What can the same readings conceal?
 
 **[One binary decoder, every rank gap](one-decoder.pdf)** Swapping two endpoints doubles or halves the number of lattice classes. At 64 vertices per side, all gaps from 1 to 25 occur at 125 edges with the same decoder and vertex degrees. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/one-decoder.zip) · [Swap endpoints](https://www.graviterra.org/stereolib#sl-swap)
 
@@ -274,7 +531,7 @@ A proof in Lean checks a precise mathematical statement. A software replay tests
 
 **[Beyond three quarters of a binary cube](nonnested-note.pdf)** On a path of equal score increments with unique scores throughout the cube at the visited points, exceeding three quarters of the binary span leaves at most one independent parity constraint on the grouped positions. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/nonnested.zip)
 
-## Which lattice groups are possible?
+### Which lattice groups are possible?
 
 **[Ten sites and the ninth dimension](sixth-note.pdf)** In dimension nine, an empty lattice simplex admits exactly the finite abelian quotient groups generated by at most five elements. A related zero-sum problem needs six labels in the worst case precisely at moduli 19 and 31. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/sixth.zip)
 
@@ -282,187 +539,55 @@ A proof in Lean checks a precise mathematical statement. A software replay tests
 
 **[What residues determine about integer points](reslift-note.pdf)** Residue representatives recover the affine span of the integer points in a convex set. A reduction to zero sums bounds the deficit in maximal cyclicity rank of empty simplices logarithmically. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/lengths.zip)
 
-## Where should the next measurement go?
+**[Zero sums in five dimensions](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/zakharov/threshold-2026-12-16/)** · The [empty simplex argument](mathematics.md#u03--the-logarithmic-deficit-for-empty-lattice-simplices) asks for the smallest affine rank supporting a set of a given size. In dimension five, how large can a set be if only constant selections of *p* vectors sum to zero, allowing repetitions? The [original stabilization theorem](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/zakharov/2026-12-15/) now has an [explicit Lean bound](https://github.com/graviterra/mathematics/blob/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/zakharov/threshold-2026-12-16/lean/TetraStereo/Combinatorics/ShortExactResult.lean#L103). For every prime *p* > T(106) the maximum equals the geometric quantity *L*(5). Its numerical value remains open.
 
-[Try the five lamps](https://www.graviterra.org/stereolib#sl-probes) and [inspect the calculation](../papers/matched-sign-probes.md). For two specific systems one measurement chosen after seeing a nonzero pattern can replace three fixed positions.
+**[Which results have precedents?](novelty/)** A short argument about empty lattice simplices appears to answer [a question published in 2025](https://escholarship.org/content/qt49g6g85x/qt49g6g85x.pdf#page=16). Read [both directions of the proof](novelty/brief.md#1-a-proposed-answer-to-a-published-question), the earlier zero-sum bounds and the remaining priority checks.
 
-**[Why six witnesses suffice](rankseven-note.pdf)** With three hidden bits, every nonzero class killed by two has a shortest certificate of six rows in the fully paired model. Extra unobserved signs allow eight. The two 64-sign examples agree even at all ten observed positions. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rankseven.zip)
+</details>
 
-**[When six solutions suffice](individual-note.pdf)** A construction from binary codes explains why short generators alone do not bound the cost of representing a particular class. The real sign equations impose further restrictions. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/individual.zip)
+## Spin and resonance
 
-**[A relation forced by real sign equations](fibers-note.pdf)** When all corrections occur on a central subspace under the stated slice assumptions, the real equations force an additive relation that can fail in the binary model. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/fibers.zip)
+| Question | Manuscript | Proof | Experiment or source |
+| --- | --- | --- | --- |
+| Which singlet returns in an eight-site ring? | [16 pages](spin-return.pdf) | [Permutation cycles](spin-return.md) | [Compare rings](https://www.graviterra.org/spin-return) |
+| When can a triplet intervene? | [15 pages](v6-reentry.pdf) | [Six-spin exchange](v6-reentry.md) | [Phase diagram](https://www.graviterra.org/v6-reentry) |
+| What does a measurement identify? | [83 pages](clar-readout.pdf) | [Matching singlets](clar-readout.md) | [Spin measurements](https://www.graviterra.org/clar-number) |
+| What controls the energy variance? | [13 pages](v6-variance.pdf) | [Four loops](v6-variance.md) | [Exchange strengths](https://www.graviterra.org/v6-variance) |
+| Do two lists of pairings give the same state? | [Note](resonance.pdf) | [Benzene](../../TetraStereo/Combinatorics/UniversalMolResonanceBenzeneKernel.lean) | [Proof package](https://github.com/graviterra/mathematics/tree/main/preprints/resonance/2026-12-17/) |
 
-## When does an accurate prediction have to be perfect?
+<details>
+<summary>Model assumptions, results, literature and reproduction files</summary>
 
-**[Why six failures need seven hidden bits](sixcircuit-note.pdf)** For fully paired systems through four hidden bits, an affine rule predicting the complete pinned row correctly more than nine times in sixteen forces a cycle and perfect prediction. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/sixcircuit.zip)
+### Permutation cycles and ground-state symmetry at a return in total spin
 
-**[When two parity patterns need seven hidden bits](phasecover-note.pdf)** When an affine prediction works on a hyperplane, a change of the odd cycle between two maximal ordinary split sets needs at least seven hidden bits. The proof also gives a balance law for partitions into subcubes. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/phasecover.zip)
+Two eight-site rings have the same sequence of ground spins. Only one returns with opposite reflection parity. The difference is decided while a triplet lies below both singlets. Weighted counts of permutation cycles recover the symmetry of the full ground space.
 
-**[When a progression forces a binary counter](monophase-note.pdf)** When no repeated score touches an edge, a path filling the binary span of the step masks forces every allowed move to be a carry on blocks of positions. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/monophase.zip)
+[Spin precedents](https://github.com/graviterra/mathematics/tree/main/preprints/spin-return/2026-12-18/docs/papers/spin-symmetry-return/loop-precedent.md) · [Mathematical precedents](https://github.com/graviterra/mathematics/tree/main/preprints/spin-return/2026-12-18/docs/papers/spin-symmetry-return/math-precedent.md) · [Reproduction ZIP](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/spin-return/2026-12-18/reproduction.zip)
 
-**[What half the readings determine](halfcover-note.pdf)** Through four hidden bits, exact affine prediction on one reading hyperplane forces a cycle. A separate identity recovers individual weights from the sums on cells of a cube partition. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/halfcover.zip)
+### When the singlet returns in a six-spin magnet
 
-**[When half the readings suffice](tennext-note.pdf)** In the full sign model with a unique correction, an agreement rate strictly above 9/16 is 5/8, 3/4 or perfect. All three possibilities occur in that model. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/tennext.zip)
+A singlet gives way to a triplet and then a different singlet. We find the exact exchange window for this return, count five independent ground states at its peak and locate a later change that leaves the spin unchanged.
 
-## Which signs can be removed from a path?
+[Reentry precedents](https://github.com/graviterra/mathematics/tree/main/preprints/v6-reentry/2026-12-18/reentry-precedent.md) · [Five-state precedents](https://github.com/graviterra/mathematics/tree/main/preprints/v6-reentry/2026-12-18/multiplicity-precedent.md) · [Reproduction package](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/v6-reentry/2026-12-18/reproduction.zip)
 
-**[When every internal sign is free](collapse-note.pdf)** Through three hidden bits, an all-odd equation modulo eight forces shared signs to reverse independently. Removing them preserves the rank gap and the parity question at every denominator. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/collapse.zip)
+### One Pauli pattern reveals what two axes hide
 
-**[A finite bound for the last internal sign](influence-note.pdf)** The common orientation argument bounds the reduced search by 15 readings for five reversal labels and 19 for six. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/influence.zip)
+On 50 sites, **128 mutually orthogonal states** can agree on every X/Z experiment. For any finite labelled honeycomb graph with a perfect matching, the outcome probabilities of one fixed X/Y/Z pattern determine every density matrix supported on the span of matching singlets. Explore the three solid patches and see how the odds of guessing a hidden sign change with the number of copies.
 
-**[Reciprocity in ring signings](singleton-note.pdf)** Disjoint changes of zero charge have reciprocal effects under the first parity test, even if a reading has several realizations. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/reciprocity.zip)
+[Lean theorem](../../TetraStereo/Combinatorics/UniversalMolClarXYZPauli.lean) · [Exact checks](../../validation/check_clar_successor.py) · [Source package](https://github.com/graviterra/mathematics/tree/main/preprints/clar-readout/2026-12-18)
 
-**[Which signs inside a path can matter?](spectrum-note.pdf)** The number of internal signs that resist independent reversal is bounded by the hidden dimension alone in path forests passing the first test. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/path-sign.zip)
+### Four loops and the energy variance of a six-spin singlet
 
-## Can linear equations recover the readings exactly?
+Four different rings describe one singlet. When the twelve exchange strengths vary, **the energy variance equals the squared distance to the nearest choice that keeps this state an eigenstate**. The four alternating sums around the rings give both quantities directly.
 
-**[One sign shared by three sites forces odd parity](port-note.pdf)** If one sign is shared at three distinct sites, a short list of signings certifies an odd integer point. With all arms observed, a smallest failure through binary excess three must reduce to paths. [Formal scope](../../RING_STATUS.md#when-three-sites-share-a-sign) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/full-sign.zip)
+[Historical precedent](https://github.com/graviterra/mathematics/tree/main/preprints/v6-variance/2026-12-17/precedent.md) · [Reproduction package](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/v6-variance/2026-12-17/reproduction.zip)
 
-**[The same four readings lead to 8, 12 or 16 signings](../papers/three-sign-tables.md)** Explore all 256 three-site tables. In 192 cases the readings survive but the number of explanations changes. [Try it](https://www.graviterra.org/stereolib#sl-three) · [Check the counts](../../validation/ring-chronology/check_three_sign_tables.py)
+### What is real about resonance?
 
-## Can the whole tree fail when every piece passes?
+Two lists of spin pairings on benzene give the same state, amplitude for amplitude. The six pairings have exactly one independent relation. Restrict the pairs to ring edges and the ambiguity disappears. A separate proof shows why even the pattern of zero amplitudes identifies the active ring-edge pairings of benzo[a]coronene in this model.
 
-**[When every proper piece preserves parity](join-note.pdf)** Two systems agree on all 512 visible words, both ranks and a cyclic group of order 16. An element of that group is 0 in one system and 8 in the other. It decides whether an integer point can have odd sum. The tree construction uses hidden arms. [Worked comparison and open question](../../RING_STATUS.md#when-every-piece-passes) · [Four replays](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/join-parity.zip)
+[Benzene proof](../../TetraStereo/Combinatorics/UniversalMolResonanceBenzeneKernel.lean) · [Fused-ring proof](../../TetraStereo/Combinatorics/UniversalMolResonanceIsolateBenzo.lean)
 
-**[Two bits across a ring cut](two-bit-note.pdf)** When every arm is observed and each even reading lifts uniquely up to reversal, two bits is the least information shared across any split. Equality identifies the splits that allow exact reconstruction from smaller pieces. The same fourteen-site factors admit three wirings with different decompositions. [Replay the factorizations](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/mixed-closure.zip)
-
-**[Which hidden signs must change together?](mixed-note.pdf)** The extended proof bounds the size of a reduced system at binary excess three. The maximum needed for the search is 115 sites, or 92 with the specified redrawing. [Bounds and assumptions](../../RING_STATUS.md#what-full-observation-changes) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/mixed-closure.zip)
-
-**[How a six-row failure spreads through a ring](paired-note.pdf)** At binary excess three the real and binary ranks agree through ten sites. [Ten Lean checks](../../TetraStereo/Combinatorics/ContactSextetMatch.lean) concern local substitutions and patterns. The global exclusion uses a written proof and [finite computations](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/paired-sextet.zip).
-
-## Can we infer hidden switches from every possible answer?
-
-**[The same ring readings without shared signs](seven-note.pdf)** Under the linear sign model, exactly three seven-site families give one opposite pair of hidden rows per even pattern and none per odd pattern. A computer-assisted proof classifies them up to site permutations, exchanges within sites and sign switches. Section 13 shows how to recover the hidden signs by choosing which full signings to observe. [Replay the census and recovery tests](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/cut-compression.zip)
-
-**[Seven readings, fourteen signs and six witnesses](columns-note.pdf)** Two seven-site equations share the entire answer table of an ordinary cycle. One allows all sign assignments on every pair of sites. The other has two exceptions. [Two sites or seven?](probe-placement.md) · [Download the lamp experiment, replay and coordinates](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/seven-columns.zip)
-
-**[Replacing part of a ring by its exact covers](rigid-note.pdf)** A fragment can be replaced when its partial sums cover the compatible readings exactly once. The proof rules out a four-site fragment in a smallest exception. The seven-site examples above settle the existence question left open in this note. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/rigid-signs.zip)
-
-## What can four reports tell us together?
-
-**[Four reports cancel. One site stands out.](quartets-note.pdf)** On a 96-carbon ring, 31 of 32 depth outcomes allow an even split of E and Z at every site. One forces all four reports to agree at site 1. [Try it](https://www.graviterra.org/stereolib#sl-quartets) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-quartets.zip)
-
-**[The algebra of four-point sums and hidden signs in rings](algebra-note.pdf)** Quadratic sign rules force a cycle through eight sites. The seven-site counterexamples have higher degree. [The two bounds](../../RING_STATUS.md#how-far-from-a-cycle) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/algebra-rings.zip)
-
-**[Sharp four-point bounds and the hidden signs of rings](limit-note.pdf)** How many output sums are possible when four binary inputs cancel? The exact minimum for five output bits can be 16, 17 or 21 depending on input dimension. [Assumptions and table](../../RING_STATUS.md#the-question-under-unique-depth-assignments) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/dillon-limit.zip)
-
-**[Four-point sums and the uniqueness of ring lifts](unique-note.pdf)** If each report fixes its depth signs up to reversal, a parity failure requires a forest of at least seven trees. The six-site classification uses 493,457 search states. [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/unique-sections.zip)
-
-## Can six E/Z letters and two comparisons reveal the whole pattern?
-
-**[Eight questions for 161 depth assignments](readings-note.pdf)** Three patterns share all eight letters. Keeping six and comparing depth signs twice identifies every pattern on this drawing. [Try the example](https://www.graviterra.org/stereolib#sl-readings) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/depth-readings.zip)
-
-## When can a parity test accept an impossible report?
-
-**[Parity on the original ring](direct-note.pdf)** Any seven letters determine the eighth. An integer test can lose that rule, even when every site participates. The note also studies which checks can be kept without adding sites. [Evidence and scope](../../RING_STATUS.md#eight-questions-for-161-depth-assignments) · [Replay 289 coordinate records](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-sections.zip)
-
-**[Which parity checks survive ring closure?](full-note.pdf)** Two drawings permit the same 128 strings. On one drawing a shortcut admits all 256. The general theorem classifies the checks that can survive when extra independent sites are allowed. [Try the eight letters](https://www.graviterra.org/stereolib#sl-parity) · [How it works](parity-test.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/full-shadow.zip)
-
-**[When parity forgets ring closure](entropy-note.pdf)** Two drawings of one 384-carbon ring allow the same 32 E/Z strings. A check using integer sums modulo two accepts exactly 32 on the first and 8,192 on the second. [Why the extra answers appear](../../RING_STATUS.md#when-parity-forgets-ring-closure) · [Reproduce all 103 coordinate records](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/direct-entropy.zip)
-
-## What if the source drawing is missing?
-
-**[One flexible choice saves six readings](last-note.pdf)** For two registered 32-site drawings there are 766 possible reports. A fixed plan needs 16 readings. Choosing just the last site after seeing nine letters brings that down to ten. [Try it](https://www.graviterra.org/stereolib#sl-last) · [Proof and data](last-reading.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/last-reading.zip)
-
-**[How complex must the hidden signs be?](walsh-note.pdf)** One 32-site drawing admits all eight patterns on any three sites. Only 512 complete reports fit. Twelve shared binary frequencies suffice and eleven cannot work. [Compiler](../../tools/walsh_ring_closure.py) · [Scope of verification](../../RING_STATUS.md#two-drawings-and-one-flexible-reading) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/two-sign-extension.zip)
-
-## Where should we start reading a ring?
-
-**[When eight readings tell us more than 21](window-note.pdf)** Three starting sites let eight consecutive letters identify all 32. If you have to accept any known starting position, 22 letters guarantee recovery. The study also gives the sharp lengths for one, two and three copying errors. [Try it](https://www.graviterra.org/stereolib#sl-window) · [Proof and data](ring-windows.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/ring-windows.zip)
-
-**[What a second sign can encode](sparse-note.pdf)** Keeping only the difference between two depth signs preserves every individual letter. One such equation accepts 15 reports for seven sites. Keeping both signs allows an equation that accepts just the intended eight. [Try seven letters](https://www.graviterra.org/stereolib#sl-signs) · [Worked example](second-sign.md) · [Lean proof](../../TetraStereo/Combinatorics/ContactCoverage.lean) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/sparse-frontier.zip)
-
-## Can a ring correct a copying error?
-
-**[Perfect codes on a single ring](flow-note.pdf)** A projected ring with 23 double bonds admits 4,096 assignments. Each of the 8,388,608 possible reports is within three changes of exactly one allowed assignment. [Try the decoder](https://www.graviterra.org/stereolib#sl-repair) · [Explore all three designs](ring-codes.md) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/flow-closure.zip)
-
-**[What can one ring closure enforce?](code-note.pdf)** Two drawings of an 84-carbon ring agree on every pairwise test of the letters. One allows eight complete assignments, the other sixteen. [Explore the two drawings](ring-codes.md#what-can-pairwise-checks-miss) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/contact-code.zip)
-
-**[How many sites does a parity rule need?](span-note.pdf)** A report fits every three-site test on a 64-site ring. Four letters together rule it out. Seven independent bits determine all 64 letters, with no extra double bonds needed. [Work through the example](ring-codes.md#an-impossible-report) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/affine-span.zip)
-
-## How much can one distance reveal?
-
-**[When should a measurement change the next question?](adaptive-note.pdf)** For a five-carbon ring with 16 possible shapes, choosing a second atom pair after the first reading identifies every shape. Choosing both pairs in advance yields at most 12 different answers. Use the two-page guide to follow one shape through the measurements. [Choose the second distance](https://www.graviterra.org/stereolib#sl-contact) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip)
-
-**[What a distance says about stereochemistry](atom-distances.md)** Two models of a chain of nine rings differ at three junctions. The distance between the terminal carbons rounds to the same value at six decimal places. In a chain of thirteen rings, one exact distance distinguishes 16,777,216 shapes up to congruence. [Try rounding the measurements](https://www.graviterra.org/stereolib#sl-distance) · [PDF](atom-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/atom-distances.zip)
-
-## What can you recover from a drawing?
-
-**[What can one view of a ring determine?](all-views.md)** An ideal chair and a boat share one labelled drawing. Tilt the view to separate them, see which measurements work in every direction and explore how a branched sugar can require 38 readings or only three. [Interactive view](https://www.graviterra.org/stereolib#sl-view) · [PDF](view-note.pdf) · [Replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/all-views.zip)
-
-**[Three methylenes and the stereochemistry of a whole ring](mix-note.pdf)** asks how much a small change in a drawing can hide. Two projections agree on every three-site reading and share no four-site configuration. [Coordinates and replay](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/common-parity.zip) · [Music and measurement](music-and-rings.md)
-
-**[One drawing, 63 E/Z patterns](projected-rings.md)** shows why every five-site assignment can work while one six-site combination fails. It includes Python replays and a construction mixing R/S, E/Z and M/P.
-
-- [One drawing, sixty-three E/Z words (PDF)](lift-note.pdf) proves a general construction for prescribed patterns and their multiplicities under depth reversal.
-- [Three notes, four configurations (PDF)](orient-note.pdf) connects methyl distances to constraints on a whole mixture and gives sharp six- and eight-atom bounds in a symmetric ring family.
-
-## When do identical measurements hide a different ring?
-
-[Two chords that tell rings apart](music-and-rings.md) shows why the very same four-note shapes that share all six intervals can settle every remaining ambiguity in a 24-site ring test.
-
-[When two rings have the same triangles (PDF)](fiber-note.pdf) exhibits configurations with matching indexed R/S assignments and matching inventories of element-labelled triangles. Four-carbon distances reveal the difference. The [replay package](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/shape-fiber.zip) includes molecular records, a decoder and a listening example using musical intervals.
-
-## How many configurations can share a ring shape?
-
-**[Two shapes cover 256 configurations](ring-shapes.md)** walks through the 18-carbon example, the two assignments lost under exact staggering and the coordinate and name checks.
-
-- [Flexible rings (PDF)](flex-note.pdf) proves a sharp maximum of 192 configurations on one backbone under explicit distance constraints. [Names and molecular records](../papers/data/ring-flex/chemistry/molecules/)
-- [Diamond-lattice rings (PDF)](diamond-note.pdf) finds two eight-site obstructions that no seven-site test detects. Linked chair records can also encode an arbitrary exact-cover problem. [Enumeration](../papers/data/diamond-transport/chemistry/logic/ring18.json)
-
-## How many signs reveal a difference?
-
-**[Symmetry and counting](symmetry-and-counting.md)** explains how to compare several sites under the same atom correspondence. It includes examples, exact counts and replay commands for the following studies.
-
-- [Seven sites for a mirror, eight for a pair (PDF)](intrinsic-signs-note.pdf) gives sharp bounds on products of signs under ring symmetries. [The hardest pair of branched ligands (PDF)](intrinsic-forks-note.pdf) explains an 11-site mirror test via the Thue–Morse sequence.
-- [Twin branches (PDF)](twin-branches-note.pdf) connects a difference in population probabilities to the exact number of covers. [Finite actions (PDF)](finite-actions-note.pdf) shows how to discard irrelevant atom maps.
-- [Marked carbon rings (PDF)](ternary-rings-note.pdf) keeps the molecular files identical and varies which frame reversals are permitted. That changes the first distinction from 12 draws to 16.
-- [Carbon skeletons (PDF)](composite-rings-note.pdf) realizes binary constraints on exchanges at fixed sites. [Moving sites (PDF)](moving-sites-note.pdf) extends the counting construction to graphs on which every measured site can move.
-
-## What can a mixture tell us?
-
-**[Two ring populations agree on every triple. Four draws tell them apart.](ring-populations.md)** Follow a nine-site example from coordinate files to exact probabilities, then see why ten draws suffice for rational populations at every ring size.
-
-- [How many observations must share one atom map? (PDF)](dihedral-populations-note.pdf) gives the sharp bounds of 10, 8 and 4 under rotation and reversal, with examples attaining each. [Comparison tool](../../tools/stereo_orbit_law.py)
-- [Which E/Z assignments can one ring record encode? (PDF)](tetrahedral-tethers-note.pdf) shows how two models can allow exactly the same 16 assignments while only one can sample them uniformly. [Construction and replay](ring-populations.md#same-possible-words-different-probabilities)
-- [Distances measured on the same molecule (PDF)](stereo-populations-note.pdf) compares mixtures with disjoint sets of configurations and asks what joint measurements recover.
-- [Observations at a metal centre (PDF)](coordination-observation-note.pdf) exhibits distinct mixtures that agree on every donor pair’s trans fraction.
-
-## When do all observations fit one structure?
-
-- [A common realization (PDF)](common-realization-note.pdf) asks when several observations have a single molecular witness. [Lean proof](../../TetraStereo/Combinatorics/CommonRealization.lean)
-- [Triene parity (PDF)](triene-observation-design-note.pdf) uses two binary choices to impose a joint condition on three double bonds. [Pose records](../papers/data/triene-observation-design/)
-- [Alkene geometry from projections (PDF)](projected-alkene-note.pdf) derives which E/Z words can survive ring closure. [Symmetry and depth (PDF)](polyene-symmetry-depth-note.pdf) asks when a single record describes the entire set.
-- [Shared ring junctions (PDF)](shared-junctions-note.pdf) follows a decision along two ring paths. In a related [spiro study](../../RING_STATUS.md#testing-an-encoding-against-allowed-motions), 471 records reduced to 470 sets of possible completions.
-- [Partial cage records](../papers/partial-ring-stereochemistry.md) recover 621 observations from Standard InChI. [Directional SMILES](../papers/cyclic-directional-smiles.md) explains when explicit hydrogen is essential.
-- [Alkene circuits](../papers/alkene-circuit-parity.md) and [networks of paired subunits](../papers/alkene-network-switching.md) track distinctions shared by several double bonds.
-
-## Which atoms must correspond?
-
-- [Cyclic registration (PDF)](cyclic-registration-note.pdf) gives a 48-carbon ring where every three of four features can be matched, yet no one map matches all four. [How far must a joint reading extend? (PDF)](registration-distance-note.pdf) studies the distance between the sites being compared.
-- [Coupled stereogenic units (PDF)](common-frame-transport-note.pdf) follows one atom correspondence across linked metal centres. [Structure files](../../validation/ring-chronology/dinuclear-helicate-structures/README.md)
-- [Mirror symmetry in branched glycans (PDF)](glycan-mirror.pdf) tests which exchanges match a sugar to its mirror. [Cyclic sugar names (PDF)](cyclic-glucan-names.pdf) accompanies the [8,256-graph naming test](../../RING_STATUS.md#cyclic-sugar-names-and-mirror-symmetry). See also [four database name collisions](../papers/glycan-name-collisions/).
-- [Cubane isotope patterns (PDF)](cubane-isotope-chirality-note.pdf) shows how four groups of labels distinguish a mirror even when any three admit a match. [Coordinates and comparisons](../papers/data/cubane-isotope-chirality/)
-
-## Which shapes can move into each other?
-
-- [Configuration spaces](../../RING_STATUS.md#testing-an-encoding-against-allowed-motions) combine continuous motion with one permitted atom exchange. [Lean reduction](../../TetraStereo/Combinatorics/ConfigurationSpaceCells.lean)
-- [Signed bends and mirror motion (PDF)](puckering-note.pdf) proves the four-sign-change criterion near a strictly convex planar ring with fixed lengths. [Exact examples](../../RING_STATUS.md#ring-bends-at-fixed-bond-lengths)
-- [Six-site classification](../papers/six-vertex-subgraphs.md) covers all simple graphs on six labelled vertices in the straight-edge model. See the [unknotted chiral cage](../papers/six-vertex-cage-colours.md), [28-component certificate](../papers/six-vertex-28-certificate.md) and [seven-site limit](../papers/heptagon-motion.md).
-- [Removing side chains](../papers/tetrahedral-ring-core.md) reduces motion tests with local hands. The [diether study](../papers/straight-bond-ring-configurations.md) finds 36 classes among 48 deposited structures and 46 after including reflections. [Short-ring classifier](../papers/short-ring-motion-names.md)
-- [Whitehead links](../papers/alkene-whitehead-stereochemistry.md) distinguish embeddings at fixed E or fixed Z. [Betweenanenes](../papers/betweenanene-bridge-stereochemistry.md) and [isotope placements](../papers/betweenanene-isotope-patterns.md) connect the model to experimental examples.
-
-## When can one isotope change a descriptor?
-
-- [Two equivalent carbon sites](../papers/crosslinked-alkene-equal-arrivals.md) give opposite E/Z assignments at fixed coordinates. The report includes the placement rule for a family of cages.
-- [A cycle in isotope priority (PDF)](isotope-priority-note.pdf) traces a software disagreement across 24 equivalent SMILES. [Reproduction](../../RING_STATUS.md#when-isotope-comparisons-give-a-cycle)
-- [Isotope placement in carbon cages (PDF)](isotope-cage-note.pdf) derives the prism comparison. It cites a companion draft for background. [Pentaprismane (PDF)](prism-mass-note.pdf) isolates a single substitution, and [carbon and hydrogen together (PDF)](joint-isotope-note.pdf) shows what adding deuterium changes.
-- [Isotope transfer at Rule 4a (PDF)](late-isotope-note.pdf) examines why different implementations disagree at a later stage of the comparison.
-
-## How are the two ends of a double bond ranked?
-
-- [Fresh comparisons at both ends (PDF)](first-return-correction-note.pdf) explains why the root matters. [Octylcyclooctene example](../papers/octylcyclooctene-root-assignment.md)
-- [Equivalent alkene sites (PDF)](alkene-orbit-note.pdf) tests whether assignments respect atom exchanges. [Programmed ring priorities (PDF)](programmable-ring-priorities-note.pdf) uses symmetry to check reported E/Z patterns.
-- [An unmarked fork (PDF)](unmarked-fork-note.pdf), [three children (PDF)](three-child-rule4a-note.pdf) and [identical child labels (PDF)](tied-child-rule4a-note.pdf) isolate how recursive auxiliary comparisons affect the final descriptor. [Molecular replays](../../RING_STATUS.md#when-six-child-descriptors-give-opposite-alkene-assignments)
+</details>
 
 For the remaining chemical questions, see [the evaluator’s domain and open obligations](../../RING_STATUS.md#domain-and-remaining-work). The geometric examples and synthetic populations do not establish experimental stability or universal IUPAC correctness.
