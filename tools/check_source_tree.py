@@ -21,6 +21,7 @@ TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.p
 ASSET_FILES = {'assets/chair-and-boat.svg', 'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
+    'docs/research-notes/v6-reentry.pdf': 'd6e611302a2122bf0034d433de5aaf1a361c5ec801688f05a2609f1a726ee285',
     'docs/research-notes/v6-variance.pdf': '8e36d678a6c0725a50f0b2d545e2417b335d9575feda439e09b415aa3f0dc4d9',
     'docs/research-notes/clar-readout.pdf': 'daef4fd63cde6651637622088d331650e6ff2df6ebef31b9ff4b6afe6cacc834',
     'docs/research-notes/resonance.pdf': '608663090f5ccb22e5d91d90d0b7e562051a6aaab5b00d8764d180525e3e03b0',
@@ -2438,6 +2439,9 @@ AUXILIARY_FILES = {
     'docs/papers/data/tetrahedral-tethers/tetrahedral-16.cif',
     'docs/papers/data/tetrahedral-tethers/tetrahedral-20.cif',
     'docs/papers/data/triene-observation-design/angle-bounds.tsv',
+    'docs/research-notes/v6-reentry.md',
+    'validation/check_v6_reentry_multiplicity.py',
+    'validation/check_v6_ground_phases.py',
     'docs/research-notes/v6-variance.md',
     'validation/check_v6_variance.py',
     'docs/research-notes/clar-readout.md',

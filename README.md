@@ -8,6 +8,12 @@
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
 
+## When the singlet returns in a six-spin magnet
+
+A singlet gives way to a triplet and then a different singlet. We find the exact exchange window for this return, count five independent ground states at its peak and locate a later change that leaves the spin unchanged.
+
+[**Paper · 15 pages**](docs/research-notes/v6-reentry.pdf) · [Explore the diagram](https://www.graviterra.org/v6-reentry) · [Proof guide](docs/research-notes/v6-reentry.md) · [Reentry precedents](https://github.com/graviterra/mathematics/tree/main/preprints/v6-reentry/2026-12-18/reentry-precedent.md) · [Five-state precedents](https://github.com/graviterra/mathematics/tree/main/preprints/v6-reentry/2026-12-18/multiplicity-precedent.md) · [Reproduction package](https://raw.githubusercontent.com/graviterra/mathematics/main/preprints/v6-reentry/2026-12-18/reproduction.zip)
+
 ## One Pauli pattern reveals what two axes hide
 
 On 50 sites, **128 mutually orthogonal states** can agree on every X/Z experiment. For any finite honeycomb graph with a perfect matching, one fixed X/Y/Z pattern determines every density in the span of the matching singlets. Explore the three solid patches and see how the odds of guessing a hidden sign change with the number of copies.
