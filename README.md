@@ -8,6 +8,14 @@
 
 [**Explore a ring**](https://www.graviterra.org/stereolib) · [**Compare structures**](https://www.graviterra.org/stereolib-compare) · [**Browse the research library**](docs/research-notes/)
 
+## How many states can give exactly the same spin readings?
+
+On one 50-site graph, **128 mutually orthogonal states** can give identical joint probabilities for every independent choice of X or Z at each site. That is the exact maximum. Require one common axis and even three bond drawings can hide a continuous circle of states. The 28-site example has a two-axis maximum of **16**.
+
+[**Read the paper**](docs/research-notes/clar-readout.pdf) · [Proof guide](docs/research-notes/clar-readout.md) · [Lean theorem](TetraStereo/Combinatorics/UniversalMolClarLaw.lean) · [Exact checks](validation/check_clar_readout.py) · [Source package](https://github.com/graviterra/mathematics/tree/main/preprints/clar-readout/2026-12-17)
+
+The two graph bounds have direct Lean certificates. The solid-system corollary uses a published graph theorem. See the proof guide for the logical rank result and the remaining manuscript arguments.
+
 ## What is real about resonance?
 
 Two lists of spin pairings on benzene give the same state, amplitude for amplitude. The six pairings have exactly one independent relation. Restrict the pairs to ring edges and the ambiguity disappears. A separate proof shows why even the pattern of zero amplitudes identifies the active ring-edge pairings of benzo[a]coronene in this model.
