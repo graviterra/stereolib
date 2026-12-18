@@ -21,6 +21,7 @@ TOOLS = {'build_lean_project_bounded.py', 'lean_source.py', 'check_source_tree.p
 ASSET_FILES = {'assets/chair-and-boat.svg', 'assets/ring-shapes.svg', 'assets/ring-populations.svg', 'assets/stereolib-banner.svg', 'assets/two-reference-fixture.svg'}
 # Public evidence with reviewed binary contents, pinned by file path and SHA-256.
 BINARY_EVIDENCE = {
+    'docs/research-notes/v6-variance.pdf': '8e36d678a6c0725a50f0b2d545e2417b335d9575feda439e09b415aa3f0dc4d9',
     'docs/research-notes/clar-readout.pdf': 'd7141ae1e0a36c02d07c2acccba07c1a64523879fdb279586f5067799623227b',
     'docs/research-notes/resonance.pdf': '608663090f5ccb22e5d91d90d0b7e562051a6aaab5b00d8764d180525e3e03b0',
     'docs/research-notes/one-base-for-every-ring.pdf': '810526a55dea13b4c0ccec1a44b86cab5fc37aa9f522514751651dcdbd605f01',
@@ -2437,6 +2438,8 @@ AUXILIARY_FILES = {
     'docs/papers/data/tetrahedral-tethers/tetrahedral-16.cif',
     'docs/papers/data/tetrahedral-tethers/tetrahedral-20.cif',
     'docs/papers/data/triene-observation-design/angle-bounds.tsv',
+    'docs/research-notes/v6-variance.md',
+    'validation/check_v6_variance.py',
     'docs/research-notes/clar-readout.md',
     'validation/check_clar_readout.py',
     'docs/research-notes/README.md',
