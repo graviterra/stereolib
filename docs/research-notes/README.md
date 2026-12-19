@@ -284,6 +284,12 @@ The [geometry catalogue](geometry/) connects each question to a research note, a
 
 ## Measurements and reconstruction
 
+### Can a contact map retain a symmetry that a molecule loses?
+
+Keep every bond length fixed. The squared distances and equality comparisons between readings determine which observation groups can remain when all nonidentity metric symmetries of the graph disappear. The same criterion tells when retention is inevitable. In an ideal 14-site hydroquinone model, fixing the bond angles excludes exactly the endpoint of the admissible error interval at 0.3127 Å². The bound concerns independent errors on squared distances with a 2.90 Å contact cutoff.
+
+[Survival criterion](https://github.com/graviterra/mathematics/blob/main/preprints/ring-branching/2026-12-19/docs/papers/ring-branching/survival.md) · [Exact group theorem](../../TetraStereo/Combinatorics/UniversalRingNetworkSensorJoint.lean#L174) · [Hydroquinone proof](../../TetraStereo/Combinatorics/UniversalRingNetworkSensorBoundary.lean#L53) · [Two manuscripts and interactive models](https://github.com/graviterra/mathematics/tree/main/preprints/ring-branching/2026-12-19) · [Reproduction package](packages/ring-branching.zip)
+
 [Two readings on a four-rod ring](one-base-for-every-ring.pdf) · [Test two walks](../../TetraStereo/Combinatorics/UniversalMolPortExample.lean) · [Reference matching](geometry/gauge/) · [Readout limits](what-an-optimal-reading-must-forget.pdf) · [Period recovery](https://www.graviterra.org/findings#memory)
 
 <details>
@@ -548,6 +554,8 @@ The [exact order theorem](../../TetraStereo/Combinatorics/FourLawResults.lean) g
 </details>
 
 ## Spin and resonance
+
+[When equal spectra conceal a different symmetry](https://github.com/graviterra/mathematics/blob/main/preprints/ring-branching/2026-12-19/docs/papers/spin-symmetry-return/positive-filters.md) · [Positive moment filters](../../TetraStereo/Combinatorics/UniversalSpinPositive.lean) · [Trace computations](../../TetraStereo/Combinatorics/UniversalSpinTables.lean)
 
 | Question | Manuscript | Proof | Experiment or source |
 | --- | --- | --- | --- |

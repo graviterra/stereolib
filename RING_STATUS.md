@@ -6,6 +6,12 @@ The public tetrahedral evaluator has a recursive source characterization. Indepe
 
 [**Draft manuscripts and verification data**](docs/manuscript/) connect the short six-site classification to the integrated treatment. Their geometric assumptions, numerical replays and proof boundaries are recorded by edition. The independent chemical completeness question remains open.
 
+## Which symmetries can survive a change of shape?
+
+For every finite bond graph, the [joint-record theorem](TetraStereo/Combinatorics/UniversalRingNetworkSensorJoint.lean#L174) characterizes all attainable groups of the observed pair readings when the complete distance table loses every nonidentity graph symmetry. A [separate component test](TetraStereo/Combinatorics/UniversalRingNetworkSensorSurvival.lean#L37) allows a general observation predicate. Each test uses real injective placements with every bond length fixed. Experimental accessibility and an effective procedure for arbitrary observations remain open.
+
+[Find the proofs, hydroquinone example and replay](docs/research-notes/README.md#measurements-and-reconstruction)
+
 ## What exact geometry can recover
 
 The [eighteen geometry studies](docs/research-notes/geometry/) give reproducible tests for shared coordinates, continuous motion, distances, atom correspondence and design. The first ten added 759 Lean modules. Eight more add 432. The eighteen proof entry points contain 1,088 kernel-authority assertions, including repeated references. This counts checks in the archived sources. It does not count distinct discoveries.
