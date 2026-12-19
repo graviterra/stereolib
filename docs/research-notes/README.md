@@ -309,7 +309,9 @@ Take four unit rods joined in a loop. Two readings at +1 and −1 recover its sh
 
 ### Can two paths close from the same starting state?
 
-**[Universal reconstruction of finite systems of reversible moves](universal-reconstruction.pdf)** · 15-page research manuscript · [Mathematical argument and files](https://github.com/graviterra/mathematics/tree/main/preprints/reversible-reconstruction/2026-12-16/) · [Lean theorem](../../TetraStereo/Combinatorics/UniversalMolPortDoubling.lean)
+**[Universal reconstruction of finite systems of reversible moves](https://github.com/graviterra/mathematics/tree/main/preprints/reversible-reconstruction/2026-12-18/)** · [Original PDF, 16 December](universal-reconstruction.pdf) · [Palomar archive](https://github.com/PalomarArchive/graviterra--mathematics--718fd175faf5/releases/tag/palomar%2FPALOMAR-2026-12-19-000304-v1%2Ff506b0b5c69a2ce70b2ea6345bb8c83ef7c8000e) · [Mathematical argument and files](https://github.com/graviterra/mathematics/tree/main/preprints/reversible-reconstruction/2026-12-16/) · [Lean theorem](../../TetraStereo/Combinatorics/UniversalMolPortDoubling.lean)
+
+The 18 December revision was submitted to Hexagon as `hexagon:2612.04501`. Palomar registered Theorem 1 and its five-word case under `PALOMAR-2026-12-19-000304 v1`.
 
 In Section 8, two seven-state networks give the same return count for every individual walk. Require two walks to return from the **same start** and the counts become one and zero. The example leads to a general reconstruction theorem. For up to 8,597 states, testing all permitted combinations of at most five walks identifies a system of named reversible moves up to relabeling. Moves may be blocked. [Example](../../TetraStereo/Combinatorics/UniversalMolPortSharp.lean) · [Executable comparison](../../TetraStereo/Combinatorics/UniversalMolPortExample.lean)
 

@@ -50,7 +50,7 @@ Browse the [research notes by topic](docs/research-notes/), [manuscripts and dat
 **[Measurements and reconstruction](docs/research-notes/README.md#measurements-and-reconstruction)**
 
 - <a name="can-one-number-identify-a-ring"></a>[Can one number identify a ring?](docs/research-notes/one-base-for-every-ring.pdf)
-- <a name="can-two-paths-close-from-the-same-starting-state"></a>[Can two paths close from the same starting state?](docs/research-notes/universal-reconstruction.pdf)
+- <a name="can-two-paths-close-from-the-same-starting-state"></a>[Can two paths close from the same starting state?](docs/research-notes/README.md#can-two-paths-close-from-the-same-starting-state) · [Palomar archive](https://github.com/PalomarArchive/graviterra--mathematics--718fd175faf5/releases/tag/palomar%2FPALOMAR-2026-12-19-000304-v1%2Ff506b0b5c69a2ce70b2ea6345bb8c83ef7c8000e)
 - <a name="how-many-sites-determine-a-ring"></a>[How many sites determine a ring?](docs/research-notes/README.md#which-measurements-recover-a-ring)
 - <a name="can-a-ring-reveal-a-pattern-it-has-lost"></a>[Can a ring reveal a pattern it has lost?](docs/research-notes/README.md#what-changes-when-observations-share-a-witness)
 - <a name="when-every-answer-ties-count-the-ways-to-get-it"></a>[When every answer ties, count the ways to get it](docs/research-notes/geometry/gauge/)

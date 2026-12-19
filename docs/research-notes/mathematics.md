@@ -8,7 +8,9 @@ Take four unit rods joined in a loop. Two readings at +1 and −1 recover its sh
 
 A drawing and 22 edge lengths admit **705,432** closed lifts. Only **2,730** avoid all unintended intersections. Each surviving lift is determined by one direction and four marked positions. Change one vertex at a time and the marks slide along a path. The two components each contain **1,365** lifts, with a maximum shortest distance of **44** flips.
 
-**[Universal reconstruction from return counts · research manuscript](universal-reconstruction.pdf)**. Averaging tests reveals the reciprocal sizes of orbits. Sections 5.2 and 5.3 explain why an [optimal polynomial](../../TetraStereo/Combinatorics/UniversalMolPortOptimalReal.lean) gives a five-walk guarantee through 4,298 states and how [subgroup parity](../../TetraStereo/Combinatorics/UniversalMolPortDoubling.lean) raises it to 8,597.
+**[Universal reconstruction from return counts](https://github.com/graviterra/mathematics/tree/main/preprints/reversible-reconstruction/2026-12-18/)** · [Original PDF, 16 December](universal-reconstruction.pdf) · [Palomar archive](https://github.com/PalomarArchive/graviterra--mathematics--718fd175faf5/releases/tag/palomar%2FPALOMAR-2026-12-19-000304-v1%2Ff506b0b5c69a2ce70b2ea6345bb8c83ef7c8000e)
+
+Averaging tests reveals the reciprocal sizes of orbits. Sections 5.2 and 5.3 explain why an [optimal polynomial](../../TetraStereo/Combinatorics/UniversalMolPortOptimalReal.lean) gives a five-walk guarantee through 4,298 states and how [subgroup parity](../../TetraStereo/Combinatorics/UniversalMolPortDoubling.lean) raises it to 8,597.
 
 ### When decay turns into growth
 
