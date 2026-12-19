@@ -1,6 +1,6 @@
 # Research packages
 
-[**Manuscript verification packages**](../../manuscript/#verification-packages) include the two draft editions, original and cumulative replays, an index of 42 nested ZIPs and 18 supplementary downloads. Those packages are separate from the 107 study ZIPs in this directory.
+[**Manuscript verification packages**](../../manuscript/#verification-packages) include the two draft editions, original and cumulative replays, an index of 42 nested ZIPs and 18 supplementary downloads. Those packages are separate from the 108 study ZIPs in this directory.
 
 **[15 later ring studies](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-observations/2026-12-16/)** are distributed by Graviterra Mathematics with [separate checksums](https://github.com/graviterra/mathematics/blob/4d25dc41a6e94b6792d01b787358a358416ae8ea/verification/records/ring-observations.sha256). The [three-count recovery package](https://github.com/graviterra/mathematics/tree/4d25dc41a6e94b6792d01b787358a358416ae8ea/preprints/ring-witnesses/2026-12-16/) settles the question about fixed times in the earlier 210-site paper. Extract each package separately to keep the correct version of its Lean dependencies.
 
@@ -14,12 +14,13 @@ These public editions preserve the study data and replay inputs. The guides poin
 
 ## Ring geometry
 
-The [eighteen geometry studies](../geometry/) brought the original collection of 87 packages to 105 downloads. The dimension-six zero-sum package and the [ring symmetry release](ring-branching.zip) bring the total to **107**. The manuscript archive records the earlier count of 97. The eight additions cover handedness, measurement error, chirality, clearance, reconstruction and design.
+The [eighteen geometry studies](../geometry/) brought the original collection of 87 packages to 105 downloads. The dimension-six zero-sum package and the [ring symmetry release](ring-branching.zip) brought the total to 107. The [failure and population supplement](ring-counts.zip) brings it to **108**. The manuscript archive records the earlier count of 97. The eight additions cover handedness, measurement error, chirality, clearance, reconstruction and design.
 
 The [Guard package](../geometry/guard/) includes the Design ZIP, which includes Binary, then Packing and Hinges. Each nested copy matches the standalone download. Use the individual ZIPs for smaller downloads.
 
 | Study | Guide | Download |
 | --- | --- | --- |
+| [The information in failed permutations](https://github.com/graviterra/mathematics/tree/main/preprints/ring-branching/2026-12-19-counts) | [Verification](https://github.com/graviterra/mathematics/tree/main/preprints/ring-branching/2026-12-19-counts/verification) | [ring-counts.zip](ring-counts.zip) |
 | [When a contact map keeps a lost symmetry](https://github.com/graviterra/mathematics/blob/main/preprints/ring-branching/2026-12-19/docs/papers/ring-branching/survival.md) | [Verification](https://github.com/graviterra/mathematics/blob/main/preprints/ring-branching/2026-12-19/verification/README.md) | [ring-branching.zip](ring-branching.zip) |
 | [Which tests certify closure throughout an interval?](../geometry/guard/) | [Replay](../geometry/guard/replay.md) | [universal-guard.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-guard.zip) |
 | [Can every rational length test pass?](../geometry/design/) | [Replay](../geometry/design/replay.md) | [universal-design.zip](https://raw.githubusercontent.com/graviterra/stereolib/main/docs/research-notes/packages/universal-design.zip) |

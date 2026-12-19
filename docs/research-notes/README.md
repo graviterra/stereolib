@@ -284,6 +284,12 @@ The [geometry catalogue](geometry/) connects each question to a research note, a
 
 ## Measurements and reconstruction
 
+### What can failed permutations reveal?
+
+Count the relative permutations between pairs of failed trials within each structure. The highest bins of the pooled histogram recover exactly the symmetries common to every structure. To recover the entire population of surviving groups, one joint success count for each generated subgroup is sufficient and necessary in the unrestricted worst case. An ideal fixed-length framework attains this bound for a specified action on its tips.
+
+[Research note](https://github.com/graviterra/mathematics/tree/main/preprints/ring-branching/2026-12-19-counts) · [Pooled failures](../../TetraStereo/Combinatorics/UniversalRingNetworkSensorPool.lean#L30) · [Counting theorem](../../TetraStereo/Combinatorics/UniversalRingNetworkSensorDesign.lean#L43) · [Contact example](../../TetraStereo/Combinatorics/UniversalRingNetworkSensorRealized.lean#L41) · [Reproduction package](packages/ring-counts.zip)
+
 ### Can a contact map retain a symmetry that a molecule loses?
 
 Keep every bond length fixed. The squared distances and equality comparisons between readings determine which observation groups can remain when all nonidentity metric symmetries of the graph disappear. The same criterion tells when retention is inevitable. In an ideal 14-site hydroquinone model, fixing the bond angles excludes exactly the endpoint of the admissible error interval at 0.3127 Å². The bound concerns independent errors on squared distances with a 2.90 Å contact cutoff.
