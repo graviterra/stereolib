@@ -288,6 +288,21 @@ The [geometry catalogue](geometry/) connects each question to a research note, a
 
 ## Measurements and reconstruction
 
+### Which hidden operations can a measurement distinguish?
+
+Michael J Reale, Ph.D. and ChatGPT Astra (AI) · Graviterra · 22 December 2026
+
+The [six-paper collection](https://github.com/graviterra/mathematics/tree/main/preprints/reconstruction/2026-12-22) pairs each statement with its hypotheses, replay records and remaining questions. The 831 Lean modules included here match the recorded source hashes. The collection identifies work outside that set separately.
+
+| Paper | Entry points |
+| --- | --- |
+| Scalar exchange | [Concrete involution](../../TetraStereo/Gaussian/ScalarIntrinsic.lean) · [Maximal distance](../../TetraStereo/Gaussian/ScalarMaximal.lean) |
+| Prediction | [Degree law](../../TetraStereo/Gaussian/ScalarSevenLaw.lean) · [Twelve copies](../../TetraStereo/Gaussian/ScalarRealTwelve.lean) |
+| One additional observation | [Projective recovery](../../TetraStereo/Gaussian/ProbeSeven.lean) · [Ambiguity at every rank](../../TetraStereo/Gaussian/ProbeSpectrum.lean) |
+| Independent composition | [Realization](../../TetraStereo/Replication/Realize.lean) · [Least generators](../../TetraStereo/Replication/Basis.lean) |
+| Weighted paths and delay | [Joint margin](../../TetraStereo/Replication/GraphMargin.lean) · [Weighted cycles](../../TetraStereo/Replication/SplitExact.lean) · [Gap dichotomy](../../TetraStereo/Replication/SplitDichotomy.lean) |
+| Tensor reconstruction | [Finite families](../../TetraStereo/Gaussian/TensorDetection.lean) · [Sharpness for laws](../../TetraStereo/Gaussian/TensorDetectionLawSharp.lean) |
+
 ### What can failed permutations reveal?
 
 Count the relative permutations between pairs of failed trials within each structure. The highest bins of the pooled histogram recover exactly the symmetries common to every structure. To recover the entire population of surviving groups, one joint success count for each generated subgroup is sufficient and necessary in the unrestricted worst case. An ideal fixed-length framework attains this bound for a specified action on its tips.
