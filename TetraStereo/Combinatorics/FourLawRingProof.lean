@@ -55,6 +55,50 @@ theorem ten_moments (hp : Odd p)
   rw [formula]
   exact mul_ne_zero (MirrorBits.nonzero_two hp) (sub_ne_zero.mpr test)
 
+/-- A symmetry of any affine or colour-exchanged view forces every pair
+frequency outside the multiples of its order to vanish on the original word. -/
+theorem pair_zero_of_symmetry {x : ZMod p → Bool} (view : x ∈ views v)
+    {u : ZMod p} (nu : u ≠ 0) (sym : Midpoint.dilate u (ones x) = ones x)
+    {m : ℕ} (miss : ¬ orderOf u ∣ m) : pairFourier (ones v) m = 0 := by
+  let a : Steps p := Additive.ofMul (Units.mk0 u nu)
+  have bad : mode p m a ≠ 1 := by
+    intro eq
+    apply miss
+    have d := (orderOf_dvd_iff_pow_eq_one (x := a.toMul)).mpr ((mode_trivial a m).mp eq)
+    rw [← orderOf_units] at d
+    exact d
+  by_contra nz
+  have live : Live v (mode p m) := by
+    refine ⟨⟨[0,1],by simp⟩, negative_live m (fun e => bad ?_) nz⟩
+    rw [e,AddChar.zero_apply]
+  obtain ⟨i,hi⟩ := live
+  exact bad (Rings.fixed_at a sym.symm ⟨i,(Rings.view_channel view _ _).mpr hi⟩)
+
+section
+open Binary.Cyclic
+local instance : Fact (Nat.Prime 73) := ⟨by decide⟩
+
+set_option maxRecDepth 16384 in
+/-- The 73-site word is recovered at six while the sufficient test
+for ten fails. This does not imply a failure of recovery at ten. -/
+theorem six_without_primitive :
+    pairFourier (ones At73.sample) 2 = 0 ∧
+    ∀ w : ZMod 73 → Bool, movingCounts 6 At73.sample = movingCounts 6 w ↔ At73.sample ∈ views w := by
+  constructor
+  · exact pair_zero_of_symmetry (v := At73.sample) (x := At73.sample) (u := 8) (m := 2)
+      (self_mem At73.sample) (by decide : (8 : ZMod 73) ≠ 0)
+      At73.stable (by rw [At73.symmetry_order]; decide)
+  intro w
+  rw [no_zero_step (by decide),no_zero_step (by decide)]
+  exact At73.recovered w
+
+end
+
+assert_kernel_only pair_zero_of_symmetry
+#print axioms pair_zero_of_symmetry
+assert_kernel_only six_without_primitive
+#print axioms six_without_primitive
+
 assert_kernel_only ten_moments
 #print axioms ten_moments
 
