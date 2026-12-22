@@ -292,7 +292,7 @@ The [geometry catalogue](geometry/) connects each question to a research note, a
 
 Michael J Reale, Ph.D. and ChatGPT Astra (AI) · Graviterra · 22 December 2026
 
-The [six-paper collection](https://github.com/graviterra/mathematics/tree/main/preprints/reconstruction/2026-12-22) pairs each statement with its hypotheses, replay records and remaining questions. The 831 Lean modules included here match the recorded source hashes. The collection identifies work outside that set separately.
+The [six-paper collection](https://github.com/graviterra/mathematics/tree/main/preprints/reconstruction/2026-12-22) pairs each statement with its hypotheses, replay records and remaining questions. The 833 Lean modules included here match the recorded source hashes. The collection identifies work outside that set separately.
 
 | Paper | Entry points |
 | --- | --- |
@@ -300,7 +300,7 @@ The [six-paper collection](https://github.com/graviterra/mathematics/tree/main/p
 | Prediction | [Degree law](../../TetraStereo/Gaussian/ScalarSevenLaw.lean) · [Twelve copies](../../TetraStereo/Gaussian/ScalarRealTwelve.lean) |
 | One additional observation | [Projective recovery](../../TetraStereo/Gaussian/ProbeSeven.lean) · [Ambiguity at every rank](../../TetraStereo/Gaussian/ProbeSpectrum.lean) |
 | Independent composition | [Realization](../../TetraStereo/Replication/Realize.lean) · [Least generators](../../TetraStereo/Replication/Basis.lean) |
-| Weighted paths and delay | [Joint margin](../../TetraStereo/Replication/GraphMargin.lean) · [Weighted cycles](../../TetraStereo/Replication/SplitExact.lean) · [Gap dichotomy](../../TetraStereo/Replication/SplitDichotomy.lean) |
+| Weighted paths and delay | [Joint margin](../../TetraStereo/Replication/GraphMargin.lean) · [Integer targets](../../TetraStereo/Replication/GraphExtrema.lean) · [Pentagon](../../TetraStereo/Replication/GraphPentagon.lean) · [Weighted cycles](../../TetraStereo/Replication/SplitExact.lean) · [Gap dichotomy](../../TetraStereo/Replication/SplitDichotomy.lean) |
 | Tensor reconstruction | [Finite families](../../TetraStereo/Gaussian/TensorDetection.lean) · [Sharpness for laws](../../TetraStereo/Gaussian/TensorDetectionLawSharp.lean) |
 
 ### What can failed permutations reveal?
