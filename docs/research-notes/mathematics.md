@@ -12,6 +12,18 @@ A drawing and 22 edge lengths admit **705,432** closed lifts. Only **2,730** avo
 
 Averaging tests reveals the reciprocal sizes of orbits. Sections 5.2 and 5.3 explain why an [optimal polynomial](../../TetraStereo/Combinatorics/UniversalMolPortOptimalReal.lean) gives a five-walk guarantee through 4,298 states and how [subgroup parity](../../TetraStereo/Combinatorics/UniversalMolPortDoubling.lean) raises it to 8,597.
 
+### Split Langevin dynamics and Brownian switching
+
+**Michael J Reale, Ph.D. and ChatGPT Astra** · Graviterra · 22 December 2026
+
+In a split Langevin integrator, changing the timing of the two drift steps can change which initial velocities a position record can distinguish. In the exact model the [Gaussian law classification](../../TetraStereo/Engine/RingRotorSplitLaw.lean#L64) applies under the stated schedule regularity. With independent displacement noise, the [random exponent limit](../../TetraStereo/Engine/RingRotorSplitTransition.lean#L45) concerns the information conditional on the revealed schedule.
+
+In the limiting Brownian model, the growing endpoint changes a Poisson number of times between ranges $c$ and $d$ with $0<c<d$. The mean is $\log(d/c)$, even conditional on the past at range $c$. [The law and its corollary](../../TetraStereo/Engine/RingRotorSplitSwitchBrownian.lean#L76) give probability $3/8$ that the endpoint differs when the range doubles. After completion the [optimal forecasts](../../TetraStereo/Engine/RingRotorSplitExtremaRank.lean#L133) use the largest turns and terminal sign. The [gain formulas](../../TetraStereo/Engine/RingRotorSplitSwitchRank.lean#L44) quantify how much each extra turn explains.
+
+The [combined audit](../../TetraStereo/Engine/RingRotorSplitSwitchAudit.lean) checks theorem dependencies across 242 local imports. Its 243-module closure matches the archived replay. The full process limit for molecular schedules and the online stopping asymptotics remain written proofs. The results concern the stated mathematical observation model. They do not measure the quality of a physical simulation.
+
+[Launch paper](https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/launch-transition.pdf) · [Brownian companion](https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/brownian-switching.pdf) · [Proof supplement](https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/switch-proofs.pdf) · [Coverage by result](https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/claims.md) · [Replay guide](https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/verification.md) · [Reproduction archive](https://github.com/graviterra/mathematics/blob/aef44325ce8a29b6162d35a760e6f91f14638e82/preprints/split-langevin/2026-12-22/reproduction.zip)
+
 ### Twelve offsets determine a prime ring
 
 **Michael J Reale, Ph.D. and ChatGPT Astra** · Graviterra · 21 December 2026

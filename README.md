@@ -41,6 +41,7 @@ Browse the [research notes by topic](docs/research-notes/), [manuscripts and dat
 **[Ring geometry and motion](docs/research-notes/README.md#ring-geometry-and-motion)**
 
 - <a name="can-a-cage-have-a-hand-when-every-ring-is-unknotted"></a>[Can a cage have a hand when every ring is unknotted?](docs/manuscript/)
+- [Can a position record recover the launch velocity?](docs/research-notes/mathematics.md#split-langevin-dynamics-and-brownian-switching)
 - <a name="can-four-marks-describe-a-whole-spatial-ring"></a>[Can four marks describe a whole spatial ring?](docs/research-notes/four-marks.pdf)
 - <a name="can-every-rational-test-pass-while-a-ring-fails-to-close"></a>[Can every rational test pass while a ring fails to close?](docs/research-notes/geometry/guard/guard-bridge.md)
 - <a name="can-every-triangle-agree-while-chirality-differs"></a>[Can every triangle agree while chirality differs?](docs/research-notes/geometry/modes/ring-triangles.md)

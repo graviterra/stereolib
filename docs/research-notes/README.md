@@ -228,6 +228,10 @@ In the crosslinked cage study, Lean checks the interval arithmetic. The molecula
 
 **[Eighteen studies on ring geometry](geometry/)** · Try [identifying a ring from tied matches](https://www.graviterra.org/stereolib#sl-counts), [reconstructing a missing squared distance](geometry/choice/) or [checking whether local matches fit together](geometry/path/). Each study has a replay guide, a download and links to the relevant Lean statements.
 
+### What does halving displacement noise buy?
+
+In a fixed midpoint scheme the information about a launch velocity doubles asymptotically. For revealed timing schedules satisfying the stated Brownian invariance principle, the same comparison has limiting gains of one and four with equal probability. The [two preprints and proof guide](mathematics.md#split-langevin-dynamics-and-brownian-switching) distinguish the limiting Brownian law, the molecular model and the steps that remain written arguments.
+
 <details>
 <summary>Local constraints, projections, cages and motion</summary>
 
