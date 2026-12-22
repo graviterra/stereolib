@@ -14,13 +14,15 @@ Averaging tests reveals the reciprocal sizes of orbits. Sections 5.2 and 5.3 exp
 
 ### Twelve offsets determine a prime ring
 
+**Michael J Reale, Ph.D. and ChatGPT Astra** · Graviterra · 21 December 2026
+
 A binary ring of prime length is determined by the full twelve-offset parity table. The allowed changes are translation, multiplication by a nonzero step and a global exchange of colours. [Four offsets fail at infinitely many primes](../../TetraStereo/Combinatorics/FourLawYPrime.lean). The least universal even order is between 6 and 12. Whether six always suffice is open.
 
 The proof [aligns the pair counts and selected triple frequencies](../../TetraStereo/Combinatorics/FourLawSZRegister.lean). The [first midpoint disagreement](../../TetraStereo/Combinatorics/FourLawSZShiftTriples.lean) then forces a difference at one of the aligned frequencies. For primes above 20, [one two-site calibration and the tables on distinct ten- and twelve-site sets](../../TetraStereo/Combinatorics/FourLawPublication.lean) suffice.
 
-[Eight and ten offsets](../../TetraStereo/Combinatorics/FourLawExtension.lean) and [a mixed triple test](../../TetraStereo/Combinatorics/FourLawPrimitiveTen.lean) give shorter formal criteria. The manuscript also derives ten offsets from a primitive pair coefficient alone and a six-offset result for sufficiently symmetric words with two active Fourier orders. These last arguments include written steps outside Lean. Their [verification scope](https://github.com/graviterra/mathematics/blob/27d315a4e2872103e1ef6651281dbf2409c3ff34/preprints/ring-order/2026-12-21/COVERAGE.md) distinguishes the hypotheses.
+[Eight and ten offsets](../../TetraStereo/Combinatorics/FourLawExtension.lean) and [a mixed triple test](../../TetraStereo/Combinatorics/FourLawPrimitiveTen.lean) give shorter formal criteria. The manuscript also derives ten offsets from a primitive pair coefficient alone and a six-offset result for sufficiently symmetric words with two active Fourier orders. These last arguments include written steps outside Lean. Their [verification scope](https://github.com/graviterra/mathematics/blob/249ff8a8ed40aee267a7ab53f00f3254a3d2e3ed/preprints/ring-order/2026-12-21/COVERAGE.md) distinguishes the hypotheses.
 
-[Manuscript](https://github.com/graviterra/mathematics/blob/27d315a4e2872103e1ef6651281dbf2409c3ff34/preprints/ring-order/2026-12-21/prime-rings.pdf) · [Proof entry point](../../TetraStereo/Combinatorics/FourLawPublication.lean) · [Bounded replay and hashes](https://github.com/graviterra/mathematics/blob/27d315a4e2872103e1ef6651281dbf2409c3ff34/preprints/ring-order/2026-12-21/REPLAY.md) · [122 replayed additions](https://github.com/graviterra/mathematics/blob/27d315a4e2872103e1ef6651281dbf2409c3ff34/preprints/ring-order/2026-12-21/evidence/additions.txt)
+[Manuscript](https://github.com/graviterra/mathematics/blob/249ff8a8ed40aee267a7ab53f00f3254a3d2e3ed/preprints/ring-order/2026-12-21/prime-rings.pdf) · [Proof entry point](../../TetraStereo/Combinatorics/FourLawPublication.lean) · [Bounded replay and hashes](https://github.com/graviterra/mathematics/blob/249ff8a8ed40aee267a7ab53f00f3254a3d2e3ed/preprints/ring-order/2026-12-21/REPLAY.md) · [122 replayed additions](https://github.com/graviterra/mathematics/blob/249ff8a8ed40aee267a7ab53f00f3254a3d2e3ed/preprints/ring-order/2026-12-21/evidence/additions.txt)
 
 ### When decay turns into growth
 
