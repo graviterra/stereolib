@@ -310,6 +310,9 @@ BINARY_EVIDENCE = {
     'docs/papers/data/reproduction/straight-bond-ring-configurations.zip': '30808aecb8425fec827a453d5f8ae6d4783f393b9dc56a7d9e10113817a841f6',
 }
 AUXILIARY_FILES = {
+    'tools/ring_neutron.py',
+    'validation/check_ring_neutron.py',
+    'validation/ring-chronology/check_direction_flip_deck.py',
     'docs/research-notes/geometry/binary/README.md',
     'docs/research-notes/geometry/binary/angle-certificates.md',
     'docs/research-notes/geometry/binary/bends.json',

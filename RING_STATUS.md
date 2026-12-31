@@ -1336,8 +1336,13 @@ The exported receipt generator also reproduced both deep-marked Centres receipts
 [Receipt generator](validation/ring-chronology/generate_deep_marked_source.py) ·
 [GitHub source checks](https://github.com/graviterra/stereolib/actions/runs/45768097529)
 
-The [module inventory](source-modules.json) contains all 6,295 maintained Lean modules.
-The original umbrella brings the package total to 6,296 Lean files. The validation drivers
-are counted separately.
+## Source inventory on 31 December 2026
+
+The [inventory](source-modules.json) lists **10,954 modules** under `TetraStereo/`.
+The original umbrella brings the total to 10,955 Lean files, excluding validation drivers.
+The [104 additions](docs/research-notes/README.md#which-parts-of-a-molecular-record-matter) cover molecular records, ring geometry and contact measurements.
+The [Mathematics source catalogue](https://github.com/graviterra/mathematics/tree/main/formalizations/sources-2026-12-31) locates related research and shared imports.
+
+This inventory checks source coverage. It does not certify a clean Lean build or a new chemical approval.
 A universal chemical completeness theorem and full chemical approval remain open. See the [README](README.md) for
 existing acyclic results, collaboration guidance and safe source checks.

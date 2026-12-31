@@ -184,6 +184,19 @@ Each triangle retains three distances. Pooling the triangles discards which corn
 
 </details>
 
+### Which parts of a molecular record matter?
+
+**A fused triene.** In the [occurrence reader](../../TetraStereo/Engine/RingAlkeneForgetting.lean#L74), four of the eight input words lead to refusal. When the two remote readings differ, the central bit gives E or Z. [Three states suffice](../../TetraStereo/Engine/RingAlkeneForgetting.lean#L98) for that descriptor. The [planarity examples](../../TetraStereo/Engine/RingAlkenePlanarity.lean) show why a geometric test can still need more information.
+
+**A cyclooctene diol.** Within the stated probe menu, [one pair of distances](../../TetraStereo/Engine/RingDiolChoice.lean#L92) settles both readings, up to swapping the probes. [Sensitivity](../../TetraStereo/Engine/RingDiolSensitivity.lean) and [ensemble measurements](../../TetraStereo/Engine/RingEnsembleNOE.lean) ask separate questions.
+
+The other [source additions](../../RING_STATUS.md#source-inventory-on-31-december-2026) include [decalin frames](../../TetraStereo/Combinatorics/UniversalMolSpellingFrames.lean), [molecular records](../../TetraStereo/Combinatorics/UniversalMolMobileSource.lean), [valence and crystal coordinates](../../TetraStereo/Combinatorics/UniversalMolValenceCrystalReplay.lean) and [which readings a saved answer can omit](../../TetraStereo/Combinatorics/UniversalStereoErasureExample.lean).
+
+### Two numerical checks
+
+- [Neutron geometry](../../tools/ring_neutron.py) reconstructs a signed twist of −19.59936° for one image using [Ermer and Mason’s published coordinates](https://doi.org/10.1107/S0567740882008322). Run `python3 -B validation/check_ring_neutron.py` to [compare both calculations](../../validation/check_ring_neutron.py), check all 15 distances and invert the coordinates.
+- The [readback test](../../validation/ring-chronology/check_direction_flip_deck.py) uses generated carbon rings with 4, 6, 8 or 10 double bonds. With RDKit 2025.09.6 and legacy stereo perception, 680 of 1,360 indexed words changed on the default read and none changed when explicit hydrogens were retained. Pooling reports across rotations recovered all 127 classes up to rotation and reflection. Run `python3 -B validation/ring-chronology/check_direction_flip_deck.py` in a fresh process with that configuration.
+
 <details>
 <summary>Atom correspondence, isotope effects and alkene priorities</summary>
 
